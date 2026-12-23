@@ -923,8 +923,8 @@ function renderMap(){
   const label=el('text',{x:0,y:3,class:'army-text','pointer-events':'none'},group);label.textContent=o.troops;
   const arrow=el('path',{d:'M2 -3 L8 0 L2 3 Z',fill:'#d4c49b','pointer-events':'none'},group);
   travelVisuals.push({order:o,points,group,arrow});
-  group.addEventListener('click',()=>openArmyOrder(o));
-  group.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openArmyOrder(o)}})
+  group.addEventListener('click',()=>selectMarchingArmy(o));
+  group.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();selectMarchingArmy(o)}})
  }
  const names=$('nationalLabels')||el('g',{id:'nationalLabels'},$('map'));names.textContent='';
  const realmTitles={GB:'GREAT BRITAIN',PR:'PRUSSIA',AT:'HABSBURG MONARCHY',
@@ -1308,6 +1308,26 @@ function switchScreen(name){
 function showProvinceSheet(){switchScreen('map');const panel=$('provinceSheet');panel.hidden=false;panel.scrollTop=0}
 function hideProvinceSheet(){const panel=$('provinceSheet');if(panel)panel.hidden=true}
 function hideArmySheet(){const panel=$('armySheet');if(panel)panel.hidden=true}
+function selectMarchingArmy(order){
+ const target=travelVisuals.find(v=>v.order===order);
+ if(!target){openArmyOrder(order);return}
+ const rect=target.group.getBoundingClientRect(),x=rect.left+rect.width/2,y=rect.top+rect.height/2;
+ const nearby=travelVisuals.filter(v=>{
+  const b=v.group.getBoundingClientRect();
+  return Math.hypot(b.left+b.width/2-x,b.top+b.height/2-y)<36;
+ });
+ if(nearby.length<2){openArmyOrder(order);return}
+ switchScreen('map');
+ const card=$('armySheetDetails');card.textContent='';
+ const h=document.createElement('h2');h.textContent='Select marching army';card.append(h);
+ for(const v of nearby){
+  const o=v.order,button=document.createElement('button');
+  button.type='button';button.className='ghost';button.style.cssText='display:block;width:100%;margin:8px 0;text-align:left;min-height:48px';
+  button.textContent=(FACTIONS[o.owner]?.name||o.owner)+' · '+o.troops+' troops · '+(find(o.to)?.name||o.to);
+  button.addEventListener('click',()=>openArmyOrder(o));card.append(button);
+ }
+ $('armySheet').hidden=false;
+}
 function openArmyOrder(order){
  if(!state||!order)return;
  switchScreen('map');
@@ -1316,7 +1336,9 @@ function openArmyOrder(order){
  const info=document.createElement('p');info.textContent=(from?.name||order.from)+' → '+(to?.name||order.to)+' · '+Math.max(0,order.eta)+' game months remaining.';
  const country=document.createElement('p');country.textContent='Country: '+(FACTIONS[order.owner]?.name||order.owner)+' · '+(order.owner===state.player?'Your army':'Foreign army')+'.';
  const details=document.createElement('p');details.className='small';details.textContent='Tap Back to map to inspect other armies or territories. The army continues marching automatically.';
- card.append(heading,info,country,details);
+ const route=document.createElement('p');route.textContent='Destination: '+(to?.name||order.to)+' · '+(to?.owner===order.owner?'Friendly territory':'Foreign territory');
+ const progress=document.createElement('progress');progress.max=Math.max(1,Number(order.totalEta)||Number(order.eta)||1);progress.value=Math.max(0,progress.max-(Number(order.eta)||0));progress.style.width='100%';progress.setAttribute('aria-label','March progress in game months');
+ card.append(heading,info,country,route,progress,details);
  $('armySheet').hidden=false
 }
 // Responsive SVG zoom and gesture handling; dimensions are applied directly for iOS Safari.

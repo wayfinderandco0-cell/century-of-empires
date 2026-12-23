@@ -121,6 +121,19 @@ const server=http.createServer(async(req,res)=>{
   try{const body=await readBody(req);order(game.players[token],body);respond(res,200,{ok:true,revision:game.revision});save()}
   catch(e){respond(res,400,{error:e.message})}return;
  }
+ // Host the local-play preview separately; never expose repository files or campaign saves.
+ if(req.method==='GET'){
+  const root=path.resolve(__dirname,'..');
+  const asset=p==='/playable-preview/'||p==='/playable-preview/index.html'?'playable-preview/index.html':
+   /^(?:\/terrain-v94\/map-lod\.js|\/terrain-v94\/overview\.webp|\/terrain-v94\/tiles\/[0-3]-[0-2]\.webp|\/terrain-grid\/brenner-campaign-link\.js|\/historical-data\/world_1783_simplified\.geojson)$/.test(p)?p.slice(1):null;
+  if(p==='/playable-preview'){res.writeHead(302,{location:'/playable-preview/'});res.end();return}
+  if(asset){
+   const file=path.join(root,asset);
+   const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.webp':'image/webp','.geojson':'application/geo+json'};
+   try{const data=fs.readFileSync(file);res.writeHead(200,{'content-type':types[path.extname(file)],'cache-control':'no-cache','x-content-type-options':'nosniff'});res.end(data)}
+   catch(e){respond(res,404,{error:'Preview asset unavailable'})}return;
+  }
+ }
  if(req.method==='GET'&&['/','/index.html'].includes(p)){
   const file=fs.readFileSync(path.join(__dirname,'public','index.html'));res.writeHead(200,{'content-type':'text/html; charset=utf-8','cache-control':'no-store'});res.end(file);return;
  }

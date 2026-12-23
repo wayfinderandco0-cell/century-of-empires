@@ -1288,13 +1288,16 @@ function openArmyOrder(order){
 // Responsive SVG zoom and gesture handling; dimensions are applied directly for iOS Safari.
 let mapPixelWidth=2250,pinchState=null,panState=null;
 const MAP_RATIO=1070/1700;
+// The fitted SVG is letterboxed on portrait phones; gesture coordinates must exclude its top margin.
+function mapTopMargin(svg){return parseFloat(svg.style.marginTop)||0}
+function mapAnchorY(scrollTop,pointY,width,topMargin){return (scrollTop+pointY-topMargin)/(width*MAP_RATIO)}
 function mapWidthRange(){return {min:Math.max(300,$('mapScroll').clientWidth),max:8200}}
 function applyMapZoom(width,pointX=null,pointY=null,anchorX=null,anchorY=null){
  const sc=$('mapScroll'),svg=$('map'),oldW=svg.getBoundingClientRect().width||mapPixelWidth;
  const bounds=mapWidthRange(),nextW=Math.max(bounds.min,Math.min(bounds.max,Math.round(width)));
  const x=pointX??sc.clientWidth/2,y=pointY??sc.clientHeight/2;
- const oldTopMargin=parseFloat(svg.style.marginTop)||0;
- const fx=anchorX??((sc.scrollLeft+x)/oldW),fy=anchorY??((sc.scrollTop+y-oldTopMargin)/(oldW*MAP_RATIO));
+ const oldTopMargin=mapTopMargin(svg);
+ const fx=anchorX??((sc.scrollLeft+x)/oldW),fy=anchorY??mapAnchorY(sc.scrollTop,y,oldW,oldTopMargin);
  mapPixelWidth=nextW;
  svg.setAttribute('width',String(nextW));
  svg.style.setProperty('width',nextW+'px','important');
@@ -1338,7 +1341,7 @@ function bindMapZoom(){
   const box=sc.getBoundingClientRect();
   if(e.touches.length===2){
    const cx=(e.touches[0].clientX+e.touches[1].clientX)/2-box.left,cy=(e.touches[0].clientY+e.touches[1].clientY)/2-box.top;
-   pinchState={startWidth:mapPixelWidth,startDistance:Math.max(1,pinchDistance(e.touches)),fx:(sc.scrollLeft+cx)/mapPixelWidth,fy:(sc.scrollTop+cy)/(mapPixelWidth*MAP_RATIO)};
+   pinchState={startWidth:mapPixelWidth,startDistance:Math.max(1,pinchDistance(e.touches)),fx:(sc.scrollLeft+cx)/mapPixelWidth,fy:mapAnchorY(sc.scrollTop,cy,mapPixelWidth,mapTopMargin(svg))};
    panState=null
   }else if(e.touches.length===1){
    pinchState=null;panState={x:e.touches[0].clientX,y:e.touches[0].clientY,left:sc.scrollLeft,top:sc.scrollTop}
@@ -1360,7 +1363,7 @@ function bindMapZoom(){
  svg.addEventListener('wheel',e=>{if(e.ctrlKey||e.metaKey){e.preventDefault();const rect=sc.getBoundingClientRect();applyMapZoom(mapPixelWidth*(e.deltaY>0?.85:1.15),e.clientX-rect.left,e.clientY-rect.top)}},{passive:false});
  window.addEventListener('orientationchange',()=>{pinchState=null;panState=null});
 }
-function centerMapAt(id){if(!state)return;const p=find(id);if(!p)return;const sc=$('mapScroll'),svg=$('map'),u=svg.getBoundingClientRect().width/1700,pt=mapPoint(p);sc.scrollLeft=Math.max(0,pt.x*u-sc.clientWidth/2);sc.scrollTop=Math.max(0,pt.y*u-sc.clientHeight/2)}
+function centerMapAt(id){if(!state)return;const p=find(id);if(!p)return;const sc=$('mapScroll'),svg=$('map'),u=svg.getBoundingClientRect().width/1700,pt=mapPoint(p);sc.scrollLeft=Math.max(0,pt.x*u-sc.clientWidth/2);sc.scrollTop=Math.max(0,pt.y*u+mapTopMargin(svg)-sc.clientHeight/2)}
 function syncTroopCount(which,value,writeField=true){
  const own=which==='own',slider=$(own?'troopSlider':'foreignTroopSlider'),input=$(own?'troopNumber':'foreignTroopNumber');
  const max=Math.max(1,Number(slider.max)||1);

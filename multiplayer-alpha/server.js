@@ -69,7 +69,7 @@ function step(now){
    else{army.status='stationed';army.arriveAt=0;army.departAt=0;army.origin=null;event(`${NAMES[army.nation]} army arrived at ${BYID.get(to).name}.`)}
   }
  }
- for(let i=game.queues.length-1;i>=0;i--){let job=game.queues[i];if(job.finishAt>now)continue;
+ for(let i=game.queues.length-1;i>=0;i--){let job=game.queues[i];if(game.provinces[job.province]?.controller!==job.nation){game.queues.splice(i,1);event(`${NAMES[job.nation]} lost production at ${BYID.get(job.province).name} after occupation.`);continue;}if(job.finishAt>now)continue;
   if(job.type==='industry'){game.provinces[job.province].industry++;event(`${NAMES[job.nation]} completed workshop at ${BYID.get(job.province).name}.`)}
   if(job.type==='recruit'){const id=job.nation+'_'+crypto.randomBytes(3).toString('hex');game.armies[id]={id,nation:job.nation,location:job.province,troops:12,morale:100,route:[],arriveAt:0,departAt:0,origin:null,status:'stationed'};event(`${NAMES[job.nation]} recruited 12 infantry at ${BYID.get(job.province).name}.`)}
   game.queues.splice(i,1);dirty();

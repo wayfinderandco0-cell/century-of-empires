@@ -261,6 +261,11 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none}.container{positi
  #mapPanel .map-top{right:8px!important;bottom:max(8px,env(safe-area-inset-bottom))!important}
  .game-screen#diplomacyScreen,.game-screen#empireScreen,.game-screen#reportsScreen,.province-sheet{top:48px!important;max-height:calc(100dvh - 48px)!important}
 }
+#map .operational-city-label{font-family:system-ui,sans-serif;font-weight:650;fill:#fff0d4;stroke:#172c35;paint-order:stroke;stroke-linejoin:round;pointer-events:none}
+#map #routes .route{stroke-opacity:.42}
+#map #routes .route-primary{stroke-opacity:.66}
+#map .army-travel{stroke:#f1d38c;stroke-opacity:.9}
+#map .army-click rect{fill:#233c49;stroke:#e4c98e}
 </style></head>
 <body><div class="container">
 <header class="head"><div><div class="eyebrow">Playable prototype 13 · Continuous-time grand strategy</div><h1>Century of Empires</h1><div class="small">The long nineteenth century · 1780–1880 · Every empire can fall · Geography shapes wealth</div></div><div class="header-actions"><button class="outline" id="resetBtn">New Campaign</button></div></header>
@@ -750,7 +755,7 @@ function updateMapLOD(){
    node.getAttribute('data-site')===playerCapital?2:3;
   return weight(a)-weight(b);
  });
- const used=[];
+ const used=[],cityLabels=[];
  for(const node of priorities){
   const x=Number(node.getAttribute('data-x'))*scale,y=Number(node.getAttribute('data-y'))*scale;
   const cap=node.querySelector('.capital-cockade');
@@ -760,6 +765,19 @@ function updateMapLOD(){
   if(hit)hit.setAttribute('r',String(Math.max(2.5,Math.min(21,15/scale))));
   if(sel)sel.setAttribute('r',String(Math.max(2.2,Math.min(11,10/scale))));
   if(dot)dot.setAttribute('r',String(Math.max(.4,Math.min(2.2,1.6/scale))));
+  const cityLabel=node.querySelector('.operational-city-label');
+  if(cityLabel){
+   const w=cityLabel.textContent.length*6.5;
+   const box={x:x+10,y:y-8,w,h:15};
+   const collision=cityLabels.some(q=>box.x<q.x+q.w+5&&box.x+box.w+5>q.x&&box.y<q.y+q.h+4&&box.y+box.h+4>q.y);
+   const visible=!wide&&(mapPixelWidth>=2600||!!cap||node.classList.contains('selected'))&&!collision;
+   cityLabel.style.display=visible?'':'none';
+   cityLabel.setAttribute('x',String(10/scale));
+   cityLabel.setAttribute('y',String(4/scale));
+   cityLabel.style.fontSize=(11/scale)+'px';
+   cityLabel.style.strokeWidth=(2.5/scale)+'px';
+   if(visible)cityLabels.push(box);
+  }
   if(!cap)continue;
   const selected=node.classList.contains('selected')||node.classList.contains('source');
   const collide=used.some(p=>Math.hypot(p.x-x,p.y-y)<24);
@@ -889,6 +907,8 @@ function renderMap(){
   if(p.capital)paintCapitalCockade(el,icon,p.owner,p.id);
   else el('circle',{r:2.2,class:'town-noncapital-dot'},icon);
   el('circle',{r:11,class:'town-selected'},icon);
+  const cityLabel=el('text',{class:'operational-city-label',x:0,y:0,'pointer-events':'none'},icon);
+  cityLabel.textContent=p.name+' · '+p.troops;
   const tip=el('title',{},group);
   tip.textContent=p.name+' · '+FACTIONS[p.owner].name+' · '+p.troops+' troops'+(p.fort?' · fort '+p.fort:'');
   group.addEventListener('click',()=>selectProvince(p.id));

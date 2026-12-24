@@ -54,9 +54,11 @@ function retreat(army,province){
  army.location=destination;army.status='routed';event(`${NAMES[army.nation]} army retreated to ${BYID.get(destination).name}.`);
 }
 function allied(a,b){return (game.alliances||[]).some(pair=>pair.includes(a)&&pair.includes(b));}
+const UNIT_TYPES={infantry:{cost:22,count:12,speed:1,attack:1,defense:1,time:22000},cavalry:{cost:32,count:8,speed:1.65,attack:1.35,defense:.8,time:30000},artillery:{cost:48,count:6,speed:.65,attack:2.1,defense:1.35,time:42000}};
+const unitStats=a=>UNIT_TYPES[a.unitType]||UNIT_TYPES.infantry;
 function occupation(army,province){const owner=game.provinces[province].controller;
  if(owner!==army.nation){if(allied(army.nation,owner)){retreat(army,province);return false;}const enemy=Object.values(game.armies).find(a=>a.nation!==army.nation&&a.location===province&&a.status==='stationed'&&a.troops>0);
-  if(enemy){const atk=Math.max(1,Math.floor(army.troops*(army.morale/100))),def=Math.max(1,Math.floor(enemy.troops*(enemy.morale/100)*1.08));
+  if(enemy){const atk=Math.max(1,Math.floor(army.troops*(army.morale/100)*unitStats(army).attack)),def=Math.max(1,Math.floor(enemy.troops*(enemy.morale/100)*1.08*unitStats(enemy).defense));
    if(atk<=def){const loss=Math.max(1,Math.ceil(atk*.43));army.troops=Math.max(0,army.troops-loss);army.morale=Math.max(30,army.morale-25);enemy.troops=Math.max(1,enemy.troops-Math.ceil(atk*.26));retreat(army,province);event(`${NAMES[army.nation]} repelled at ${BYID.get(province).name}.`);return false;}
    enemy.troops=Math.max(0,enemy.troops-Math.ceil(atk*.67));army.troops=Math.max(1,army.troops-Math.ceil(def*.36));army.morale=Math.max(38,army.morale-15);retreat(enemy,province);event(`${NAMES[army.nation]} defeated defenders near ${BYID.get(province).name}.`);
   }
@@ -66,7 +68,7 @@ function occupation(army,province){const owner=game.provinces[province].controll
  return true;
 }
 function startLeg(army,now){if(!army.route.length){army.status='stationed';army.arriveAt=0;return}
- army.origin=army.location;army.departAt=now;army.arriveAt=now+legTime(army.location,army.route[0])*1000;army.status='marching';dirty()}
+ army.origin=army.location;army.departAt=now;army.arriveAt=now+legTime(army.location,army.route[0])*1000/unitStats(army).speed;army.status='marching';dirty()}
 function aiTurn(day){
  if(process.env.AI_ENABLED==='0'||!Object.keys(game.players).length)return;
  const human=new Set(Object.values(game.players).map(p=>p.nation));
@@ -114,7 +116,7 @@ function step(now){
  }
  for(let i=game.queues.length-1;i>=0;i--){let job=game.queues[i];if(game.provinces[job.province]?.controller!==job.nation){game.queues.splice(i,1);event(`${NAMES[job.nation]} lost production at ${BYID.get(job.province).name} after occupation.`);continue;}if(job.finishAt>now)continue;
   if(job.type==='industry'){game.provinces[job.province].industry++;event(`${NAMES[job.nation]} completed workshop at ${BYID.get(job.province).name}.`)}
-  if(job.type==='recruit'){const id=job.nation+'_'+crypto.randomBytes(3).toString('hex');game.armies[id]={id,nation:job.nation,location:job.province,troops:12,morale:100,route:[],arriveAt:0,departAt:0,origin:null,status:'stationed'};event(`${NAMES[job.nation]} recruited 12 infantry at ${BYID.get(job.province).name}.`)}
+  if(job.type==='recruit'){const id=job.nation+'_'+crypto.randomBytes(3).toString('hex');game.armies[id]={id,nation:job.nation,location:job.province,unitType:job.unitType||'infantry',troops:unitStats(job).count,morale:100,route:[],arriveAt:0,departAt:0,origin:null,status:'stationed'};event(`${NAMES[job.nation]} recruited ${unitStats(job).count} ${job.unitType||'infantry'} at ${BYID.get(job.province).name}.`)}
   game.queues.splice(i,1);dirty();
  }
  checkVictory();
@@ -169,9 +171,9 @@ function order(user,msg){if(!user)throw Error('Choose a nation before issuing or
  }
  if(msg.action==='build'||msg.action==='recruit'){
   const p=game.provinces[msg.province];if(!p||p.controller!==nation)throw Error('Only controlled provinces can produce for your nation.');
-  const cost=msg.action==='build'?35:22;if(game.treasury[nation]<cost)throw Error(`Need ${cost} treasury.`);
+  const unitType=msg.unitType||'infantry';if(msg.action==='recruit'&&!Object.hasOwn(UNIT_TYPES,unitType))throw Error('Unknown unit type.');const cost=msg.action==='build'?35:UNIT_TYPES[unitType].cost;if(game.treasury[nation]<cost)throw Error(`Need ${cost} treasury.`);
   if(game.queues.some(q=>q.province===msg.province))throw Error('A production order is already running here.');
-  game.treasury[nation]-=cost;game.queues.push({nation,province:msg.province,type:msg.action==='build'?'industry':'recruit',finishAt:Date.now()+(msg.action==='build'?32000:22000)*REALTIME_SCALE});event(`${NAMES[nation]} started ${msg.action==='build'?'a workshop':'recruitment'} at ${BYID.get(msg.province).name}.`);return;
+  game.treasury[nation]-=cost;game.queues.push({nation,province:msg.province,type:msg.action==='build'?'industry':'recruit',unitType:msg.action==='recruit'?unitType:undefined,finishAt:Date.now()+(msg.action==='build'?32000:UNIT_TYPES[unitType].time)*REALTIME_SCALE});event(`${NAMES[nation]} started ${msg.action==='build'?'a workshop':'recruitment'} at ${BYID.get(msg.province).name}.`);return;
  }
  throw Error('Unknown order.');
 }

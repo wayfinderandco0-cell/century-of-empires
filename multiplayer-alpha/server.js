@@ -72,7 +72,7 @@ function occupation(army,province){const owner=game.provinces[province].controll
    army.troops=Math.max(1,army.troops-Math.ceil(def*.36));army.morale=Math.max(20,army.morale-15);for(const e of defenders){e.troops=Math.max(0,e.troops-Math.ceil(atk*.67*e.troops/total));retreat(e,province);}event(NAMES[army.nation]+' defeated combined defenders near '+BYID.get(province).name+'.');
   }
   if(!nationWars(army.nation,owner)){game.wars.push([army.nation,owner]);event(`War declared: ${NAMES[army.nation]} and ${NAMES[owner]}.`)}
-  game.provinces[province].fort=Math.max(0,(game.provinces[province].fort||0)-1);game.provinces[province].controller=army.nation;event(`${NAMES[army.nation]} occupies ${BYID.get(province).name}. Legal ownership unchanged until peace.`);
+  game.provinces[province].fort=Math.max(0,(game.provinces[province].fort||0)-1);game.provinces[province].controller=army.nation;if(CAPITALS[owner]===province){for(const unit of Object.values(game.armies)){if(unit.nation===owner)unit.morale=Math.max(0,unit.morale-12);else if(unit.nation===army.nation)unit.morale=Math.min(100,unit.morale+5);}event(`${NAMES[owner]} loses its capital: national army morale falls by 12; capturing army morale rises by 5 nationwide.`);}event(`${NAMES[army.nation]} occupies ${BYID.get(province).name}. Legal ownership unchanged until peace.`);
  }
  return true;
 }

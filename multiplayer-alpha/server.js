@@ -153,7 +153,7 @@ function step(now){
  const oldDay=Math.floor(game.elapsedDays-delta/(DAY_SEC*1000)),newDay=Math.floor(game.elapsedDays);
  if(newDay>oldDay){const n=Math.min(30,newDay-oldDay);for(let i=0;i<n;i++)economyDay();for(let i=0;i<n;i++)for(const t of nations){const lands=Object.entries(game.provinces).filter(([,v])=>v.controller===t).length;game.treasury[t]=(game.treasury[t]||0)+(lands?Math.max(1,Math.floor(lands/4)):0);}dirty()}
  for(const army of Object.values(game.armies)){
-  if(army.troops<=0){delete game.armies[army.id];dirty();continue;}
+  if(!game.armies[army.id])continue;if(army.troops<=0){delete game.armies[army.id];dirty();continue;}
   if(newDay>oldDay&&!game.supplyShortages?.[army.nation]&&['stationed','routed'].includes(army.status)&&game.provinces[army.location]?.controller===army.nation){const before=army.morale;army.morale=Math.min(100,army.morale+5*Math.min(30,newDay-oldDay));if(army.status==='routed'&&army.morale>=60){army.status='stationed';event(`${NAMES[army.nation]} army regrouped at ${BYID.get(army.location).name}.`);}if(before!==army.morale)dirty();}
   if(newDay>oldDay&&army.status==='marching'&&game.supplyShortages?.[army.nation]&&army.morale<35){army.route=[];army.arriveAt=0;army.departAt=0;army.origin=null;army.status='routed';event(NAMES[army.nation]+' army halted due to exhausted supplies and morale.');}
   if(army.status!=='marching'||!army.arriveAt)continue;
@@ -162,7 +162,7 @@ function step(now){
    const arrivalAt=army.arriveAt;const next=army.route[0];if(allied(army.nation,game.provinces[next]?.controller)&&game.provinces[next]?.controller!==army.nation){army.route=[];army.status='stationed';army.arriveAt=0;army.departAt=0;army.origin=null;event('March halted at allied frontier.');break;}if(!BYID.get(army.location)?.neighbors.includes(next)){army.route=[];army.status='stationed';army.arriveAt=0;army.departAt=0;army.origin=null;event('Land route interrupted: sea transport required.');break;}const to=army.route.shift();army.location=to;dirty();
    if(!occupation(army,to))break;
    if(army.route.length)startLeg(army,arrivalAt);
-   else{army.status='stationed';army.arriveAt=0;army.departAt=0;army.origin=null;event(`${NAMES[army.nation]} army arrived at ${BYID.get(to).name}.`)}
+   else{army.status='stationed';army.arriveAt=0;army.departAt=0;army.origin=null;event(`${NAMES[army.nation]} army arrived at ${BYID.get(to).name}.`);if(army.mergeOnArrival&&game.provinces[to]?.controller===army.nation){const partners=Object.values(game.armies).filter(b=>b.id!==army.id&&b.nation===army.nation&&b.location===to&&b.status==='stationed'&&b.troops>0&&(b.unitType||'infantry')===(army.unitType||'infantry'));for(const b of partners){if(army.troops+b.troops>100)continue;army.morale=Math.round((army.morale*army.troops+b.morale*b.troops)/(army.troops+b.troops));army.troops+=b.troops;for(const key of ['lastReinforceDay','lastBombardDay'])army[key]=Math.max(army[key]??-1,b[key]??-1);delete game.armies[b.id];event(NAMES[army.nation]+' consolidated arriving formations.');}}delete army.mergeOnArrival;}
   }
  }
  for(let i=game.queues.length-1;i>=0;i--){let job=game.queues[i];if(game.provinces[job.province]?.controller!==job.nation){game.queues.splice(i,1);event(`${NAMES[job.nation]} lost production at ${BYID.get(job.province).name} after occupation.`);continue;}if(job.finishAt>now)continue;
@@ -283,7 +283,7 @@ function order(user,msg){if(!user)throw Error('Choose a nation before issuing or
   if(route.some(id=>allied(nation,game.provinces[id]?.controller)))throw Error('Route crosses allied territory; choose another destination.');
   const hostileLegs=route.filter(id=>game.provinces[id]?.controller!==nation);
   if(hostileLegs.length&&!msg.attack)throw Error('This route crosses hostile territory; confirm an attack order.');
-  army.route=route;startLeg(army,Date.now());event(`${NAMES[nation]} issued a march to ${BYID.get(to).name} (${travelTime(army.location,route)} s estimated).`);return;
+  army.mergeOnArrival=msg.mergeOnArrival===true;army.route=route;startLeg(army,Date.now());event(`${NAMES[nation]} issued a march to ${BYID.get(to).name} (${travelTime(army.location,route)} s estimated).`);return;
  }
  if(msg.action==='build'||msg.action==='recruit'||msg.action==='fortify'){
   const p=game.provinces[msg.province];if(!p||p.controller!==nation)throw Error('Only controlled provinces can produce for your nation.');

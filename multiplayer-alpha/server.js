@@ -96,7 +96,11 @@ function aiTurn(day){
  const peace=(game.peaceOffers||[]).find(o=>o.to===nation);
  if(peace)command({action:strength<40||!own.includes(CAPITALS[nation])||own.length<=2?'accept_peace':'reject_peace',target:peace.from});
  const alliance=(game.allianceOffers||[]).find(o=>o.to===nation);
- if(alliance)command({action:'accept_alliance',target:alliance.from});
+ const partners=(game.alliances||[]).filter(p=>p.includes(nation)).length;
+ const sharedEnemy=t=>nations.some(e=>e!==nation&&e!==t&&nationWars(nation,e)&&nationWars(t,e));
+ const neighborNation=t=>own.some(id=>BYID.get(id).neighbors.some(n=>game.provinces[n]?.controller===t));
+ if(alliance){const t=alliance.from;const useful=!nationWars(nation,t)&&partners<2&&(sharedEnemy(t)||neighborNation(t)||strength<30);command({action:useful?'accept_alliance':'reject_alliance',target:t});}
+ if(day>=5&&day%10===5&&partners<2&&game.wars.some(w=>w.includes(nation))){const candidate=nations.find(t=>t!==nation&&!nationWars(nation,t)&&!allied(nation,t)&&sharedEnemy(t)&&!(game.allianceOffers||[]).some(o=>o.from===nation&&o.to===t));if(candidate)command({action:'offer_alliance',target:candidate});}
  const available=own.filter(id=>!game.queues.some(q=>q.province===id));
  const base=available.includes(CAPITALS[nation])?CAPITALS[nation]:available[0];
  if(base&&day%3===0&&armies.length<8&&strength<own.length*12+24&&game.treasury[nation]>=44)command({action:'recruit',province:base,unitType:day%9===0&&reserves.iron>=16?'artillery':day%6===0&&reserves.food>=12?'cavalry':'infantry'});

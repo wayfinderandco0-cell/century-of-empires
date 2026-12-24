@@ -128,6 +128,7 @@ function aiTurn(day){
  }
 }
 const SHIPS={frigate:{hp:80,attack:18,speed:1.35},line:{hp:150,attack:32,speed:.8},transport:{hp:65,attack:3,speed:1}};
+function coastalDefense(now){for(const f of Object.values(game.fleets||{})){const p=game.provinces[f.location];if(f.route.length||!p||!PORTS.has(f.location)||!p.fort||!nationWars(f.nation,p.controller)||allied(f.nation,p.controller)||now<(f.nextCoastalFire||0))continue;f.nextCoastalFire=now+Math.max(1000,15000*REALTIME_SCALE);f.hp=Math.max(0,(f.hp??SHIPS[f.shipType].hp)-p.fort*4);event('Coastal batteries at '+BYID.get(f.location).name+' damaged a '+NAMES[f.nation]+' ship.');if(!f.hp){delete game.fleets[f.id];event(NAMES[f.nation]+' ship sunk by coastal defenses.');}}}
 function navalCombat(now){const fleets=Object.values(game.fleets||{});for(const f of fleets){if(!game.fleets[f.id])continue;const stats=SHIPS[f.shipType];if(!stats)continue;f.hp??=stats.hp;if(f.route.length||now<(f.nextCombat||0))continue;const enemy=fleets.find(e=>game.fleets[e.id]&&e.id!==f.id&&e.location===f.location&&!e.route.length&&now>=(e.nextCombat||0)&&nationWars(f.nation,e.nation)&&!allied(f.nation,e.nation)&&SHIPS[e.shipType]);if(!enemy)continue;const es=SHIPS[enemy.shipType];enemy.hp??=es.hp;f.hp=Math.max(0,f.hp-es.attack);enemy.hp=Math.max(0,enemy.hp-stats.attack);f.nextCombat=enemy.nextCombat=now+Math.max(1000,10000*REALTIME_SCALE);event('Naval engagement near '+BYID.get(f.location).name+'.');for(const ship of [f,enemy])if(ship.hp<=0){delete game.fleets[ship.id];event(NAMES[ship.nation]+' '+ship.shipType+' sunk.');}}}
 function blockadedPorts(){return [...PORTS].filter(id=>Object.values(game.fleets||{}).some(f=>f.location===id&&!f.route.length&&f.shipType!=='transport'&&nationWars(f.nation,game.provinces[id].controller)&&!allied(f.nation,game.provinces[id].controller)));}
 const RESOURCES=['food','iron','timber'];
@@ -160,7 +161,7 @@ function step(now){
   game.queues.splice(i,1);dirty();
  }
  for(const fleet of Object.values(game.fleets||{})){if(!fleet.route.length||now<fleet.arriveAt)continue;fleet.location=fleet.route.shift();fleet.arriveAt=fleet.route.length?now+30000*REALTIME_SCALE/(SHIPS[fleet.shipType]?.speed||1):0;dirty();if(!fleet.route.length)event(NAMES[fleet.nation]+' fleet arrived near '+BYID.get(fleet.location).name+'.');}
- navalCombat(now);
+ coastalDefense(now);navalCombat(now);
  checkVictory();
  if(newDay>oldDay&&!game.winner)aiTurn(newDay);
  if(saveDirty&&now-lastSaved>4000)save();
@@ -192,10 +193,10 @@ function order(user,msg){if(!user)throw Error('Choose a nation before issuing or
  }
  if(msg.action==='repair_ship'){
  const f=game.fleets?.[msg.fleet];if(!f||f.nation!==nation||f.route.length||game.provinces[f.location]?.controller!==nation||!PORTS.has(f.location))throw Error('Repairs require a stationary ship at a friendly port.');
- if(blockadedPorts().includes(f.location))throw Error('Cannot repair at a blockaded port.');
+ if(blockadedPorts().includes(f.location))throw Error('Cannot repair at a blockaded port.');if(Date.now()<(f.nextRepair||0))throw Error('Repair crews are still recovering.');
  const max=SHIPS[f.shipType].hp,missing=max-(f.hp??max);if(missing<=0)throw Error('Ship already at full strength.');
  const restored=Math.min(30,missing),cost=Math.ceil(restored/3);if(game.treasury[nation]<cost)throw Error('Insufficient treasury.');
- spendResources(nation,{timber:Math.ceil(restored/5),iron:Math.ceil(restored/10)});game.treasury[nation]-=cost;f.hp=(f.hp??max)+restored;event(NAMES[nation]+' repaired a '+f.shipType+' at '+BYID.get(f.location).name+'.');return;
+ spendResources(nation,{timber:Math.ceil(restored/5),iron:Math.ceil(restored/10)});game.treasury[nation]-=cost;f.hp=(f.hp??max)+restored;f.nextRepair=Date.now()+30000*REALTIME_SCALE;event(NAMES[nation]+' repaired a '+f.shipType+' at '+BYID.get(f.location).name+'.');return;
  }
  if(['build_ship','sail'].includes(msg.action)){
  game.fleets??={};

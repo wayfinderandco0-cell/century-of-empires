@@ -18,6 +18,12 @@ const COLORS={GB:'#9b6060',FR:'#6d879c',PR:'#6f7890',AT:'#a59469',RU:'#739180',E
 const ACCENTS={GB:'#d99c95',FR:'#a4c6d5',PR:'#aab5db',AT:'#ddc78a',RU:'#a6d5b5',ES:'#e4c18b',OT:'#a3d1c7',SW:'#b8c1e0',PL:'#e4bdcd',NL:'#dec6a7',PT:'#c8d7a7',IT:'#d9c4a8'};
 const nations=Object.keys(CAPITALS);
 const fresh=()=>({version:1,revision:0,serverTime:Date.now(),elapsedDays:0,provinces:Object.fromEntries(WORLD.regions.map(p=>[p.id,{owner:p.owner,controller:p.owner,industry:0,fort:0,unrest:2}])),players:{},armies:Object.fromEntries(nations.map(t=>[t+'_1',{id:t+'_1',nation:t,location:CAPITALS[t],troops:t==='GB'?24:t==='RU'?42:32,morale:100,route:[],arriveAt:0,departAt:0,origin:null,status:'stationed'}])),treasury:Object.fromEntries(nations.map(t=>[t,140])),queues:[],wars:[],log:[{message:'1780 · European campaign opened.',at:Date.now()}]});
+const REDIS_URL=process.env.UPSTASH_REDIS_REST_URL;
+const REDIS_TOKEN=process.env.UPSTASH_REDIS_REST_TOKEN;
+const SAVE_KEY=process.env.CAMPAIGN_SAVE_KEY||'century:campaign:v1';
+let remotePending=null,remoteRevision=-1;
+async function redis(command){const res=await fetch(REDIS_URL,{method:'POST',headers:{Authorization:'Bearer '+REDIS_TOKEN,'Content-Type':'application/json'},body:JSON.stringify(command),signal:AbortSignal.timeout(10000)});if(!res.ok)throw Error('Remote storage HTTP '+res.status);const data=await res.json();if(data.error)throw Error('Remote storage command failed');return data.result;}
+async function remoteSave(){if(!REDIS_URL||remotePending||remoteRevision===game.revision)return;const revision=game.revision;const snapshot=JSON.stringify(game);remotePending=redis(['SET',SAVE_KEY,snapshot]).then(()=>{remoteRevision=revision}).catch(()=>{console.error('Remote campaign save failed; will retry')}).finally(()=>{remotePending=null});await remotePending;}
 let game;
 try{game=JSON.parse(fs.readFileSync(DATA,'utf8'));if(game.version!==1)throw Error('save format mismatch');}
 catch(e){game=fresh();}
@@ -148,9 +154,13 @@ const server=http.createServer(async(req,res)=>{
  }
  respond(res,404,{error:'Not found'});
 });
-setInterval(()=>{step(Date.now());const snapshot=JSON.stringify(stateView(''));
+let timer;
+async function boot(){if(Boolean(REDIS_URL)!==Boolean(REDIS_TOKEN))throw Error('Incomplete remote storage configuration');if(REDIS_URL){const stored=await redis(['GET',SAVE_KEY]);if(stored!==null){const restored=JSON.parse(stored);if(restored.version!==1||!restored.armies||!restored.players||!restored.provinces)throw Error('Invalid remote campaign');game=restored;remoteRevision=game.revision;}else{await redis(['SET',SAVE_KEY,JSON.stringify(game)]);remoteRevision=game.revision;}}lastTick=Date.now();
+ timer=setInterval(()=>{step(Date.now());const snapshot=JSON.stringify(stateView(''));
  for(const c of listeners){try{const payload=c.token?JSON.stringify(stateView(c.token)):snapshot;c.res.write('event: state\ndata: '+payload+'\n\n')}catch(e){listeners.delete(c)}}
 },1000).unref();
-process.on('SIGTERM',()=>{save();server.close(()=>process.exit(0))});
-process.on('SIGINT',()=>{save();server.close(()=>process.exit(0))});
-server.listen(PORT,'0.0.0.0',()=>console.log(`Century multiplayer alpha listening on ${PORT}; ${WORLD.regions.length} regions, ${DAY_SEC}s/day`));
+ setInterval(()=>{void remoteSave()},15000).unref();
+ server.listen(PORT,'0.0.0.0',()=>console.log(`Century multiplayer alpha listening on ${PORT}; ${WORLD.regions.length} regions, ${DAY_SEC}s/day`));}
+async function shutdown(){clearInterval(timer);save();if(remotePending)await remotePending;await remoteSave();server.close(()=>process.exit(0));setTimeout(()=>process.exit(0),3000).unref();}
+process.on('SIGTERM',shutdown);process.on('SIGINT',shutdown);
+boot().catch(e=>{console.error('Campaign startup failed:',e.message);process.exit(1)});

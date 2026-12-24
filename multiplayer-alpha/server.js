@@ -41,12 +41,12 @@ function save(){if(!saveDirty)return;fs.mkdirSync(path.dirname(DATA),{recursive:
 const SEA_LANES=[['plymouth','nantes'],['bristol','dublin'],['naples','palermo'],['marseille','palermo'],['stettin','stockholm'],['stockholm','helsinki'],['gothenburg','copenhagen'],['stettin','copenhagen'],['izmir','salonika'],['constantinople','izmir'],['london','amsterdam'],['london','plymouth'],['plymouth','dublin'],['plymouth','lisbon'],['amsterdam','copenhagen'],['copenhagen','stockholm'],['copenhagen','oslo'],['lisbon','barcelona'],['barcelona','marseille'],['marseille','naples'],['naples','venice'],['naples','constantinople']].filter(pair=>pair.every(id=>BYID.has(id)));
 const PORTS=new Set(SEA_LANES.flat());
 function seaRoute(origin,destination){if(!PORTS.has(origin)||!PORTS.has(destination))return null;const seen=new Set([origin]),queue=[[origin,[]]];for(let i=0;i<queue.length;i++){const [id,route]=queue[i];if(id===destination)return route;for(const pair of SEA_LANES){if(!pair.includes(id))continue;const next=pair.find(p=>p!==id);if(seen.has(next))continue;seen.add(next);queue.push([next,[...route,next]]);}}return null;}
-function shortestRoute(origin,destination){
+function shortestRoute(origin,destination,allowed=()=>true){
  if(!BYID.has(origin)||!BYID.has(destination))return null;
  if(origin===destination)return [];
  const parents=new Map([[origin,null]]),queue=[origin];
  for(let i=0;i<queue.length;i++){
-  const p=BYID.get(queue[i]);for(const n of p.neighbors){if(!BYID.has(n)||parents.has(n))continue;parents.set(n,p.id);queue.push(n);if(n===destination){const result=[];let cur=n;while(cur!==origin){result.unshift(cur);cur=parents.get(cur)}return result;}}}
+  const p=BYID.get(queue[i]);for(const n of p.neighbors){if(!BYID.has(n)||parents.has(n)||!allowed(n))continue;parents.set(n,p.id);queue.push(n);if(n===destination){const result=[];let cur=n;while(cur!==origin){result.unshift(cur);cur=parents.get(cur)}return result;}}}
  return null;
 }
 function legTime(from,to){const area=BYID.get(to);const dx=area.x-BYID.get(from).x,dy=area.y-BYID.get(from).y;
@@ -61,7 +61,7 @@ function retreat(army,province){
  if(!army.troops||!destination){delete game.armies[army.id];event(`${NAMES[army.nation]} army destroyed or surrendered near ${BYID.get(province).name}.`);return;}
  army.location=destination;army.status='routed';event(`${NAMES[army.nation]} army retreated to ${BYID.get(destination).name}.`);
 }
-function allied(a,b){return (game.alliances||[]).some(pair=>pair.includes(a)&&pair.includes(b));}
+function allied(a,b){return a!==b&&(game.alliances||[]).some(pair=>pair.includes(a)&&pair.includes(b));}
 const UNIT_TYPES={infantry:{cost:22,count:12,speed:1,attack:1,defense:1,time:22000},cavalry:{cost:32,count:8,speed:1.65,attack:1.35,defense:.8,time:30000},artillery:{cost:48,count:6,speed:.65,attack:2.1,defense:1.35,time:42000}};
 const unitStats=a=>UNIT_TYPES[a.unitType]||UNIT_TYPES.infantry;
 function terrainDefense(id){return ({mountains:1.35,hills:1.2,forest:1.15})[BYID.get(id)?.terrain]||1;}
@@ -295,7 +295,7 @@ function order(user,msg){if(!user)throw Error('Choose a nation before issuing or
   if(!army||army.nation!==nation)throw Error('That army is not yours.');
   if(msg.action==='recall'){if(army.status!=='marching')throw Error('Army is not marching.');army.route=[];army.arriveAt=0;army.status='stationed';army.location=army.origin||army.location;event(`${NAMES[nation]} canceled an army march.`);return}
   if(army.status!=='stationed')throw Error('Wait until the army arrives before changing orders.');
-  const route=shortestRoute(army.location,to);if(!route||!route.length)throw Error('Destination cannot be reached on the land route graph.');
+  const ownDestination=game.provinces[to]?.controller===nation;const route=shortestRoute(army.location,to,id=>game.provinces[id]?.controller===nation)||(!ownDestination&&msg.attack?shortestRoute(army.location,to,id=>!allied(nation,game.provinces[id]?.controller)):null);if(!route||!route.length)throw Error('No permitted land route to destination. Friendly marches must remain in your territory; attacks cannot cross allied territory.');
   if(route.length>24)throw Error('Route exceeds 24 provinces.');
   if(route.some(id=>allied(nation,game.provinces[id]?.controller)))throw Error('Route crosses allied territory; choose another destination.');
   const hostileLegs=route.filter(id=>game.provinces[id]?.controller!==nation);

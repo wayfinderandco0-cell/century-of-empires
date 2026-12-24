@@ -104,6 +104,19 @@ function aiTurn(day){
  if(rivals.length)command({action:'declare_war',target:rivals[0].nation});
  }
  if(day%5===0){const port=available.find(id=>PORTS.has(id));const fleets=Object.values(game.fleets||{}).filter(f=>f.nation===nation);if(port&&fleets.length<2&&game.treasury[nation]>=150&&reserves.timber>=20&&reserves.iron>=10)command({action:'build_ship',province:port,shipType:'frigate'});for(const f of fleets.filter(f=>!f.route.length&&f.shipType!=='transport')){const targets=Object.values(game.fleets||{}).filter(e=>nationWars(nation,e.nation)&&!e.route.length&&e.location!==f.location&&seaRoute(f.location,e.location)?.length&&SHIPS[f.shipType].attack>=SHIPS[e.shipType].attack).sort((a,b)=>seaRoute(f.location,a.location).length-seaRoute(f.location,b.location).length);if(targets.length)command({action:'sail',fleet:f.id,destination:targets[0].location});}}
+ // AI amphibious operations: one transport, only during an existing war.
+ if(game.wars.some(w=>w.includes(nation))&&!game.supplyShortages?.[nation]){
+ const transports=Object.values(game.fleets||{}).filter(f=>f.nation===nation&&f.shipType==='transport');
+ const port=available.find(id=>PORTS.has(id));
+ if(!transports.length&&port&&day%5===0&&game.treasury[nation]>=100&&!game.queues.some(q=>q.nation===nation&&q.type==='ship'))command({action:'build_ship',province:port,shipType:'transport'});
+ for(const f of transports.filter(f=>!f.route.length)){
+ if(f.cargo){const hostile=id=>nationWars(nation,game.provinces[id]?.controller)&&!allied(nation,game.provinces[id]?.controller);const defense=id=>Object.values(game.armies).filter(a=>a.location===id&&a.nation!==nation&&a.status==='stationed').reduce((sum,a)=>sum+a.troops*unitStats(a).defense*a.morale/100,0)*(1+(game.provinces[id]?.fort||0)*.25);const power=f.cargo.troops*unitStats(f.cargo).attack*f.cargo.morale/100;
+ const targets=[...PORTS].filter(id=>hostile(id)&&seaRoute(f.location,id)!==null&&power>=defense(id)*1.6+8&&!Object.values(game.fleets||{}).some(e=>e.location===id&&nationWars(nation,e.nation)&&e.shipType!=='transport')).sort((a,b)=>seaRoute(f.location,a).length-seaRoute(f.location,b).length);
+ if(targets.length){if(targets[0]===f.location)command({action:'disembark',fleet:f.id});else command({action:'sail',fleet:f.id,destination:targets[0]});}else if(game.provinces[f.location]?.controller===nation)command({action:'disembark',fleet:f.id});else{const safe=own.find(id=>PORTS.has(id)&&seaRoute(f.location,id)?.length);if(safe)command({action:'sail',fleet:f.id,destination:safe});}
+ }else if(game.provinces[f.location]?.controller===nation){const ready=armies.find(a=>a.location===f.location&&a.status==='stationed'&&a.troops>=12&&a.troops<=42&&a.morale>=75);if(ready)command({action:'embark',fleet:f.id,army:ready.id});else{const candidate=armies.find(a=>a.status==='stationed'&&a.troops>=12&&a.troops<=42&&a.morale>=75&&shortestRoute(a.location,f.location)?.every(id=>game.provinces[id].controller===nation));if(candidate)command({action:'march',army:candidate.id,destination:f.location,attack:false});}}
+ else{const safe=own.find(id=>PORTS.has(id)&&seaRoute(f.location,id)?.length);if(safe)command({action:'sail',fleet:f.id,destination:safe});}
+ }
+ }
  if(day%2!==0)continue;
  for(const army of armies.filter(a=>a.status==='stationed'&&a.morale>=70&&a.troops*unitStats(a).attack>=10).slice(0,2)){
  const candidates=Object.keys(game.provinces).filter(id=>{const t=game.provinces[id].controller;if(t===nation||!nationWars(nation,t)||allied(nation,t))return false;const route=shortestRoute(army.location,id);return route&&route.length===1;});

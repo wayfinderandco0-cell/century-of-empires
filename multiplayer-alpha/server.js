@@ -91,10 +91,21 @@ function step(now){
  }
  if(saveDirty&&now-lastSaved>4000)save();
 }
-function stateView(token){const seat=game.players[token];return {revision:game.revision,serverTime:Date.now(),date:dateLabel(),elapsedDays:game.elapsedDays,daySec:DAY_SEC,player:seat?{nation:seat.nation,name:seat.name}:null,players:Object.values(game.players).map(x=>({nation:x.nation,name:x.name})),provinces:game.provinces,armies:game.armies,treasury:game.treasury,queues:game.queues,wars:game.wars,log:game.log.slice(0,12),nations:NAMES,colors:COLORS,accents:ACCENTS,worldNote:WORLD.note};}
+function stateView(token){const seat=game.players[token];return {revision:game.revision,serverTime:Date.now(),date:dateLabel(),elapsedDays:game.elapsedDays,daySec:DAY_SEC,player:seat?{nation:seat.nation,name:seat.name}:null,players:Object.values(game.players).map(x=>({nation:x.nation,name:x.name})),provinces:game.provinces,armies:game.armies,treasury:game.treasury,queues:game.queues,wars:game.wars,peaceOffers:(game.peaceOffers||[]).filter(o=>seat&&(o.from===seat.nation||o.to===seat.nation)),log:game.log.slice(0,12),nations:NAMES,colors:COLORS,accents:ACCENTS,worldNote:WORLD.note};}
 function respond(res,status,obj){const body=JSON.stringify(obj);res.writeHead(status,{'content-type':'application/json; charset=utf-8','cache-control':'no-store','x-content-type-options':'nosniff'});res.end(body)}
 function readBody(req){return new Promise((resolve,reject)=>{let data='';req.on('data',c=>{data+=c;if(data.length>16000){reject(Error('body too large'));req.destroy()}});req.on('end',()=>{try{resolve(JSON.parse(data||'{}'))}catch(e){reject(Error('invalid JSON'))}});req.on('error',reject)})}
 function order(user,msg){if(!user)throw Error('Choose a nation before issuing orders.');const nation=user.nation;
+ if(['offer_peace','accept_peace','reject_peace','declare_war'].includes(msg.action)){
+  const target=msg.target;if(!nations.includes(target)||target===nation)throw Error('Choose another nation.');
+  game.peaceOffers??=[];
+  if(msg.action==='declare_war'){if(nationWars(nation,target))throw Error('Already at war.');game.wars.push([nation,target]);event(`War declared: ${NAMES[nation]} and ${NAMES[target]}.`);return;}
+  if(!nationWars(nation,target))throw Error('These nations are not at war.');
+  if(msg.action==='offer_peace'){if(game.peaceOffers.some(o=>o.from===nation&&o.to===target))throw Error('Peace offer already pending.');game.peaceOffers.push({from:nation,to:target,at:Date.now()});event(`${NAMES[nation]} offered peace to ${NAMES[target]}.`);return;}
+  if(!game.peaceOffers.some(o=>o.from===target&&o.to===nation))throw Error('No incoming peace offer.');
+  game.peaceOffers=game.peaceOffers.filter(o=>!(o.from===target&&o.to===nation));
+  if(msg.action==='accept_peace'){game.wars=game.wars.filter(w=>!(w.includes(nation)&&w.includes(target)));game.peaceOffers=game.peaceOffers.filter(o=>!(o.from===nation&&o.to===target));for(const army of Object.values(game.armies)){if(![nation,target].includes(army.nation)||army.status!=='marching')continue;const other=army.nation===nation?target:nation;if(army.route.some(id=>game.provinces[id]?.controller===other)){army.route=[];army.arriveAt=0;army.departAt=0;army.origin=null;army.status='stationed';}}event(`Peace agreed between ${NAMES[nation]} and ${NAMES[target]}.`);}
+  else event(`${NAMES[nation]} rejected a peace offer from ${NAMES[target]}.`);return;
+ }
  if(msg.action==='march'||msg.action==='recall'){
   const army=game.armies[msg.army],to=msg.destination;
   if(!army||army.nation!==nation)throw Error('That army is not yours.');

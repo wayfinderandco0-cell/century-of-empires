@@ -146,6 +146,7 @@ function stock(nation){game.resources??={};return game.resources[nation]??={food
 function spendResources(nation,cost){const st=stock(nation);for(const [key,amount] of Object.entries(cost))if(st[key]<amount)throw Error('Need '+amount+' '+key+'.');for(const [key,amount] of Object.entries(cost))st[key]-=amount;}
 function economyDay(){game.tradeOffers=(game.tradeOffers||[]).filter(o=>o.expires>Math.floor(game.elapsedDays));const blocked=new Set(blockadedPorts());for(const n of nations){const st=stock(n);for(const [id,p] of Object.entries(game.provinces)){if(p.controller!==n)continue;const resource=BYID.get(id).resource;if(RESOURCES.includes(resource))st[resource]=Math.min(100000,st[resource]+(blocked.has(id)?Math.floor((2+(p.industry||0))/2):2+(p.industry||0)));}const troops=Object.values(game.armies).filter(a=>a.nation===n).reduce((sum,a)=>sum+a.troops,0)+Object.values(game.fleets||{}).filter(f=>f.nation===n).reduce((sum,f)=>sum+(f.cargo?.troops||0),0);const demand=Math.ceil(troops/20),shortage=st.food<demand;st.food=Math.max(0,st.food-demand);game.supplyShortages??={};if(shortage&&!game.supplyShortages[n])event(NAMES[n]+' faces an army food shortage.');if(!shortage&&game.supplyShortages[n])event(NAMES[n]+' restored army food supplies.');game.supplyShortages[n]=shortage;if(shortage){for(const a of [...Object.values(game.armies),...Object.values(game.fleets||{}).map(f=>f.cargo).filter(Boolean)])if(a.nation===n)a.morale=Math.max(0,a.morale-8);}}}
 function step(now){
+ if(game.winner){lastTick=now;if(saveDirty&&now-lastSaved>4000)save();return;}
  // Integrate elapsed wall time on server; clamp at 5 minutes per tick after process suspension.
  const delta=Math.max(0,Math.min(300000,now-lastTick));lastTick=now;
  game.elapsedDays+=delta/(DAY_SEC*1000);game.serverTime=now;
@@ -158,7 +159,7 @@ function step(now){
   if(army.status!=='marching'||!army.arriveAt)continue;
   let guard=0;
   while(army.status==='marching'&&army.route.length&&now>=army.arriveAt&&guard++<32){
-   const arrivalAt=army.arriveAt;const next=army.route[0];if(!BYID.get(army.location)?.neighbors.includes(next)){army.route=[];army.status='stationed';army.arriveAt=0;army.departAt=0;army.origin=null;event('Land route interrupted: sea transport required.');break;}const to=army.route.shift();army.location=to;dirty();
+   const arrivalAt=army.arriveAt;const next=army.route[0];if(allied(army.nation,game.provinces[next]?.controller)&&game.provinces[next]?.controller!==army.nation){army.route=[];army.status='stationed';army.arriveAt=0;army.departAt=0;army.origin=null;event('March halted at allied frontier.');break;}if(!BYID.get(army.location)?.neighbors.includes(next)){army.route=[];army.status='stationed';army.arriveAt=0;army.departAt=0;army.origin=null;event('Land route interrupted: sea transport required.');break;}const to=army.route.shift();army.location=to;dirty();
    if(!occupation(army,to))break;
    if(army.route.length)startLeg(army,arrivalAt);
    else{army.status='stationed';army.arriveAt=0;army.departAt=0;army.origin=null;event(`${NAMES[army.nation]} army arrived at ${BYID.get(to).name}.`)}
@@ -166,7 +167,7 @@ function step(now){
  }
  for(let i=game.queues.length-1;i>=0;i--){let job=game.queues[i];if(game.provinces[job.province]?.controller!==job.nation){game.queues.splice(i,1);event(`${NAMES[job.nation]} lost production at ${BYID.get(job.province).name} after occupation.`);continue;}if(job.finishAt>now)continue;
   if(job.type==='fort'){game.provinces[job.province].fort=Math.min(3,(game.provinces[job.province].fort||0)+1);event(`${NAMES[job.nation]} completed fortifications at ${BYID.get(job.province).name}.`);}
-  if(job.type==='ship'){game.fleets??={};const id=job.nation+'_fleet_'+crypto.randomBytes(4).toString('hex');game.fleets[id]={id,nation:job.nation,shipType:job.shipType,location:job.province,route:[],arriveAt:0};event(NAMES[job.nation]+' completed a '+job.shipType+' ship.');}
+  if(job.type==='ship'){game.fleets??={};const id=job.nation+'_fleet_'+crypto.randomBytes(4).toString('hex');game.fleets[id]={id,nation:job.nation,shipType:job.shipType,location:job.province,hp:SHIPS[job.shipType]?.hp||65,route:[],arriveAt:0};event(NAMES[job.nation]+' completed a '+job.shipType+' ship.');}
   if(job.type==='industry'){game.provinces[job.province].industry++;event(`${NAMES[job.nation]} completed workshop at ${BYID.get(job.province).name}.`)}
   if(job.type==='recruit'){const id=job.nation+'_'+crypto.randomBytes(3).toString('hex');game.armies[id]={id,nation:job.nation,location:job.province,unitType:job.unitType||'infantry',troops:unitStats(job).count,morale:100,route:[],arriveAt:0,departAt:0,origin:null,status:'stationed'};event(`${NAMES[job.nation]} recruited ${unitStats(job).count} ${job.unitType||'infantry'} at ${BYID.get(job.province).name}.`)}
   game.queues.splice(i,1);dirty();

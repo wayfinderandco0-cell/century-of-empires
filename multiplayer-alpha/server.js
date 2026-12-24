@@ -193,6 +193,11 @@ function order(user,msg){if(!user)throw Error('Choose a nation before issuing or
  const b=game.armies[msg.target];if(!b||b.id===a.id||b.nation!==nation||b.location!==a.location||b.status!=='stationed'||(b.unitType||'infantry')!==(a.unitType||'infantry'))throw Error('Choose another stationary army of the same type at this province.');
  a.morale=Math.round((a.morale*a.troops+b.morale*b.troops)/(a.troops+b.troops));a.troops+=b.troops;delete game.armies[b.id];event(NAMES[nation]+' merged two armies.');return;
  }
+ if(msg.action==='bombard'){
+ const a=game.armies[msg.army],id=msg.province,p=game.provinces[id];if(!a||a.nation!==nation||a.unitType!=='artillery'||a.status!=='stationed'||a.morale<50||a.troops<3||!p||!BYID.get(a.location)?.neighbors.includes(id)||!nationWars(nation,p.controller)||allied(nation,p.controller))throw Error('Select ready artillery adjacent to an enemy province at war.');
+ const day=Math.floor(game.elapsedDays);if((a.lastBombardDay??-1)>=day)throw Error('Artillery can bombard once per game day.');if(game.supplyShortages?.[nation]||game.treasury[nation]<8)throw Error('Bombardment requires supplies and 8 treasury.');
+ spendResources(nation,{iron:4});game.treasury[nation]-=8;a.lastBombardDay=day;if(p.fort>0)p.fort--;else for(const e of Object.values(game.armies))if(e.location===id&&e.nation===p.controller&&e.status==='stationed')e.morale=Math.max(0,e.morale-5);event(NAMES[nation]+' artillery bombarded '+BYID.get(id).name+'.');return;
+ }
  if(msg.action==='reinforce'){
  const a=game.armies[msg.army];if(!a||a.nation!==nation||a.status!=='stationed'||game.provinces[a.location]?.controller!==nation)throw Error('Choose a stationary army in friendly territory.');
  if(game.supplyShortages?.[nation])throw Error('Restore food supplies first.');const day=Math.floor(game.elapsedDays);if((a.lastReinforceDay??-1)>=day)throw Error('Reinforcements available once per game day.');

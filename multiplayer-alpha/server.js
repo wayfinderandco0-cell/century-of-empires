@@ -192,7 +192,7 @@ function step(now){
  for(const fleet of Object.values(game.fleets||{})){if(!fleet.route.length||now<fleet.arriveAt)continue;fleet.location=fleet.route.shift();fleet.arriveAt=fleet.route.length?now+30000*REALTIME_SCALE/(fleet.convoySpeed||SHIPS[fleet.shipType]?.speed||1):0;if(!fleet.route.length)delete fleet.convoySpeed;dirty();if(!fleet.route.length)event(NAMES[fleet.nation]+' fleet arrived near '+BYID.get(fleet.location).name+'.');}
  coastalDefense(now);navalCombat(now);
  checkVictory();
- if(newDay>oldDay&&!game.winner)aiTurn(newDay);
+ if(newDay>oldDay&&!game.winner){for(const a of Object.values(game.armies)){if(!a.bombardTarget)continue;const p=game.provinces[a.bombardTarget];if(a.status!=='stationed'||!p||p.controller===a.nation||!nationWars(a.nation,p.controller)||allied(a.nation,p.controller)||!BYID.get(a.location)?.neighbors.includes(a.bombardTarget)){delete a.bombardTarget;continue;}try{order({nation:a.nation},{action:'bombard',army:a.id,province:a.bombardTarget});}catch(e){/* pause until supplies or readiness recover */}}aiTurn(newDay);}
  if(saveDirty&&now-lastSaved>4000)save();
 }
 function rankings(){return nations.map(nation=>{const provinces=Object.values(game.provinces).filter(p=>p.controller===nation);return {nation,provinces:provinces.length,score:provinces.length*10+provinces.reduce((sum,p)=>sum+p.industry*2,0)};}).sort((a,b)=>b.score-a.score||a.nation.localeCompare(b.nation));}
@@ -212,10 +212,11 @@ function order(user,msg){if(!user)throw Error('Choose a nation before issuing or
  const b=game.armies[msg.target];if(!b||b.id===a.id||b.nation!==nation||b.location!==a.location||b.status!=='stationed'||(b.unitType||'infantry')!==(a.unitType||'infantry'))throw Error('Choose another stationary army of the same type at this province.');
  if(a.troops+b.troops>100)throw Error('Combined army cannot exceed 100 troops.');a.morale=Math.round((a.morale*a.troops+b.morale*b.troops)/(a.troops+b.troops));a.troops+=b.troops;for(const key of ['lastReinforceDay','lastBombardDay'])a[key]=Math.max(a[key]??-1,b[key]??-1);delete game.armies[b.id];event(NAMES[nation]+' merged two armies.');return;
  }
+ if(msg.action==='stop_bombard'){const a=game.armies[msg.army];if(!a||a.nation!==nation)throw Error('That army is not yours.');delete a.bombardTarget;return;}
  if(msg.action==='bombard'){
  const a=game.armies[msg.army],id=msg.province,p=game.provinces[id];if(!a||a.nation!==nation||a.unitType!=='artillery'||a.status!=='stationed'||a.morale<50||a.troops<3||!p||!BYID.get(a.location)?.neighbors.includes(id)||!nationWars(nation,p.controller)||allied(nation,p.controller))throw Error('Select ready artillery adjacent to an enemy province at war.');
  const day=Math.floor(game.elapsedDays);if((a.lastBombardDay??-1)>=day)throw Error('Artillery can bombard once per game day.');if(game.supplyShortages?.[nation]||game.treasury[nation]<8)throw Error('Bombardment requires supplies and 8 treasury.');
- spendResources(nation,{iron:4});game.treasury[nation]-=8;a.lastBombardDay=day;if(p.fort>0)p.fort--;else for(const e of Object.values(game.armies))if(e.location===id&&e.nation===p.controller&&e.status==='stationed')e.morale=Math.max(0,e.morale-5);event(NAMES[nation]+' artillery bombarded '+BYID.get(id).name+'.');return;
+ spendResources(nation,{iron:4});game.treasury[nation]-=8;a.lastBombardDay=day;if(msg.repeat===true)a.bombardTarget=id;if(p.fort>0)p.fort--;else for(const e of Object.values(game.armies))if(e.location===id&&e.nation===p.controller&&e.status==='stationed')e.morale=Math.max(0,e.morale-5);event(NAMES[nation]+' artillery bombarded '+BYID.get(id).name+'.');return;
  }
  if(msg.action==='reinforce'){
  const a=game.armies[msg.army];if(!a||a.nation!==nation||a.status!=='stationed'||game.provinces[a.location]?.controller!==nation)throw Error('Choose a stationary army in friendly territory.');

@@ -94,7 +94,7 @@ function aiTurn(day){
  for(const o of (game.tradeOffers||[]).filter(o=>o.to===nation)){const fair={food:2,iron:4,timber:3}[o.resource];const need=o.resource==='food'?foodTarget:60;if(!nationWars(nation,o.from)&&reserves[o.resource]<need&&o.price<=fair*o.amount&&game.treasury[nation]-o.price>=15)command({action:'trade_accept',offer:o.id});else command({action:'trade_reject',offer:o.id});}
  if(!game.supplyShortages?.[nation]&&game.treasury[nation]>=45){const weak=armies.filter(a=>a.status==='stationed'&&game.provinces[a.location]?.controller===nation&&a.troops<unitStats(a).count&&a.morale>=60).sort((a,b)=>a.troops-b.troops)[0];if(weak)command({action:'reinforce',army:weak.id});}
  const peace=(game.peaceOffers||[]).find(o=>o.to===nation);
- if(peace)command({action:strength<40?'accept_peace':'reject_peace',target:peace.from});
+ if(peace)command({action:strength<40||!own.includes(CAPITALS[nation])||own.length<=2?'accept_peace':'reject_peace',target:peace.from});
  const alliance=(game.allianceOffers||[]).find(o=>o.to===nation);
  if(alliance)command({action:'accept_alliance',target:alliance.from});
  const available=own.filter(id=>!game.queues.some(q=>q.province===id));
@@ -295,7 +295,7 @@ function order(user,msg){if(!user)throw Error('Choose a nation before issuing or
 const server=http.createServer(async(req,res)=>{
  let url;try{url=new URL(req.url,'http://local.invalid')}catch(e){respond(res,400,{error:'Bad URL'});return}
  const p=url.pathname,token=req.headers.authorization?.replace(/^Bearer\s+/i,'')||url.searchParams.get('token')||'';
- if(req.method==='GET'&&p==='/health'){respond(res,200,{ok:true,revision:game.revision,players:Object.keys(game.players).length});return}
+ if(req.method==='GET'&&p==='/health'){respond(res,200,{ok:true,revision:game.revision,players:Object.keys(game.players).length,persistence:{mode:REDIS_URL?'remote':'local',remoteSynced:REDIS_URL?remoteRevision===game.revision:null}});return}
  if(req.method==='GET'&&p==='/api/world'){respond(res,200,WORLD);return}
  if(req.method==='GET'&&p==='/api/state'){respond(res,200,stateView(token));return}
  if(req.method==='GET'&&p==='/api/events'){

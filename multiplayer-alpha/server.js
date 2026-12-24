@@ -100,7 +100,7 @@ function aiTurn(day){
  const available=own.filter(id=>!game.queues.some(q=>q.province===id));
  const base=available.includes(CAPITALS[nation])?CAPITALS[nation]:available[0];
  if(base&&day%3===0&&armies.length<8&&strength<own.length*12+24&&game.treasury[nation]>=44)command({action:'recruit',province:base,unitType:day%9===0&&reserves.iron>=16?'artillery':day%6===0&&reserves.food>=12?'cavalry':'infantry'});
- else if(base&&day%5===0&&game.treasury[nation]>=85&&game.provinces[base].industry<3)command({action:'build',province:base});
+ else if(day%5===0&&game.treasury[nation]>=85){const investment=available.filter(id=>game.provinces[id].industry<3&&!BYID.get(id).neighbors.some(n=>nationWars(nation,game.provinces[n]?.controller))).map(id=>{const resource=BYID.get(id).resource;const target=resource==='food'?foodTarget:80;return {id,score:(RESOURCES.includes(resource)?Math.max(0,target-reserves[resource]):0)+(resource==='food'?10:0)+(id===CAPITALS[nation]?3:0)-(game.provinces[id].industry||0)*5};}).sort((a,b)=>b.score-a.score)[0];if(investment)command({action:'build',province:investment.id});}
  if(day>=10&&day%10===0&&!game.wars.some(w=>w.includes(nation))&&strength>=40&&!game.supplyShortages?.[nation]){
  const borders=new Set(own.flatMap(id=>BYID.get(id).neighbors).map(id=>game.provinces[id]?.controller).filter(t=>t&&t!==nation&&!allied(nation,t)));
  const rivals=[...borders].map(t=>({nation:t,strength:Object.values(game.armies).filter(a=>a.nation===t).reduce((sum,a)=>sum+a.troops*unitStats(a).defense,0)})).filter(t=>strength>=t.strength*1.6+12).sort((a,b)=>a.strength-b.strength);

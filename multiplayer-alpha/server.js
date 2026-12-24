@@ -67,6 +67,31 @@ function occupation(army,province){const owner=game.provinces[province].controll
 }
 function startLeg(army,now){if(!army.route.length){army.status='stationed';army.arriveAt=0;return}
  army.origin=army.location;army.departAt=now;army.arriveAt=now+legTime(army.location,army.route[0])*1000;army.status='marching';dirty()}
+function aiTurn(day){
+ if(process.env.AI_ENABLED==='0'||!Object.keys(game.players).length)return;
+ const human=new Set(Object.values(game.players).map(p=>p.nation));
+ for(const nation of nations){if(human.has(nation))continue;
+ const command=msg=>{try{order({nation},msg);return true}catch(e){return false}};
+ const own=Object.keys(game.provinces).filter(id=>game.provinces[id].controller===nation);
+ if(!own.length)continue;
+ const armies=Object.values(game.armies).filter(a=>a.nation===nation);
+ const strength=armies.reduce((n,a)=>n+a.troops,0);
+ const peace=(game.peaceOffers||[]).find(o=>o.to===nation);
+ if(peace)command({action:strength<40?'accept_peace':'reject_peace',target:peace.from});
+ const alliance=(game.allianceOffers||[]).find(o=>o.to===nation);
+ if(alliance)command({action:'accept_alliance',target:alliance.from});
+ const available=own.filter(id=>!game.queues.some(q=>q.province===id));
+ const base=available.includes(CAPITALS[nation])?CAPITALS[nation]:available[0];
+ if(base&&day%3===0&&armies.length<8&&strength<own.length*12+24&&game.treasury[nation]>=44)command({action:'recruit',province:base});
+ else if(base&&day%5===0&&game.treasury[nation]>=85&&game.provinces[base].industry<3)command({action:'build',province:base});
+ if(day%2!==0)continue;
+ for(const army of armies.filter(a=>a.status==='stationed'&&a.morale>=70&&a.troops>=12).slice(0,2)){
+ const candidates=Object.keys(game.provinces).filter(id=>{const t=game.provinces[id].controller;if(t===nation||!nationWars(nation,t)||allied(nation,t))return false;const route=shortestRoute(army.location,id);return route&&route.length===1;});
+ const ranked=candidates.map(id=>({id,defense:Object.values(game.armies).filter(a=>a.location===id&&a.nation!==nation).reduce((n,a)=>n+a.troops,0)})).filter(p=>army.troops>=p.defense*1.5+8).sort((a,b)=>a.defense-b.defense);
+ if(ranked.length)command({action:'march',army:army.id,destination:ranked[0].id,attack:true});
+ }
+ }
+}
 function step(now){
  // Integrate elapsed wall time on server; clamp at 5 minutes per tick after process suspension.
  const delta=Math.max(0,Math.min(300000,now-lastTick));lastTick=now;
@@ -90,6 +115,7 @@ function step(now){
   if(job.type==='recruit'){const id=job.nation+'_'+crypto.randomBytes(3).toString('hex');game.armies[id]={id,nation:job.nation,location:job.province,troops:12,morale:100,route:[],arriveAt:0,departAt:0,origin:null,status:'stationed'};event(`${NAMES[job.nation]} recruited 12 infantry at ${BYID.get(job.province).name}.`)}
   game.queues.splice(i,1);dirty();
  }
+ if(newDay>oldDay)aiTurn(newDay);
  if(saveDirty&&now-lastSaved>4000)save();
 }
 function stateView(token){const seat=game.players[token];return {revision:game.revision,serverTime:Date.now(),date:dateLabel(),elapsedDays:game.elapsedDays,daySec:DAY_SEC,player:seat?{nation:seat.nation,name:seat.name}:null,players:Object.values(game.players).map(x=>({nation:x.nation,name:x.name})),provinces:game.provinces,armies:game.armies,treasury:game.treasury,queues:game.queues,wars:game.wars,alliances:game.alliances||[],allianceOffers:(game.allianceOffers||[]).filter(o=>seat&&(o.from===seat.nation||o.to===seat.nation)),peaceOffers:(game.peaceOffers||[]).filter(o=>seat&&(o.from===seat.nation||o.to===seat.nation)),log:game.log.slice(0,12),nations:NAMES,colors:COLORS,accents:ACCENTS,worldNote:WORLD.note};}

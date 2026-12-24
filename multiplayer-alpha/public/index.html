@@ -139,6 +139,7 @@ function updateDetail(){if(!state)return;const actions=$('actions');if(actions.c
    for(const [label,repeat] of [['Bombard once · 8 treasury + 4 iron',false],['Sustained bombardment · daily cost',true]]){const b=action(label,()=>issue({action:'bombard',army:a.id,province:dest.id,repeat}));b.disabled=!!reason;}
   }
   if(mine&&a.unitType==='artillery'&&a.status==='stationed'){
+   if(a.supportTarget)action('Cancel support · '+(find(a.supportTarget)?.name||a.supportTarget),()=>issue({action:'artillery_support',army:a.id,province:null}));if(dest&&p.neighbors.includes(dest.id)&&state.wars.some(w=>w.includes(a.nation)&&w.includes(group(dest.id)?.controller)))action('Support assault on '+dest.name,()=>issue({action:'artillery_support',army:a.id,province:dest.id}));
    const targets=Object.values(state.armies).filter(e=>e.nation!==a.nation&&p.neighbors.includes(e.location)&&state.wars.some(w=>w.includes(a.nation)&&w.includes(e.nation))&&!(state.alliances||[]).some(w=>w.includes(a.nation)&&w.includes(e.nation)));
    for(const e of targets){const b=action('Bombard enemy · '+state.nations[e.nation]+' · '+e.troops+' '+(e.unitType||'infantry')+' · '+find(e.location).name,()=>issue({action:'bombard_army',army:a.id,target:e.id}));b.disabled=a.troops<3||a.morale<50||(a.lastBombardDay??-1)>=Math.floor(state.elapsedDays)||!!state.supplyShortages?.[a.nation]||(state.treasury[a.nation]??0)<8;}
   }

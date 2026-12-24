@@ -102,7 +102,7 @@ function updateDetail(){if(!state)return;const actions=$('actions');actions.text
   action('Clear',()=>{selection=null;render()});
  }else{$('selectionTitle').textContent=state.player?`Command ${state.nations[state.player.nation]}`:'Shared-world campaign';$('selectionInfo').textContent=`${state.players.length} commanders`; $('detail').textContent='Select your army symbol, tap a destination, then Execute. The server advances the war continuously.';}
  navalControls(selection);
- if(state.player)action('Diplomacy',openDiplomacy);
+ if(state.player){const reserves=state.resources?.[state.player.nation];if(reserves){const panel=document.createElement('div');panel.style.cssText='display:flex;flex-wrap:wrap;gap:10px;padding:10px;border:1px solid #ffffff30;border-radius:8px;width:100%;font-size:13px';for(const [key,label] of [['food','🌾 Food'],['iron','Iron'],['timber','🪵 Timber']]){const item=document.createElement('span');item.textContent=label+' '+reserves[key];panel.append(item)}actions.prepend(panel);}action('Diplomacy',openDiplomacy);}
  action('Rankings',openRankings);
  action('Dispatches',dispatch);
  if(!$('events').classList.contains('hidden'))$('events').innerHTML=state.log.map(x=>`${fmt(x.at)} · ${x.message}`).join('<hr style="opacity:.2">');

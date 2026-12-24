@@ -82,18 +82,21 @@ function aiTurn(day){
  if(!own.length)continue;
  const armies=Object.values(game.armies).filter(a=>a.nation===nation);
  const strength=armies.reduce((n,a)=>n+a.troops,0);
+ const reserves=stock(nation),foodTarget=Math.max(20,Math.ceil(strength/20)*5);
+ if(reserves.food<foodTarget){const amount=Math.min(100,foodTarget-reserves.food,Math.floor(Math.max(0,game.treasury[nation]-15)/2));if(amount>0)command({action:'market_buy',resource:'food',amount});}
+ if(day%3===0){for(const resource of RESOURCES){const surplus=Math.min(100,Math.floor(reserves[resource]-160));if(surplus>0&&game.treasury[nation]<100)command({action:'market_sell',resource,amount:surplus});}}
  const peace=(game.peaceOffers||[]).find(o=>o.to===nation);
  if(peace)command({action:strength<40?'accept_peace':'reject_peace',target:peace.from});
  const alliance=(game.allianceOffers||[]).find(o=>o.to===nation);
  if(alliance)command({action:'accept_alliance',target:alliance.from});
  const available=own.filter(id=>!game.queues.some(q=>q.province===id));
  const base=available.includes(CAPITALS[nation])?CAPITALS[nation]:available[0];
- if(base&&day%3===0&&armies.length<8&&strength<own.length*12+24&&game.treasury[nation]>=44)command({action:'recruit',province:base});
+ if(base&&day%3===0&&armies.length<8&&strength<own.length*12+24&&game.treasury[nation]>=44)command({action:'recruit',province:base,unitType:day%9===0&&reserves.iron>=16?'artillery':day%6===0&&reserves.food>=12?'cavalry':'infantry'});
  else if(base&&day%5===0&&game.treasury[nation]>=85&&game.provinces[base].industry<3)command({action:'build',province:base});
  if(day%2!==0)continue;
- for(const army of armies.filter(a=>a.status==='stationed'&&a.morale>=70&&a.troops>=12).slice(0,2)){
+ for(const army of armies.filter(a=>a.status==='stationed'&&a.morale>=70&&a.troops*unitStats(a).attack>=10).slice(0,2)){
  const candidates=Object.keys(game.provinces).filter(id=>{const t=game.provinces[id].controller;if(t===nation||!nationWars(nation,t)||allied(nation,t))return false;const route=shortestRoute(army.location,id);return route&&route.length===1;});
- const ranked=candidates.map(id=>({id,defense:Object.values(game.armies).filter(a=>a.location===id&&a.nation!==nation).reduce((n,a)=>n+a.troops,0)})).filter(p=>army.troops>=p.defense*1.5+8).sort((a,b)=>a.defense-b.defense);
+ const ranked=candidates.map(id=>({id,defense:Object.values(game.armies).filter(a=>a.location===id&&a.nation!==nation).reduce((n,a)=>n+a.troops,0)})).filter(p=>army.troops*unitStats(army).attack>=p.defense*1.5+8).sort((a,b)=>a.defense-b.defense);
  if(ranked.length){command({action:'march',army:army.id,destination:ranked[0].id,attack:true});continue;}
  const threatened=own.map(id=>({id,threat:Object.values(game.armies).filter(e=>e.nation!==nation&&nationWars(nation,e.nation)&&(e.route.includes(id)||shortestRoute(e.location,id)?.length===1)).reduce((n,e)=>n+e.troops,0),defense:armies.filter(a=>a.location===id).reduce((n,a)=>n+a.troops,0)})).filter(p=>p.id!==army.location&&p.threat>p.defense&&shortestRoute(army.location,p.id)?.every(id=>game.provinces[id].controller===nation)).sort((a,b)=>(b.threat-b.defense)-(a.threat-a.defense));
  if(threatened.length&&!Object.values(game.armies).some(a=>a.nation!==nation&&nationWars(nation,a.nation)&&a.route.includes(army.location)))command({action:'march',army:army.id,destination:threatened[0].id,attack:false});

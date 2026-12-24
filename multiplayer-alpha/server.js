@@ -78,7 +78,7 @@ function occupation(army,province){const owner=game.provinces[province].controll
  return true;
 }
 function startLeg(army,now){if(!army.route.length){army.status='stationed';army.arriveAt=0;return}
- army.origin=army.location;army.departAt=now;army.arriveAt=now+legTime(army.location,army.route[0])*1000/unitStats(army).speed;army.status='marching';dirty()}
+ army.origin=army.location;army.departAt=now;army.arriveAt=now+legTime(army.location,army.route[0])*1000/unitStats(army).speed*(game.supplyShortages?.[army.nation]?1.35:1);army.status='marching';dirty()}
 function aiTurn(day){
  if(process.env.AI_ENABLED==='0'||!Object.keys(game.players).length)return;
  const human=new Set(Object.values(game.players).map(p=>p.nation));
@@ -148,10 +148,11 @@ function step(now){
  const delta=Math.max(0,Math.min(300000,now-lastTick));lastTick=now;
  game.elapsedDays+=delta/(DAY_SEC*1000);game.serverTime=now;
  const oldDay=Math.floor(game.elapsedDays-delta/(DAY_SEC*1000)),newDay=Math.floor(game.elapsedDays);
- if(newDay>oldDay){const n=Math.min(30,newDay-oldDay);for(let i=0;i<n;i++)economyDay();for(let i=0;i<n;i++)for(const t of nations){const lands=Object.entries(game.provinces).filter(([,v])=>v.controller===t).length;game.treasury[t]=(game.treasury[t]||0)+Math.max(1,Math.floor(lands/4));}dirty()}
+ if(newDay>oldDay){const n=Math.min(30,newDay-oldDay);for(let i=0;i<n;i++)economyDay();for(let i=0;i<n;i++)for(const t of nations){const lands=Object.entries(game.provinces).filter(([,v])=>v.controller===t).length;game.treasury[t]=(game.treasury[t]||0)+(lands?Math.max(1,Math.floor(lands/4)):0);}dirty()}
  for(const army of Object.values(game.armies)){
   if(army.troops<=0){delete game.armies[army.id];dirty();continue;}
   if(newDay>oldDay&&!game.supplyShortages?.[army.nation]&&['stationed','routed'].includes(army.status)&&game.provinces[army.location]?.controller===army.nation){const before=army.morale;army.morale=Math.min(100,army.morale+5*Math.min(30,newDay-oldDay));if(army.status==='routed'&&army.morale>=60){army.status='stationed';event(`${NAMES[army.nation]} army regrouped at ${BYID.get(army.location).name}.`);}if(before!==army.morale)dirty();}
+  if(newDay>oldDay&&army.status==='marching'&&game.supplyShortages?.[army.nation]&&army.morale<35){army.route=[];army.arriveAt=0;army.departAt=0;army.origin=null;army.status='routed';event(NAMES[army.nation]+' army halted due to exhausted supplies and morale.');}
   if(army.status!=='marching'||!army.arriveAt)continue;
   let guard=0;
   while(army.status==='marching'&&army.route.length&&now>=army.arriveAt&&guard++<32){

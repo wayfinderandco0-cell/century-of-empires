@@ -40,11 +40,18 @@ function legTime(from,to){const area=BYID.get(to);const dx=area.x-BYID.get(from)
 function travelTime(from,route){let t=0,p=from;for(const dest of route){t+=legTime(p,dest);p=dest;}return t;}
 function dateLabel(){const date=new Date(Date.UTC(1780,0,1)+Math.floor(game.elapsedDays)*86400000);return date.toISOString().slice(0,10)}
 function nationWars(a,b){return game.wars.some(w=>w.includes(a)&&w.includes(b))}
+function retreat(army,province){
+ const safe=BYID.get(province).neighbors.filter(id=>game.provinces[id]?.controller===army.nation&&!Object.values(game.armies).some(a=>a.nation!==army.nation&&a.location===id&&a.troops>0));
+ const destination=safe.includes(army.origin)?army.origin:safe[0];
+ army.route=[];army.arriveAt=0;army.departAt=0;army.origin=null;
+ if(!army.troops||!destination){delete game.armies[army.id];event(`${NAMES[army.nation]} army destroyed or surrendered near ${BYID.get(province).name}.`);return;}
+ army.location=destination;army.status='routed';event(`${NAMES[army.nation]} army retreated to ${BYID.get(destination).name}.`);
+}
 function occupation(army,province){const owner=game.provinces[province].controller;
  if(owner!==army.nation){const enemy=Object.values(game.armies).find(a=>a.nation!==army.nation&&a.location===province&&a.status==='stationed'&&a.troops>0);
   if(enemy){const atk=Math.max(1,Math.floor(army.troops*(army.morale/100))),def=Math.max(1,Math.floor(enemy.troops*(enemy.morale/100)*1.08));
-   if(atk<=def){const loss=Math.max(1,Math.ceil(atk*.43));army.troops=Math.max(0,army.troops-loss);army.morale=Math.max(30,army.morale-25);enemy.troops=Math.max(1,enemy.troops-Math.ceil(atk*.26));army.status='routed';army.route=[];event(`${NAMES[army.nation]} repelled at ${BYID.get(province).name}.`);return false;}
-   enemy.troops=Math.max(0,enemy.troops-Math.ceil(atk*.67));army.troops=Math.max(1,army.troops-Math.ceil(def*.36));army.morale=Math.max(38,army.morale-15);enemy.status=enemy.troops?'routed':'defeated';event(`${NAMES[army.nation]} defeated defenders near ${BYID.get(province).name}.`);
+   if(atk<=def){const loss=Math.max(1,Math.ceil(atk*.43));army.troops=Math.max(0,army.troops-loss);army.morale=Math.max(30,army.morale-25);enemy.troops=Math.max(1,enemy.troops-Math.ceil(atk*.26));retreat(army,province);event(`${NAMES[army.nation]} repelled at ${BYID.get(province).name}.`);return false;}
+   enemy.troops=Math.max(0,enemy.troops-Math.ceil(atk*.67));army.troops=Math.max(1,army.troops-Math.ceil(def*.36));army.morale=Math.max(38,army.morale-15);retreat(enemy,province);event(`${NAMES[army.nation]} defeated defenders near ${BYID.get(province).name}.`);
   }
   if(!nationWars(army.nation,owner)){game.wars.push([army.nation,owner]);event(`War declared: ${NAMES[army.nation]} and ${NAMES[owner]}.`)}
   game.provinces[province].controller=army.nation;event(`${NAMES[army.nation]} occupies ${BYID.get(province).name}. Legal ownership unchanged until peace.`);
@@ -60,6 +67,8 @@ function step(now){
  const oldDay=Math.floor(game.elapsedDays-delta/(DAY_SEC*1000)),newDay=Math.floor(game.elapsedDays);
  if(newDay>oldDay){const n=Math.min(30,newDay-oldDay);for(let i=0;i<n;i++)for(const t of nations){const lands=Object.entries(game.provinces).filter(([,v])=>v.controller===t).length;game.treasury[t]=(game.treasury[t]||0)+Math.max(1,Math.floor(lands/4));}dirty()}
  for(const army of Object.values(game.armies)){
+  if(army.troops<=0){delete game.armies[army.id];dirty();continue;}
+  if(newDay>oldDay&&['stationed','routed'].includes(army.status)&&game.provinces[army.location]?.controller===army.nation){const before=army.morale;army.morale=Math.min(100,army.morale+5*Math.min(30,newDay-oldDay));if(army.status==='routed'&&army.morale>=60){army.status='stationed';event(`${NAMES[army.nation]} army regrouped at ${BYID.get(army.location).name}.`);}if(before!==army.morale)dirty();}
   if(army.status!=='marching'||!army.arriveAt)continue;
   let guard=0;
   while(army.status==='marching'&&army.route.length&&now>=army.arriveAt&&guard++<32){

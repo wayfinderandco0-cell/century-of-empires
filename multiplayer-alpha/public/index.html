@@ -96,11 +96,11 @@ function updateDetail(){if(!state)return;const actions=$('actions');actions.text
 }
 function openDiplomacy(){
  const dialog=$('diplomacyDialog'),list=$('diplomacyList');list.replaceChildren();const me=state.player?.nation;if(!me)return;
- for(const [tag,name] of Object.entries(state.nations)){if(tag===me)continue;const war=state.wars.some(w=>w.includes(me)&&w.includes(tag));const incoming=(state.peaceOffers||[]).some(o=>o.from===tag&&o.to===me),outgoing=(state.peaceOffers||[]).some(o=>o.from===me&&o.to===tag);
- const row=document.createElement('div');row.style.cssText='padding:12px 0;border-bottom:1px solid #ffffff22';const label=document.createElement('div');label.textContent=name+' · '+(war?'At war':'At peace')+(outgoing?' · Offer sent':'');row.append(label);
+ for(const [tag,name] of Object.entries(state.nations)){if(tag===me)continue;const war=state.wars.some(w=>w.includes(me)&&w.includes(tag));const ally=(state.alliances||[]).some(w=>w.includes(me)&&w.includes(tag)), allianceIn=(state.allianceOffers||[]).some(o=>o.from===tag&&o.to===me), allianceOut=(state.allianceOffers||[]).some(o=>o.from===me&&o.to===tag);const incoming=(state.peaceOffers||[]).some(o=>o.from===tag&&o.to===me),outgoing=(state.peaceOffers||[]).some(o=>o.from===me&&o.to===tag);
+ const row=document.createElement('div');row.style.cssText='padding:12px 0;border-bottom:1px solid #ffffff22';const label=document.createElement('div');label.textContent=name+' · '+(war?'At war':ally?'Allied':'At peace')+(outgoing||allianceOut?' · Offer sent':'');row.append(label);
  const controls=document.createElement('div');controls.className='orders';row.append(controls);
  function button(title,cmd){const b=document.createElement('button');b.textContent=title;b.onclick=async()=>{if(cmd==='declare_war'&&!confirm('Declare war on '+name+'?'))return;await issue({action:cmd,target:tag});openDiplomacy()};controls.append(b)}
- if(incoming){button('Accept peace','accept_peace');button('Reject peace','reject_peace')}else if(war&&!outgoing)button('Offer peace','offer_peace');else if(!war)button('Declare war','declare_war');list.append(row);
+ if(incoming){button('Accept peace','accept_peace');button('Reject peace','reject_peace')}else if(war&&!outgoing)button('Offer peace','offer_peace');else if(!war){if(ally)button('End alliance','leave_alliance');else if(allianceIn){button('Accept alliance','accept_alliance');button('Reject alliance','reject_alliance')}else{if(!allianceOut)button('Offer alliance','offer_alliance');button('Declare war','declare_war')}}list.append(row);
  }dialog.classList.remove('hidden');
 }
 $('closeDiplomacy').onclick=()=>$('diplomacyDialog').classList.add('hidden');

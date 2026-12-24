@@ -88,7 +88,9 @@ function aiTurn(day){
  for(const army of armies.filter(a=>a.status==='stationed'&&a.morale>=70&&a.troops>=12).slice(0,2)){
  const candidates=Object.keys(game.provinces).filter(id=>{const t=game.provinces[id].controller;if(t===nation||!nationWars(nation,t)||allied(nation,t))return false;const route=shortestRoute(army.location,id);return route&&route.length===1;});
  const ranked=candidates.map(id=>({id,defense:Object.values(game.armies).filter(a=>a.location===id&&a.nation!==nation).reduce((n,a)=>n+a.troops,0)})).filter(p=>army.troops>=p.defense*1.5+8).sort((a,b)=>a.defense-b.defense);
- if(ranked.length)command({action:'march',army:army.id,destination:ranked[0].id,attack:true});
+ if(ranked.length){command({action:'march',army:army.id,destination:ranked[0].id,attack:true});continue;}
+ const threatened=own.map(id=>({id,threat:Object.values(game.armies).filter(e=>e.nation!==nation&&nationWars(nation,e.nation)&&(e.route.includes(id)||shortestRoute(e.location,id)?.length===1)).reduce((n,e)=>n+e.troops,0),defense:armies.filter(a=>a.location===id).reduce((n,a)=>n+a.troops,0)})).filter(p=>p.id!==army.location&&p.threat>p.defense&&shortestRoute(army.location,p.id)?.every(id=>game.provinces[id].controller===nation)).sort((a,b)=>(b.threat-b.defense)-(a.threat-a.defense));
+ if(threatened.length&&!Object.values(game.armies).some(a=>a.nation!==nation&&nationWars(nation,a.nation)&&a.route.includes(army.location)))command({action:'march',army:army.id,destination:threatened[0].id,attack:false});
  }
  }
 }

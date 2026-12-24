@@ -155,6 +155,12 @@ function stateView(token){const seat=game.players[token];return {revision:game.r
 function respond(res,status,obj){const body=JSON.stringify(obj);res.writeHead(status,{'content-type':'application/json; charset=utf-8','cache-control':'no-store','x-content-type-options':'nosniff'});res.end(body)}
 function readBody(req){return new Promise((resolve,reject)=>{let data='';req.on('data',c=>{data+=c;if(data.length>16000){reject(Error('body too large'));req.destroy()}});req.on('end',()=>{try{resolve(JSON.parse(data||'{}'))}catch(e){reject(Error('invalid JSON'))}});req.on('error',reject)})}
 function order(user,msg){if(!user)throw Error('Choose a nation before issuing orders.');const nation=user.nation;
+ if(msg.action==='split_army'||msg.action==='merge_armies'){
+ const a=game.armies[msg.army];if(!a||a.nation!==nation||a.status!=='stationed'||game.provinces[a.location]?.controller!==nation)throw Error('Select a stationary army in friendly territory.');
+ if(msg.action==='split_army'){const amount=msg.amount;if(!Number.isSafeInteger(amount)||amount<1||amount>=a.troops)throw Error('Invalid split quantity.');if(Object.values(game.armies).filter(e=>e.nation===nation).length>=100)throw Error('Army limit reached.');const id=nation+'_'+crypto.randomBytes(8).toString('hex');game.armies[id]={...a,id,troops:amount,route:[]};a.troops-=amount;event(NAMES[nation]+' split an army.');return;}
+ const b=game.armies[msg.target];if(!b||b.id===a.id||b.nation!==nation||b.location!==a.location||b.status!=='stationed'||(b.unitType||'infantry')!==(a.unitType||'infantry'))throw Error('Choose another stationary army of the same type at this province.');
+ a.morale=Math.round((a.morale*a.troops+b.morale*b.troops)/(a.troops+b.troops));a.troops+=b.troops;delete game.armies[b.id];event(NAMES[nation]+' merged two armies.');return;
+ }
  if(msg.action==='market_buy'||msg.action==='market_sell'){
  const resource=msg.resource,amount=msg.amount;if(!RESOURCES.includes(resource)||!Number.isSafeInteger(amount)||amount<1||amount>100)throw Error('Choose a resource and quantity from 1 to 100.');
  const prices={food:2,iron:4,timber:3},st=stock(nation),buy=msg.action==='market_buy',price=buy?prices[resource]:prices[resource]-1,total=price*amount;

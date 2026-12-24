@@ -100,6 +100,8 @@ function aiTurn(day){
  }
  }
 }
+const SHIPS={frigate:{hp:80,attack:18,speed:1.35},line:{hp:150,attack:32,speed:.8},transport:{hp:65,attack:3,speed:1}};
+function navalCombat(now){const fleets=Object.values(game.fleets||{});for(const f of fleets){if(!game.fleets[f.id])continue;const stats=SHIPS[f.shipType];if(!stats)continue;f.hp??=stats.hp;if(f.route.length||now<(f.nextCombat||0))continue;const enemy=fleets.find(e=>game.fleets[e.id]&&e.id!==f.id&&e.location===f.location&&!e.route.length&&nationWars(f.nation,e.nation)&&!allied(f.nation,e.nation)&&SHIPS[e.shipType]);if(!enemy)continue;const es=SHIPS[enemy.shipType];enemy.hp??=es.hp;f.hp=Math.max(0,f.hp-es.attack);enemy.hp=Math.max(0,enemy.hp-stats.attack);f.nextCombat=enemy.nextCombat=now+Math.max(1000,10000*REALTIME_SCALE);event('Naval engagement near '+BYID.get(f.location).name+'.');for(const ship of [f,enemy])if(ship.hp<=0){delete game.fleets[ship.id];event(NAMES[ship.nation]+' '+ship.shipType+' sunk.');}}}
 function step(now){
  // Integrate elapsed wall time on server; clamp at 5 minutes per tick after process suspension.
  const delta=Math.max(0,Math.min(300000,now-lastTick));lastTick=now;
@@ -125,7 +127,8 @@ function step(now){
   if(job.type==='recruit'){const id=job.nation+'_'+crypto.randomBytes(3).toString('hex');game.armies[id]={id,nation:job.nation,location:job.province,unitType:job.unitType||'infantry',troops:unitStats(job).count,morale:100,route:[],arriveAt:0,departAt:0,origin:null,status:'stationed'};event(`${NAMES[job.nation]} recruited ${unitStats(job).count} ${job.unitType||'infantry'} at ${BYID.get(job.province).name}.`)}
   game.queues.splice(i,1);dirty();
  }
- for(const fleet of Object.values(game.fleets||{})){if(!fleet.route.length||now<fleet.arriveAt)continue;fleet.location=fleet.route.shift();fleet.arriveAt=fleet.route.length?now+30000*REALTIME_SCALE:0;dirty();if(!fleet.route.length)event(NAMES[fleet.nation]+' fleet arrived near '+BYID.get(fleet.location).name+'.');}
+ for(const fleet of Object.values(game.fleets||{})){if(!fleet.route.length||now<fleet.arriveAt)continue;fleet.location=fleet.route.shift();fleet.arriveAt=fleet.route.length?now+30000*REALTIME_SCALE/(SHIPS[fleet.shipType]?.speed||1):0;dirty();if(!fleet.route.length)event(NAMES[fleet.nation]+' fleet arrived near '+BYID.get(fleet.location).name+'.');}
+ navalCombat(now);
  checkVictory();
  if(newDay>oldDay&&!game.winner)aiTurn(newDay);
  if(saveDirty&&now-lastSaved>4000)save();
@@ -141,7 +144,7 @@ function order(user,msg){if(!user)throw Error('Choose a nation before issuing or
  if(['build_ship','sail'].includes(msg.action)){
  game.fleets??={};
  if(msg.action==='build_ship'){const port=msg.province;const types={frigate:60,line:110,transport:40};if(!PORTS.has(port)||game.provinces[port]?.controller!==nation)throw Error('Choose a controlled port.');if(!Object.hasOwn(types,msg.shipType))throw Error('Unknown ship type.');const cost=types[msg.shipType];if(game.treasury[nation]<cost)throw Error('Insufficient treasury.');if(game.queues.some(q=>q.province===port))throw Error('Port production busy.');game.treasury[nation]-=cost;game.queues.push({nation,province:port,type:'ship',shipType:msg.shipType,finishAt:Date.now()+60000*REALTIME_SCALE});event(NAMES[nation]+' began ship construction.');return;}
- const fleet=game.fleets[msg.fleet];if(!fleet||fleet.nation!==nation||fleet.route.length)throw Error('Choose an available fleet.');const route=seaRoute(fleet.location,msg.destination);if(!route?.length)throw Error('No maritime route.');fleet.route=route;fleet.arriveAt=Date.now()+30000*REALTIME_SCALE;event(NAMES[nation]+' fleet set sail.');return;
+ const fleet=game.fleets[msg.fleet];if(!fleet||fleet.nation!==nation||fleet.route.length)throw Error('Choose an available fleet.');const route=seaRoute(fleet.location,msg.destination);if(!route?.length)throw Error('No maritime route.');fleet.route=route;fleet.arriveAt=Date.now()+30000*REALTIME_SCALE/(SHIPS[fleet.shipType]?.speed||1);event(NAMES[nation]+' fleet set sail.');return;
  }
  if(['create_coalition','invite_coalition','join_coalition','leave_coalition'].includes(msg.action)){
  game.coalitions??=[];game.coalitionOffers??=[];const current=game.coalitions.find(c=>c.members.includes(nation));

@@ -213,6 +213,12 @@ function order(user,msg){if(!user)throw Error('Choose a nation before issuing or
  if(a.troops+b.troops>100)throw Error('Combined army cannot exceed 100 troops.');a.morale=Math.round((a.morale*a.troops+b.morale*b.troops)/(a.troops+b.troops));a.troops+=b.troops;for(const key of ['lastReinforceDay','lastBombardDay'])a[key]=Math.max(a[key]??-1,b[key]??-1);delete game.armies[b.id];event(NAMES[nation]+' merged two armies.');return;
  }
  if(msg.action==='stop_bombard'){const a=game.armies[msg.army];if(!a||a.nation!==nation)throw Error('That army is not yours.');delete a.bombardTarget;return;}
+ if(msg.action==='bombard_army'){
+ const a=game.armies[msg.army],e=game.armies[msg.target];
+ if(!a||a.nation!==nation||a.unitType!=='artillery'||a.status!=='stationed'||a.morale<50||a.troops<3||!e||!nationWars(nation,e.nation)||allied(nation,e.nation)||!BYID.get(a.location)?.neighbors.includes(e.location))throw Error('Select ready artillery and an enemy army in an adjacent province.');
+ const day=Math.floor(game.elapsedDays);if((a.lastBombardDay??-1)>=day)throw Error('Artillery can bombard once per game day.');if(game.supplyShortages?.[nation]||game.treasury[nation]<8)throw Error('Bombardment requires supplies and 8 treasury.');
+ spendResources(nation,{iron:4});game.treasury[nation]-=8;a.lastBombardDay=day;delete a.bombardTarget;const damage=Math.min(e.troops,Math.max(1,Math.floor(a.troops/5)));e.troops-=damage;e.morale=Math.max(0,e.morale-5);if(e.troops<=0)delete game.armies[e.id];event(NAMES[nation]+' artillery inflicted '+damage+' troop losses near '+BYID.get(e.location).name+'.');return;
+ }
  if(msg.action==='bombard'){
  const a=game.armies[msg.army],id=msg.province,p=game.provinces[id];if(!a||a.nation!==nation||a.unitType!=='artillery'||a.status!=='stationed'||a.morale<50||a.troops<3||!p||!BYID.get(a.location)?.neighbors.includes(id)||!nationWars(nation,p.controller)||allied(nation,p.controller))throw Error('Select ready artillery adjacent to an enemy province at war.');
  const day=Math.floor(game.elapsedDays);if((a.lastBombardDay??-1)>=day)throw Error('Artillery can bombard once per game day.');if(game.supplyShortages?.[nation]||game.treasury[nation]<8)throw Error('Bombardment requires supplies and 8 treasury.');

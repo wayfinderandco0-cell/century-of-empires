@@ -190,6 +190,13 @@ function order(user,msg){if(!user)throw Error('Choose a nation before issuing or
  if(msg.action==='embark'){const army=game.armies[msg.army];if(fleet.cargo||!army||army.nation!==nation||army.location!==fleet.location||army.status!=='stationed'||army.troops>42)throw Error('Transport requires an available army of up to 42 troops at the same port.');fleet.cargo=army;delete game.armies[army.id];event(NAMES[nation]+' embarked troops.');return;}
  if(!fleet.cargo)throw Error('Transport is empty.');const army=fleet.cargo;const owner=game.provinces[fleet.location].controller;if(allied(nation,owner))throw Error('Cannot land in allied territory.');army.location=fleet.location;army.origin=null;army.route=[];army.status='stationed';army.arriveAt=0;army.departAt=0;game.armies[army.id]=army;delete fleet.cargo;occupation(army,fleet.location);event(NAMES[nation]+' landed troops near '+BYID.get(fleet.location).name+'.');return;
  }
+ if(msg.action==='repair_ship'){
+ const f=game.fleets?.[msg.fleet];if(!f||f.nation!==nation||f.route.length||game.provinces[f.location]?.controller!==nation||!PORTS.has(f.location))throw Error('Repairs require a stationary ship at a friendly port.');
+ if(blockadedPorts().includes(f.location))throw Error('Cannot repair at a blockaded port.');
+ const max=SHIPS[f.shipType].hp,missing=max-(f.hp??max);if(missing<=0)throw Error('Ship already at full strength.');
+ const restored=Math.min(30,missing),cost=Math.ceil(restored/3);if(game.treasury[nation]<cost)throw Error('Insufficient treasury.');
+ spendResources(nation,{timber:Math.ceil(restored/5),iron:Math.ceil(restored/10)});game.treasury[nation]-=cost;f.hp=(f.hp??max)+restored;event(NAMES[nation]+' repaired a '+f.shipType+' at '+BYID.get(f.location).name+'.');return;
+ }
  if(['build_ship','sail'].includes(msg.action)){
  game.fleets??={};
  if(msg.action==='build_ship'){const port=msg.province;const types={frigate:60,line:110,transport:40};if(!PORTS.has(port)||game.provinces[port]?.controller!==nation)throw Error('Choose a controlled port.');if(!Object.hasOwn(types,msg.shipType))throw Error('Unknown ship type.');const cost=types[msg.shipType];if(game.treasury[nation]<cost)throw Error('Insufficient treasury.');if(game.queues.some(q=>q.province===port))throw Error('Port production busy.');spendResources(nation,msg.shipType==='line'?{timber:35,iron:20}:msg.shipType==='frigate'?{timber:20,iron:10}:{timber:15,iron:4});game.treasury[nation]-=cost;game.queues.push({nation,province:port,type:'ship',shipType:msg.shipType,finishAt:Date.now()+60000*REALTIME_SCALE});event(NAMES[nation]+' began ship construction.');return;}

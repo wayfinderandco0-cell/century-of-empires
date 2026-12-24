@@ -92,6 +92,7 @@ function aiTurn(day){
  if(reserves.food<foodTarget){const amount=Math.min(100,foodTarget-reserves.food,Math.floor(Math.max(0,game.treasury[nation]-15)/2));if(amount>0)command({action:'market_buy',resource:'food',amount});}
  if(day%3===0){for(const resource of RESOURCES){const surplus=Math.min(100,Math.floor(reserves[resource]-160));if(surplus>0&&game.treasury[nation]<100)command({action:'market_sell',resource,amount:surplus});}}
  for(const o of (game.tradeOffers||[]).filter(o=>o.to===nation)){const fair={food:2,iron:4,timber:3}[o.resource];const need=o.resource==='food'?foodTarget:60;if(!nationWars(nation,o.from)&&reserves[o.resource]<need&&o.price<=fair*o.amount&&game.treasury[nation]-o.price>=15)command({action:'trade_accept',offer:o.id});else command({action:'trade_reject',offer:o.id});}
+ if(!game.supplyShortages?.[nation]&&game.treasury[nation]>=45){const weak=armies.filter(a=>a.status==='stationed'&&game.provinces[a.location]?.controller===nation&&a.troops<unitStats(a).count&&a.morale>=60).sort((a,b)=>a.troops-b.troops)[0];if(weak)command({action:'reinforce',army:weak.id});}
  const peace=(game.peaceOffers||[]).find(o=>o.to===nation);
  if(peace)command({action:strength<40?'accept_peace':'reject_peace',target:peace.from});
  const alliance=(game.allianceOffers||[]).find(o=>o.to===nation);

@@ -99,6 +99,7 @@ function openRankings(){
  const list=$('rankingsList');list.replaceChildren();const me=state.player?.nation,coalitions=state.coalitions||[],mine=coalitions.find(c=>c.members.includes(me));
  const line=(label)=>{const d=document.createElement('div');d.style.cssText='padding:9px 0;border-bottom:1px solid #ffffff22';d.textContent=label;list.append(d);return d};
  const button=(label,cmd,parent=list)=>{const b=document.createElement('button');b.textContent=label;b.onclick=async()=>{await issue(cmd);openRankings()};parent.append(b)};
+ if(state.victory){line(state.victory.winner?'Campaign winner: '+state.victory.winner.name:'Victory targets: '+state.victory.solo+' provinces solo / '+state.victory.coalition+' coalition');}
  line('National standings');(state.rankings||[]).forEach((r,i)=>line((i+1)+'. '+state.nations[r.nation]+' · '+r.score+' pts · '+r.provinces+' provinces'));
  line('Coalition standings');coalitions.forEach((c,i)=>line((i+1)+'. '+c.name+' · '+c.score+' pts · '+c.members.map(n=>state.nations[n]).join(', ')));
  if(me&&!mine){const input=document.createElement('input');input.placeholder='Coalition name';input.maxLength=32;list.append(input);const b=document.createElement('button');b.textContent='Create coalition';b.onclick=async()=>{await issue({action:'create_coalition',name:input.value});openRankings()};list.append(b);for(const o of state.coalitionOffers||[]){if(o.to===me){const c=coalitions.find(c=>c.id===o.id);if(c)button('Join '+c.name,{action:'join_coalition',coalition:c.id})}}}

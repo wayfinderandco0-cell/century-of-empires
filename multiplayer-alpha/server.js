@@ -122,13 +122,14 @@ function aiTurn(day){
  // Repair damaged AI warships at safe home ports.
  for(const f of Object.values(game.fleets||{})){if(f.nation===nation&&!f.route.length&&game.provinces[f.location]?.controller===nation&&f.hp<SHIPS[f.shipType].hp*.75&&game.treasury[nation]>=35)command({action:'repair_ship',fleet:f.id});}
  if(day%2!==0)continue;
- for(const army of armies.filter(a=>a.status==='stationed'&&a.morale>=70&&a.troops*unitStats(a).attack>=10).slice(0,2)){
- const candidates=Object.keys(game.provinces).filter(id=>{const t=game.provinces[id].controller;if(t===nation||!nationWars(nation,t)||allied(nation,t))return false;const route=shortestRoute(army.location,id);return route&&route.length===1;});
+ const assigned=new Set(armies.flatMap(a=>a.route||[]));
+ for(const army of armies.filter(a=>a.status==='stationed'&&a.morale>=70&&a.troops*unitStats(a).attack>=10).sort((a,b)=>b.troops*b.morale*unitStats(b).attack-a.troops*a.morale*unitStats(a).attack).slice(0,2)){
+ const candidates=Object.keys(game.provinces).filter(id=>{const t=game.provinces[id].controller;if(t===nation||assigned.has(id)||!nationWars(nation,t)||allied(nation,t))return false;const route=shortestRoute(army.location,id);return route&&route.length===1;});
  const power=army.troops*unitStats(army).attack*army.morale/100;
  const ranked=candidates.map(id=>{const p=game.provinces[id],fort=p.fort||0;const defense=Object.values(game.armies).filter(a=>a.location===id&&a.nation!==nation&&a.status==='stationed').reduce((n,a)=>n+a.troops*unitStats(a).defense*a.morale/100*1.08*(1+fort*(army.unitType==='artillery'?.08:.25)),0);const value=(CAPITALS[p.controller]===id?24:0)+(p.industry||0)*4+(PORTS.has(id)?5:0)+(BYID.get(id).resource==='food'&&reserves.food<foodTarget?8:0);return {id,defense,score:value-defense};}).filter(p=>power>=p.defense*1.5+8).sort((a,b)=>b.score-a.score);
- if(ranked.length){command({action:'march',army:army.id,destination:ranked[0].id,attack:true});continue;}
- const threatened=own.map(id=>({id,threat:Object.values(game.armies).filter(e=>e.nation!==nation&&nationWars(nation,e.nation)&&(e.route.includes(id)||shortestRoute(e.location,id)?.length===1)).reduce((n,e)=>n+e.troops,0),defense:armies.filter(a=>a.location===id).reduce((n,a)=>n+a.troops,0)})).filter(p=>p.id!==army.location&&p.threat>p.defense&&shortestRoute(army.location,p.id)?.every(id=>game.provinces[id].controller===nation)).sort((a,b)=>(b.threat-b.defense)-(a.threat-a.defense));
- if(threatened.length&&!Object.values(game.armies).some(a=>a.nation!==nation&&nationWars(nation,a.nation)&&a.route.includes(army.location)))command({action:'march',army:army.id,destination:threatened[0].id,attack:false});
+ if(ranked.length&&!game.supplyShortages?.[nation]){if(command({action:'march',army:army.id,destination:ranked[0].id,attack:true}))assigned.add(ranked[0].id);continue;}
+ const threatened=own.map(id=>({id,threat:Object.values(game.armies).filter(e=>e.nation!==nation&&nationWars(nation,e.nation)&&(e.route.includes(id)||shortestRoute(e.location,id)?.length===1)).reduce((n,e)=>n+e.troops,0),defense:armies.filter(a=>a.location===id||a.route?.at(-1)===id).reduce((n,a)=>n+a.troops*a.morale/100,0)})).filter(p=>p.id!==army.location&&!assigned.has(p.id)&&p.threat>p.defense&&shortestRoute(army.location,p.id)?.every(id=>game.provinces[id].controller===nation)).sort((a,b)=>(b.threat-b.defense)-(a.threat-a.defense));
+ if(threatened.length&&!Object.values(game.armies).some(a=>a.nation!==nation&&nationWars(nation,a.nation)&&(a.route.includes(army.location)||shortestRoute(a.location,army.location)?.length===1))){if(command({action:'march',army:army.id,destination:threatened[0].id,attack:false}))assigned.add(threatened[0].id);}
  }
  }
 }

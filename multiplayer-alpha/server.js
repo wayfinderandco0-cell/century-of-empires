@@ -145,6 +145,12 @@ function stateView(token){const seat=game.players[token];return {revision:game.r
 function respond(res,status,obj){const body=JSON.stringify(obj);res.writeHead(status,{'content-type':'application/json; charset=utf-8','cache-control':'no-store','x-content-type-options':'nosniff'});res.end(body)}
 function readBody(req){return new Promise((resolve,reject)=>{let data='';req.on('data',c=>{data+=c;if(data.length>16000){reject(Error('body too large'));req.destroy()}});req.on('end',()=>{try{resolve(JSON.parse(data||'{}'))}catch(e){reject(Error('invalid JSON'))}});req.on('error',reject)})}
 function order(user,msg){if(!user)throw Error('Choose a nation before issuing orders.');const nation=user.nation;
+ if(msg.action==='market_buy'||msg.action==='market_sell'){
+ const resource=msg.resource,amount=msg.amount;if(!RESOURCES.includes(resource)||!Number.isSafeInteger(amount)||amount<1||amount>100)throw Error('Choose a resource and quantity from 1 to 100.');
+ const prices={food:2,iron:4,timber:3},st=stock(nation),buy=msg.action==='market_buy',price=buy?prices[resource]:prices[resource]-1,total=price*amount;
+ if(buy){if(game.treasury[nation]<total)throw Error('Insufficient treasury.');if(st[resource]+amount>100000)throw Error('Stockpile full.');game.treasury[nation]-=total;st[resource]+=amount;}else{if(st[resource]<amount)throw Error('Insufficient resources.');st[resource]-=amount;game.treasury[nation]+=total;}
+ event(NAMES[nation]+(buy?' bought ':' sold ')+amount+' '+resource+' for '+total+' treasury.');return;
+ }
  if(['embark','disembark'].includes(msg.action)){
  const fleet=game.fleets?.[msg.fleet];if(!fleet||fleet.nation!==nation||fleet.shipType!=='transport'||fleet.route.length)throw Error('Choose a stationary friendly transport.');
  if(msg.action==='embark'){const army=game.armies[msg.army];if(fleet.cargo||!army||army.nation!==nation||army.location!==fleet.location||army.status!=='stationed'||army.troops>42)throw Error('Transport requires an available army of up to 42 troops at the same port.');fleet.cargo=army;delete game.armies[army.id];event(NAMES[nation]+' embarked troops.');return;}

@@ -98,6 +98,7 @@ function updateDetail(){if(!state)return;const actions=$('actions');actions.text
   $('selectionTitle').textContent=`${state.nations[a.nation]} · ${a.troops} ${a.unitType||'infantry'}`;
   $('selectionInfo').textContent=a.status==='marching'?'Marching':a.status;
   $('detail').textContent=`${p.name} · morale ${a.morale}%`+(dest?` → ${dest.name} · tap Execute to confirm`:' · tap a destination on the map');
+  if(mine&&a.status==='stationed'&&group(a.location)?.controller===a.nation){if(a.troops>1)action('Split army in half',()=>issue({action:'split_army',army:a.id,amount:Math.floor(a.troops/2)}));const partner=Object.values(state.armies).find(b=>b.id!==a.id&&b.nation===a.nation&&b.location===a.location&&b.status==='stationed'&&(b.unitType||'infantry')===(a.unitType||'infantry'));if(partner)action('Merge +'+partner.troops+' troops',()=>issue({action:'merge_armies',army:a.id,target:partner.id}));}
   if(mine&&dest&&dest.id!==p.id&&a.status==='stationed'){
    const hostile=group(dest.id).controller!==a.nation;action(hostile?'⚔ Execute attack':'➜ Execute move',()=>issue({action:'march',army:a.id,destination:dest.id,attack:hostile}),true);
    action('Cancel',()=>{destination=null;render()});

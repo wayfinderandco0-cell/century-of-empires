@@ -93,6 +93,12 @@ function aiTurn(day){
  const base=available.includes(CAPITALS[nation])?CAPITALS[nation]:available[0];
  if(base&&day%3===0&&armies.length<8&&strength<own.length*12+24&&game.treasury[nation]>=44)command({action:'recruit',province:base,unitType:day%9===0&&reserves.iron>=16?'artillery':day%6===0&&reserves.food>=12?'cavalry':'infantry'});
  else if(base&&day%5===0&&game.treasury[nation]>=85&&game.provinces[base].industry<3)command({action:'build',province:base});
+ if(day>=10&&day%10===0&&!game.wars.some(w=>w.includes(nation))&&strength>=40&&!game.supplyShortages?.[nation]){
+ const borders=new Set(own.flatMap(id=>BYID.get(id).neighbors).map(id=>game.provinces[id]?.controller).filter(t=>t&&t!==nation&&!allied(nation,t)));
+ const rivals=[...borders].map(t=>({nation:t,strength:Object.values(game.armies).filter(a=>a.nation===t).reduce((sum,a)=>sum+a.troops*unitStats(a).defense,0)})).filter(t=>strength>=t.strength*1.6+12).sort((a,b)=>a.strength-b.strength);
+ if(rivals.length)command({action:'declare_war',target:rivals[0].nation});
+ }
+ if(day%5===0){const port=available.find(id=>PORTS.has(id));const fleets=Object.values(game.fleets||{}).filter(f=>f.nation===nation);if(port&&fleets.length<2&&game.treasury[nation]>=150&&reserves.timber>=20&&reserves.iron>=10)command({action:'build_ship',province:port,shipType:'frigate'});for(const f of fleets.filter(f=>!f.route.length&&f.shipType!=='transport')){const targets=Object.values(game.fleets||{}).filter(e=>nationWars(nation,e.nation)&&!e.route.length&&e.location!==f.location&&seaRoute(f.location,e.location)?.length&&SHIPS[f.shipType].attack>=SHIPS[e.shipType].attack).sort((a,b)=>seaRoute(f.location,a.location).length-seaRoute(f.location,b.location).length);if(targets.length)command({action:'sail',fleet:f.id,destination:targets[0].location});}}
  if(day%2!==0)continue;
  for(const army of armies.filter(a=>a.status==='stationed'&&a.morale>=70&&a.troops*unitStats(a).attack>=10).slice(0,2)){
  const candidates=Object.keys(game.provinces).filter(id=>{const t=game.provinces[id].controller;if(t===nation||!nationWars(nation,t)||allied(nation,t))return false;const route=shortestRoute(army.location,id);return route&&route.length===1;});

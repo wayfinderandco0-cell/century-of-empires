@@ -192,6 +192,12 @@ function order(user,msg){if(!user)throw Error('Choose a nation before issuing or
  const b=game.armies[msg.target];if(!b||b.id===a.id||b.nation!==nation||b.location!==a.location||b.status!=='stationed'||(b.unitType||'infantry')!==(a.unitType||'infantry'))throw Error('Choose another stationary army of the same type at this province.');
  a.morale=Math.round((a.morale*a.troops+b.morale*b.troops)/(a.troops+b.troops));a.troops+=b.troops;delete game.armies[b.id];event(NAMES[nation]+' merged two armies.');return;
  }
+ if(msg.action==='reinforce'){
+ const a=game.armies[msg.army];if(!a||a.nation!==nation||a.status!=='stationed'||game.provinces[a.location]?.controller!==nation)throw Error('Choose a stationary army in friendly territory.');
+ if(game.supplyShortages?.[nation])throw Error('Restore food supplies first.');const day=Math.floor(game.elapsedDays);if((a.lastReinforceDay??-1)>=day)throw Error('Reinforcements available once per game day.');
+ const stats=unitStats(a),amount=Math.ceil(stats.count/2),cost=Math.ceil(stats.cost*.65);if(game.treasury[nation]<cost)throw Error('Insufficient treasury.');if(a.troops+amount>100)throw Error('Reinforcement would exceed 100 troops.');
+ spendResources(nation,{food:amount,iron:Math.ceil(amount/2)});game.treasury[nation]-=cost;a.morale=Math.round((a.morale*a.troops+80*amount)/(a.troops+amount));a.troops+=amount;a.lastReinforceDay=day;event(NAMES[nation]+' reinforced an army by '+amount+' troops at '+BYID.get(a.location).name+'.');return;
+ }
  if(msg.action==='recon'){
  const id=msg.province,p=game.provinces[id];if(!p||p.controller===nation)throw Error('Choose a foreign province.');if(game.treasury[nation]<12)throw Error('Reconnaissance costs 12 treasury.');
  game.intel??={};game.intel[nation]??={};const previous=game.intel[nation][id];if(previous&&previous.expires>Math.floor(game.elapsedDays))throw Error('A current intelligence report already exists.');

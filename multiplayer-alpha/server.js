@@ -117,6 +117,10 @@ function aiTurn(day){
  else{const safe=own.find(id=>PORTS.has(id)&&seaRoute(f.location,id)?.length);if(safe)command({action:'sail',fleet:f.id,destination:safe});}
  }
  }
+ // Defensive investment: protect threatened strategic provinces before expanding.
+ if(day%3===0&&game.treasury[nation]>=100&&reserves.timber>=10&&reserves.iron>=12){const threatened=available.filter(id=>(game.provinces[id].fort||0)<3).map(id=>({id,score:(id===CAPITALS[nation]?8:0)+(PORTS.has(id)?3:0)+BYID.get(id).neighbors.filter(n=>nationWars(nation,game.provinces[n]?.controller)).length*5})).filter(p=>p.score>=8).sort((a,b)=>b.score-a.score);if(threatened.length)command({action:'fortify',province:threatened[0].id});}
+ // Repair damaged AI warships at safe home ports.
+ for(const f of Object.values(game.fleets||{})){if(f.nation===nation&&!f.route.length&&game.provinces[f.location]?.controller===nation&&f.hp<SHIPS[f.shipType].hp*.75&&game.treasury[nation]>=35)command({action:'repair_ship',fleet:f.id});}
  if(day%2!==0)continue;
  for(const army of armies.filter(a=>a.status==='stationed'&&a.morale>=70&&a.troops*unitStats(a).attack>=10).slice(0,2)){
  const candidates=Object.keys(game.provinces).filter(id=>{const t=game.provinces[id].controller;if(t===nation||!nationWars(nation,t)||allied(nation,t))return false;const route=shortestRoute(army.location,id);return route&&route.length===1;});

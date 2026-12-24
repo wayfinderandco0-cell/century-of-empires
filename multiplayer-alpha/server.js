@@ -11,6 +11,10 @@ const DAY_SEC=Number(process.env.DAY_SEC||45);
 const REALTIME_SCALE=Math.max(.02,Math.min(10,Number(process.env.REALTIME_SCALE||1))); // 1 normally; accelerate deterministic integration tests
 const DATA=path.resolve(process.env.SAVE_FILE||path.join(__dirname,'data','campaign.json'));
 const WORLD=JSON.parse(fs.readFileSync(path.join(__dirname,'data','world.json'),'utf8'));
+// Remove abstract sea crossings from the shared land graph.
+const seaOnly=[['bristol','dublin'],['manchester','dublin'],['plymouth','dublin'],['bristol','nantes'],['plymouth','nantes'],['marseille','palermo'],['barcelona','palermo'],['naples','palermo'],['sarajevo','naples'],['berlin','copenhagen'],['potsdam','copenhagen'],['stettin','copenhagen'],['magdeburg','copenhagen'],['munster','copenhagen'],['munster','gothenburg'],['stettin','stockholm'],['stockholm','copenhagen'],['gothenburg','copenhagen'],['stockholm','helsinki'],['koenigsberg','helsinki'],['smolensk','ankara'],['kaluga','ankara'],['tula','ankara'],['ryazan','ankara'],['izmir','salonika'],['izmir','sofia'],['izmir','bucharest']];
+const blockedLand=new Set(seaOnly.map(pair=>pair.sort().join(':')));
+for(const p of WORLD.regions)p.neighbors=p.neighbors.filter(id=>!blockedLand.has([p.id,id].sort().join(':')));
 const BYID=new Map(WORLD.regions.map(p=>[p.id,p]));
 const CAPITALS={GB:'london',FR:'paris',PR:'berlin',AT:'vienna',RU:'moscow',ES:'madrid',OT:'constantinople',SW:'stockholm',PL:'warsaw',NL:'amsterdam',PT:'lisbon',IT:'rome'};
 const NAMES={GB:'Great Britain',FR:'France',PR:'Prussia',AT:'Austria',RU:'Russia',ES:'Spain',OT:'Ottomans',SW:'Sweden',PL:'Poland',NL:'Netherlands',PT:'Portugal',IT:'Italian States'};
@@ -34,7 +38,7 @@ function dirty(){game.revision++;saveDirty=true}
 function event(message){game.log.unshift({at:Date.now(),message});game.log=game.log.slice(0,40);dirty()}
 function save(){if(!saveDirty)return;fs.mkdirSync(path.dirname(DATA),{recursive:true});const temp=DATA+'.tmp';fs.writeFileSync(temp,JSON.stringify(game));fs.renameSync(temp,DATA);saveDirty=false;lastSaved=Date.now()}
 // Explicit port-to-port maritime lanes; separate from land pathfinding.
-const SEA_LANES=[['london','amsterdam'],['london','plymouth'],['plymouth','dublin'],['plymouth','lisbon'],['amsterdam','copenhagen'],['copenhagen','stockholm'],['copenhagen','oslo'],['lisbon','barcelona'],['barcelona','marseille'],['marseille','naples'],['naples','venice'],['naples','constantinople']].filter(pair=>pair.every(id=>BYID.has(id)));
+const SEA_LANES=[['plymouth','nantes'],['bristol','dublin'],['naples','palermo'],['marseille','palermo'],['stettin','stockholm'],['stockholm','helsinki'],['gothenburg','copenhagen'],['stettin','copenhagen'],['izmir','salonika'],['constantinople','izmir'],['london','amsterdam'],['london','plymouth'],['plymouth','dublin'],['plymouth','lisbon'],['amsterdam','copenhagen'],['copenhagen','stockholm'],['copenhagen','oslo'],['lisbon','barcelona'],['barcelona','marseille'],['marseille','naples'],['naples','venice'],['naples','constantinople']].filter(pair=>pair.every(id=>BYID.has(id)));
 const PORTS=new Set(SEA_LANES.flat());
 function seaRoute(origin,destination){if(!PORTS.has(origin)||!PORTS.has(destination))return null;const seen=new Set([origin]),queue=[[origin,[]]];for(let i=0;i<queue.length;i++){const [id,route]=queue[i];if(id===destination)return route;for(const pair of SEA_LANES){if(!pair.includes(id))continue;const next=pair.find(p=>p!==id);if(seen.has(next))continue;seen.add(next);queue.push([next,[...route,next]]);}}return null;}
 function shortestRoute(origin,destination){
@@ -128,7 +132,7 @@ function step(now){
   if(army.status!=='marching'||!army.arriveAt)continue;
   let guard=0;
   while(army.status==='marching'&&army.route.length&&now>=army.arriveAt&&guard++<32){
-   const arrivalAt=army.arriveAt;const to=army.route.shift();army.location=to;dirty();
+   const arrivalAt=army.arriveAt;const next=army.route[0];if(!BYID.get(army.location)?.neighbors.includes(next)){army.route=[];army.status='stationed';army.arriveAt=0;army.departAt=0;army.origin=null;event('Land route interrupted: sea transport required.');break;}const to=army.route.shift();army.location=to;dirty();
    if(!occupation(army,to))break;
    if(army.route.length)startLeg(army,arrivalAt);
    else{army.status='stationed';army.arriveAt=0;army.departAt=0;army.origin=null;event(`${NAMES[army.nation]} army arrived at ${BYID.get(to).name}.`)}

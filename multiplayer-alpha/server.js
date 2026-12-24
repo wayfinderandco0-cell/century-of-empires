@@ -78,8 +78,9 @@ function occupation(army,province){const owner=game.provinces[province].controll
  }
  return true;
 }
+function formationSpeed(army){if(!army.groupId)return unitStats(army).speed;return Math.min(unitStats(army).speed,...Object.values(game.armies).filter(a=>a.nation===army.nation&&a.groupId===army.groupId).map(a=>unitStats(a).speed));}
 function startLeg(army,now){if(!army.route.length){army.status='stationed';army.arriveAt=0;return}
- army.origin=army.location;army.departAt=now;army.arriveAt=now+legTime(army.location,army.route[0])*1000/unitStats(army).speed*(1-0.1*Math.min(3,game.provinces[army.location]?.roads||0,game.provinces[army.route[0]]?.roads||0))*(game.supplyShortages?.[army.nation]?1.35:1);army.status='marching';dirty()}
+ army.origin=army.location;army.departAt=now;army.arriveAt=now+legTime(army.location,army.route[0])*1000/formationSpeed(army)*(1-0.1*Math.min(3,game.provinces[army.location]?.roads||0,game.provinces[army.route[0]]?.roads||0))*(game.supplyShortages?.[army.nation]?1.35:1);army.status='marching';dirty()}
 function aiTurn(day){
  if(process.env.AI_ENABLED==='0'||!Object.keys(game.players).length)return;
  const human=new Set(Object.values(game.players).map(p=>p.nation));

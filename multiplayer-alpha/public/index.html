@@ -64,7 +64,7 @@ function render(){if(!world||!state)return;
     const stops=[{x,y},...army.route.map(find).filter(Boolean)];const pp=stops.map(z=>z.x+','+z.y).join(' ');el('polyline',{points:pp,class:'march'},marches);
   }}
   const mine=army.nation===state.player?.nation;const g=el('g',{'data-army':army.id,transform:`translate(${x} ${y})`},units);el('circle',{cx:0,cy:0,r:15,class:'unitCircle'+(mine?' mine':'')},g);
-  const s=el('text',{x:0,y:-4,'text-anchor':'middle','font-size':14,class:'armyFlag'},g);s.textContent=mine?'⚔':'♜';const n=el('text',{x:0,y:9,class:'unitCount'},g);n.textContent=army.troops;
+  const s=el('text',{x:0,y:-4,'text-anchor':'middle','font-size':14,class:'armyFlag'},g);s.textContent=({cavalry:'♞',artillery:'●',infantry:'⚔'})[army.unitType||'infantry']||'⚔';const n=el('text',{x:0,y:9,class:'unitCount'},g);n.textContent=army.troops;
  }
  const countries={};for(const p of world.regions){const owner=group(p.id).controller;(countries[owner]??=[]).push(p)}
  const labels=$('labels');for(const t of labels.querySelectorAll('.nationLabel'))t.remove();if(cam.w>830){for(const [t,ps]of Object.entries(countries)){if(ps.length<2)continue;let x=ps.reduce((a,b)=>a+b.x,0)/ps.length,y=ps.reduce((a,b)=>a+b.y,0)/ps.length;const title=el('text',{x,y,class:'nationLabel','text-anchor':'middle'},labels);title.textContent=state.nations[t]?.toUpperCase()||t}}
@@ -76,7 +76,7 @@ function action(text,run,primary=false){const b=document.createElement('button')
 function updateDetail(){if(!state)return;const actions=$('actions');actions.textContent='';
  const dispatch=()=>{const events=$('events');events.classList.toggle('hidden');events.replaceChildren();for(const x of state.log){const row=document.createElement('div');row.textContent=fmt(x.at)+' · '+x.message;row.style.padding='6px 0';row.style.borderBottom='1px solid #ffffff22';events.append(row)}};
  if(armySelected&&state.armies[armySelected]){const a=state.armies[armySelected],p=find(a.location),mine=a.nation===state.player?.nation;let dest=find(destination);
-  $('selectionTitle').textContent=`${state.nations[a.nation]} · ${a.troops} infantry`;
+  $('selectionTitle').textContent=`${state.nations[a.nation]} · ${a.troops} ${a.unitType||'infantry'}`;
   $('selectionInfo').textContent=a.status==='marching'?'Marching':a.status;
   $('detail').textContent=`${p.name} · morale ${a.morale}%`+(dest?` → ${dest.name} · tap Execute to confirm`:' · tap a destination on the map');
   if(mine&&dest&&dest.id!==p.id&&a.status==='stationed'){
@@ -87,7 +87,7 @@ function updateDetail(){if(!state)return;const actions=$('actions');actions.text
   action('Close',()=>{armySelected=null;destination=null;render()});
  }else if(selection){const p=find(selection),g=group(selection);$('selectionTitle').textContent=p.name;
   $('selectionInfo').textContent=state.nations[g.controller];$('detail').textContent=`Terrain: ${p.terrain} · ${p.resource} · owner ${state.nations[g.owner]}${g.owner!==g.controller?' · occupied':''} · workshops ${g.industry}`;
-  if(g.controller===state.player?.nation){action('Recruit infantry · 22◈',()=>issue({action:'recruit',province:p.id}),true);action('Build workshop · 35◈',()=>issue({action:'build',province:p.id}));}
+  if(g.controller===state.player?.nation){action('Recruit infantry · 22◈',()=>issue({action:'recruit',province:p.id}),true);action('Recruit cavalry · 32◈',()=>issue({action:'recruit',province:p.id,unitType:'cavalry'}));action('Recruit artillery · 48◈',()=>issue({action:'recruit',province:p.id,unitType:'artillery'}));action('Build workshop · 35◈',()=>issue({action:'build',province:p.id}));}
   action('Clear',()=>{selection=null;render()});
  }else{$('selectionTitle').textContent=state.player?`Command ${state.nations[state.player.nation]}`:'Shared-world campaign';$('selectionInfo').textContent=`${state.players.length} commanders`; $('detail').textContent='Select your army symbol, tap a destination, then Execute. The server advances the war continuously.';}
  if(state.player)action('Diplomacy',openDiplomacy);

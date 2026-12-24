@@ -75,7 +75,9 @@ function render(){if(!world||!state)return;
  updateDetail();renderLobby();
 }
 function action(text,run,primary=false){const b=document.createElement('button');b.textContent=text;if(primary)b.classList.add('primary');b.onclick=run;$('actions').appendChild(b);return b}
-let selectedFleet=null;
+let selectedFleet=null,marketOpen=false,marketResource='food',marketAmount=10;
+function marketControls(){action(marketOpen?'Close market':'Resource market',()=>{marketOpen=!marketOpen;render()});if(!marketOpen)return;const resource=document.createElement('select');for(const key of ['food','iron','timber']){const o=document.createElement('option');o.value=key;o.textContent=key;resource.append(o)}resource.value=marketResource;resource.onchange=()=>{marketResource=resource.value;render()};$('actions').append(resource);const amount=document.createElement('input');amount.type='number';amount.min=1;amount.max=100;amount.value=marketAmount;amount.setAttribute('aria-label','Trade quantity');amount.onchange=()=>{marketAmount=Math.max(1,Math.min(100,Math.floor(Number(amount.value)||1)));render()};$('actions').append(amount);const price={food:2,iron:4,timber:3}[marketResource];action('Buy '+marketAmount+' · '+price*marketAmount+'◈',()=>issue({action:'market_buy',resource:marketResource,amount:marketAmount}));action('Sell '+marketAmount+' · '+(price-1)*marketAmount+'◈',()=>issue({action:'market_sell',resource:marketResource,amount:marketAmount}));}
+
 function navalControls(port){const me=state.player?.nation;if(!me)return;const fleets=Object.values(state.fleets||{}).filter(f=>f.nation===me);if(port&&(state.ports||[]).includes(port)&&group(port).controller===me){for(const [shipType,cost] of [['frigate',60],['line',110],['transport',40]])action('Build '+shipType+' · '+cost+'◈',()=>issue({action:'build_ship',province:port,shipType}));}
  for(const f of fleets.filter(f=>!port||f.location===port||f.id===selectedFleet))action('⚓ '+f.shipType+' · '+find(f.location).name,()=>{selectedFleet=f.id;armySelected=null;destination=null;render()});
  const f=fleets.find(f=>f.id===selectedFleet);if(!f)return;
@@ -102,7 +104,7 @@ function updateDetail(){if(!state)return;const actions=$('actions');actions.text
   action('Clear',()=>{selection=null;render()});
  }else{$('selectionTitle').textContent=state.player?`Command ${state.nations[state.player.nation]}`:'Shared-world campaign';$('selectionInfo').textContent=`${state.players.length} commanders`; $('detail').textContent='Select your army symbol, tap a destination, then Execute. The server advances the war continuously.';}
  navalControls(selection);
- if(state.player){const reserves=state.resources?.[state.player.nation];if(reserves){const panel=document.createElement('div');panel.style.cssText='display:flex;flex-wrap:wrap;gap:10px;padding:10px;border:1px solid #ffffff30;border-radius:8px;width:100%;font-size:13px';for(const [key,label] of [['food','🌾 Food'],['iron','Iron'],['timber','🪵 Timber']]){const item=document.createElement('span');item.textContent=label+' '+reserves[key];panel.append(item)}actions.prepend(panel);}action('Diplomacy',openDiplomacy);}
+ if(state.player){const reserves=state.resources?.[state.player.nation];if(reserves){const panel=document.createElement('div');panel.style.cssText='display:flex;flex-wrap:wrap;gap:10px;padding:10px;border:1px solid #ffffff30;border-radius:8px;width:100%;font-size:13px';for(const [key,label] of [['food','🌾 Food'],['iron','Iron'],['timber','🪵 Timber']]){const item=document.createElement('span');item.textContent=label+' '+reserves[key];panel.append(item)}actions.prepend(panel);}marketControls();action('Diplomacy',openDiplomacy);}
  action('Rankings',openRankings);
  action('Dispatches',dispatch);
  if(!$('events').classList.contains('hidden'))$('events').innerHTML=state.log.map(x=>`${fmt(x.at)} · ${x.message}`).join('<hr style="opacity:.2">');

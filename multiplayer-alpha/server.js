@@ -732,6 +732,14 @@ function order(user,msg){if(!user)throw Error('Choose a nation before issuing or
  }
  if(msg.action==='engage_army'){const a=game.armies[msg.army],b=game.armies[msg.target];if(!a||a.nation!==nation||a.status!=='stationed'||!b||!nationWars(nation,b.nation)||b.location!==a.location)throw Error('Select a hostile army in the same province.');occupation(a,a.location);dirty();return;}
  if(msg.action==='march_sync'){const ids=Array.isArray(msg.armies)?[...new Set(msg.armies)]:[],units=ids.map(id=>game.armies[id]),to=msg.destination,owner=game.provinces[to]?.controller;if(ids.length<2||ids.length>100||!owner||!nationWars(nation,owner)||protectedTreaty(nation,owner)||allied(nation,owner)||units.some(a=>!a||a.nation!==nation||a.status!=='stationed'||!BYID.get(a.location)?.neighbors.includes(to)))throw Error('Select stationary friendly armies adjacent to an enemy province at war.');const now=Date.now();for(const a of units){delete a.groupId;delete a.bombardTarget;delete a.supportTarget;a.route=[to];a.attackAuthorized=true;a.mergeOnArrival=false;startLeg(a,now);}const arrival=Math.max(...units.map(a=>a.arriveAt));for(const a of units){const duration=a.arriveAt-a.departAt;a.departAt=arrival-duration;a.arriveAt=arrival;}dirty();return;}
+ if(msg.action==='march_province_army'){
+ const lead=game.armies[msg.army];
+ if(!lead||lead.nation!==nation||lead.status!=='stationed')throw Error('Select a stationary friendly army.');
+ const assignments=provinceArmyAssignments(game.armies),group=assignments.get(lead.id);
+ const ids=group?[...assignments].filter(([id,key])=>key===group&&game.armies[id].nation===nation).map(([id])=>id):[lead.id];
+ if(ids.length===1)return order(user,{...msg,action:'march',army:lead.id});
+ return order(user,{...msg,action:'march_group',armies:ids});
+ }
  if(msg.action==='march_group'){const ids=Array.isArray(msg.armies)?[...new Set(msg.armies)]:[];const units=ids.map(id=>game.armies[id]);if(ids.length<2||ids.length>100||units.some(a=>!a||a.nation!==nation||a.status!=='stationed'||a.location!==units[0]?.location))throw Error('Select stationary friendly formations at one province.');const lead=units[0];order(user,{...msg,action:'march',army:lead.id,mergeOnArrival:false});const now=lead.departAt,route=[...lead.route];const groupId=crypto.randomUUID();for(const a of units){delete a.detached;a.groupId=groupId;a.route=[...route];a.attackAuthorized=msg.attack===true;a.mergeOnArrival=msg.mergeOnArrival===true;delete a.bombardTarget;delete a.supportTarget;}for(const a of units)startLeg(a,now);dirty();return;}
  if(msg.action==='redirect'||msg.action==='halt_group'){
   const lead=game.armies[msg.army];if(!lead||lead.nation!==nation||lead.status!=='marching'||!lead.route?.length)throw Error('Select a marching friendly army.');

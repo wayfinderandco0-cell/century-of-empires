@@ -277,6 +277,22 @@ function aiTurn(day){
  command({action:'recruit',province:id,unitType:'infantry'});
  }
  }
+ // Concentrate local forces against defended homeland objectives before issuing solo orders.
+ for(const p of occupied.filter(p=>!committed.has(p.id))){
+ const defense=enemies.filter(e=>e.location===p.id).reduce((v,e)=>v+e.troops*unitStats(e).defense*e.morale/100,0)*terrainDefense(p.id)*(1+(game.provinces[p.id]?.fort||0)*.25);
+ if(!defense)continue;
+ const ready=armies.filter(a=>a.status==='stationed'&&a.morale>=55&&a.troops>=4&&game.provinces[a.location]?.controller===nation);
+ const power=a=>a.troops*unitStats(a).attack*a.morale/100;
+ for(const origin of p.neighbors.filter(id=>game.provinces[id]?.controller===nation)){
+ const local=ready.filter(a=>a.location===origin&&a.status==='stationed').sort((a,b)=>power(b)-power(a)).slice(0,4);
+ const total=local.reduce((v,a)=>v+power(a),0),required=defense*1.35+3;
+ if(local.length>=2&&total>=required&&power(local[0])<required&&command({action:'march_group',armies:local.map(a=>a.id),destination:p.id,attack:true})){committed.add(p.id);break;}
+ if(local.length&&total<required&&!committed.has(origin)){
+ const support=ready.filter(a=>a.status==='stationed'&&a.location!==origin&&power(a)+total>=required).map(a=>({a,route:shortestRoute(a.location,origin,id=>game.provinces[id]?.controller===nation)})).filter(x=>x.route?.length).sort((a,b)=>a.route.length-b.route.length);
+ if(support.length&&command({action:'march',army:support[0].a.id,destination:origin,attack:false})){committed.add(origin);break;}
+ }
+ }
+ }
  for(const a of armies.filter(a=>a.status==='stationed'&&a.morale>=45&&a.troops>=4)){
  const power=a.troops*unitStats(a).attack*a.morale/100;
  const pursuit=occupied.filter(p=>!committed.has(p.id)&&enemies.some(e=>e.location===p.id));

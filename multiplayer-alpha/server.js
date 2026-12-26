@@ -101,6 +101,7 @@ function reconcileCommanders(){
  if(formation){leader.location=formation.location;continue;}
  leader.status='killed';leader.army=null;event(leader.name+' was lost with their formation.');
  }
+ for(const nation of nations){if(game.eliminated?.includes(nation)||activeCommanders(nation).length)continue;const location=Object.keys(game.provinces).find(id=>game.provinces[id].controller===nation);if(!location)continue;game.commanders??={};const roster=HISTORICAL_COMMANDERS[nation]||[];const year=Number(dateLabel().slice(0,4));const candidate=roster.find(([id,name,start])=>start<=year&&!commanderExit(id)&&(!game.commanders[id]||game.commanders[id].status==='relieved'));if(candidate){const [id,name,start,specialty,bonus]=candidate;game.commanders[id]={id,name,nation,specialty,bonus,location,army:null,status:'available'};event(name+' has assumed emergency command for '+NAMES[nation]+'.');}}
 }
 function formationBonus(a,context){
  const type=a.unitType||(a.shipType?'naval':'infantry');

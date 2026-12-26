@@ -36,6 +36,16 @@ NL:[['zoutman','Johan Zoutman',1780,'naval',.12],['dewinter','Jan Willem de Wint
 PT:[['forbes','John Forbes of Skellater',1780,'infantry',.10],['gomes','Gomes Freire de Andrade',1793,'infantry',.12]],
 IT:[['colli','Michelangelo Alessandro Colli-Marchi',1780,'defense',.10],['provera','Giovanni Provera',1796,'defense',.12]]
 };
+// Commander bonuses are additive: general leadership applies to all compatible troops,
+// specialty applies only to the matching unit type or combat context.
+const COMMANDER_GENERAL_BONUS=.05;
+const COMMANDER_MORALE_BONUS=5;
+function commanderCombatMultiplier(commander,unitType,context){
+ if(!commander)return 1;
+ const specialty=commander.specialty;
+ const matches=specialty===unitType||specialty===context;
+ return 1+COMMANDER_GENERAL_BONUS+(matches?Number(commander.bonus||0):0);
+}
 const NATIONAL_TRAITS={GB:{naval:1.15,landSupply:.95},FR:{artillery:1.10,treasury:.95},PR:{infantry:1.15,recruitment:.90},AT:{defense:1.10,march:.95},RU:{recruitment:1.15,march:.90},ES:{naval:1.08,treasury:.95},OT:{cavalry:1.10,artillery:.95},SW:{infantry:1.10,recruitment:.90},PL:{cavalry:1.15,treasury:.95},NL:{trade:1.15,recruitment:.90},PT:{trade:1.10,recruitment:.90},IT:{defense:1.08,recruitment:.95}};
 
 const fresh=()=>({version:1,revision:0,serverTime:Date.now(),elapsedDays:0,provinces:Object.fromEntries(WORLD.regions.map(p=>[p.id,{owner:p.owner,controller:p.owner,industry:0,fort:0,unrest:2}])),players:{},armies:Object.fromEntries(nations.map(t=>[t+'_1',{id:t+'_1',nation:t,location:CAPITALS[t],troops:t==='GB'?24:t==='RU'?42:32,morale:100,route:[],arriveAt:0,departAt:0,origin:null,status:'stationed'}])),treasury:Object.fromEntries(nations.map(t=>[t,140])),queues:[],wars:[],log:[{message:'1780 · European campaign opened.',at:Date.now()}]});

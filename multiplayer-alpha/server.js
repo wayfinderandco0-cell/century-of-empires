@@ -190,13 +190,13 @@ function aiTurn(day){
  const command=msg=>{try{order({nation},msg);return true}catch(e){return false}};
  const own=Object.keys(game.provinces).filter(id=>game.provinces[id].controller===nation);
  if(!own.length)continue;
- const partners=new Set([nation]);for(const c of game.coalitions||[])if(c.members.includes(nation))for(const n of c.members)partners.add(n);
+ const intelPartners=new Set([nation]);for(const c of game.coalitions||[])if(c.members.includes(nation))for(const n of c.members)intelPartners.add(n);
  const visible=new Set();const reveal=(id,range)=>{let frontier=[id];for(let d=0;d<=range;d++){const next=[];for(const p of frontier){if(!BYID.has(p))continue;visible.add(p);next.push(...BYID.get(p).neighbors);}frontier=next;}};
- for(const id of Object.keys(game.provinces))if(partners.has(game.provinces[id].controller))reveal(id,1);
- for(const a of Object.values(game.armies))if(partners.has(a.nation))reveal(a.location,a.unitType==='cavalry'?2:1);
- for(const f of Object.values(game.fleets||{}))if(partners.has(f.nation))reveal(f.location,0);
- const knownArmies=()=>Object.values(game.armies).filter(a=>partners.has(a.nation)||visible.has(a.location)).map(a=>partners.has(a.nation)?a:{...a,route:[]});
- const knownFleets=()=>Object.values(game.fleets||{}).filter(f=>partners.has(f.nation)||visible.has(f.location));
+ for(const id of Object.keys(game.provinces))if(intelPartners.has(game.provinces[id].controller))reveal(id,1);
+ for(const a of Object.values(game.armies))if(intelPartners.has(a.nation))reveal(a.location,a.unitType==='cavalry'?2:1);
+ for(const f of Object.values(game.fleets||{}))if(intelPartners.has(f.nation))reveal(f.location,0);
+ const knownArmies=()=>Object.values(game.armies).filter(a=>intelPartners.has(a.nation)||visible.has(a.location)).map(a=>intelPartners.has(a.nation)?a:{...a,route:[]});
+ const knownFleets=()=>Object.values(game.fleets||{}).filter(f=>intelPartners.has(f.nation)||visible.has(f.location));
  const armies=knownArmies().filter(a=>a.nation===nation);
  const year=1780+Math.floor(game.elapsedDays/365.2425);
  for(const [id,name,available,specialty] of HISTORICAL_COMMANDERS[nation]||[]){

@@ -5,6 +5,7 @@ const http=require('node:http');
 const fs=require('node:fs');
 const path=require('node:path');
 const crypto=require('node:crypto');
+const {provinceArmyAssignments}=require('./army-consolidation.cjs');
 const {URL}=require('node:url');
 const PORT=Number(process.env.PORT||8787);
 const DAY_SEC=Number(process.env.DAY_SEC||45);
@@ -531,6 +532,9 @@ function step(now){
   game.queues.splice(i,1);dirty();
  }
  for(const fleet of Object.values(game.fleets||{})){if(!fleet.route.length||now<fleet.arriveAt)continue;fleet.location=fleet.route.shift();fleet.arriveAt=fleet.route.length?now+30000*REALTIME_SCALE/(fleet.convoySpeed||SHIPS[fleet.shipType]?.speed||1):0;if(!fleet.route.length)delete fleet.convoySpeed;dirty();if(!fleet.route.length)event(NAMES[fleet.nation]+' fleet arrived near '+BYID.get(fleet.location).name+'.');}
+ // Logical grouping is separate from physical troop counts and marching orders.
+ const assignments=provinceArmyAssignments(game.armies);
+ for(const a of Object.values(game.armies)){const next=assignments.get(a.id);if(a.provinceArmyId!==next){if(next)a.provinceArmyId=next;else delete a.provinceArmyId;dirty();}}
  coastalDefense(now);navalCombat(now);
  checkVictory();
  if(newDay>oldDay&&!game.winner){for(const a of Object.values(game.armies)){if(!a.bombardTarget)continue;const p=game.provinces[a.bombardTarget];if(a.status!=='stationed'||!p||p.controller===a.nation||!nationWars(a.nation,p.controller)||allied(a.nation,p.controller)||!BYID.get(a.location)?.neighbors.includes(a.bombardTarget)){delete a.bombardTarget;continue;}try{order({nation:a.nation},{action:'bombard',army:a.id,province:a.bombardTarget});}catch(e){/* pause until supplies or readiness recover */}}aiTurn(newDay);}

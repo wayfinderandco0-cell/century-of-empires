@@ -165,6 +165,18 @@ function updateDetail(){if(!state)return;const actions=$('actions');if(actions.c
   if(mine&&a.bombardTarget){const note=document.createElement('p');note.textContent='Bombardment target: '+(find(a.bombardTarget)?.name||a.bombardTarget)+' · 8 treasury + 4 iron per shot';actions.append(note);action('Stop bombardment',()=>issue({action:'stop_bombard',army:a.id}));}
   if(a.status==='marching'&&a.route?.length){const routeNote=document.createElement('p');routeNote.textContent='Route: '+[p.name,...a.route.map(id=>find(id)?.name||id)].join(' → ');if(Number.isFinite(a.finalArrivalAt))routeNote.textContent+=' · Final arrival ~'+age(Math.max(0,a.finalArrivalAt-state.serverTime));routeNote.style.cssText='font-size:13px;line-height:1.5;margin:6px 0';actions.append(routeNote);}
   if(mine&&a.status==='marching'){action('Recall army',()=>issue({action:'recall',army:a.id}),true)}
+  if(mine){
+ const panel=document.createElement('details');const title=document.createElement('summary');title.textContent=a.commander?'★ Commander attached':'Commanders';panel.append(title);
+ const year=1780+Math.floor(state.elapsedDays/365.2425);
+ for(const [id,name,available,specialty,bonus] of state.commanderRoster||[]){
+ const leader=(state.commanders||[]).find(l=>l.id===id);
+ const line=document.createElement('p');line.textContent=name+' · +5% general · +'+Math.round(bonus*100)+'% '+specialty+' · '+(leader?.status||(year>=available?'Available at capital':'Unlocks '+available));panel.append(line);
+ const button=document.createElement('button');
+ if(!leader){button.textContent='Recruit · 20 treasury';button.disabled=year<available;button.onclick=()=>issue({action:'commander_recruit',commander:id});}
+ else{button.textContent=leader.army===a.id?'★ Assigned here':'Assign / transfer here';const old=state.armies[leader.army]||state.fleets?.[leader.army];button.disabled=leader.status==='killed'||leader.army===a.id||a.status!=='stationed'||(old?.location||leader.location)!==a.location||!!a.commander;button.onclick=()=>issue({action:'commander_assign',commander:id,army:a.id});}
+ panel.append(button);
+ }actions.append(panel);
+ }
   const nearby=Object.values(state.armies).filter(b=>b.id!==a.id&&b.location===a.location);if(nearby.length){const stack=document.createElement('details');stack.open=false;const heading=document.createElement('summary');heading.textContent='Other armies here ('+nearby.length+')';stack.append(heading);for(const b of nearby){const btn=document.createElement('button');btn.textContent=state.nations[b.nation]+' · '+b.troops+' '+(b.unitType||'infantry');btn.onclick=()=>{armySelected=b.id;destination=null;render()};stack.append(btn);}actions.append(stack);}
   action('Close',()=>{armySelected=null;destination=null;render()});
  }else if(selection){const p=find(selection),g=group(selection);$('selectionTitle').textContent=p.name;

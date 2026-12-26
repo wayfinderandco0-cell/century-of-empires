@@ -268,6 +268,19 @@ function order(user,msg){if(!user)throw Error('Choose a nation before issuing or
  game.intel??={};game.intel[nation]??={};const previous=game.intel[nation][id];if(previous&&previous.expires>Math.floor(game.elapsedDays))throw Error('A current intelligence report already exists.');
  const forces=Object.values(game.armies).filter(a=>a.location===id&&a.nation!==nation);game.treasury[nation]-=12;game.intel[nation][id]={province:id,controller:p.controller,fort:p.fort||0,industry:p.industry||0,troops:forces.reduce((n,a)=>n+a.troops,0),armies:forces.length,day:Math.floor(game.elapsedDays),expires:Math.floor(game.elapsedDays)+3};dirty();return;
  }
+ if(msg.action==='request_aid'){
+ const target=msg.target,resource=msg.resource,amount=msg.amount;
+ if(!nations.includes(target)||target===nation||nationWars(nation,target)||![...RESOURCES,'treasury'].includes(resource)||!Number.isSafeInteger(amount)||amount<1||amount>100)throw Error('Invalid aid request.');
+ if(Object.values(game.players).some(p=>p.nation===target))throw Error('Human aid requests are not yet supported.');
+ game.aidCooldown??={};const key=nation+':'+target,day=Math.floor(game.elapsedDays);
+ if((game.aidCooldown[key]??-10)+5>day)throw Error('Wait five game days before requesting aid again.');
+ game.aidCooldown[key]=day;
+ const reserve=resource==='treasury'?game.treasury[target]:stock(target)[resource],floor=resource==='treasury'?100:resource==='food'?Math.max(100,Math.ceil(Object.values(game.armies).filter(a=>a.nation===target).reduce((n,a)=>n+a.troops,0)/20)*10):100;
+ const friendly=allied(nation,target)||(game.treaties||[]).some(t=>t.type==='trade'&&[t.from,t.to].includes(nation)&&[t.from,t.to].includes(target));
+ if(!friendly||reserve-amount<floor||(resource!=='treasury'&&stock(nation)[resource]+amount>100000)){event(NAMES[target]+' declined aid requested by '+NAMES[nation]+'.');dirty();return;}
+ if(resource==='treasury'){game.treasury[target]-=amount;game.treasury[nation]+=amount;}else{stock(target)[resource]-=amount;stock(nation)[resource]+=amount;}
+ event(NAMES[target]+' granted '+amount+' '+resource+' in aid to '+NAMES[nation]+'.');dirty();return;
+ }
  if(msg.action==='trade_offer'||msg.action==='trade_accept'||msg.action==='trade_reject'||msg.action==='trade_cancel'){
  game.tradeOffers??=[];
  if(msg.action==='trade_offer'){const target=msg.target,resource=msg.resource,amount=msg.amount,price=msg.price;if(!nations.includes(target)||target===nation||nationWars(nation,target)||!RESOURCES.includes(resource)||!Number.isSafeInteger(amount)||amount<1||amount>100||!Number.isSafeInteger(price)||price<1||price>1000)throw Error('Invalid trade offer or hostile partner.');if(stock(nation)[resource]<amount)throw Error('Insufficient resources.');if(game.tradeOffers.filter(o=>o.from===nation).length>=10)throw Error('Too many open offers.');game.tradeOffers.push({id:require('crypto').randomUUID(),from:nation,to:target,resource,amount,price,expires:Math.floor(game.elapsedDays)+5});dirty();return;}

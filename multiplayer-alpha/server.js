@@ -269,12 +269,21 @@ function aiTurn(day){
  const occupied=WORLD.regions.filter(p=>p.owner===nation&&nationWars(nation,game.provinces[p.id]?.controller));
  const enemies=knownArmies().filter(e=>nationWars(nation,e.nation)&&!allied(nation,e.nation));
  const committed=new Set(armies.map(a=>a.route?.at(-1)).filter(Boolean));
+ // Emergency recruitment uses ordinary production orders and actual national resources.
+ if(occupied.length&&pending.length<2&&strength+pending.reduce((v,q)=>v+unitStats(q).count,0)<Math.max(36,own.length*16)){
+ const emergencyBases=available.filter(id=>!game.queues.some(q=>q.province===id)).sort((a,b)=>recruitmentScore(b)-recruitmentScore(a));
+ for(const id of emergencyBases.slice(0,2-pending.length)){
+ if(game.treasury[nation]<UNIT_TYPES.infantry.cost+5||reserves.food<foodTarget+6||reserves.iron<4)break;
+ command({action:'recruit',province:id,unitType:'infantry'});
+ }
+ }
  for(const a of armies.filter(a=>a.status==='stationed'&&a.morale>=45&&a.troops>=4)){
  const power=a.troops*unitStats(a).attack*a.morale/100;
+ const pursuit=occupied.filter(p=>!committed.has(p.id)&&enemies.some(e=>e.location===p.id));
  const options=occupied.filter(p=>!committed.has(p.id)).map(p=>{
  const route=shortestRoute(a.location,p.id,id=>game.provinces[id]?.controller===nation||id===p.id);
  const defense=enemies.filter(e=>e.location===p.id).reduce((v,e)=>v+e.troops*unitStats(e).defense*e.morale/100,0)*terrainDefense(p.id)*(1+(game.provinces[p.id]?.fort||0)*.25);
- return {id:p.id,route,defense,score:((p.id===CAPITALS[nation]?40:0)+(defense>0?12:0))-(route?.length||99)*8-defense*.3};
+ return {id:p.id,route,defense,score:((p.id===CAPITALS[nation]?40:0)+(pursuit.some(t=>t.id===p.id)?32:0))-(route?.length||99)*8-defense*.3};
  }).filter(p=>p.route?.length&&power>=p.defense*1.15+2).sort((x,y)=>y.score-x.score);
  if(options.length&&command({action:'march',army:a.id,destination:options[0].id,attack:true})){committed.add(options[0].id);continue;}
  const threatened=own.filter(id=>id!==a.location&&!committed.has(id)&&enemies.some(e=>BYID.get(id).neighbors.includes(e.location))).map(id=>({id,route:shortestRoute(a.location,id,p=>game.provinces[p]?.controller===nation)})).filter(p=>p.route?.length).sort((x,y)=>x.route.length-y.route.length);

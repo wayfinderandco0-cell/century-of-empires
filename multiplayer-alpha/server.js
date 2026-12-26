@@ -101,7 +101,7 @@ function reconcileCommanders(){
  if(formation){leader.location=formation.location;continue;}
  leader.status='killed';leader.army=null;event(leader.name+' was lost with their formation.');
  }
- for(const nation of nations){if(game.eliminated?.includes(nation)||activeCommanders(nation).length)continue;const location=Object.keys(game.provinces).find(id=>game.provinces[id].controller===nation);if(!location)continue;game.commanders??={};const roster=HISTORICAL_COMMANDERS[nation]||[];const year=Number(dateLabel().slice(0,4));const candidate=roster.find(([id,name,start])=>start<=year&&!commanderExit(id)&&(!game.commanders[id]||game.commanders[id].status==='relieved'));if(candidate){const [id,name,start,specialty,bonus]=candidate;game.commanders[id]={id,name,nation,specialty,bonus,location,army:null,status:'available'};event(name+' has assumed emergency command for '+NAMES[nation]+'.');}}
+ for(const nation of nations){if(game.eliminated?.includes(nation)||activeCommanders(nation).length)continue;const location=Object.keys(game.provinces).find(id=>game.provinces[id].controller===nation);if(!location)continue;game.commanders??={};const roster=HISTORICAL_COMMANDERS[nation]||[];const year=Number(dateLabel().slice(0,4));let candidate=roster.find(([id,name,start])=>start<=year&&!commanderExit(id)&&(!game.commanders[id]||game.commanders[id].status==='relieved'));if(!candidate)candidate=['reserve_'+nation,'Reserve Staff Officer',1780,'defense',.05];if(candidate){const [id,name,start,specialty,bonus]=candidate;game.commanders[id]={id,name,nation,specialty,bonus,location,army:null,status:'available'};event(name+' has assumed emergency command for '+NAMES[nation]+'.');}}
 }
 function formationBonus(a,context){
  const type=a.unitType||(a.shipType?'naval':'infantry');
@@ -453,7 +453,7 @@ function order(user,msg){if(!user)throw Error('Choose a nation before issuing or
  if(msg.action==='national_gift'){const t=msg.target,k=msg.resource,v=msg.amount;if(!nations.includes(t)||t===nation||nationWars(nation,t)||!['gold',...RESOURCES].includes(k)||!Number.isSafeInteger(v)||v<10||v>100)throw Error('Choose a peaceful nation and gift 10–100 units.');const day=Math.floor(game.elapsedDays),key=t+':'+nation;game.giftDays??={};if(day-(game.giftDays[key]??-10)<5)throw Error('Wait five campaign days between gifts to this nation.');const balance=k==='gold'?game.treasury[nation]:stock(nation)[k];if(balance<v)throw Error('Insufficient funds or resources.');if(k==='gold'){game.treasury[nation]-=v;game.treasury[t]+=v;}else{stock(nation)[k]-=v;stock(t)[k]+=v;}game.relationChanges??={};const gain=Math.max(1,Math.round(v/10*(1-Math.max(0,relation(t,nation))/120)));game.relationChanges[key]=Math.min(200,(game.relationChanges[key]||0)+gain);game.giftDays[key]=day;event(NAMES[nation]+' sent a national gift to '+NAMES[t]+' (relations +'+gain+').');dirty();return;}
  if(msg.action==='commander_recruit'||msg.action==='commander_assign'||msg.action==='commander_relieve'){
  game.commanders??={};
- const entry=(HISTORICAL_COMMANDERS[nation]||[]).find(r=>r[0]===msg.commander);
+ const entry=(HISTORICAL_COMMANDERS[nation]||[]).find(r=>r[0]===msg.commander)|| (msg.commander==='reserve_'+nation&&game.commanders[msg.commander]? [msg.commander,'Reserve Staff Officer',1780,'defense',.05]:null);
  if(!entry)throw Error('Unknown commander.');
  const [id,name,year,specialty,bonus]=entry;
  const currentYear=1780+Math.floor(game.elapsedDays/365.2425);

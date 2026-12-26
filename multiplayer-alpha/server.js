@@ -5,6 +5,7 @@ const http=require('node:http');
 const fs=require('node:fs');
 const path=require('node:path');
 const crypto=require('node:crypto');
+const {provinceArmyAssignments}=require('./army-consolidation.cjs');
 const {URL}=require('node:url');
 const PORT=Number(process.env.PORT||8787);
 const DAY_SEC=Number(process.env.DAY_SEC||45);
@@ -531,6 +532,9 @@ function step(now){
   game.queues.splice(i,1);dirty();
  }
  for(const fleet of Object.values(game.fleets||{})){if(!fleet.route.length||now<fleet.arriveAt)continue;fleet.location=fleet.route.shift();fleet.arriveAt=fleet.route.length?now+30000*REALTIME_SCALE/(fleet.convoySpeed||SHIPS[fleet.shipType]?.speed||1):0;if(!fleet.route.length)delete fleet.convoySpeed;dirty();if(!fleet.route.length)event(NAMES[fleet.nation]+' fleet arrived near '+BYID.get(fleet.location).name+'.');}
+ // Logical grouping is separate from physical troop counts and marching orders.
+ const assignments=provinceArmyAssignments(game.armies);
+ for(const a of Object.values(game.armies)){const next=assignments.get(a.id);if(a.provinceArmyId!==next){if(next)a.provinceArmyId=next;else delete a.provinceArmyId;dirty();}}
  coastalDefense(now);navalCombat(now);
  checkVictory();
  if(newDay>oldDay&&!game.winner){for(const a of Object.values(game.armies)){if(!a.bombardTarget)continue;const p=game.provinces[a.bombardTarget];if(a.status!=='stationed'||!p||p.controller===a.nation||!nationWars(a.nation,p.controller)||allied(a.nation,p.controller)||!BYID.get(a.location)?.neighbors.includes(a.bombardTarget)){delete a.bombardTarget;continue;}try{order({nation:a.nation},{action:'bombard',army:a.id,province:a.bombardTarget});}catch(e){/* pause until supplies or readiness recover */}}aiTurn(newDay);}
@@ -604,9 +608,36 @@ function order(user,msg){if(!user)throw Error('Choose a nation before issuing or
 
  if(msg.action==='group_armies'||msg.action==='ungroup_armies'){const ids=Array.isArray(msg.armies)?[...new Set(msg.armies)]:[];if(!ids.length||ids.length>100)throw Error('Select formations.');const units=ids.map(id=>game.armies[id]);if(units.some(a=>!a||a.nation!==nation||a.status!=='stationed'))throw Error('Select stationary friendly formations.');if(msg.action==='group_armies'&&(units.length<2||units.some(a=>a.location!==units[0].location)))throw Error('Group at least two formations at the same province.');const groupId=crypto.randomUUID();for(const a of units){if(msg.action==='group_armies')a.groupId=groupId;else delete a.groupId;}dirty();return;}
  if(msg.action==='merge_many'){const ids=Array.isArray(msg.armies)?[...new Set(msg.armies)]:[];if(ids.length<2||ids.length>100)throw Error('Select at least two formations.');const units=ids.map(id=>game.armies[id]),a=units[0];if(!a||units.some(b=>!b||b.nation!==nation||b.location!==a.location||b.status!=='stationed')||game.provinces[a.location]?.controller!==nation)throw Error('All formations must be stationary at the same controlled province.');const groups=new Map();for(const b of units){const type=b.unitType||'infantry';if(!groups.has(type))groups.set(type,[]);groups.get(type).push(b);}let merged=0;for(const group of groups.values()){for(const b of group){if(!game.armies[b.id])continue;const lead=group.find(c=>c!==b&&game.armies[c.id]&&c.troops+b.troops<=100&&(!c.commander||!b.commander));if(!lead)continue;lead.morale=Math.round((lead.morale*lead.troops+b.morale*b.troops)/(lead.troops+b.troops));lead.troops+=b.troops;for(const key of ['lastReinforceDay','lastBombardDay'])lead[key]=Math.max(lead[key]??-1,b[key]??-1);transferMergedCommander(b,lead);delete game.armies[b.id];merged++;}}if(!merged)throw Error('No compatible formations can merge; different troop types remain separate for now.');event(NAMES[nation]+' consolidated '+merged+' formations.');dirty();return;}
+ if(msg.action==='split_province_army'){
+ const lead=game.armies[msg.army];
+ if(!lead||lead.nation!==nation||lead.status!=='stationed'||game.provinces[lead.location]?.controller!==nation)throw Error('Select a stationary friendly army.');
+ const assignments=provinceArmyAssignments(game.armies),key=assignments.get(lead.id);
+ const units=Object.values(game.armies).filter(a=>a.id===lead.id||(key&&assignments.get(a.id)===key));
+ const amounts=msg.amounts;
+ if(!amounts||typeof amounts!=='object'||Array.isArray(amounts)||Object.keys(amounts).some(k=>!['infantry','cavalry','artillery'].includes(k)))throw Error('Invalid troop quantities.');
+ const plan=[];
+ for(const type of ['infantry','cavalry','artillery']){
+  let remaining=amounts[type]??0;
+  if(!Number.isSafeInteger(remaining)||remaining<0)throw Error('Invalid troop quantity.');
+  const candidates=units.filter(a=>(a.unitType||'infantry')===type).sort((a,b)=>Number(!!a.commander)-Number(!!b.commander));
+  for(const a of candidates){const take=Math.min(remaining,a.troops-(a.commander?1:0));if(take>0){plan.push({a,take});remaining-=take;}}
+  if(remaining)throw Error('Not enough available troops; commanders retain at least one troop.');
+ }
+ const total=plan.reduce((n,p)=>n+p.take,0);
+ if(!total||total>=units.reduce((n,a)=>n+a.troops,0))throw Error('Leave at least one troop in the original army.');
+ const added=plan.filter(p=>p.take<p.a.troops).length;
+ if(Object.values(game.armies).filter(a=>a.nation===nation).length+game.queues.filter(q=>q.nation===nation&&q.type==='recruit').length+Object.values(game.fleets||{}).filter(f=>f.nation===nation&&f.cargo).length+added>100)throw Error('Army limit reached.');
+ const groupId=crypto.randomUUID(),day=Math.floor(game.elapsedDays);
+ for(const {a,take} of plan){
+  let b=a;
+  if(take<a.troops){const id=nation+'_'+crypto.randomBytes(8).toString('hex');a.troops-=take;a.lastReinforceDay=day;a.lastBombardDay=day;b=game.armies[id]={...a,id,troops:take,commander:undefined};}
+  b.detached=true;b.groupId=groupId;delete b.provinceArmyId;delete b.bombardTarget;delete b.supportTarget;
+ }
+ event(NAMES[nation]+' detached '+total+' troops from an army.');dirty();return;
+ }
  if(msg.action==='split_army'||msg.action==='merge_armies'){
  const a=game.armies[msg.army];if(!a||a.nation!==nation||a.status!=='stationed'||game.provinces[a.location]?.controller!==nation)throw Error('Select a stationary army in friendly territory.');
- if(msg.action==='split_army'){const amount=msg.amount;if(!Number.isSafeInteger(amount)||amount<1||amount>=a.troops)throw Error('Invalid split quantity.');if(Object.values(game.armies).filter(e=>e.nation===nation).length+game.queues.filter(q=>q.nation===nation&&q.type==='recruit').length+Object.values(game.fleets||{}).filter(f=>f.nation===nation&&f.cargo).length>=100)throw Error('Army limit reached.');const id=nation+'_'+crypto.randomBytes(8).toString('hex');const day=Math.floor(game.elapsedDays);a.lastReinforceDay=day;a.lastBombardDay=day;game.armies[id]={...a,id,troops:amount,route:[],groupId:undefined,bombardTarget:undefined,supportTarget:undefined};a.troops-=amount;event(NAMES[nation]+' split an army.');return;}
+ if(msg.action==='split_army'){const amount=msg.amount;if(!Number.isSafeInteger(amount)||amount<1||amount>=a.troops)throw Error('Invalid split quantity.');if(Object.values(game.armies).filter(e=>e.nation===nation).length+game.queues.filter(q=>q.nation===nation&&q.type==='recruit').length+Object.values(game.fleets||{}).filter(f=>f.nation===nation&&f.cargo).length>=100)throw Error('Army limit reached.');const id=nation+'_'+crypto.randomBytes(8).toString('hex');const day=Math.floor(game.elapsedDays);a.lastReinforceDay=day;a.lastBombardDay=day;game.armies[id]={...a,id,troops:amount,route:[],groupId:undefined,commander:undefined,detached:true,bombardTarget:undefined,supportTarget:undefined};a.troops-=amount;event(NAMES[nation]+' split an army.');return;}
  const b=game.armies[msg.target];if(!b||b.id===a.id||b.nation!==nation||b.location!==a.location||b.status!=='stationed'||(b.unitType||'infantry')!==(a.unitType||'infantry'))throw Error('Choose another stationary army of the same type at this province.');
  if(a.troops+b.troops>100)throw Error('Combined army cannot exceed 100 troops.');a.morale=Math.round((a.morale*a.troops+b.morale*b.troops)/(a.troops+b.troops));a.troops+=b.troops;for(const key of ['lastReinforceDay','lastBombardDay'])a[key]=Math.max(a[key]??-1,b[key]??-1);transferMergedCommander(b,a);delete game.armies[b.id];event(NAMES[nation]+' merged two armies.');return;
  }
@@ -728,7 +759,15 @@ function order(user,msg){if(!user)throw Error('Choose a nation before issuing or
  }
  if(msg.action==='engage_army'){const a=game.armies[msg.army],b=game.armies[msg.target];if(!a||a.nation!==nation||a.status!=='stationed'||!b||!nationWars(nation,b.nation)||b.location!==a.location)throw Error('Select a hostile army in the same province.');occupation(a,a.location);dirty();return;}
  if(msg.action==='march_sync'){const ids=Array.isArray(msg.armies)?[...new Set(msg.armies)]:[],units=ids.map(id=>game.armies[id]),to=msg.destination,owner=game.provinces[to]?.controller;if(ids.length<2||ids.length>100||!owner||!nationWars(nation,owner)||protectedTreaty(nation,owner)||allied(nation,owner)||units.some(a=>!a||a.nation!==nation||a.status!=='stationed'||!BYID.get(a.location)?.neighbors.includes(to)))throw Error('Select stationary friendly armies adjacent to an enemy province at war.');const now=Date.now();for(const a of units){delete a.groupId;delete a.bombardTarget;delete a.supportTarget;a.route=[to];a.attackAuthorized=true;a.mergeOnArrival=false;startLeg(a,now);}const arrival=Math.max(...units.map(a=>a.arriveAt));for(const a of units){const duration=a.arriveAt-a.departAt;a.departAt=arrival-duration;a.arriveAt=arrival;}dirty();return;}
- if(msg.action==='march_group'){const ids=Array.isArray(msg.armies)?[...new Set(msg.armies)]:[];const units=ids.map(id=>game.armies[id]);if(ids.length<2||ids.length>100||units.some(a=>!a||a.nation!==nation||a.status!=='stationed'||a.location!==units[0]?.location))throw Error('Select stationary friendly formations at one province.');const lead=units[0];order(user,{...msg,action:'march',army:lead.id,mergeOnArrival:false});const now=lead.departAt,route=[...lead.route];const groupId=crypto.randomUUID();for(const a of units){a.groupId=groupId;a.route=[...route];a.attackAuthorized=msg.attack===true;a.mergeOnArrival=msg.mergeOnArrival===true;delete a.bombardTarget;delete a.supportTarget;}for(const a of units)startLeg(a,now);dirty();return;}
+ if(msg.action==='march_province_army'){
+ const lead=game.armies[msg.army];
+ if(!lead||lead.nation!==nation||lead.status!=='stationed')throw Error('Select a stationary friendly army.');
+ const assignments=provinceArmyAssignments(game.armies),group=assignments.get(lead.id);
+ const ids=group?[...assignments].filter(([id,key])=>key===group&&game.armies[id].nation===nation).map(([id])=>id):[lead.id];
+ if(ids.length===1)return order(user,{...msg,action:'march',army:lead.id});
+ return order(user,{...msg,action:'march_group',armies:ids});
+ }
+ if(msg.action==='march_group'){const ids=Array.isArray(msg.armies)?[...new Set(msg.armies)]:[];const units=ids.map(id=>game.armies[id]);if(ids.length<2||ids.length>100||units.some(a=>!a||a.nation!==nation||a.status!=='stationed'||a.location!==units[0]?.location))throw Error('Select stationary friendly formations at one province.');const lead=units[0];order(user,{...msg,action:'march',army:lead.id,mergeOnArrival:false});const now=lead.departAt,route=[...lead.route];const groupId=crypto.randomUUID();for(const a of units){delete a.detached;a.groupId=groupId;a.route=[...route];a.attackAuthorized=msg.attack===true;a.mergeOnArrival=msg.mergeOnArrival===true;delete a.bombardTarget;delete a.supportTarget;}for(const a of units)startLeg(a,now);dirty();return;}
  if(msg.action==='redirect'||msg.action==='halt_group'){
   const lead=game.armies[msg.army];if(!lead||lead.nation!==nation||lead.status!=='marching'||!lead.route?.length)throw Error('Select a marching friendly army.');
   const units=msg.group===true||msg.action==='halt_group'?Object.values(game.armies).filter(a=>a.nation===nation&&a.status==='marching'&&(a.id===lead.id||(lead.groupId&&a.groupId===lead.groupId))):[lead];
@@ -749,7 +788,7 @@ function order(user,msg){if(!user)throw Error('Choose a nation before issuing or
   if(route.some(id=>!friendly(id)&&allied(nation,game.provinces[id]?.controller)))throw Error('Route crosses allied territory; choose another destination.');
   const hostileLegs=route.filter(id=>!friendly(id));
   if(hostileLegs.length&&!msg.attack)throw Error('This route crosses hostile territory; confirm an attack order.');
-  delete army.groupId;delete army.bombardTarget;delete army.supportTarget;army.mergeOnArrival=msg.mergeOnArrival===true;army.attackAuthorized=msg.attack===true;army.route=route;startLeg(army,Date.now());event(`${NAMES[nation]} issued a march to ${BYID.get(to).name} (${travelTime(army.location,route)} s estimated).`);return;
+  delete army.detached;delete army.groupId;delete army.bombardTarget;delete army.supportTarget;army.mergeOnArrival=msg.mergeOnArrival===true;army.attackAuthorized=msg.attack===true;army.route=route;startLeg(army,Date.now());event(`${NAMES[nation]} issued a march to ${BYID.get(to).name} (${travelTime(army.location,route)} s estimated).`);return;
  }
  if(msg.action==='upgrade_building'){const p=game.provinces[msg.province],b=msg.building;if(!p||p.controller!==nation||!['foundry','stables','barracks','farm','mine','lumbermill','tradingpost','roads','shipyard'].includes(b))throw Error('Invalid building or province.');if(p.owner!==nation)throw Error('Permanent construction requires legal ownership.');if(b==='shipyard'&&!PORTS.has(msg.province))throw Error('Shipyards require a port.');const required={farm:'food',mine:'iron',lumbermill:'timber'}[b];if(required&&BYID.get(msg.province)?.resource!==required)throw Error('Building requires a matching provincial resource.');const level=p[b]||0;if(level>=3)throw Error('Maximum building level reached.');if(game.queues.some(q=>q.province===msg.province))throw Error('Production already running.');const cost=30+level*15;if(game.treasury[nation]<cost)throw Error('Insufficient treasury.');spendResources(nation,{timber:10+level*5,iron:8+level*4});game.treasury[nation]-=cost;game.queues.push({nation,province:msg.province,type:'building',building:b,finishAt:Date.now()+(32000+level*12000)*REALTIME_SCALE});dirty();return;}
  if(msg.action==='build'||msg.action==='recruit'||msg.action==='fortify'){

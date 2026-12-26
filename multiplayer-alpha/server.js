@@ -407,7 +407,14 @@ function aiTurn(day){
  const types=new Set(local.map(a=>a.unitType));
  const defense=knownArmies().filter(a=>a.location===objective&&nationWars(nation,a.nation)).reduce((v,a)=>v+a.troops*unitStats(a).defense*a.morale/100,0)*terrainDefense(objective)*(1+(game.provinces[objective]?.fort||0)*.25);
  const power=local.reduce((v,a)=>v+a.troops*unitStats(a).attack*a.morale/100,0);
- if(local.length&&local.length<4&&(types.size<2||power<defense*doctrine.ratio+8)){
+ const incoming=armies.filter(a=>a.status==='marching'&&a.route?.at(-1)===staging&&a.morale>=65);
+ const taskForce=local.slice().sort((x,y)=>y.troops*unitStats(y).attack-x.troops*unitStats(x).attack).slice(0,4);
+ const taskPower=taskForce.reduce((v,a)=>v+a.troops*unitStats(a).attack*a.morale/100,0);
+ if(taskForce.length>=2&&taskPower>=defense*doctrine.ratio+8&&!incoming.length&&!assigned.has(objective)&&!protectedTreaty(nation,game.provinces[objective]?.controller)){
+ if(command({action:'march_group',armies:taskForce.map(a=>a.id),destination:objective,attack:true}))assigned.add(objective);
+ }else if(incoming.length&&local.length&&power<defense*doctrine.ratio+8){
+ for(const a of local)orderedArmies.add(a.id);
+ }else if(local.length&&local.length<4&&(types.size<2||power<defense*doctrine.ratio+8)){
  const support=ready.filter(a=>a.location!==staging&&!BYID.get(a.location).neighbors.some(id=>nationWars(nation,game.provinces[id]?.controller))).map(a=>({a,route:shortestRoute(a.location,staging,id=>game.provinces[id]?.controller===nation)})).filter(x=>x.route?.length&&x.route.every(id=>game.provinces[id]?.controller===nation)).sort((x,y)=>Number(types.has(x.a.unitType))-Number(types.has(y.a.unitType))||x.route.length-y.route.length)[0];
  if(support&&command({action:'march',army:support.a.id,destination:staging,attack:false}))assigned.add(staging);
  }

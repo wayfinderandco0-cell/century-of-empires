@@ -82,6 +82,10 @@ function ensureStartingCommanders(){
 const COMMANDER_EXIT={frederick:{date:'1786-08-17',status:'deceased'}};
 function commanderExit(id){const exit=COMMANDER_EXIT[id];return exit&&dateLabel()>=exit.date?exit:null;}
 const ROYAL_CANDIDATES=[
+['fr_louise_adelaide','FR','Princess Louise Adélaïde of Bourbon','1757-10-05','1824-03-10','1786-01-01','F','House of Bourbon-Condé; daughter of Louis Joseph, Prince of Condé; later entered religious life.'],
+['gb_william','GB','Prince William Henry','1765-08-21','1837-06-20','1818-07-11','M','House of Hanover; naval officer and future King William IV.'],
+['gb_edward','GB','Prince Edward Augustus','1767-11-02','1820-01-23','1818-05-29','M','House of Hanover; future Duke of Kent and father of Queen Victoria.'],
+['gb_ernest','GB','Prince Ernest Augustus','1771-06-05','1851-11-18','1815-05-29','M','House of Hanover; future King of Hanover.'],
 ['at_elisabeth','AT','Archduchess Elisabeth of Austria','1743-08-13','1808-09-22',null,'F','House of Habsburg-Lorraine; daughter of Maria Theresa, later abbess at Innsbruck.'],
 ['pl_czartoryski','PL','Adam Jerzy Czartoryski','1770-01-14','1861-07-15','1817-09-25','M','House of Czartoryski; Polish prince and future statesman.'],
 ['es_antonio','ES','Infante Antonio Pascual','1755-12-31','1817-04-20','1795-08-25','M','House of Bourbon; son of Charles III and brother of Charles IV.'],

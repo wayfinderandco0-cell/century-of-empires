@@ -144,6 +144,15 @@ function aiTurn(day){
  const own=Object.keys(game.provinces).filter(id=>game.provinces[id].controller===nation);
  if(!own.length)continue;
  const armies=Object.values(game.armies).filter(a=>a.nation===nation);
+ const year=1780+Math.floor(game.elapsedDays/365.2425);
+ for(const [id,name,available,specialty] of HISTORICAL_COMMANDERS[nation]||[]){
+ if(year<available)continue;
+ let leader=game.commanders?.[id];
+ if(!leader&&game.treasury[nation]>=60&&own.includes(CAPITALS[nation])){command({action:'commander_recruit',commander:id});leader=game.commanders?.[id];}
+ if(leader?.status!=='available')continue;
+ const candidates=[...armies,...Object.values(game.fleets||{}).filter(f=>f.nation===nation)].filter(a=>a.location===leader.location&&!a.route?.length&&!a.commander&&(specialty==='naval'?!!a.shipType:!a.shipType)).sort((a,b)=>Number((b.unitType||'infantry')===specialty)-Number((a.unitType||'infantry')===specialty)||(b.troops||b.hp||0)-(a.troops||a.hp||0));
+ if(candidates.length)command({action:'commander_assign',commander:id,army:candidates[0].id});
+ }
  const strength=armies.reduce((n,a)=>n+a.troops,0);
  const reserves=stock(nation),foodTarget=Math.max(20,Math.ceil(strength/20)*5);
  if(reserves.food<foodTarget){const amount=Math.min(100,foodTarget-reserves.food,marketView().food.available,Math.floor(Math.max(0,game.treasury[nation]-15)/marketView().food.buy));if(amount>0)command({action:'market_buy',resource:'food',amount});}

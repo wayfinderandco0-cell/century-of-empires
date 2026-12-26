@@ -65,7 +65,9 @@ function reconcileCommanders(){
 function formationBonus(a,context){
  const type=a.unitType||(a.shipType?'naval':'infantry');
  const leader=game.commanders?.[a.commander];
- const active=leader?.army===a.id&&leader.status==='assigned'?leader:null;
+ const direct=leader?.army===a.id&&leader.status==='assigned'?leader:null;
+ const groupLeader=a.groupId&&Object.values(game.armies).filter(b=>b.id!==a.id&&b.nation===a.nation&&b.groupId===a.groupId&&b.location===a.location).map(b=>game.commanders?.[b.commander]).filter(l=>l?.status==='assigned').sort((l,r)=>Number(r.specialty===type)-Number(l.specialty===type)||r.bonus-l.bonus)[0];
+ const active=direct||groupLeader||null;
  const traits=NATIONAL_TRAITS[a.nation]||{};
  return commanderCombatMultiplier(active,type,context)*(traits[type]||1)*(context==='defense'&&type!=='defense'?(traits.defense||1):1);
 }

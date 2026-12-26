@@ -82,6 +82,8 @@ function ensureStartingCommanders(){
 const COMMANDER_EXIT={frederick:{date:'1786-08-17',status:'deceased'}};
 function commanderExit(id){const exit=COMMANDER_EXIT[id];return exit&&dateLabel()>=exit.date?exit:null;}
 const ROYAL_CANDIDATES=[
+['gb_chudleigh','GB','Elizabeth Chudleigh, Countess of Bristol','1721-03-08','1788-08-26',null,'F','British courtier and controversial aristocrat; her lawful husband Augustus Hervey died in 1779. Alternative-history remarriage candidate.'],
+['nl_luise_nassau','NL','Princess Wilhelmine Luise of Nassau-Weilburg','1765-09-28','1837-10-10','1786-01-09','F','Born in The Hague; daughter of Princess Carolina of Orange-Nassau, later married Heinrich XIII of Reuss.'],
 ['ot_esma','OT','Esma Sultan','1726-03-14','1788-08-13',null,'F','Ottoman dynasty; daughter of Ahmed III and widow of Grand Vizier Muhsinzade Mehmed Pasha since 1774. Alternative-history remarriage candidate.'],
 ['pr_elisabeth_christine','PR','Elisabeth Christine of Brunswick','1746-11-08','1840-02-18',null,'F','Former crown princess of Prussia; her marriage to Frederick William was dissolved in 1769. Alternative-history remarriage candidate.'],
 ['pr_friederike_luise','PR','Princess Friederike Luise of Prussia','1714-08-29','1784-02-04',null,'F','House of Hohenzollern; sister of Frederick the Great and widowed Margravine of Brandenburg-Ansbach since 1757.'],

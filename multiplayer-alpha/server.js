@@ -81,6 +81,19 @@ function ensureStartingCommanders(){
 // Verified historical exit dates; extend only with reviewed sources.
 const COMMANDER_EXIT={frederick:{date:'1786-08-17',status:'deceased'}};
 function commanderExit(id){const exit=COMMANDER_EXIT[id];return exit&&dateLabel()>=exit.date?exit:null;}
+const ROYAL_CANDIDATES=[
+['gb_charlotte','GB','Charlotte, Princess Royal','1766-09-29','1828-10-05','1797-05-18','F','House of Hanover; eldest daughter of George III and Queen Charlotte.'],
+['gb_augustus','GB','Prince Augustus Frederick','1773-01-27','1843-04-21','1793-04-04','M','House of Hanover; sixth son of George III, later Duke of Sussex.'],
+['fr_elisabeth','FR','Madame Élisabeth','1764-05-03','1794-05-10',null,'F','House of Bourbon; younger sister of Louis XVI.'],
+['pr_ludwig','PR','Prince Louis Charles of Prussia','1773-11-05','1796-12-28','1793-12-26','M','House of Hohenzollern; son of Frederick William II.'],
+['at_theresa','AT','Maria Theresa of Austria','1767-01-14','1827-11-07','1787-09-08','F','House of Habsburg-Lorraine; daughter of Leopold II, later Queen of Saxony.'],
+['ru_alexander','RU','Grand Duke Alexander Pavlovich','1777-12-23','1825-12-01','1793-10-09','M','House of Romanov; grandson of Catherine II, later Emperor Alexander I.'],
+['es_carlota','ES','Infanta Carlota Joaquina','1775-04-25','1830-01-07','1785-05-08','F','Spanish Bourbons; daughter of the future Charles IV.'],
+['sw_gustav','SW','Crown Prince Gustav Adolf','1778-11-01','1837-02-07','1797-10-31','M','House of Holstein-Gottorp; son of Gustav III, later Gustav IV Adolf.'],
+['nl_william','NL','William Frederick of Orange','1772-08-24','1843-12-12','1791-10-01','M','House of Orange-Nassau; son of Stadtholder William V, later King William I.'],
+['pt_joao','PT','Infante João','1767-05-13','1826-03-10','1785-05-08','M','House of Braganza; son of Maria I, later King João VI.']
+];
+function royalEligible(c){const date=dateLabel(),adult=String(Number(c[3].slice(0,4))+18)+c[3].slice(4);return date>=adult&&date<c[4]&&(!c[5]||date<c[5])&&!(game.marriages||[]).some(m=>m.spouses?.includes(c[0])&&!m.ended);}
 const MAX_ACTIVE_COMMANDERS=3;
 function activeCommanders(nation){return Object.values(game.commanders||{}).filter(l=>l.nation===nation&&['available','assigned'].includes(l.status)&&!commanderExit(l.id));}
 function reconcileCommanders(){

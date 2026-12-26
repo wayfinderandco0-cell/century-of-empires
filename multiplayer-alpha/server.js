@@ -399,6 +399,19 @@ function aiTurn(day){
  const reserve=armies.filter(a=>a.status==='stationed'&&a.location!==obj.id&&a.location!==CAPITALS[nation]&&a.morale>=65&&a.troops>=8&&game.provinces[a.location]?.controller===nation).map(a=>({a,route:shortestRoute(a.location,obj.id)})).filter(v=>v.route?.length&&v.route.every(id=>game.provinces[id]?.controller===nation)).sort((a,b)=>a.route.length-b.route.length||b.a.troops-a.a.troops)[0];if(reserve&&command({action:'march',army:reserve.a.id,destination:obj.id,attack:false}))assigned.add(obj.id);}
  }
 
+ // Assemble a persistent combined-arms task force after urgent homeland responses.
+ if(objective&&strategicPlan.posture==='offensive'&&!game.supplyShortages?.[nation]&&objectiveStaging.length){
+ const ready=armies.filter(a=>a.status==='stationed'&&a.morale>=75&&a.troops>=8&&!reserveIds.has(a.id)&&a.location!==CAPITALS[nation]&&game.provinces[a.location]?.controller===nation&&!orderedArmies.has(a.id));
+ const staging=objectiveStaging.slice().sort((x,y)=>ready.filter(a=>a.location===y).length-ready.filter(a=>a.location===x).length)[0];
+ const local=ready.filter(a=>a.location===staging);
+ const types=new Set(local.map(a=>a.unitType));
+ const defense=knownArmies().filter(a=>a.location===objective&&nationWars(nation,a.nation)).reduce((v,a)=>v+a.troops*unitStats(a).defense*a.morale/100,0)*terrainDefense(objective)*(1+(game.provinces[objective]?.fort||0)*.25);
+ const power=local.reduce((v,a)=>v+a.troops*unitStats(a).attack*a.morale/100,0);
+ if(local.length&&local.length<4&&(types.size<2||power<defense*doctrine.ratio+8)){
+ const support=ready.filter(a=>a.location!==staging&&!BYID.get(a.location).neighbors.some(id=>nationWars(nation,game.provinces[id]?.controller))).map(a=>({a,route:shortestRoute(a.location,staging,id=>game.provinces[id]?.controller===nation)})).filter(x=>x.route?.length&&x.route.every(id=>game.provinces[id]?.controller===nation)).sort((x,y)=>Number(types.has(x.a.unitType))-Number(types.has(y.a.unitType))||x.route.length-y.route.length)[0];
+ if(support&&command({action:'march',army:support.a.id,destination:staging,attack:false}))assigned.add(staging);
+ }
+ }
  // Coordinate with allied armies already attacking a common enemy, without exposing home capitals.
  if(!game.supplyShortages?.[nation]){const alliedTargets=new Set(knownArmies().filter(a=>a.nation!==nation&&allied(nation,a.nation)&&a.route?.length).map(a=>a.route.at(-1)).filter(id=>nationWars(nation,game.provinces[id]?.controller)));for(const id of alliedTargets){if(assigned.has(id))continue;const candidates=armies.filter(a=>!reserveIds.has(a.id)&&strategicPlan.posture!=='recovery'&&a.status==='stationed'&&a.morale>=75&&a.troops>=12&&a.location!==CAPITALS[nation]&&BYID.get(a.location).neighbors.includes(id));const enemy=knownArmies().filter(a=>a.location===id&&nationWars(nation,a.nation)).reduce((v,a)=>v+a.troops*unitStats(a).defense*a.morale/100,0)*terrainDefense(id)*(1+(game.provinces[id]?.fort||0)*.25);const alliedPower=knownArmies().filter(a=>a.nation!==nation&&allied(nation,a.nation)&&a.route?.at(-1)===id).reduce((v,a)=>v+a.troops*unitStats(a).attack*a.morale/100,0);const lead=candidates.sort((a,b)=>b.troops-a.troops)[0];if(lead&&lead.troops*unitStats(lead).attack*lead.morale/100+alliedPower>=enemy*1.8+10&&lead.troops*unitStats(lead).attack*lead.morale/100>=enemy*.7&&command({action:'march',army:lead.id,destination:id,attack:true})){assigned.add(id);break;}}}
 

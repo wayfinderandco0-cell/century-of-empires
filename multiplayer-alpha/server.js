@@ -248,6 +248,33 @@ function stateView(token){const seat=game.players[token],me=seat?.nation;const v
 function respond(res,status,obj){const body=JSON.stringify(obj);res.writeHead(status,{'content-type':'application/json; charset=utf-8','cache-control':'no-store','x-content-type-options':'nosniff'});res.end(body)}
 function readBody(req){return new Promise((resolve,reject)=>{let data='';req.on('data',c=>{data+=c;if(data.length>16000){reject(Error('body too large'));req.destroy()}});req.on('end',()=>{try{resolve(JSON.parse(data||'{}'))}catch(e){reject(Error('invalid JSON'))}});req.on('error',reject)})}
 function order(user,msg){if(!user)throw Error('Choose a nation before issuing orders.');const nation=user.nation;if(game.eliminated?.includes(nation))throw Error('Your empire has fallen.');if(game.eliminated?.includes(msg.target)||game.eliminated?.includes(msg.enemy))throw Error('That empire no longer exists.');if(game.winner)throw Error('This campaign has ended.');
+ if(msg.action==='commander_recruit'||msg.action==='commander_assign'){
+ game.commanders??={};
+ const entry=(HISTORICAL_COMMANDERS[nation]||[]).find(r=>r[0]===msg.commander);
+ if(!entry)throw Error('Unknown commander.');
+ const [id,name,year,specialty,bonus]=entry;
+ const currentYear=1780+Math.floor(game.elapsedDays/365.2425);
+ if(currentYear<year)throw Error('Commander is not yet available.');
+ const capital=CAPITALS[nation];
+ if(msg.action==='commander_recruit'){
+ if(game.commanders[id])throw Error('Commander already recruited.');
+ if(game.provinces[capital]?.controller!==nation)throw Error('Control your capital first.');
+ if(game.treasury[nation]<20)throw Error('Recruitment requires 20 treasury.');
+ game.treasury[nation]-=20;
+ game.commanders[id]={id,name,nation,specialty,bonus,location:capital,army:null,status:'available'};
+ event(name+' has entered service for '+NAMES[nation]+'.');return;
+ }
+ const leader=game.commanders[id],army=game.armies[msg.army]||game.fleets?.[msg.army];
+ if(!leader||leader.nation!==nation||!['available','assigned'].includes(leader.status))throw Error('Recruit this commander first.');
+ if(!army||army.nation!==nation||army.route?.length)throw Error('Choose a stationary friendly formation.');
+ const old=leader.army&&(game.armies[leader.army]||game.fleets?.[leader.army]);
+ if(leader.army&&(!old||old.route?.length))throw Error('Commander cannot transfer while moving.');
+ if(army.location!==(old?.location||leader.location))throw Error('Commander and formation must share a location.');
+ if(Object.values(game.commanders).some(l=>l.id!==id&&l.army===army.id&&l.status==='assigned'))throw Error('Formation already has a commander.');
+ if(old)delete old.commander;
+ leader.army=army.id;leader.location=army.location;leader.status='assigned';army.commander=id;
+ event(name+' assigned to '+NAMES[nation]+' formation.');return;
+ }
  if(msg.action==='chat_send'){
  const body=typeof msg.text==='string'?msg.text.trim():'';if(!body||body.length>500)throw Error('Messages must contain 1–500 characters.');
  game.messages??=[];const last=game.messages.filter(m=>m.from===nation).at(-1);if(last&&Date.now()-last.at<1500)throw Error('Please wait before sending another message.');

@@ -40,3 +40,16 @@ test('AI wartime decisions run with valid routes and finite treasury',()=>{
  for(const a of Object.values(h.game.armies)){let prev=a.location;for(const id of a.route||[]){assert.ok(h.BYID.get(prev).neighbors.includes(id),prev+' -> '+id);prev=id;}}
  for(const n of h.nations)assert.ok(Number.isFinite(h.game.treasury[n]),n);
 });
+
+test('AI survives 60 days of multi-front strategic decisions',()=>{
+ const h=harness();h.game.players.test={nation:'GB',name:'Test'};
+ h.game.wars.push(['PR','FR'],['PR','AT'],['RU','OT']);
+ for(let day=1;day<=60;day++){
+  h.game.elapsedDays=day;h.economyDay();h.aiTurn(day);
+  for(const n of h.nations){
+   assert.ok(Number.isFinite(h.game.treasury[n])&&h.game.treasury[n]>=0,n+' treasury day '+day);
+   for(const v of Object.values(h.stock(n)))assert.ok(Number.isFinite(v)&&v>=0,n+' stock day '+day);
+  }
+  for(const a of Object.values(h.game.armies)){assert.ok(h.BYID.has(a.location));assert.ok(a.troops>0&&Number.isFinite(a.troops));assert.ok(a.morale>=0&&a.morale<=100);}
+ }
+});

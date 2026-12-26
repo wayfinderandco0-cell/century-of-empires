@@ -82,6 +82,7 @@ function ensureStartingCommanders(){
 const COMMANDER_EXIT={frederick:{date:'1786-08-17',status:'deceased'}};
 function commanderExit(id){const exit=COMMANDER_EXIT[id];return exit&&dateLabel()>=exit.date?exit:null;}
 const ROYAL_CANDIDATES=[
+['ot_esma','OT','Esma Sultan','1726-03-14','1788-08-13',null,'F','Ottoman dynasty; daughter of Ahmed III and widow of Grand Vizier Muhsinzade Mehmed Pasha since 1774. Alternative-history remarriage candidate.'],
 ['pr_elisabeth_christine','PR','Elisabeth Christine of Brunswick','1746-11-08','1840-02-18',null,'F','Former crown princess of Prussia; her marriage to Frederick William was dissolved in 1769. Alternative-history remarriage candidate.'],
 ['pr_friederike_luise','PR','Princess Friederike Luise of Prussia','1714-08-29','1784-02-04',null,'F','House of Hohenzollern; sister of Frederick the Great and widowed Margravine of Brandenburg-Ansbach since 1757.'],
 ['ru_yusupov','RU','Prince Nikolai Borisovich Yusupov','1750-10-26','1831-07-15','1793-01-01','M','House of Yusupov; Russian nobleman, diplomat and art collector who served Catherine II.'],
@@ -96,7 +97,7 @@ const ROYAL_CANDIDATES=[
 ['at_elisabeth','AT','Archduchess Elisabeth of Austria','1743-08-13','1808-09-22',null,'F','House of Habsburg-Lorraine; daughter of Maria Theresa, later abbess at Innsbruck.'],
 ['pl_czartoryski','PL','Adam Jerzy Czartoryski','1770-01-14','1861-07-15','1817-09-25','M','House of Czartoryski; Polish prince and future statesman.'],
 ['es_antonio','ES','Infante Antonio Pascual','1755-12-31','1817-04-20','1795-08-25','M','House of Bourbon; son of Charles III and brother of Charles IV.'],
-['pt_maria','PT','Infanta Mariana Vitória','1768-10-15','1788-11-02','1785-04-12','F','House of Braganza; daughter of Maria I, later married Infante Gabriel of Spain.'],
+['pt_maria','PT','Infanta Mariana Vitória','1768-12-15','1788-11-02','1785-04-12','F','House of Braganza; daughter of Maria I, later married Infante Gabriel of Spain.'],
 ['es_gabriel','ES','Infante Gabriel of Spain','1752-05-12','1788-11-23','1785-04-12','M','House of Bourbon; son of Charles III, known for his scholarly interests.'],
 
 ['gb_george','GB','George, Prince of Wales','1762-08-12','1830-06-26','1785-12-15','M','House of Hanover; eldest son of George III, later George IV.'],

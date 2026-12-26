@@ -302,7 +302,16 @@ function aiTurn(day){
  return {id:p.id,route,defense,score:((p.id===CAPITALS[nation]?40:0)+(pursuit.some(t=>t.id===p.id)?32:0))-(route?.length||99)*8-defense*.3};
  }).filter(p=>p.route?.length&&power>=p.defense*1.15+2).sort((x,y)=>y.score-x.score);
  if(options.length&&command({action:'march',army:a.id,destination:options[0].id,attack:true})){committed.add(options[0].id);continue;}
- const threatened=own.filter(id=>id!==a.location&&!committed.has(id)&&enemies.some(e=>BYID.get(id).neighbors.includes(e.location))).map(id=>({id,route:shortestRoute(a.location,id,p=>game.provinces[p]?.controller===nation)})).filter(p=>p.route?.length).sort((x,y)=>x.route.length-y.route.length);
+ const threatened=own.filter(id=>id!==a.location&&!committed.has(id)).map(id=>{
+ const route=shortestRoute(a.location,id,p=>game.provinces[p]?.controller===nation);
+ const nearby=enemies.filter(e=>BYID.get(id).neighbors.includes(e.location));
+ const threat=nearby.reduce((v,e)=>v+e.troops*unitStats(e).attack*e.morale/100,0);
+ const defenders=armies.filter(b=>b.id!==a.id&&(b.location===id&&b.status==='stationed'||b.route?.at(-1)===id)).reduce((v,b)=>v+b.troops*unitStats(b).defense*b.morale/100,0);
+ const strategic=(id===CAPITALS[nation]?25:0)+(PORTS.has(id)?5:0)+(game.provinces[id]?.industry||0)*4;
+ const enemyETA=nearby.length?Math.min(...nearby.map(e=>legTime(e.location,id)/unitStats(e).speed)):Infinity;
+ const ownETA=route?.length?travelTime(a.location,route)/unitStats(a).speed:Infinity;
+ return {id,route,threat,score:Math.min(threat,power)*2+strategic-defenders*2-ownETA*.4+(ownETA<=enemyETA?18:0)};
+ }).filter(p=>p.route?.length&&p.threat>0&&p.score>0).sort((x,y)=>y.score-x.score);
  if(threatened.length&&command({action:'march',army:a.id,destination:threatened[0].id,attack:false}))committed.add(threatened[0].id);
  }
  }

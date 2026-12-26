@@ -64,12 +64,12 @@ function ensureStartingCommanders(){
   const capital=CAPITALS[nation];
   const location=game.provinces[capital]?.controller===nation?capital:Object.keys(game.provinces).find(p=>game.provinces[p].controller===nation);
   if(!location)continue;
-  if(!game.commanders[id]){
+  if(!game.commanders[id]&&activeCommanders(nation).length<MAX_ACTIVE_COMMANDERS){
    game.commanders[id]={id,name,nation,specialty,bonus,location,army:null,status:'available'};
    event(name+' is available to command '+NAMES[nation]+' at no recruitment cost.');
   }
   const leader=game.commanders[id];
-  if(leader.status==='available'&&!leader.army){
+  if(leader?.status==='available'&&!leader.army){
    const formation=Object.values(game.armies).find(a=>a.nation===nation&&a.location===leader.location&&!a.route?.length&&!a.commander);
    if(formation){leader.army=formation.id;leader.status='assigned';formation.commander=id;event(name+' assumes command of '+NAMES[nation]+' troops.');}
   }
@@ -78,7 +78,14 @@ function ensureStartingCommanders(){
 // Verified historical exit dates; extend only with reviewed sources.
 const COMMANDER_EXIT={frederick:{date:'1786-08-17',status:'deceased'}};
 function commanderExit(id){const exit=COMMANDER_EXIT[id];return exit&&dateLabel()>=exit.date?exit:null;}
+const MAX_ACTIVE_COMMANDERS=3;
+function activeCommanders(nation){return Object.values(game.commanders||{}).filter(l=>l.nation===nation&&['available','assigned'].includes(l.status)&&!commanderExit(l.id));}
 function reconcileCommanders(){
+ game.commanderAnnouncements??={};
+ for(const [nation,roster] of Object.entries(HISTORICAL_COMMANDERS)){
+ if(game.eliminated?.includes(nation))continue;
+ for(const [id,name,year] of roster){if(year<=1780||dateLabel()<year+'-01-01'||commanderExit(id)||game.commanderAnnouncements[id])continue;game.commanderAnnouncements[id]=true;event(name+' is now eligible for recruitment by '+NAMES[nation]+'.');}
+ }
  for(const leader of Object.values(game.commanders||{})){
  if(['available','assigned'].includes(leader.status)&&commanderExit(leader.id)){
  const exit=commanderExit(leader.id);
@@ -178,7 +185,7 @@ function aiTurn(day){
  for(const [id,name,available,specialty] of HISTORICAL_COMMANDERS[nation]||[]){
  if(year<available)continue;
  let leader=game.commanders?.[id];
- if(!leader&&game.treasury[nation]>=20&&own.includes(CAPITALS[nation])){command({action:'commander_recruit',commander:id});leader=game.commanders?.[id];}
+ if(!leader&&!commanderExit(id)&&activeCommanders(nation).length<MAX_ACTIVE_COMMANDERS&&game.treasury[nation]>=20&&own.includes(CAPITALS[nation])){command({action:'commander_recruit',commander:id});leader=game.commanders?.[id];}
  if(leader?.status!=='available')continue;
  const candidates=[...armies,...Object.values(game.fleets||{}).filter(f=>f.nation===nation)].filter(a=>a.location===leader.location&&!a.route?.length&&!a.commander&&(specialty==='naval'?!!a.shipType:!a.shipType)).sort((a,b)=>Number((b.unitType||'infantry')===specialty)-Number((a.unitType||'infantry')===specialty)||(b.troops||b.hp||0)-(a.troops||a.hp||0));
  if(candidates.length)command({action:'commander_assign',commander:id,army:candidates[0].id});
@@ -322,7 +329,7 @@ function stateView(token){const seat=game.players[token],me=seat?.nation;const v
 function respond(res,status,obj){const body=JSON.stringify(obj);res.writeHead(status,{'content-type':'application/json; charset=utf-8','cache-control':'no-store','x-content-type-options':'nosniff'});res.end(body)}
 function readBody(req){return new Promise((resolve,reject)=>{let data='';req.on('data',c=>{data+=c;if(data.length>16000){reject(Error('body too large'));req.destroy()}});req.on('end',()=>{try{resolve(JSON.parse(data||'{}'))}catch(e){reject(Error('invalid JSON'))}});req.on('error',reject)})}
 function order(user,msg){if(!user)throw Error('Choose a nation before issuing orders.');const nation=user.nation;if(game.eliminated?.includes(nation))throw Error('Your empire has fallen.');if(game.eliminated?.includes(msg.target)||game.eliminated?.includes(msg.enemy))throw Error('That empire no longer exists.');if(game.winner)throw Error('This campaign has ended.');
- if(msg.action==='commander_recruit'||msg.action==='commander_assign'){
+ if(msg.action==='commander_recruit'||msg.action==='commander_assign'||msg.action==='commander_relieve'){
  game.commanders??={};
  const entry=(HISTORICAL_COMMANDERS[nation]||[]).find(r=>r[0]===msg.commander);
  if(!entry)throw Error('Unknown commander.');
@@ -330,9 +337,16 @@ function order(user,msg){if(!user)throw Error('Choose a nation before issuing or
  const currentYear=1780+Math.floor(game.elapsedDays/365.2425);
  if(currentYear<year)throw Error('Commander is not yet available.');
  const capital=CAPITALS[nation];
+ if(msg.action==='commander_relieve'){
+ const leader=game.commanders[id];if(!leader||leader.nation!==nation||!['available','assigned'].includes(leader.status))throw Error('Choose an active commander.');
+ const formation=game.armies[leader.army]||game.fleets?.[leader.army]||Object.values(game.fleets||{}).map(f=>f.cargo).find(a=>a?.id===leader.army);
+ if(formation?.commander===id)delete formation.commander;
+ leader.army=null;leader.status='relieved';event(name+' has been relieved of command.');return;
+ }
  if(msg.action==='commander_recruit'){
+ if(activeCommanders(nation).length>=MAX_ACTIVE_COMMANDERS)throw Error('Maximum three active commanders. Relieve one before recruiting.');
  if(commanderExit(id))throw Error('Commander is no longer historically available.');
- if(game.commanders[id])throw Error('Commander already recruited.');
+ if(game.commanders[id]&&game.commanders[id].status!=='relieved')throw Error('Commander already recruited or permanently unavailable.');
  if(game.provinces[capital]?.controller!==nation)throw Error('Control your capital first.');
  if(game.treasury[nation]<20)throw Error('Recruitment requires 20 treasury.');
  game.treasury[nation]-=20;

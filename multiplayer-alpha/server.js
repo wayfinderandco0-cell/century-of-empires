@@ -86,6 +86,8 @@ const COMMANDER_EXIT=Object.fromEntries(Object.entries(COMMANDER_DEATH_YEARS).ma
 COMMANDER_EXIT.frederick={date:'1786-08-17',status:'deceased'};
 function commanderExit(id){const exit=COMMANDER_EXIT[id]||(game.commanders?.[id]?.retireYear?{date:game.commanders[id].retireYear+'-01-01',status:'retired'}:null);return exit&&dateLabel()>=exit.date?exit:null;}
 const ROYAL_CANDIDATES=[
+["fr_conde","FR","Louis Joseph, Prince of Condé","1736-08-09","1818-05-13","1798-10-24","M","Widowed Bourbon prince; alternate-history candidate."],
+["at_maximilian","AT","Archduke Maximilian Francis","1756-12-08","1801-07-26","1784-01-01","M","Habsburg archduke; later archbishop-elector. Alternate-history candidate before ecclesiastical appointment."],
 ['nl_bentinck','NL','Charlotte Sophie, Countess Bentinck','1715-08-05','1800-02-04',null,'F','German-born aristocrat connected to the Dutch Bentinck family and estates; divorced in 1740. Corresponded with prominent European intellectuals and courts. Alternative-history Dutch diplomatic candidate.'],
 ['nl_louise_orange','NL','Princess Louise of Orange-Nassau','1770-11-28','1819-10-15','1790-10-14','F','Daughter of Stadtholder William V and Wilhelmina of Prussia; historically married the hereditary prince of Brunswick.'],
 ['nl_frederick_orange','NL','Prince Frederick of Orange-Nassau','1774-02-15','1799-01-06',null,'M','Son of Stadtholder William V; military officer who remained unmarried.'],

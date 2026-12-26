@@ -262,7 +262,7 @@ function aiTurn(day){
  let leader=game.commanders?.[id];
  if(!leader&&!commanderExit(id)&&activeCommanders(nation).length<MAX_ACTIVE_COMMANDERS&&game.treasury[nation]>=20&&own.includes(CAPITALS[nation])){command({action:'commander_recruit',commander:id});leader=game.commanders?.[id];}
  if(leader?.status!=='available')continue;
- const candidates=[...armies,...knownFleets().filter(f=>f.nation===nation)].filter(a=>a.location===leader.location&&!a.route?.length&&!a.commander&&(specialty==='naval'?!!a.shipType:!a.shipType)).sort((a,b)=>Number((b.unitType||'infantry')===specialty)-Number((a.unitType||'infantry')===specialty)||(b.troops||b.hp||0)-(a.troops||a.hp||0));
+ const candidates=[...armies,...knownFleets().filter(f=>f.nation===nation)].filter(a=>a.location===leader.location&&!a.route?.length&&!a.commander&&(specialty==='naval'?!!a.shipType:!a.shipType)).sort((a,b)=>{const p=COMMANDER_PROFICIENCIES[id]||{};const score=u=>((p[u.shipType?'naval':u.unitType||'infantry']||0)*3+(u.unitType===specialty?.1:0))*(u.troops||u.hp||0);return score(b)-score(a)||(b.troops||b.hp||0)-(a.troops||a.hp||0);});
  if(candidates.length)command({action:'commander_assign',commander:id,army:candidates[0].id});
  }
  const strength=armies.reduce((n,a)=>n+a.troops,0);
@@ -305,7 +305,7 @@ function aiTurn(day){
  const recruitmentScore=id=>{const enemies=BYID.get(id).neighbors.filter(n=>nationWars(nation,game.provinces[n]?.controller));const nearby=knownArmies().filter(a=>a.nation===nation&&a.location===id&&a.status==='stationed').reduce((sum,a)=>sum+a.troops,0);return (id===CAPITALS[nation]?12:0)+enemies.length*8-Math.min(nearby,60)*.3;};const base=[...militaryAvailable].sort((a,b)=>recruitmentScore(b)-recruitmentScore(a))[0];
  // Mobilization scales with sustainable income, food and wartime needs, including queued troops.
  const mobilization=economyReport(nation),pending=game.queues.filter(q=>q.nation===nation&&q.type==='recruit');
- const recruitType=day%9===0&&reserves.iron>=16?'artillery':day%6===0&&reserves.food>=12?'cavalry':'infantry';
+ const mix=({GB:[.72,.12,.16],FR:[.55,.20,.25],PR:[.65,.20,.15],AT:[.65,.15,.20],RU:[.65,.20,.15],ES:[.70,.15,.15],OT:[.55,.30,.15],SW:[.70,.15,.15],PL:[.50,.35,.15],NL:[.70,.10,.20],PT:[.75,.10,.15],IT:[.70,.15,.15]})[nation]||[.65,.20,.15];const composition=[...armies,...pending];const recruitType=['infantry','cavalry','artillery'].filter(t=>t==='infantry'||(t==='artillery'?reserves.iron>=16:reserves.food>=12)).sort((a,b)=>{const deficit=t=>mix[['infantry','cavalry','artillery'].indexOf(t)]*(composition.length+1)-composition.filter(u=>u.unitType===t).length;return deficit(b)-deficit(a);})[0];
  const projectedTroops=strength+knownFleets().filter(f=>f.nation===nation).reduce((n,f)=>n+(f.cargo?.troops||0),0)+pending.reduce((n,q)=>n+unitStats(q).count,0)+unitStats({unitType:recruitType}).count;
  const foodCapacity=Math.floor((mobilization.production.food+Math.max(0,reserves.food-foodTarget)/14)*20*(NATIONAL_TRAITS[nation]?.landSupply||1));
  const cashCapacity=Math.max(0,Math.floor(mobilization.income-knownFleets().filter(f=>f.nation===nation).length))*60;

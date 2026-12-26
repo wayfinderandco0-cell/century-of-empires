@@ -60,7 +60,7 @@ function ensureStartingCommanders(){
  for(const [nation,roster] of Object.entries(HISTORICAL_COMMANDERS)){
   const entry=roster[0];if(!entry||game.eliminated?.includes(nation))continue;
   const [id,name,year,specialty,bonus]=entry;
-  if(year>1780)continue;
+  if(year>1780||commanderExit(id))continue;
   const capital=CAPITALS[nation];
   const location=game.provinces[capital]?.controller===nation?capital:Object.keys(game.provinces).find(p=>game.provinces[p].controller===nation);
   if(!location)continue;
@@ -75,8 +75,17 @@ function ensureStartingCommanders(){
   }
  }
 }
+// Verified historical exit dates; extend only with reviewed sources.
+const COMMANDER_EXIT={frederick:{date:'1786-08-17',status:'deceased'}};
+function commanderExit(id){const exit=COMMANDER_EXIT[id];return exit&&dateLabel()>=exit.date?exit:null;}
 function reconcileCommanders(){
  for(const leader of Object.values(game.commanders||{})){
+ if(['available','assigned'].includes(leader.status)&&commanderExit(leader.id)){
+ const exit=commanderExit(leader.id);
+ const formation=game.armies[leader.army]||game.fleets?.[leader.army]||Object.values(game.fleets||{}).map(f=>f.cargo).find(a=>a?.id===leader.army);
+ if(formation?.commander===leader.id)delete formation.commander;
+ leader.status=exit.status;leader.army=null;event(leader.name+' has died on the historical campaign date.');continue;
+ }
  if(leader.status!=='assigned')continue;
  const formation=game.armies[leader.army]||game.fleets?.[leader.army]||Object.values(game.fleets||{}).map(f=>f.cargo).find(a=>a?.id===leader.army);
  if(formation){leader.location=formation.location;continue;}
@@ -322,6 +331,7 @@ function order(user,msg){if(!user)throw Error('Choose a nation before issuing or
  if(currentYear<year)throw Error('Commander is not yet available.');
  const capital=CAPITALS[nation];
  if(msg.action==='commander_recruit'){
+ if(commanderExit(id))throw Error('Commander is no longer historically available.');
  if(game.commanders[id])throw Error('Commander already recruited.');
  if(game.provinces[capital]?.controller!==nation)throw Error('Control your capital first.');
  if(game.treasury[nation]<20)throw Error('Recruitment requires 20 treasury.');

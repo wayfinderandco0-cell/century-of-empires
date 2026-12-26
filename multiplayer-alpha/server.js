@@ -82,6 +82,7 @@ function ensureStartingCommanders(){
 const COMMANDER_EXIT={frederick:{date:'1786-08-17',status:'deceased'}};
 function commanderExit(id){const exit=COMMANDER_EXIT[id];return exit&&dateLabel()>=exit.date?exit:null;}
 const ROYAL_CANDIDATES=[
+['pt_maria_ana','PT','Infanta Maria Ana of Braganza','1736-10-07','1813-05-16',null,'F','Daughter of Joseph I of Portugal; unmarried patron of the arts and convent education. Alternative-history diplomatic candidate.'],
 ['gb_chudleigh','GB','Elizabeth Chudleigh, Countess of Bristol','1721-03-08','1788-08-26',null,'F','British courtier and controversial aristocrat; her lawful husband Augustus Hervey died in 1779. Alternative-history remarriage candidate.'],
 ['nl_luise_nassau','NL','Princess Wilhelmine Luise of Nassau-Weilburg','1765-09-28','1837-10-10','1786-01-09','F','Born in The Hague; daughter of Princess Carolina of Orange-Nassau, later married Heinrich XIII of Reuss.'],
 ['ot_esma','OT','Esma Sultan','1726-03-14','1788-08-13',null,'F','Ottoman dynasty; daughter of Ahmed III and widow of Grand Vizier Muhsinzade Mehmed Pasha since 1774. Alternative-history remarriage candidate.'],

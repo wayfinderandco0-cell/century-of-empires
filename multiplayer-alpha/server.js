@@ -82,6 +82,12 @@ function ensureStartingCommanders(){
 const COMMANDER_EXIT={frederick:{date:'1786-08-17',status:'deceased'}};
 function commanderExit(id){const exit=COMMANDER_EXIT[id];return exit&&dateLabel()>=exit.date?exit:null;}
 const ROYAL_CANDIDATES=[
+['at_elisabeth','AT','Archduchess Elisabeth of Austria','1743-08-13','1808-09-22',null,'F','House of Habsburg-Lorraine; daughter of Maria Theresa, later abbess at Innsbruck.'],
+['pl_czartoryski','PL','Adam Jerzy Czartoryski','1770-01-14','1861-07-15','1817-09-25','M','House of Czartoryski; Polish prince and future statesman.'],
+['es_antonio','ES','Infante Antonio Pascual','1755-12-31','1817-04-20','1795-08-25','M','House of Bourbon; son of Charles III and brother of Charles IV.'],
+['pt_maria','PT','Infanta Maria Ana Vitória','1768-12-15','1788-11-02','1785-04-12','F','House of Braganza; daughter of Maria I, later married Infante Gabriel of Spain.'],
+['es_gabriel','ES','Infante Gabriel of Spain','1752-05-12','1788-11-23','1785-04-12','M','House of Bourbon; son of Charles III, known for his scholarly interests.'],
+
 ['gb_george','GB','George, Prince of Wales','1762-08-12','1830-06-26','1785-12-15','M','House of Hanover; eldest son of George III, later George IV.'],
 ['gb_frederick','GB','Prince Frederick, Duke of York','1763-08-16','1827-01-05','1791-09-29','M','House of Hanover; second son of George III and future commander-in-chief.'],
 ['pr_frederica','PR','Princess Frederica Charlotte of Prussia','1767-05-07','1820-08-06','1791-09-29','F','House of Hohenzollern; daughter of Frederick William II, later Duchess of York.'],

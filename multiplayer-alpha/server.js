@@ -79,7 +79,11 @@ function ensureStartingCommanders(){
  }
 }
 // Verified historical exit dates; extend only with reviewed sources.
-const COMMANDER_EXIT={frederick:{date:'1786-08-17',status:'deceased'}};
+// Provisional historical death-year limits: year-end is a gameplay approximation,
+// not a claim about the exact date of death. Refine against historical sources.
+const COMMANDER_DEATH_YEARS={"rodney":1792,"nelson":1805,"rochambeau":1807,"bonaparte":1821,"brunswick":1806,"mollendorff":1816,"blucher":1819,"laudon":1790,"charles":1847,"suvorov":1800,"kutuzov":1813,"galvez":1786,"gravina":1806,"cezayirli":1790,"kucuk":1803,"ehrensvard":1800,"döbeln":1820,"branicki":1819,"kosciuszko":1817,"zoutman":1793,"dewinter":1812,"forbes":1808,"gomes":1817,"colli":1806,"provera":1804};
+const COMMANDER_EXIT=Object.fromEntries(Object.entries(COMMANDER_DEATH_YEARS).map(([id,year])=>[id,{date:year+'-12-31',status:'deceased'}]));
+COMMANDER_EXIT.frederick={date:'1786-08-17',status:'deceased'};
 function commanderExit(id){const exit=COMMANDER_EXIT[id];return exit&&dateLabel()>=exit.date?exit:null;}
 const ROYAL_CANDIDATES=[
 ['nl_bentinck','NL','Charlotte Sophie, Countess Bentinck','1715-08-05','1800-02-04',null,'F','German-born aristocrat connected to the Dutch Bentinck family and estates; divorced in 1740. Corresponded with prominent European intellectuals and courts. Alternative-history Dutch diplomatic candidate.'],
@@ -139,7 +143,7 @@ function reconcileCommanders(){
  const exit=commanderExit(leader.id);
  const formation=game.armies[leader.army]||game.fleets?.[leader.army]||Object.values(game.fleets||{}).map(f=>f.cargo).find(a=>a?.id===leader.army);
  if(formation?.commander===leader.id)delete formation.commander;
- leader.status=exit.status;leader.army=null;event(leader.name+' has died on the historical campaign date.');continue;
+ leader.status=exit.status;leader.army=null;event(leader.name+' has died; their command is now vacant.');continue;
  }
  if(leader.status!=='assigned')continue;
  const formation=game.armies[leader.army]||game.fleets?.[leader.army]||Object.values(game.fleets||{}).map(f=>f.cargo).find(a=>a?.id===leader.army);

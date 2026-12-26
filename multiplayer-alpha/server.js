@@ -245,6 +245,14 @@ function aiTurn(day){
  for(const f of Object.values(game.fleets||{})){if(f.nation===nation&&!f.route.length&&game.provinces[f.location]?.controller===nation&&f.hp<SHIPS[f.shipType].hp*.75&&game.treasury[nation]>=35)command({action:'repair_ship',fleet:f.id});}
  if(day%2!==0)continue;
  const assigned=new Set(armies.flatMap(a=>a.route||[]));
+ // Strategic homeland response: mobilize reserves against deep incursions, not just border threats.
+ if(!game.supplyShortages?.[nation]){
+ const invaders=Object.values(game.armies).filter(e=>nationWars(nation,e.nation)&&game.provinces[e.location]?.controller===nation);
+ const objectives=invaders.map(e=>({id:e.location,power:e.troops*unitStats(e).attack*e.morale/100})).sort((a,b)=>b.power-a.power);
+ for(const obj of objectives){const local=armies.filter(a=>a.location===obj.id||a.route?.at(-1)===obj.id).reduce((v,a)=>v+a.troops*unitStats(a).defense*a.morale/100,0);if(local>=obj.power*1.5)continue;
+ const reserve=armies.filter(a=>a.status==='stationed'&&a.location!==obj.id&&a.location!==CAPITALS[nation]&&a.morale>=65&&a.troops>=8&&game.provinces[a.location]?.controller===nation).map(a=>({a,route:shortestRoute(a.location,obj.id)})).filter(v=>v.route?.length&&v.route.every(id=>game.provinces[id]?.controller===nation)).sort((a,b)=>a.route.length-b.route.length||b.a.troops-a.a.troops)[0];if(reserve&&command({action:'march',army:reserve.a.id,destination:obj.id,attack:false}))assigned.add(obj.id);}
+ }
+
  // Coordinate with allied armies already attacking a common enemy, without exposing home capitals.
  if(!game.supplyShortages?.[nation]){const alliedTargets=new Set(Object.values(game.armies).filter(a=>a.nation!==nation&&allied(nation,a.nation)&&a.route?.length).map(a=>a.route.at(-1)).filter(id=>nationWars(nation,game.provinces[id]?.controller)));for(const id of alliedTargets){if(assigned.has(id))continue;const candidates=armies.filter(a=>a.status==='stationed'&&a.morale>=75&&a.troops>=12&&a.location!==CAPITALS[nation]&&BYID.get(a.location).neighbors.includes(id));const enemy=Object.values(game.armies).filter(a=>a.location===id&&nationWars(nation,a.nation)).reduce((v,a)=>v+a.troops*unitStats(a).defense*a.morale/100,0)*terrainDefense(id)*(1+(game.provinces[id]?.fort||0)*.25);const alliedPower=Object.values(game.armies).filter(a=>a.nation!==nation&&allied(nation,a.nation)&&a.route?.at(-1)===id).reduce((v,a)=>v+a.troops*unitStats(a).attack*a.morale/100,0);const lead=candidates.sort((a,b)=>b.troops-a.troops)[0];if(lead&&lead.troops*unitStats(lead).attack*lead.morale/100+alliedPower>=enemy*1.8+10&&lead.troops*unitStats(lead).attack*lead.morale/100>=enemy*.7&&command({action:'march',army:lead.id,destination:id,attack:true})){assigned.add(id);break;}}}
 

@@ -106,7 +106,7 @@ const ROYAL_CANDIDATES=[
 ['nl_william','NL','William Frederick of Orange','1772-08-24','1843-12-12','1791-10-01','M','House of Orange-Nassau; son of Stadtholder William V, later King William I.'],
 ['pt_joao','PT','Infante João','1767-05-13','1826-03-10','1785-05-08','M','House of Braganza; son of Maria I, later King João VI.']
 ];
-function royalEligible(c){const date=dateLabel(),adult=String(Number(c[3].slice(0,4))+18)+c[3].slice(4);return date>=adult&&date<c[4]&&(!c[5]||date<c[5])&&!(game.marriages||[]).some(m=>m.spouses?.includes(c[0])&&!m.ended);}
+function royalEligible(c){if(game.eliminated?.includes(c[1]))return false;const date=dateLabel(),adult=String(Number(c[3].slice(0,4))+18)+c[3].slice(4);return date>=adult&&date<c[4]&&(!c[5]||date<c[5])&&!(game.marriages||[]).some(m=>m.spouses?.includes(c[0])&&!m.ended);}
 const MAX_ACTIVE_COMMANDERS=3;
 function activeCommanders(nation){return Object.values(game.commanders||{}).filter(l=>l.nation===nation&&['available','assigned'].includes(l.status)&&!commanderExit(l.id));}
 function reconcileCommanders(){

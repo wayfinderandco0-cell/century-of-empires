@@ -11,12 +11,12 @@ function harness(){
  const source=fs.readFileSync(file,'utf8');
  const end=source.indexOf("process.on('SIGTERM',shutdown)");
  assert.ok(end>0);
- const isolatedProcess={env:{AI_ENABLED:'1',SAVE_FILE:path.join(root,'data','nonexistent-ai-test-save.json')}};
+ const isolatedProcess={env:{AI_ENABLED:'1',DAY_SEC:'1',REALTIME_SCALE:'.02',SAVE_FILE:path.join(root,'data','nonexistent-ai-test-save.json')}};
  const ctx={require:createRequire(file),__dirname:root,process:isolatedProcess,console,URL,setTimeout,clearTimeout,setInterval,clearInterval};
  vm.createContext(ctx);
  vm.runInContext(source.slice(0,end)+`
- game=fresh();ensureStartingCommanders();
- globalThis.sim={game,aiTurn,economyDay,stock,nations,BYID,order};
+ game=fresh();ensureStartingCommanders();saveDirty=false;lastSaved=Number.MAX_SAFE_INTEGER;
+ globalThis.sim={game,aiTurn,economyDay,stock,nations,BYID,order,step,clock:()=>lastTick};
  `,ctx,{filename:file});
  return ctx.sim;
 }
@@ -52,4 +52,16 @@ test('AI survives 60 days of multi-front strategic decisions',()=>{
   }
   for(const a of Object.values(h.game.armies)){assert.ok(h.BYID.has(a.location));assert.ok(a.troops>0&&Number.isFinite(a.troops));assert.ok(a.morale>=0&&a.morale<=100);}
  }
+});
+
+test('full game ticks advance a multi-front campaign without corrupting state',()=>{
+ const h=harness();h.game.players.test={nation:'GB',name:'Test'};
+ h.game.wars.push(['PR','FR'],['PR','AT'],['RU','OT']);
+ const start=h.clock();
+ for(let i=1;i<=90;i++){
+  h.step(start+i*1000);
+  for(const a of Object.values(h.game.armies)){assert.ok(h.BYID.has(a.location));assert.ok(Number.isFinite(a.troops)&&a.troops>0);assert.ok(a.morale>=0&&a.morale<=100);}
+  for(const n of h.nations)assert.ok(Number.isFinite(h.game.treasury[n]),n);
+ }
+ assert.ok(h.game.elapsedDays>=89);
 });

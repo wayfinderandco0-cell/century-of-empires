@@ -184,6 +184,7 @@ function adjustRelation(a,b,delta){game.relationChanges??={};const k=a+':'+b;gam
 function mutualRelation(a,b,delta){adjustRelation(a,b,delta);adjustRelation(b,a,delta);}
 function relation(a,b){const key=[a,b].sort().join(':');const base=HISTORICAL_RELATIONS[key]??0;return Math.max(-100,Math.min(100,base+(game.relationChanges?.[a+':'+b]||0)+(allied(a,b)?15:0)-(nationWars(a,b)?70:0)));}
 function aiTurn(day){
+ game.peaceOffers??=[];
  if(process.env.AI_ENABLED==='0'||!Object.keys(game.players).length)return;
  const human=new Set(Object.values(game.players).map(p=>p.nation));
  for(const nation of nations){if(human.has(nation))continue;

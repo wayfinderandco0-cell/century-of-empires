@@ -228,7 +228,17 @@ function step(now){
  if(game.winner){lastTick=now;if(saveDirty&&now-lastSaved>4000)save();return;}
  // Integrate elapsed wall time on server; clamp at 5 minutes per tick after process suspension.
  const delta=Math.max(0,Math.min(300000,now-lastTick));lastTick=now;
- reconcileCommanders();game.elapsedDays+=delta/(DAY_SEC*1000);game.serverTime=now;
+ reconcileCommanders();game.elapsedDays+=delta/(DAY_SEC*1000);
+ const historicalYear=1780+Math.floor(game.elapsedDays/365.2425);
+ game.commanderAnnouncements??={};
+ for(const [nation,roster] of Object.entries(HISTORICAL_COMMANDERS)){
+ if(game.eliminated?.includes(nation))continue;
+ for(const [id,name,year] of roster){
+ if(year>historicalYear||game.commanderAnnouncements[id])continue;
+ game.commanderAnnouncements[id]=true;
+ if(!game.commanders?.[id])event(name+' is now available for recruitment in '+NAMES[nation]+'.');
+ }
+ }game.serverTime=now;
  const oldDay=Math.floor(game.elapsedDays-delta/(DAY_SEC*1000)),newDay=Math.floor(game.elapsedDays);
  if(newDay>oldDay){const n=Math.min(30,newDay-oldDay);for(let i=0;i<n;i++){for(const t of nations){const lands=Object.entries(game.provinces).filter(([,v])=>v.controller===t).length;game.treasury[t]=(game.treasury[t]||0)+(lands?Math.max(1,Math.floor(lands/4)):0);}economyDay();}dirty()}
  const moving=Object.values(game.armies).filter(a=>a.status==='marching'&&a.route?.length&&a.arriveAt>a.departAt&&a.troops>0);const engaged=new Set();for(let i=0;i<moving.length;i++){const a=moving[i];if(engaged.has(a.id)||!game.armies[a.id]||a.status!=='marching')continue;for(let j=i+1;j<moving.length;j++){const b=moving[j];if(engaged.has(b.id)||!game.armies[b.id]||b.status!=='marching'||!nationWars(a.nation,b.nation)||a.location!==b.route[0]||b.location!==a.route[0])continue;const da=a.arriveAt-a.departAt,db=b.arriveAt-b.departAt;const meet=(1+a.departAt/da+b.departAt/db)/(1/da+1/db);if(meet>now||meet<Math.max(a.departAt,b.departAt)||meet>Math.min(a.arriveAt,b.arriveAt))continue;const pa=a.troops*unitStats(a).attack*a.morale/100,pb=b.troops*unitStats(b).attack*b.morale/100;const winner=pa>=pb?a:b,loser=winner===a?b:a;const wp=Math.max(pa,pb),lp=Math.min(pa,pb);winner.troops=Math.max(1,winner.troops-Math.ceil(lp*.36));winner.morale=Math.max(0,winner.morale-8);loser.troops=Math.max(0,loser.troops-Math.ceil(wp*.43));loser.morale=Math.max(0,loser.morale-25);loser.route=[];loser.arriveAt=0;loser.departAt=0;loser.origin=null;loser.status='routed';delete loser.groupId;delete loser.attackAuthorized;delete loser.mergeOnArrival;if(!loser.troops)delete game.armies[loser.id];engaged.add(a.id);engaged.add(b.id);event(NAMES[winner.nation]+' intercepted '+NAMES[loser.nation]+' on the road between '+BYID.get(a.location).name+' and '+BYID.get(b.location).name+'.');dirty();break;}}

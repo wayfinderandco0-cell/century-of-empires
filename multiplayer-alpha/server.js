@@ -82,6 +82,13 @@ function ensureStartingCommanders(){
 const COMMANDER_EXIT={frederick:{date:'1786-08-17',status:'deceased'}};
 function commanderExit(id){const exit=COMMANDER_EXIT[id];return exit&&dateLabel()>=exit.date?exit:null;}
 const ROYAL_CANDIDATES=[
+['gb_george','GB','George, Prince of Wales','1762-08-12','1830-06-26','1785-12-15','M','House of Hanover; eldest son of George III, later George IV.'],
+['gb_frederick','GB','Prince Frederick, Duke of York','1763-08-16','1827-01-05','1791-09-29','M','House of Hanover; second son of George III and future commander-in-chief.'],
+['pr_frederica','PR','Princess Frederica Charlotte of Prussia','1767-05-07','1820-08-06','1791-09-29','F','House of Hohenzollern; daughter of Frederick William II, later Duchess of York.'],
+['sw_sophia','SW','Princess Sophia Albertina of Sweden','1753-10-08','1829-03-17',null,'F','House of Holstein-Gottorp; sister of Gustav III and later abbess of Quedlinburg.'],
+['it_victor','IT','Victor Emmanuel, Duke of Aosta','1759-07-24','1824-01-10','1789-04-21','M','House of Savoy; son of Victor Amadeus III, later King of Sardinia.'],
+['it_maria','IT','Maria Carolina of Savoy','1764-01-17','1782-12-28','1781-10-24','F','House of Savoy; daughter of Victor Amadeus III, later Electoral Princess of Saxony.'],
+
 ['gb_charlotte','GB','Charlotte, Princess Royal','1766-09-29','1828-10-05','1797-05-18','F','House of Hanover; eldest daughter of George III and Queen Charlotte.'],
 ['gb_augustus','GB','Prince Augustus Frederick','1773-01-27','1843-04-21','1793-04-04','M','House of Hanover; sixth son of George III, later Duke of Sussex.'],
 ['fr_elisabeth','FR','Madame Élisabeth','1764-05-03','1794-05-10',null,'F','House of Bourbon; younger sister of Louis XVI.'],

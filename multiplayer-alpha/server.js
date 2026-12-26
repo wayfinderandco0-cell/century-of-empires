@@ -268,6 +268,21 @@ function order(user,msg){if(!user)throw Error('Choose a nation before issuing or
  game.intel??={};game.intel[nation]??={};const previous=game.intel[nation][id];if(previous&&previous.expires>Math.floor(game.elapsedDays))throw Error('A current intelligence report already exists.');
  const forces=Object.values(game.armies).filter(a=>a.location===id&&a.nation!==nation);game.treasury[nation]-=12;game.intel[nation][id]={province:id,controller:p.controller,fort:p.fort||0,industry:p.industry||0,troops:forces.reduce((n,a)=>n+a.troops,0),armies:forces.length,day:Math.floor(game.elapsedDays),expires:Math.floor(game.elapsedDays)+3};dirty();return;
  }
+ if(['request_intervention','request_mediation'].includes(msg.action)){
+ const target=msg.target,enemy=msg.enemy,day=Math.floor(game.elapsedDays);
+ if(!nations.includes(target)||!nations.includes(enemy)||new Set([nation,target,enemy]).size!==3||!nationWars(nation,enemy)||nationWars(nation,target))throw Error('Choose a peaceful partner and an active enemy.');
+ if(Object.values(game.players).some(p=>p.nation===target))throw Error('Human support requests are not yet supported.');
+ game.aidCooldown??={};const key=nation+':'+target+':'+msg.action;if((game.aidCooldown[key]??-10)+5>day)throw Error('Wait five game days before requesting support again.');
+ game.aidCooldown[key]=day;
+ const strength=n=>Object.values(game.armies).filter(a=>a.nation===n).reduce((sum,a)=>sum+a.troops,0);
+ let accepted=false;
+ if(msg.action==='request_intervention'&&allied(nation,target)&&!allied(target,enemy)&&!protectedTreaty(target,enemy)&&strength(target)>=Math.max(20,strength(enemy)*.5)&&game.treasury[target]>=50){
+ if(!nationWars(target,enemy))order({nation:target},{action:'declare_war',target:enemy});accepted=true;
+ }else if(msg.action==='request_mediation'&&!nationWars(target,enemy)&&!allied(target,enemy)&&!Object.values(game.players).some(p=>p.nation===enemy)&&strength(nation)>=strength(enemy)*.8){
+ if(!game.peaceOffers.some(o=>o.from===enemy&&o.to===nation))order({nation:enemy},{action:'offer_peace',target:nation});accepted=true;
+ }
+ event(NAMES[target]+(accepted?' granted ':' declined ')+(msg.action==='request_intervention'?'military intervention':'mediation')+' requested by '+NAMES[nation]+'.');dirty();return;
+ }
  if(msg.action==='request_aid'){
  const target=msg.target,resource=msg.resource,amount=msg.amount;
  if(!nations.includes(target)||target===nation||nationWars(nation,target)||![...RESOURCES,'treasury'].includes(resource)||!Number.isSafeInteger(amount)||amount<1||amount>100)throw Error('Invalid aid request.');

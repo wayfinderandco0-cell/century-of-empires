@@ -82,6 +82,9 @@ function ensureStartingCommanders(){
 const COMMANDER_EXIT={frederick:{date:'1786-08-17',status:'deceased'}};
 function commanderExit(id){const exit=COMMANDER_EXIT[id];return exit&&dateLabel()>=exit.date?exit:null;}
 const ROYAL_CANDIDATES=[
+['nl_louise_orange','NL','Princess Louise of Orange-Nassau','1770-11-28','1819-10-15','1790-10-14','F','Daughter of Stadtholder William V and Wilhelmina of Prussia; historically married the hereditary prince of Brunswick.'],
+['nl_frederick_orange','NL','Prince Frederick of Orange-Nassau','1774-02-15','1799-01-06',null,'M','Son of Stadtholder William V; military officer who remained unmarried.'],
+['nl_karl_nassau','NL','Prince Karl Friedrich Wilhelm of Nassau-Weilburg','1775-05-01','1807-05-11',null,'M','Son of Princess Carolina of Orange-Nassau; remained unmarried. Dutch dynastic connection through his mother.'],
 ['pt_maria_ana','PT','Infanta Maria Ana of Braganza','1736-10-07','1813-05-16',null,'F','Daughter of Joseph I of Portugal; unmarried patron of the arts and convent education. Alternative-history diplomatic candidate.'],
 ['gb_chudleigh','GB','Elizabeth Chudleigh, Countess of Bristol','1721-03-08','1788-08-26',null,'F','British courtier and controversial aristocrat; her lawful husband Augustus Hervey died in 1779. Alternative-history remarriage candidate.'],
 ['nl_luise_nassau','NL','Princess Wilhelmine Luise of Nassau-Weilburg','1765-09-28','1837-10-10','1786-01-09','F','Born in The Hague; daughter of Princess Carolina of Orange-Nassau, later married Heinrich XIII of Reuss.'],

@@ -86,6 +86,9 @@ const COMMANDER_EXIT=Object.fromEntries(Object.entries(COMMANDER_DEATH_YEARS).ma
 COMMANDER_EXIT.frederick={date:'1786-08-17',status:'deceased'};
 function commanderExit(id){const exit=COMMANDER_EXIT[id]||(game.commanders?.[id]?.retireYear?{date:game.commanders[id].retireYear+'-01-01',status:'retired'}:null);return exit&&dateLabel()>=exit.date?exit:null;}
 const ROYAL_CANDIDATES=[
+["pl_izabela_lubomirska","PL","Izabela Lubomirska","1736-05-21","1816-11-25",null,"F","Polish aristocrat and patron of the arts; widowed in 1783. Alternate-history remarriage candidate.","1783-01-01"],
+["ru_dashkova","RU","Princess Yekaterina Dashkova","1743-03-28","1810-01-15",null,"F","Russian aristocrat and intellectual; widowed in 1764. Alternate-history remarriage candidate."],
+["sw_fersen","SW","Count Axel von Fersen","1755-09-04","1810-06-20",null,"M","Swedish count, soldier and diplomat; remained unmarried."],
 ["fr_conde","FR","Louis Joseph, Prince of Condé","1736-08-09","1818-05-13","1798-10-24","M","Widowed Bourbon prince; alternate-history candidate."],
 ["at_maximilian","AT","Archduke Maximilian Francis","1756-12-08","1801-07-26","1784-01-01","M","Habsburg archduke; later archbishop-elector. Alternate-history candidate before ecclesiastical appointment."],
 ['nl_bentinck','NL','Charlotte Sophie, Countess Bentinck','1715-08-05','1800-02-04',null,'F','German-born aristocrat connected to the Dutch Bentinck family and estates; divorced in 1740. Corresponded with prominent European intellectuals and courts. Alternative-history Dutch diplomatic candidate.'],
@@ -132,7 +135,7 @@ const ROYAL_CANDIDATES=[
 ['pt_joao','PT','Infante João','1767-05-13','1826-03-10','1785-05-08','M','House of Braganza; son of Maria I, later King João VI.']
 ];
 function marriageAcceptanceChance(nation,t){const report=economyReport(t);const standing=relation(nation,t);const sharedEnemies=nations.filter(e=>e!==nation&&e!==t&&nationWars(nation,e)&&nationWars(t,e)).length;const score=standing+(allied(nation,t)?12:0)+(nationalPrestige(t)-50)*.25+(report.morale-60)*.15+Math.min(8,Math.max(0,report.netIncome))+(reliability(t)-50)*.3+Math.min(12,sharedEnemies*6);const acceptanceChance=Math.max(.02,Math.min(.95,1/(1+Math.exp(-(score-65)/12))));return acceptanceChance;}
-function royalEligible(c){if(game.eliminated?.includes(c[1]))return false;const date=dateLabel(),adult=String(Number(c[3].slice(0,4))+18)+c[3].slice(4);return date>=adult&&date<c[4]&&(!c[5]||date<c[5])&&!(game.marriages||[]).some(m=>m.spouses?.includes(c[0])&&!m.ended);}
+function royalEligible(c){if(game.eliminated?.includes(c[1]))return false;const date=dateLabel(),adult=String(Number(c[3].slice(0,4))+18)+c[3].slice(4);return date>=adult&&(!c[8]||date>=c[8])&&date<c[4]&&(!c[5]||date<c[5])&&!(game.marriages||[]).some(m=>m.spouses?.includes(c[0])&&!m.ended);}
 const MAX_ACTIVE_COMMANDERS=3;
 function activeCommanders(nation){return Object.values(game.commanders||{}).filter(l=>l.nation===nation&&['available','assigned'].includes(l.status)&&!commanderExit(l.id));}
 function reconcileCommanders(){

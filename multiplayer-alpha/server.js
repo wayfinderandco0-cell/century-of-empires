@@ -82,6 +82,8 @@ function ensureStartingCommanders(){
 const COMMANDER_EXIT={frederick:{date:'1786-08-17',status:'deceased'}};
 function commanderExit(id){const exit=COMMANDER_EXIT[id];return exit&&dateLabel()>=exit.date?exit:null;}
 const ROYAL_CANDIDATES=[
+['pr_elisabeth_christine','PR','Elisabeth Christine of Brunswick','1746-11-08','1840-02-18',null,'F','Former crown princess of Prussia; her marriage to Frederick William was dissolved in 1769. Alternative-history remarriage candidate.'],
+['pr_friederike_luise','PR','Princess Friederike Luise of Prussia','1714-08-29','1784-02-04',null,'F','House of Hohenzollern; sister of Frederick the Great and widowed Margravine of Brandenburg-Ansbach since 1757.'],
 ['ru_yusupov','RU','Prince Nikolai Borisovich Yusupov','1750-10-26','1831-07-15','1793-01-01','M','House of Yusupov; Russian nobleman, diplomat and art collector who served Catherine II.'],
 ['pr_louis_ferdinand','PR','Prince Louis Ferdinand of Prussia','1772-11-18','1806-10-10',null,'M','House of Hohenzollern; nephew of Frederick the Great, military officer and composer.'],
 ['pl_potocki','PL','Jan Potocki','1761-03-08','1815-12-23','1783-01-01','M','Polish aristocrat, traveler, historian and writer; member of the Potocki family.'],

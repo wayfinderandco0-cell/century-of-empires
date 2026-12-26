@@ -82,8 +82,10 @@ function ensureStartingCommanders(){
 const COMMANDER_EXIT={frederick:{date:'1786-08-17',status:'deceased'}};
 function commanderExit(id){const exit=COMMANDER_EXIT[id];return exit&&dateLabel()>=exit.date?exit:null;}
 const ROYAL_CANDIDATES=[
+['ru_yusupov','RU','Prince Nikolai Borisovich Yusupov','1750-10-26','1831-07-15','1793-01-01','M','House of Yusupov; Russian nobleman, diplomat and art collector who served Catherine II.'],
+['pr_louis_ferdinand','PR','Prince Louis Ferdinand of Prussia','1772-11-18','1806-10-10',null,'M','House of Hohenzollern; nephew of Frederick the Great, military officer and composer.'],
 ['pl_potocki','PL','Jan Potocki','1761-03-08','1815-12-23','1783-01-01','M','Polish aristocrat, traveler, historian and writer; member of the Potocki family.'],
-['pr_louise','PR','Princess Louise of Prussia','1770-05-24','1836-12-07','1791-10-01','F','House of Hohenzollern; daughter of Prince Augustus Ferdinand of Prussia.'],
+['pr_louise','PR','Princess Louise of Prussia','1770-05-24','1836-12-07','1796-03-17','F','House of Hohenzollern; daughter of Prince Augustus Ferdinand of Prussia.'],
 ['gb_elizabeth','GB','Princess Elizabeth','1770-05-22','1840-01-10','1818-04-07','F','House of Hanover; daughter of George III, later Landgravine of Hesse-Homburg.'],
 ['fr_louise_adelaide','FR','Princess Louise Adélaïde of Bourbon','1757-10-05','1824-03-10','1786-01-01','F','House of Bourbon-Condé; daughter of Louis Joseph, Prince of Condé; later entered religious life.'],
 ['gb_william','GB','Prince William Henry','1765-08-21','1837-06-20','1818-07-11','M','House of Hanover; naval officer and future King William IV.'],

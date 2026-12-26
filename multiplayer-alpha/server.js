@@ -239,7 +239,7 @@ function aiTurn(day){
  const cashCapacity=Math.max(0,Math.floor(mobilization.income-knownFleets().filter(f=>f.nation===nation).length))*60;
  const troopTarget=Math.min(foodCapacity,cashCapacity,own.length*(atWar?24:16)+48);
  const formationLimit=Math.min(100,Math.max(4,Math.ceil(troopTarget/12)));
- if(base&&day%(atWar?2:3)===0&&armies.length+pending.length<formationLimit&&projectedTroops<=troopTarget&&game.treasury[nation]>=44&&mobilization.netIncome>=0&&!game.supplyShortages?.[nation]&&reserves.food>=foodTarget)command({action:'recruit',province:base,unitType:recruitType});
+ if(base&&day%(atWar?2:3)===0&&armies.length+pending.length<formationLimit&&projectedTroops<=troopTarget&&game.treasury[nation]>=unitStats({unitType:recruitType}).cost+10&&mobilization.netIncome>=0&&!game.supplyShortages?.[nation]&&reserves.food>=foodTarget)command({action:'recruit',province:base,unitType:recruitType});
  else if(day%5===0&&game.treasury[nation]>=85){const investment=available.filter(id=>game.provinces[id].industry<3&&!BYID.get(id).neighbors.some(n=>nationWars(nation,game.provinces[n]?.controller))).map(id=>{const resource=BYID.get(id).resource;const target=resource==='food'?foodTarget:80;return {id,score:(RESOURCES.includes(resource)?Math.max(0,target-reserves[resource]):0)+(resource==='food'?10:0)+(id===CAPITALS[nation]?3:0)-(game.provinces[id].industry||0)*5};}).sort((a,b)=>b.score-a.score)[0];if(investment){const id=investment.id,p=game.provinces[id],resource=BYID.get(id).resource,b={food:'farm',iron:'mine',timber:'lumbermill'}[resource];const report=economyReport(nation);if(report.netIncome<2&&(p.tradingpost||0)<3)command({action:'upgrade_building',province:id,building:'tradingpost'});else if(b&&(p[b]||0)<3&&(p.industry||0)>=1)command({action:'upgrade_building',province:id,building:b});else command({action:'build',province:id});}}
  if(strategicPlan.posture!=='recovery'&&day>=10&&day%10===0&&!game.wars.some(w=>w.includes(nation))&&strength>=40&&!game.supplyShortages?.[nation]){
  const borders=new Set(own.flatMap(id=>BYID.get(id).neighbors).map(id=>game.provinces[id]?.controller).filter(t=>t&&t!==nation&&!allied(nation,t)&&!protectedTreaty(nation,t)));
@@ -264,7 +264,24 @@ function aiTurn(day){
  if(day%3===0&&game.treasury[nation]>=100&&reserves.timber>=10&&reserves.iron>=12){const threatened=available.filter(id=>(game.provinces[id].fort||0)<3).map(id=>({id,score:(id===CAPITALS[nation]?8:0)+(PORTS.has(id)?3:0)+BYID.get(id).neighbors.filter(n=>nationWars(nation,game.provinces[n]?.controller)).length*5})).filter(p=>p.score>=8).sort((a,b)=>b.score-a.score);if(threatened.length)command({action:'fortify',province:threatened[0].id});}
  // Repair damaged AI warships at safe home ports.
  for(const f of knownFleets()){if(f.nation===nation&&!f.route.length&&game.provinces[f.location]?.controller===nation&&f.hp<SHIPS[f.shipType].hp*.75&&game.treasury[nation]>=35)command({action:'repair_ship',fleet:f.id});}
- if(day%2!==0)continue;
+ // Emergency homeland defense: a lone capital army must not watch its country disappear.
+ if(atWar){
+ const occupied=WORLD.regions.filter(p=>p.owner===nation&&nationWars(nation,game.provinces[p.id]?.controller));
+ const enemies=knownArmies().filter(e=>nationWars(nation,e.nation)&&!allied(nation,e.nation));
+ const committed=new Set(armies.map(a=>a.route?.at(-1)).filter(Boolean));
+ for(const a of armies.filter(a=>a.status==='stationed'&&a.morale>=45&&a.troops>=4)){
+ const power=a.troops*unitStats(a).attack*a.morale/100;
+ const options=occupied.filter(p=>!committed.has(p.id)).map(p=>{
+ const route=shortestRoute(a.location,p.id,id=>game.provinces[id]?.controller===nation||id===p.id);
+ const defense=enemies.filter(e=>e.location===p.id).reduce((v,e)=>v+e.troops*unitStats(e).defense*e.morale/100,0)*terrainDefense(p.id)*(1+(game.provinces[p.id]?.fort||0)*.25);
+ return {id:p.id,route,defense,score:((p.id===CAPITALS[nation]?40:0)+(defense>0?12:0))-(route?.length||99)*8-defense*.3};
+ }).filter(p=>p.route?.length&&power>=p.defense*1.15+2).sort((x,y)=>y.score-x.score);
+ if(options.length&&command({action:'march',army:a.id,destination:options[0].id,attack:true})){committed.add(options[0].id);continue;}
+ const threatened=own.filter(id=>id!==a.location&&!committed.has(id)&&enemies.some(e=>BYID.get(id).neighbors.includes(e.location))).map(id=>({id,route:shortestRoute(a.location,id,p=>game.provinces[p]?.controller===nation)})).filter(p=>p.route?.length).sort((x,y)=>x.route.length-y.route.length);
+ if(threatened.length&&command({action:'march',army:a.id,destination:threatened[0].id,attack:false}))committed.add(threatened[0].id);
+ }
+ }
+ if(day%2!==0&&!atWar)continue;
  const assigned=new Set(armies.flatMap(a=>a.route||[]));
  // Retain a mobile homeland reserve when the nation has sufficient formations.
  const reservePool=armies.filter(a=>a.status==='stationed'&&a.morale>=65&&game.provinces[a.location]?.controller===nation&&a.location!==CAPITALS[nation]&&!BYID.get(a.location).neighbors.some(id=>nationWars(nation,game.provinces[id]?.controller))).sort((a,b)=>b.troops-a.troops);

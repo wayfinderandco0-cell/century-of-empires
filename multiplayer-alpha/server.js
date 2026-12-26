@@ -21,6 +21,23 @@ const NAMES={GB:'Great Britain',FR:'France',PR:'Prussia',AT:'Austria',RU:'Russia
 const COLORS={GB:'#9b6060',FR:'#6d879c',PR:'#6f7890',AT:'#a59469',RU:'#739180',ES:'#b38b59',OT:'#668e87',SW:'#8d91a5',PL:'#a7808b',NL:'#9b846b',PT:'#879b6f',IT:'#a38d76'};
 const ACCENTS={GB:'#d99c95',FR:'#a4c6d5',PR:'#aab5db',AT:'#ddc78a',RU:'#a6d5b5',ES:'#e4c18b',OT:'#a3d1c7',SW:'#b8c1e0',PL:'#e4bdcd',NL:'#dec6a7',PT:'#c8d7a7',IT:'#d9c4a8'};
 const nations=Object.keys(CAPITALS);
+// Historical campaign roster: provisional gameplay eligibility years, not appointment dates.
+const HISTORICAL_COMMANDERS={
+GB:[['rodney','George Brydges Rodney',1780,'naval',.15],['nelson','Horatio Nelson',1793,'naval',.15]],
+FR:[['rochambeau','Comte de Rochambeau',1780,'infantry',.12],['bonaparte','Napoleon Bonaparte',1793,'artillery',.15]],
+PR:[['frederick','Frederick the Great',1780,'infantry',.15],['blucher','Gebhard von Blücher',1794,'cavalry',.12]],
+AT:[['laudon','Ernst von Laudon',1780,'defense',.15],['charles','Archduke Charles',1792,'defense',.15]],
+RU:[['suvorov','Alexander Suvorov',1780,'offense',.15],['kutuzov','Mikhail Kutuzov',1790,'defense',.12]],
+ES:[['galvez','Bernardo de Gálvez',1780,'offense',.12],['gravina','Federico Gravina',1793,'naval',.15]],
+OT:[['cezayirli','Cezayirli Gazi Hasan Pasha',1780,'naval',.12],['kucuk','Küçük Hüseyin Pasha',1792,'naval',.12]],
+SW:[['ehrensvard','Carl August Ehrensvärd',1780,'naval',.12],['döbeln','Georg Carl von Döbeln',1788,'infantry',.12]],
+PL:[['branicki','Franciszek Ksawery Branicki',1780,'cavalry',.10],['kosciuszko','Tadeusz Kościuszko',1789,'defense',.15]],
+NL:[['zoutman','Johan Zoutman',1780,'naval',.12],['dewinter','Jan Willem de Winter',1795,'naval',.12]],
+PT:[['forbes','John Forbes of Skellater',1780,'infantry',.10],['gomes','Gomes Freire de Andrade',1793,'infantry',.12]],
+IT:[['colli','Michelangelo Alessandro Colli-Marchi',1780,'defense',.10],['provera','Giovanni Provera',1796,'defense',.12]]
+};
+const NATIONAL_TRAITS={GB:{naval:1.15,landSupply:.95},FR:{artillery:1.10,treasury:.95},PR:{infantry:1.15,recruitment:.90},AT:{defense:1.10,march:.95},RU:{recruitment:1.15,march:.90},ES:{naval:1.08,treasury:.95},OT:{cavalry:1.10,artillery:.95},SW:{infantry:1.10,recruitment:.90},PL:{cavalry:1.15,treasury:.95},NL:{trade:1.15,recruitment:.90},PT:{trade:1.10,recruitment:.90},IT:{defense:1.08,recruitment:.95}};
+
 const fresh=()=>({version:1,revision:0,serverTime:Date.now(),elapsedDays:0,provinces:Object.fromEntries(WORLD.regions.map(p=>[p.id,{owner:p.owner,controller:p.owner,industry:0,fort:0,unrest:2}])),players:{},armies:Object.fromEntries(nations.map(t=>[t+'_1',{id:t+'_1',nation:t,location:CAPITALS[t],troops:t==='GB'?24:t==='RU'?42:32,morale:100,route:[],arriveAt:0,departAt:0,origin:null,status:'stationed'}])),treasury:Object.fromEntries(nations.map(t=>[t,140])),queues:[],wars:[],log:[{message:'1780 · European campaign opened.',at:Date.now()}]});
 const REDIS_URL=process.env.UPSTASH_REDIS_REST_URL;
 const REDIS_TOKEN=process.env.UPSTASH_REDIS_REST_TOKEN;

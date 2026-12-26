@@ -54,6 +54,20 @@ function transferMergedCommander(from,to){
  else{to.commander=leader.id;leader.army=to.id;leader.location=to.location;}
  delete from.commander;
 }
+// Idempotent migration: preserve recruited, assigned and fallen commanders.
+function ensureStartingCommanders(){
+ game.commanders??={};
+ for(const [nation,roster] of Object.entries(HISTORICAL_COMMANDERS)){
+  const entry=roster[0];if(!entry||game.eliminated?.includes(nation))continue;
+  const [id,name,year,specialty,bonus]=entry;
+  if(year>1780||game.commanders[id])continue;
+  const capital=CAPITALS[nation];
+  const location=game.provinces[capital]?.controller===nation?capital:Object.keys(game.provinces).find(p=>game.provinces[p].controller===nation);
+  if(!location)continue;
+  game.commanders[id]={id,name,nation,specialty,bonus,location,army:null,status:'available'};
+  event(name+' is available to command '+NAMES[nation]+' at no recruitment cost.');
+ }
+}
 function reconcileCommanders(){
  for(const leader of Object.values(game.commanders||{})){
  if(leader.status!=='assigned')continue;
@@ -148,7 +162,7 @@ function aiTurn(day){
  for(const [id,name,available,specialty] of HISTORICAL_COMMANDERS[nation]||[]){
  if(year<available)continue;
  let leader=game.commanders?.[id];
- if(!leader&&game.treasury[nation]>=60&&own.includes(CAPITALS[nation])){command({action:'commander_recruit',commander:id});leader=game.commanders?.[id];}
+ if(!leader&&game.treasury[nation]>=20&&own.includes(CAPITALS[nation])){command({action:'commander_recruit',commander:id});leader=game.commanders?.[id];}
  if(leader?.status!=='available')continue;
  const candidates=[...armies,...Object.values(game.fleets||{}).filter(f=>f.nation===nation)].filter(a=>a.location===leader.location&&!a.route?.length&&!a.commander&&(specialty==='naval'?!!a.shipType:!a.shipType)).sort((a,b)=>Number((b.unitType||'infantry')===specialty)-Number((a.unitType||'infantry')===specialty)||(b.troops||b.hp||0)-(a.troops||a.hp||0));
  if(candidates.length)command({action:'commander_assign',commander:id,army:candidates[0].id});
@@ -525,7 +539,7 @@ const server=http.createServer(async(req,res)=>{
  respond(res,404,{error:'Not found'});
 });
 let timer;
-async function boot(){if(Boolean(REDIS_URL)!==Boolean(REDIS_TOKEN))throw Error('Incomplete remote storage configuration');if(REDIS_URL){const stored=await redis(['GET',SAVE_KEY]);if(stored!==null){const restored=JSON.parse(stored);if(restored.version!==1||!restored.armies||!restored.players||!restored.provinces)throw Error('Invalid remote campaign');game=restored;remoteRevision=game.revision;}else{await redis(['SET',SAVE_KEY,JSON.stringify(game)]);remoteRevision=game.revision;}}lastTick=Date.now();
+async function boot(){if(Boolean(REDIS_URL)!==Boolean(REDIS_TOKEN))throw Error('Incomplete remote storage configuration');if(REDIS_URL){const stored=await redis(['GET',SAVE_KEY]);if(stored!==null){const restored=JSON.parse(stored);if(restored.version!==1||!restored.armies||!restored.players||!restored.provinces)throw Error('Invalid remote campaign');game=restored;remoteRevision=game.revision;}else{await redis(['SET',SAVE_KEY,JSON.stringify(game)]);remoteRevision=game.revision;}}ensureStartingCommanders();lastTick=Date.now();
  timer=setInterval(()=>{step(Date.now());const snapshot=JSON.stringify(stateView(''));
  for(const c of listeners){try{const payload=c.token?JSON.stringify(stateView(c.token)):snapshot;c.res.write('event: state\ndata: '+payload+'\n\n')}catch(e){listeners.delete(c)}}
 },1000).unref();

@@ -245,7 +245,7 @@ function aiTurn(day){
  if(process.env.AI_ENABLED==='0'||!Object.keys(game.players).length)return;
  const human=new Set(Object.values(game.players).map(p=>p.nation));
  for(const nation of nations){if(human.has(nation))continue;
- const command=msg=>{try{order({nation},msg);return true}catch(e){return false}};
+ const orderedArmies=new Set();const command=msg=>{const ids=[...(Array.isArray(msg.armies)?msg.armies:[]),...(msg.army?[msg.army]:[])];const movement=['march','march_group','bombard','embark'].includes(msg.action);if(movement&&ids.some(id=>orderedArmies.has(id)))return false;try{order({nation},msg);if(movement)for(const id of ids)orderedArmies.add(id);return true}catch(e){return false}};
  const own=Object.keys(game.provinces).filter(id=>game.provinces[id].controller===nation);
  if(!own.length)continue;
  const intelPartners=new Set([nation]);for(const c of game.coalitions||[])if(c.members.includes(nation))for(const n of c.members)intelPartners.add(n);
@@ -254,7 +254,7 @@ function aiTurn(day){
  for(const a of Object.values(game.armies))if(intelPartners.has(a.nation))reveal(a.location,a.unitType==='cavalry'?2:1);
  for(const f of Object.values(game.fleets||{}))if(intelPartners.has(f.nation))reveal(f.location,0);
  const knownArmies=()=>Object.values(game.armies).filter(a=>intelPartners.has(a.nation)||visible.has(a.location)).map(a=>intelPartners.has(a.nation)?a:{...a,route:[]});
- const knownFleets=()=>Object.values(game.fleets||{}).filter(f=>intelPartners.has(f.nation)||visible.has(f.location));
+ const knownFleets=()=>Object.values(game.fleets||{}).filter(f=>intelPartners.has(f.nation)||visible.has(f.location)).map(f=>f.nation===nation?f:{...f,route:[],cargo:undefined});
  const armies=knownArmies().filter(a=>a.nation===nation);
  const year=1780+Math.floor(game.elapsedDays/365.2425);
  for(const [id,name,available,specialty] of HISTORICAL_COMMANDERS[nation]||[]){

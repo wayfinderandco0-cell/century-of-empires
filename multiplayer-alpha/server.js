@@ -858,6 +858,19 @@ function order(user,msg){if(!user)throw Error('Choose a nation before issuing or
  if(buy){if(game.treasury[nation]<total)throw Error('Insufficient treasury.');if(st[resource]+amount>100000)throw Error('Stockpile full.');game.treasury[nation]-=total;st[resource]+=amount;}else{if(st[resource]<amount)throw Error('Insufficient resources.');st[resource]-=amount;game.treasury[nation]+=total;}
  game.marketStock[resource]+=buy?-amount:amount;dirty();event(NAMES[nation]+(buy?' bought ':' sold ')+amount+' '+resource+' for '+total+' treasury.');return;
  }
+ if(['fleet_embark','fleet_disembark'].includes(msg.action)){
+ const f=game.fleets?.[msg.fleet];if(!f||f.nation!==nation||f.route.length)throw Error('Choose your stationary fleet.');
+ const members=Object.values(game.fleets).filter(e=>e.nation===nation&&(e.id===f.id||(f.fleetGroup&&e.fleetGroup===f.fleetGroup)));
+ if(members.some(e=>e.route.length||e.transfer||e.location!==f.location))throw Error('Wait until all ships are together and transfers finish.');
+ if(msg.action==='fleet_disembark'){const loaded=members.filter(e=>e.cargo);if(!loaded.length)throw Error('No troops aboard.');const owner=game.provinces[f.location].controller;if(owner!==nation&&!passage(nation,owner)&&(allied(nation,owner)||protectedTreaty(nation,owner)))throw Error('Cannot land in territory protected by diplomacy.');for(const e of loaded)order(user,{action:'disembark',fleet:e.id});return;}
+ const a=game.armies[msg.army],amount=msg.amount;if(!a||a.nation!==nation||a.location!==f.location||a.status!=='stationed'||a.transferUntil||!Number.isSafeInteger(amount)||amount<1||amount>a.troops)throw Error('Choose available troops at this port.');
+ const empty=members.filter(e=>!e.cargo&&SHIPS[e.shipType].capacity>0).sort((x,y)=>SHIPS[y.shipType].capacity-SHIPS[x.shipType].capacity||x.id.localeCompare(y.id));
+ if(empty.reduce((n,e)=>n+SHIPS[e.shipType].capacity,0)<amount)throw Error('Not enough empty ship capacity.');
+ let remaining=amount;const plan=[];for(const e of empty){if(!remaining)break;const n=Math.min(remaining,SHIPS[e.shipType].capacity);plan.push([e,n]);remaining-=n;}
+ const count=Object.values(game.armies).filter(e=>e.nation===nation).length+game.queues.filter(q=>q.nation===nation&&q.type==='recruit').length+Object.values(game.fleets).filter(e=>e.nation===nation&&(e.cargo||e.transfer?.action==='embark')).length;
+ if(count+plan.length-(amount===a.troops?1:0)>100)throw Error('Army limit reached.');
+ const now=Date.now(),until=now+Math.max(...plan.map(([e,n])=>Math.ceil(n/25)*2*DAY_SEC*1000/24));for(const [e,n] of plan)e.transfer={action:'embark',army:a.id,amount:n,startedAt:now,until};a.transferUntil=until;dirty();return;
+ }
  if(['embark','disembark'].includes(msg.action)){
  const transferFleet=game.fleets?.[msg.fleet];if(!transferFleet||transferFleet.nation!==nation||transferFleet.route.length)throw Error('Choose a stationary friendly ship.');
  if(transferFleet.transfer)throw Error('Troop transfer already in progress.');

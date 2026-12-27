@@ -930,6 +930,13 @@ const server=http.createServer(async(req,res)=>{
   res.write('retry: 2200\n\n');const client={res,token};listeners.add(client);
   req.on('close',()=>listeners.delete(client));res.write('event: state\ndata: '+JSON.stringify(stateView(token))+'\n\n');return;
  }
+ if(req.method==='POST'&&p==='/api/quit'){
+  try{const msg=await readBody(req);if(msg.confirm!==true)throw Error('Confirm leaving the campaign.');const seat=game.players[token];if(!seat)throw Error('No active campaign seat.');
+   delete game.players[token];event(NAMES[seat.nation]+' returned to AI control.');
+   if(!Object.keys(game.players).length){const revision=game.revision;game=fresh();game.revision=revision+1;lastTick=Date.now();saveDirty=true;ensureStartingCommanders();}
+   save();respond(res,200,{ok:true,reset:!Object.keys(game.players).length});}
+  catch(e){respond(res,400,{error:e.message})}return;
+ }
  if(req.method==='POST'&&p==='/api/join'){
   try{const msg=await readBody(req);const selected=String(msg.nation||'');const name=String(msg.name||'Commander').trim().slice(0,24);
    if(!nations.includes(selected))throw Error('Unknown nation.');

@@ -162,10 +162,7 @@ function reconcileCommanders(){
 }
 function formationBonus(a,context){
  const type=a.unitType||(a.shipType?'naval':'infantry');
- const leader=game.commanders?.[a.commander];
- const direct=leader?.army===a.id&&leader.status==='assigned'?leader:null;
- const groupLeader=(a.groupId||a.provinceArmyId)&&Object.values(game.armies).filter(b=>b.id!==a.id&&b.nation===a.nation&&b.location===a.location&&((a.groupId&&b.groupId===a.groupId)||(a.provinceArmyId&&b.provinceArmyId===a.provinceArmyId))).map(b=>{const l=game.commanders?.[b.commander];return l?.army===b.id&&l.status==='assigned'?l:null;}).filter(Boolean).sort((l,r)=>commanderCombatMultiplier(r,type,context)-commanderCombatMultiplier(l,type,context))[0];
- const active=direct||groupLeader||null;
+ const active=Object.values(game.commanders||{}).filter(l=>{if(l.status!=='assigned')return false;const host=game.armies[l.army];return host&&host.commander===l.id&&host.nation===a.nation&&host.location===a.location&&host.troops>0&&host.status!=='marching'&&host.status!=='routed'&&(a.status!=='marching'||host.id===a.id);}).sort((l,r)=>commanderCombatMultiplier(r,type,context)-commanderCombatMultiplier(l,type,context))[0]||null;
  const traits=NATIONAL_TRAITS[a.nation]||{};
  return commanderCombatMultiplier(active,type,context)*(traits[type]||1)*(context==='defense'&&type!=='defense'?(traits.defense||1):1);
 }

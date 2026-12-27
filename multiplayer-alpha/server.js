@@ -683,7 +683,7 @@ function order(user,msg){if(!user)throw Error('Choose a nation before issuing or
  }else if(msg.action==='request_mediation'&&!nationWars(target,enemy)&&!allied(target,enemy)&&!Object.values(game.players).some(p=>p.nation===enemy)&&strength(nation)>=strength(enemy)*.8){
  if(!(game.peaceOffers||[]).some(o=>o.from===enemy&&o.to===nation))order({nation:enemy},{action:'offer_peace',target:nation});accepted=true;
  }
- event(NAMES[target]+(accepted?' granted ':' declined ')+(msg.action==='request_intervention'?'military intervention':'mediation')+' requested by '+NAMES[nation]+'.');dirty();return {status:accepted?'Accepted':'Declined',message:NAMES[target]+(accepted?(msg.action==='request_intervention'?' is now at war with ':' secured a peace offer from ')+NAMES[enemy]: ' declined: alliance, treaty, military strength or treasury requirements were not met.')};
+ event(NAMES[target]+(accepted?' granted ':' declined ')+(msg.action==='request_intervention'?'military intervention':'mediation')+' requested by '+NAMES[nation]+'.');dirty();return {status:accepted?'Accepted':'Declined',message:NAMES[target]+(accepted?(msg.action==='request_intervention'?' is now at war with ':' secured a peace offer from ')+NAMES[enemy]: ' declined: '+(msg.action==='request_intervention'?[!allied(nation,target)?'an alliance is required':null,allied(target,enemy)?'the requested enemy is their ally':null,protectedTreaty(target,enemy)?'a treaty protects the enemy':null,strength(target)<Math.max(20,strength(enemy)*.5)?'insufficient military strength':null,game.treasury[target]<50?'treasury below 50':null]:[nationWars(target,enemy)?'the mediator is already at war with the enemy':null,allied(target,enemy)?'the mediator is allied with the enemy':null,Object.values(game.players).some(p=>p.nation===enemy)?'a human opponent must negotiate directly':null,strength(nation)<strength(enemy)*.8?'your military position is too weak':null]).filter(Boolean).join('; ')+'.')};
  }
  if(msg.action==='request_aid'){
  const target=msg.target,resource=msg.resource,amount=msg.amount;
@@ -697,7 +697,7 @@ function order(user,msg){if(!user)throw Error('Choose a nation before issuing or
  const granted=friendly?Math.max(0,Math.min(amount,Math.floor(reserve-floor),resource==='treasury'?amount:100000-stock(nation)[resource])):0;
  if(granted>0){if(resource==='treasury'){game.treasury[target]-=granted;game.treasury[nation]+=granted;}else{stock(target)[resource]-=granted;stock(nation)[resource]+=granted;}}
  const status=granted===amount?'Accepted':granted>0?'Partially accepted':'Declined';
- const message=NAMES[target]+': '+status+'. Requested '+amount+' '+resource+'; granted '+granted+'.'+(!friendly?' Alliance or trade agreement required.':granted<amount?' Available reserves or storage limit restricted aid.':'');
+ const message=NAMES[target]+': '+status+'. Requested '+amount+' '+resource+'; granted '+granted+'.'+(!friendly?' Alliance or trade agreement required.':granted<amount?' '+[reserve-floor<amount?'Donor must retain '+Math.round(floor)+' '+resource+' in reserve.':'',resource!=='treasury'&&100000-stock(nation)[resource]+granted<amount?'Your stockpile lacks capacity.':''].filter(Boolean).join(' '):'');
  event(message);dirty();return {status,message,requested:amount,granted,resource};
  }
  if(msg.action==='trade_offer'||msg.action==='trade_accept'||msg.action==='trade_reject'||msg.action==='trade_cancel'){

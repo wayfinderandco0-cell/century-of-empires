@@ -279,6 +279,10 @@ function aiTurn(day){
  let proposal=null;
  if(!nationWars(nation,t)&&allied(nation,t)&&relation(nation,t)>=40){
  game.aidOffers??=[];game.aidOffers=game.aidOffers.filter(o=>o.expires>day);
+ const enemy=game.wars.filter(w=>w.includes(nation)).map(w=>w.find(e=>e!==nation)).find(e=>e&&e!==t&&!nationWars(t,e)&&!allied(t,e)&&!protectedTreaty(t,e));
+ if(enemy&&strategicPlan.posture==='recovery'&&!game.aidOffers.some(o=>o.from===nation&&o.to===t)){
+ game.aidOffers.push({id:require('crypto').randomUUID(),from:nation,to:t,resource:'military',enemy,expires:day+5});game.aiDiplomacyDay[nation]=day;dirty();break;
+ }
  const resource=stock(nation).food<50?'food':game.treasury[nation]<30?'treasury':null;
  if(resource&&!game.aidOffers.some(o=>o.from===nation&&o.to===t)){
  game.aidOffers.push({id:require('crypto').randomUUID(),from:nation,to:t,resource,amount:30,expires:day+5});game.aiDiplomacyDay[nation]=day;dirty();break;
@@ -710,6 +714,7 @@ function order(user,msg){if(!user)throw Error('Choose a nation before issuing or
  }
  if(['aid_accept','aid_reject'].includes(msg.action)){
  const o=(game.aidOffers||[]).find(o=>o.id===msg.offer&&o.to===nation&&o.expires>Math.floor(game.elapsedDays));if(!o||game.eliminated?.includes(o.from))throw Error('Aid request expired.');
+ if(o.resource==='military'){if(msg.action==='aid_accept'){if(!nationWars(o.from,o.enemy)||nationWars(nation,o.from)||game.eliminated?.includes(o.enemy)||allied(nation,o.enemy)||protectedTreaty(nation,o.enemy))throw Error('Military intervention is no longer available.');if(!nationWars(nation,o.enemy))order(user,{action:'declare_war',target:o.enemy});}game.aidOffers=game.aidOffers.filter(x=>x.id!==o.id);event(NAMES[nation]+(msg.action==='aid_accept'?' accepted ':' declined ')+'military intervention requested by '+NAMES[o.from]+'.');dirty();return;}
  if(msg.action==='aid_accept'){if(nationWars(nation,o.from))throw Error('Cannot assist an enemy.');const cash=o.resource==='treasury';const available=cash?game.treasury[nation]:stock(nation)[o.resource];if(available<o.amount||(!cash&&stock(o.from)[o.resource]+o.amount>100000))throw Error('Insufficient resources or recipient storage.');if(cash){game.treasury[nation]-=o.amount;game.treasury[o.from]+=o.amount;}else{stock(nation)[o.resource]-=o.amount;stock(o.from)[o.resource]+=o.amount;} }
  game.aidOffers=game.aidOffers.filter(x=>x.id!==o.id);event(NAMES[nation]+(msg.action==='aid_accept'?' granted ':' declined ')+o.amount+' '+o.resource+' aid requested by '+NAMES[o.from]+'.');dirty();return;
  }

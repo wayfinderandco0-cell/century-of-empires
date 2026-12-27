@@ -251,7 +251,7 @@ const HISTORICAL_RELATIONS={'FR:GB':-65,'ES:FR':55,'GB:PT':75,'AT:PR':-55,'PL:RU
 function reliability(n){return Math.max(0,Math.min(100,game.reliability?.[n]??65));}
 function changeReliability(n,delta){game.reliability??={};game.reliability[n]=Math.max(0,Math.min(100,reliability(n)+delta));}
 function nationalPrestige(n){const report=economyReport(n);const capital=game.provinces[CAPITALS[n]]?.controller===n;const marriages=(game.marriages||[]).filter(o=>!o.ended&&(o.from===n||o.to===n)).length;return Math.max(0,Math.min(100,Math.round(20+Math.min(25,report.lands*2)+(capital?10:-15)+(report.morale-60)*.35+Math.max(-10,Math.min(10,report.netIncome))+Math.min(10,marriages*3))));}
-function adjustRelation(a,b,delta){game.relationChanges??={};const k=a+':'+b;game.relationChanges[k]=Math.max(-200,Math.min(200,(game.relationChanges[k]||0)+delta));}
+function adjustRelation(a,b,delta){if(a===b||!nations.includes(a)||!nations.includes(b)||!Number.isFinite(delta))return;game.relationChanges??={};const k=a+':'+b,base=HISTORICAL_RELATIONS[[a,b].sort().join(':')]??0;const current=Math.max(-100-base,Math.min(100-base,game.relationChanges[k]||0));game.relationChanges[k]=Math.max(-100-base,Math.min(100-base,current+delta));}
 function mutualRelation(a,b,delta){adjustRelation(a,b,delta);adjustRelation(b,a,delta);}
 function relation(a,b){const key=[a,b].sort().join(':');const base=HISTORICAL_RELATIONS[key]??0;return Math.max(-100,Math.min(100,base+(game.relationChanges?.[a+':'+b]||0)+(allied(a,b)?15:0)-(nationWars(a,b)?70:0)));}
 function aiTurn(day){

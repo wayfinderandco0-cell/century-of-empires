@@ -719,13 +719,17 @@ function order(user,msg){if(!user)throw Error('Choose a nation before issuing or
  }
  if(msg.action==='settle_surrender'){
  const s=(game.surrenderSettlements||[]).find(o=>o.id===msg.settlement&&o.winner===nation);if(!s)throw Error('Settlement no longer available.');
- if(!['annex','partial','independence'].includes(msg.mode))throw Error('Invalid settlement option.');
+ if(!['annex','partial','independence','protectorate'].includes(msg.mode))throw Error('Invalid settlement option.');
  const keep=new Set(msg.mode==='annex'?s.provinces:msg.mode==='partial'&&Array.isArray(msg.provinces)?msg.provinces:[]);
  if([...keep].some(id=>!s.provinces.includes(id)))throw Error('Choose only provinces in this settlement.');
  if(msg.mode==='partial'&&(!keep.size||keep.size===s.provinces.length))throw Error('Select some, but not all, provinces.');
- let restored=0;for(const id of s.provinces){const p=game.provinces[id];if(p?.owner!==s.defeated||p.controller!==nation)throw Error('Territorial control changed; settlement requires review.');}
+ if(msg.mode==='protectorate'&&(game.protectorates||[]).some(p=>p.subject===s.defeated||p.subject===nation||p.overlord===s.defeated))throw Error('Existing protectorate obligations prevent this settlement.');let restored=0;for(const id of s.provinces){const p=game.provinces[id];if(p?.owner!==s.defeated||p.controller!==nation)throw Error('Territorial control changed; settlement requires review.');}
  for(const id of s.provinces){const p=game.provinces[id];if(keep.has(id))p.owner=nation;else{p.controller=s.defeated;restored++;}}
  if(restored){game.eliminated=game.eliminated.filter(n=>n!==s.defeated);mutualRelation(nation,s.defeated,15);}
+ if(msg.mode==='protectorate'){game.protectorates??=[];if(game.protectorates.some(p=>p.subject===s.defeated))throw Error('Existing protectorate relationship.');game.protectorates.push({subject:s.defeated,overlord:nation,tribute:.25,resourceTribute:.25});event(NAMES[s.defeated]+' became a protectorate of '+NAMES[nation]+'.');}
+ const base={annex:-20,partial:-10,protectorate:-5,independence:15}[msg.mode];for(const other of nations){if(other===nation||other===s.defeated||game.eliminated.includes(other))continue;const factor=allied(other,nation)?.5:nationWars(other,nation)?1.25:1;adjustRelation(other,nation,Math.round(base*factor));}
+ event(NAMES[nation]+' settlement caused international relations changes (base '+(base>0?'+':'')+base+').');
+
 
  game.surrenderSettlements=game.surrenderSettlements.filter(o=>o.id!==s.id);event(NAMES[nation]+' settled the surrender of '+NAMES[s.defeated]+': '+keep.size+' annexed, '+restored+' restored.');dirty();return;
  }

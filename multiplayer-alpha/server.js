@@ -549,6 +549,8 @@ function step(now){
  if(newDay>oldDay){const n=Math.min(30,newDay-oldDay);for(let i=0;i<n;i++){for(const t of nations){const lands=Object.entries(game.provinces).filter(([,v])=>v.controller===t).length;game.treasury[t]=(game.treasury[t]||0)+territorialTax(t);}economyDay();}dirty()}
  for(const [province,b] of Object.entries(game.battles||{})){
   const units=Object.values(game.armies).filter(a=>a.location===province&&a.status==='engaged'&&a.troops>0);
+  if(!nationWars(b.attacker,b.defender)){for(const a of units){a.status='stationed';if(a.nation!==game.provinces[province].controller)retreat(a,province);}delete game.battles[province];dirty();continue;}
+  if(!units.some(a=>a.nation===b.attacker)||!units.some(a=>a.nation===b.defender))b.endsDay=game.elapsedDays;
   b.nextRound??=game.elapsedDays+1;
   if(game.elapsedDays<b.endsDay){
    if(game.elapsedDays>=b.nextRound){
@@ -557,6 +559,7 @@ function step(now){
     const af=choose(attackers,defenders,false),df=choose(defenders,attackers,true);b.activeFormations={[b.attacker]:af,[b.defender]:df};
     const modifier=(a,f,enemy,defense)=>{const type=a.unitType||'infantry';return f==='line'?(type==='infantry'?1.1:1)*(enemy==='flanking'?.9:1):f==='column'?(defense?.95:1.08)*(enemy==='line'?.95:1):f==='square'?(enemy==='flanking'?1.18:1)*(defense?1:.85):f==='defensive'?(defense?1.12:.88):f==='flanking'?(type==='cavalry'?1.15:1)*(enemy==='square'?.85:1):1;};
     const power=(side,defense)=>side.reduce((n,a)=>n+a.troops*a.morale/100*unitStats(a)[defense?'defense':'attack']*formationBonus(a,defense?'defense':'offense')*modifier(a,defense?df:af,defense?af:df,defense),0);
+    for(const nation of [b.attacker,b.defender]){if(Object.values(game.players).some(p=>p.nation===nation))continue;const guns=Object.values(game.armies).filter(a=>a.nation===nation&&a.unitType==='artillery'&&a.troops>=3&&a.morale>=50&&((a.status==='engaged'&&a.location===province)||(a.status==='stationed'&&BYID.get(a.location)?.neighbors.includes(province))));for(const gun of guns){try{order({nation},{action:'battle_bombard',province,army:gun.id});break;}catch(e){}}}
     const ap=power(attackers,false),dp=power(defenders,true)*terrainDefense(province)*(1+.15*(game.provinces[province].fort||0));
     const attrit=(side,enemy)=>{const total=side.reduce((n,a)=>n+a.troops,0);if(!total||!enemy)return;for(const a of side){const loss=Math.min(Math.max(0,a.troops-1),Math.round(enemy*.035*a.troops/total));a.troops-=loss;a.morale=Math.max(0,a.morale-Math.min(5,Math.round(2+enemy/Math.max(1,total))));}};
     attrit(attackers,dp);attrit(defenders,ap);b.rounds=(b.rounds||0)+1;b.nextRound=game.elapsedDays+1;dirty();

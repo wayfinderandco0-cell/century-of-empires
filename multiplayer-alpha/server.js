@@ -271,6 +271,21 @@ function aiTurn(day){
  game.aiPlans??={};const previous=game.aiPlans[nation];const original=WORLD.regions.filter(p=>game.provinces[p.id]?.owner===nation);const lost=original.filter(p=>game.provinces[p.id]?.controller!==nation);const atWar=game.wars.some(w=>w.includes(nation));const capitalLost=!own.includes(CAPITALS[nation]);const deteriorating=previous&&day>previous.reviewDay&&(strength<previous.strength*.7||own.length<previous.landCount);const posture=capitalLost||lost.length>=Math.max(2,original.length*.3)||atWar&&(deteriorating||game.supplyShortages?.[nation]||strength<16||previous?.posture==='recovery'&&day-previous.reviewDay<7)?'recovery':atWar?'offensive':'development';
  if(!previous||previous.posture!==posture||day-previous.reviewDay>=7){const targets=WORLD.regions.filter(p=>nationWars(nation,game.provinces[p.id]?.controller)&&own.some(id=>BYID.get(id).neighbors.includes(p.id))).map(p=>({id:p.id,score:(p.owner===nation?40:0)+(p.id===CAPITALS[nation]?100:0)+(PORTS.has(p.id)?10:0)+(game.provinces[p.id]?.industry||0)*5+(p.resource==='food'?8:0)})).sort((a,b)=>b.score-a.score);game.aiPlans[nation]={posture,objective:targets[0]?.id??null,reviewDay:day,strength,landCount:own.length,reserveIds:previous?.reserveIds||[]};}
  const strategicPlan=game.aiPlans[nation];
+ // Proactive diplomacy with human nations, limited to one successful initiative per nation per ten days.
+ game.aiDiplomacyDay??={};
+ if(day>=5&&day-(game.aiDiplomacyDay[nation]??-10)>=10){
+ const partners=[...human].filter(t=>!game.eliminated?.includes(t)).sort((a,b)=>relation(nation,b)-relation(nation,a));
+ for(const t of partners){
+ let proposal=null;
+ if(nationWars(nation,t)){
+ if(strategicPlan.posture==='recovery'&&!(game.peaceOffers||[]).some(o=>[o.from,o.to].includes(nation)&&[o.from,o.to].includes(t)))proposal={action:'offer_peace',target:t};
+ }else if(relation(nation,t)>=55&&!allied(nation,t)&&!(game.allianceOffers||[]).some(o=>[o.from,o.to].includes(nation)&&[o.from,o.to].includes(t))){
+ if(game.wars.some(w=>w.includes(nation)&&w.some(e=>e!==nation&&nationWars(t,e))))proposal={action:'offer_alliance',target:t};
+ }else if(relation(nation,t)>=35&&!(game.treaties||[]).concat(game.treatyOffers||[]).some(o=>o.type==='trade'&&[o.from,o.to].includes(nation)&&[o.from,o.to].includes(t)))proposal={action:'treaty_offer',target:t,type:'trade'};
+ if(proposal&&command(proposal)){game.aiDiplomacyDay[nation]=day;dirty();break;}
+ }
+ }
+
  // Keep a viable campaign objective across periodic posture reviews.
  const viableObjective=id=>!!id&&nationWars(nation,game.provinces[id]?.controller)&&own.some(p=>BYID.get(p).neighbors.includes(id))&&(strategicPlan.posture!=='recovery'||game.provinces[id]?.owner===nation);
  if(previous?.posture===strategicPlan.posture&&viableObjective(previous.objective))strategicPlan.objective=previous.objective;

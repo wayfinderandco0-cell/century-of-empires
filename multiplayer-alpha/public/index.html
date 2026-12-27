@@ -107,7 +107,7 @@ function render(){if(!world||!state)return;const stock=state.resources?.[state.p
 }
 function provinceArmyMembers(a){
  if(!a)return [];
- return Object.values(state.armies).filter(b=>b.id===a.id||(a.provinceArmyId&&b.provinceArmyId===a.provinceArmyId&&b.nation===a.nation&&b.location===a.location&&b.status==='stationed'));
+ return Object.values(state.armies).filter(b=>b.id===a.id||(b.nation===a.nation&&b.location===a.location&&b.status==='stationed'&&(a.detached?a.groupId&&b.detached&&b.groupId===a.groupId:a.provinceArmyId&&b.provinceArmyId===a.provinceArmyId)));
 }
 function openSplitDialog(a){
  const existing=document.getElementById('splitDialog');if(existing)existing.remove();

@@ -719,9 +719,15 @@ function order(user,msg){if(!user)throw Error('Choose a nation before issuing or
  }
  if(msg.action==='settle_surrender'){
  const s=(game.surrenderSettlements||[]).find(o=>o.id===msg.settlement&&o.winner===nation);if(!s)throw Error('Settlement no longer available.');
- if(msg.mode!=='annex')throw Error('Only full annexation is currently available.');
- for(const id of s.provinces){const p=game.provinces[id];if(p?.owner===s.defeated&&p.controller===nation)p.owner=nation;}
- game.surrenderSettlements=game.surrenderSettlements.filter(o=>o.id!==s.id);event(NAMES[nation]+' ratified annexation of occupied territories of '+NAMES[s.defeated]+'.');dirty();return;
+ if(!['annex','partial','independence'].includes(msg.mode))throw Error('Invalid settlement option.');
+ const keep=new Set(msg.mode==='annex'?s.provinces:msg.mode==='partial'&&Array.isArray(msg.provinces)?msg.provinces:[]);
+ if([...keep].some(id=>!s.provinces.includes(id)))throw Error('Choose only provinces in this settlement.');
+ if(msg.mode==='partial'&&(!keep.size||keep.size===s.provinces.length))throw Error('Select some, but not all, provinces.');
+ let restored=0;for(const id of s.provinces){const p=game.provinces[id];if(p?.owner!==s.defeated||p.controller!==nation)throw Error('Territorial control changed; settlement requires review.');}
+ for(const id of s.provinces){const p=game.provinces[id];if(keep.has(id))p.owner=nation;else{p.controller=s.defeated;restored++;}}
+ if(restored){game.eliminated=game.eliminated.filter(n=>n!==s.defeated);mutualRelation(nation,s.defeated,15);}
+
+ game.surrenderSettlements=game.surrenderSettlements.filter(o=>o.id!==s.id);event(NAMES[nation]+' settled the surrender of '+NAMES[s.defeated]+': '+keep.size+' annexed, '+restored+' restored.');dirty();return;
  }
  if(['aid_accept','aid_reject'].includes(msg.action)){
  const o=(game.aidOffers||[]).find(o=>o.id===msg.offer&&o.to===nation&&o.expires>Math.floor(game.elapsedDays));if(!o||game.eliminated?.includes(o.from))throw Error('Aid request expired.');

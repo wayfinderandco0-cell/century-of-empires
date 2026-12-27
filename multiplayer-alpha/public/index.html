@@ -178,20 +178,8 @@ function updateDetail(){if(!state)return;if(tacticalBattle&&!document.getElement
   $('selectionTitle').textContent='⚔ Battle · '+(find(battle.province)?.name||battle.province);
   $('selectionInfo').textContent='Day '+((battle.rounds||0)+1)+' · '+battle.daysRemaining+' days remaining';
   $('detail').textContent=battle.sides.map(side=>(state.nations[side.nation]||side.nation)+': '+side.troops+' troops · '+side.morale+'% morale').join(' | ');
-  const hint=document.createElement('small');hint.textContent='Send nearby armies to this province to reinforce.';actions.append(hint);
-  const engaged=Object.values(state.armies).filter(a=>a.location===battle.province&&a.status==='engaged');
-  const reserves=Object.values(state.armies).filter(a=>a.nation===state.player?.nation&&a.status==='stationed'&&a.location!==battle.province&&a.troops>0&&permittedMarch(a.location,battle.province,a.nation,true));
-  if(engaged.some(a=>a.nation===state.player?.nation)&&reserves.length){
-   const picker=document.createElement('select');picker.setAttribute('aria-label','Reinforcement army');
-   const seen=new Set();for(const a of reserves){const key=a.provinceArmyId||a.id;if(seen.has(key))continue;seen.add(key);const opt=document.createElement('option');opt.value=a.id;opt.textContent=(find(a.location)?.name||a.location)+' · '+provinceArmyMembers(a).reduce((n,b)=>n+b.troops,0)+' troops';picker.append(opt);}
-   actions.append(picker);action('Send reinforcements',()=>{if(picker.value)issue({action:'march_province_army',army:picker.value,destination:battle.province,attack:true});},true);
-  }
-
-  const leaders=(state.commanders||[]).filter(l=>engaged.some(a=>a.id===l.army)&&l.status==='assigned');
-  if(leaders.length){const line=document.createElement('small');line.textContent='Commanders: '+leaders.map(l=>l.name).join(' · ');actions.append(line);}
-  if(engaged.some(a=>a.nation===state.player?.nation))action('Retreat · −10 morale',()=>{if(confirm('Withdraw your engaged troops? Without a safe neighboring province they may surrender.'))issue({action:'retreat_battle',province:battle.province});});
-  action('Expand live battle',()=>openTacticalBattle(battle.province),true);
-  action('Close battle',()=>{armySelected=null;selection=null;destination=null;render();$('commandDeck').classList.add('deckClosed');});return;
+  action('Open battlefield',()=>openTacticalBattle(battle.province),true);
+  action('Dismiss',()=>{armySelected=null;selection=null;destination=null;render();$('commandDeck').classList.add('deckClosed');});return;
  }
  const dispatch=()=>{const events=$('events');events.classList.toggle('hidden');events.replaceChildren();for(const x of state.log){const row=document.createElement('div');row.textContent=fmt(x.at)+' · '+x.message;row.style.padding='6px 0';row.style.borderBottom='1px solid #ffffff22';events.append(row)}};
  if(armySelected&&state.armies[armySelected]){const a=state.armies[armySelected],p=find(a.location),mine=a.nation===state.player?.nation;let dest=find(destination);

@@ -153,6 +153,7 @@ function reconcileCommanders(){
  if(formation?.commander===leader.id)delete formation.commander;
  leader.status=exit.status;leader.army=null;event(leader.name+(exit.status==='retired'?' has retired':' has died')+'; their command is now vacant.');continue;
  }
+ if(leader.status==='available'){const controller=game.provinces[leader.location]?.controller;if(controller&&controller!==leader.nation&&nationWars(leader.nation,controller)){leader.status='captured';leader.capturedBy=controller;delete leader.travel;event(leader.name+' was captured by '+NAMES[controller]+' after the loss of '+(BYID.get(leader.location)?.name||leader.location)+'.');dirty();}continue;}
  if(leader.status!=='assigned')continue;
  const formation=game.armies[leader.army]||game.fleets?.[leader.army]||Object.values(game.fleets||{}).map(f=>f.cargo).find(a=>a?.id===leader.army);
  if(formation){leader.location=formation.location;continue;}

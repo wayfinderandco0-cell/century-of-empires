@@ -224,6 +224,7 @@ function occupation(army,province,attackers=[army],resolve=false){const owner=ga
    const existing=game.battles[province];
    if(existing&&existing.attacker!==army.nation&&existing.defender!==army.nation){retreat(army,province);return false;}
    if(existing){for(const a of attackers){a.status='engaged';a.route=[];a.arriveAt=0;a.departAt=0;}dirty();return null;}
+   for(const enemy of new Set(defenders.map(a=>a.nation))){if(!nationWars(army.nation,enemy)){game.wars.push([army.nation,enemy]);event(`War declared: ${NAMES[army.nation]} and ${NAMES[enemy]}.`);}}
    const total=[...attackers,...defenders].reduce((n,a)=>n+a.troops,0);
    const duration=total<30?2:total<=100?3:total<=250?4:total<=500?5:7;
    const battle=existing||{province,attacker:army.nation,defender:defenders[0].nation,endsDay:game.elapsedDays+duration,nextRound:game.elapsedDays+1,rounds:0};

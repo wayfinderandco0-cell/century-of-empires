@@ -89,6 +89,12 @@ const COMMANDER_EXIT=Object.fromEntries(Object.entries(COMMANDER_DEATH_YEARS).ma
 COMMANDER_EXIT.frederick={date:'1786-08-17',status:'deceased'};
 function commanderExit(id){const exit=COMMANDER_EXIT[id]||(game.commanders?.[id]?.retireYear?{date:game.commanders[id].retireYear+'-01-01',status:'retired'}:null);return exit&&dateLabel()>=exit.date?exit:null;}
 const ROYAL_CANDIDATES=[
+["pl_poniatowski","PL","Prince Józef Poniatowski","1763-05-07","1813-10-19",null,"M","Nephew of King Stanisław August; Polish military officer and future marshal of France. Historically unmarried."],
+["pt_benedita","PT","Infanta Maria Benedita","1746-07-25","1829-08-18",null,"F","Portuguese infanta and widow of José, Prince of Brazil, from 1788; alternate-history remarriage candidate.","1788-09-11"],
+["ot_esma_young","OT","Esma Sultan (daughter of Abdülhamid I)","1778-07-17","1848-06-04",null,"F","Ottoman princess, widowed in 1803 after her marriage to Küçük Hüseyin Pasha; alternate-history remarriage candidate.","1803-12-08"],
+["ot_hatice","OT","Hatice Sultan","1768-06-14","1822-07-17",null,"F","Daughter of Sultan Mustafa III; widowed in 1798 after her marriage to Seyyid Ahmed Pasha; alternate-history remarriage candidate.","1798-01-01"],
+["it_maurizio","IT","Prince Maurizio of Savoy","1762-12-13","1799-09-01",null,"M","Duke of Montferrat, son of Victor Amadeus III of Sardinia; historically unmarried."],
+["fr_angouleme","FR","Louis Antoine, Duke of Angoulême","1775-08-06","1844-06-03","1799-06-10","M","Elder son of the future Charles X of France; Bourbon dynastic candidate before his historical marriage."],
 ["pl_izabela_lubomirska","PL","Izabela Lubomirska","1736-05-21","1816-11-25",null,"F","Polish aristocrat and patron of the arts; widowed in 1783. Alternate-history remarriage candidate.","1783-01-01"],
 ["ru_dashkova","RU","Princess Yekaterina Dashkova","1743-03-28","1810-01-15",null,"F","Russian aristocrat and intellectual; widowed in 1764. Alternate-history remarriage candidate."],
 ["sw_fersen","SW","Count Axel von Fersen","1755-09-04","1810-06-20",null,"M","Swedish count, soldier and diplomat; remained unmarried."],

@@ -746,6 +746,17 @@ function order(user,msg){if(!user)throw Error('Choose a nation before issuing or
  const targets=Object.values(game.armies).filter(e=>e.location===b.province&&e.nation===enemy&&e.status==='engaged');if(!targets.length)throw Error('No engaged enemy troops.');
  spendResources(nation,{iron:4});game.treasury[nation]-=8;a.lastBombardDay=day;const total=targets.reduce((n,e)=>n+e.troops,0),power=a.troops*formationBonus(a,'offense')*a.morale/100;for(const e of targets){e.troops-=Math.min(Math.max(0,e.troops-1),Math.round(power*.12*e.troops/Math.max(1,total)));e.morale=Math.max(0,e.morale-4);}event(NAMES[nation]+' artillery supported the battle at '+BYID.get(b.province).name+'.');dirty();return;
  }
+ if(msg.action==='naval_bombard'){
+ const f=game.fleets?.[msg.fleet],p=f&&game.provinces[f.location];if(!f||f.nation!==nation||f.route.length||!p||!nationWars(nation,p.controller)||allied(nation,p.controller))throw Error('Choose a stationary ship at a hostile coastal province.');
+ const day=Math.floor(game.elapsedDays);if((f.lastCoastalBombardDay??-1)>=day)throw Error('Coastal bombardment available once per game day.');
+ const power={transport:4,frigate:10,line:20}[f.shipType];if(!power)throw Error('Invalid ship class.');if(game.supplyShortages?.[nation])throw Error('Restore supplies first.');spendResources(nation,{iron:Math.ceil(power/4)});f.lastCoastalBombardDay=day;
+ for(const e of Object.values(game.armies))if(e.location===f.location&&nationWars(nation,e.nation)&&!allied(nation,e.nation)&&e.status==='stationed')e.morale=Math.max(0,e.morale-power);
+ event(NAMES[nation]+' bombarded coastal defenses at '+BYID.get(f.location).name+'.');return;
+ }
+ if(msg.action==='artillery_fire_ship'){
+ const a=game.armies[msg.army],f=game.fleets?.[msg.target];if(!a||a.nation!==nation||a.unitType!=='artillery'||a.status!=='stationed'||a.morale<50||a.troops<3||!f||f.route.length||a.location!==f.location||!nationWars(nation,f.nation)||allied(nation,f.nation))throw Error('Choose ready coastal artillery and a hostile ship at the same port.');
+ const day=Math.floor(game.elapsedDays);if((a.lastBombardDay??-1)>=day)throw Error('Artillery can bombard once per game day.');if(game.supplyShortages?.[nation]||game.treasury[nation]<8)throw Error('Bombardment requires supplies and 8 treasury.');spendResources(nation,{iron:4});game.treasury[nation]-=8;a.lastBombardDay=day;f.hp=Math.max(0,(f.hp??SHIPS[f.shipType].hp)-Math.min(25,Math.max(3,Math.round(a.troops/3))));event(NAMES[nation]+' coastal artillery fired on a hostile ship.');if(f.hp===0){delete game.fleets[f.id];event(NAMES[f.nation]+' ship sunk by coastal artillery'+(f.cargo?' with '+f.cargo.troops+' embarked troops':'')+'.');}return;
+ }
  if(msg.action==='bombard'){
  const a=game.armies[msg.army],id=msg.province,p=game.provinces[id];if(!a||a.nation!==nation||a.unitType!=='artillery'||a.status!=='stationed'||a.morale<50||a.troops<3||!p||!BYID.get(a.location)?.neighbors.includes(id)||!nationWars(nation,p.controller)||allied(nation,p.controller))throw Error('Select ready artillery adjacent to an enemy province at war.');
  const day=Math.floor(game.elapsedDays);if((a.lastBombardDay??-1)>=day)throw Error('Artillery can bombard once per game day.');if(game.supplyShortages?.[nation]||game.treasury[nation]<8)throw Error('Bombardment requires supplies and 8 treasury.');

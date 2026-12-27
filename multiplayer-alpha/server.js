@@ -207,7 +207,7 @@ function retreat(army,province){
  const destination=safe.includes(army.origin)?army.origin:safe[0];
  army.route=[];army.arriveAt=0;army.departAt=0;army.origin=null;
  if(!army.troops||!destination){delete game.armies[army.id];event(`${NAMES[army.nation]} army destroyed or surrendered near ${BYID.get(province).name}.`,{military:true,province,nations:[army.nation],art:'surrender'});return;}
- army.location=destination;army.status='routed';event(`${NAMES[army.nation]} army retreated to ${BYID.get(destination).name}.`,{military:true,province,nations:[army.nation],art:'retreat'});
+ army.location=destination;army.status='routed';delete army.detached;delete army.groupId;delete army.provinceArmyId;event(`${NAMES[army.nation]} army retreated to ${BYID.get(destination).name}.`,{military:true,province,nations:[army.nation],art:'retreat'});
 }
 function protectedTreaty(a,b){return (game.treaties||[]).some(t=>['non_aggression','trade','passage'].includes(t.type)&&[t.from,t.to].includes(a)&&[t.from,t.to].includes(b));}
 function passage(a,b){return a!==b&&!nationWars(a,b)&&((game.protectorates||[]).some(p=>p.overlord===a&&p.subject===b)||(game.treaties||[]).some(t=>t.type==='passage'&&[t.from,t.to].includes(a)&&[t.from,t.to].includes(b)));}

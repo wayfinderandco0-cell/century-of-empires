@@ -13,10 +13,12 @@ const REALTIME_SCALE=Math.max(.02,Math.min(10,Number(process.env.REALTIME_SCALE|
 const DATA=path.resolve(process.env.SAVE_FILE||path.join(__dirname,'data','campaign.json'));
 const WORLD=JSON.parse(fs.readFileSync(path.join(__dirname,'data','world.json'),'utf8'));
 // Remove abstract sea crossings from the shared land graph.
-const seaOnly=[['bristol','dublin'],['manchester','dublin'],['plymouth','dublin'],['bristol','nantes'],['plymouth','nantes'],['marseille','palermo'],['barcelona','palermo'],['naples','palermo'],['sarajevo','naples'],['berlin','copenhagen'],['potsdam','copenhagen'],['stettin','copenhagen'],['magdeburg','copenhagen'],['munster','copenhagen'],['munster','gothenburg'],['stettin','stockholm'],['stockholm','copenhagen'],['gothenburg','copenhagen'],['stockholm','helsinki'],['koenigsberg','helsinki'],['smolensk','ankara'],['kaluga','ankara'],['tula','ankara'],['ryazan','ankara'],['izmir','salonika'],['izmir','sofia'],['izmir','bucharest']];
+const seaOnly=[['bristol','dublin'],['manchester','dublin'],['plymouth','dublin'],['bristol','nantes'],['plymouth','nantes'],['marseille','palermo'],['barcelona','palermo'],['naples','palermo'],['sarajevo','naples'],['berlin','copenhagen'],['potsdam','copenhagen'],['stettin','copenhagen'],['magdeburg','copenhagen'],['munster','copenhagen'],['munster','gothenburg'],['stettin','stockholm'],['stockholm','copenhagen'],['gothenburg','copenhagen'],['koenigsberg','helsinki'],['smolensk','ankara'],['kaluga','ankara'],['tula','ankara'],['ryazan','ankara'],['izmir','salonika'],['izmir','sofia'],['izmir','bucharest']];
 const blockedLand=new Set(seaOnly.map(pair=>pair.sort().join(':')));
 for(const p of WORLD.regions)p.neighbors=p.neighbors.filter(id=>!blockedLand.has([p.id,id].sort().join(':')));
 const BYID=new Map(WORLD.regions.map(p=>[p.id,p]));
+// Northern mainland route skirts the Gulf of Bothnia, not a Baltic sea crossing.
+WORLD.landWaypoints={'helsinki:stockholm':[{x:960,y:100},{x:810,y:100}]};
 const CAPITALS={GB:'london',FR:'paris',PR:'berlin',AT:'vienna',RU:'moscow',ES:'madrid',OT:'constantinople',SW:'stockholm',PL:'warsaw',NL:'amsterdam',PT:'lisbon',IT:'rome'};
 const NAMES={GB:'Great Britain',FR:'France',PR:'Prussia',AT:'Austria',RU:'Russia',ES:'Spain',OT:'Ottomans',SW:'Sweden',PL:'Poland',NL:'Netherlands',PT:'Portugal',IT:'Italian States'};
 const COLORS={GB:'#9b6060',FR:'#6d879c',PR:'#6f7890',AT:'#a59469',RU:'#739180',ES:'#b38b59',OT:'#668e87',SW:'#8d91a5',PL:'#a7808b',NL:'#9b846b',PT:'#879b6f',IT:'#a38d76'};
@@ -198,7 +200,7 @@ function shortestRoute(origin,destination,allowed=()=>true){
  return null;
 }
 function legTime(from,to){const area=BYID.get(to);const dx=area.x-BYID.get(from).x,dy=area.y-BYID.get(from).y;
- return Math.max(.15,Math.round(Math.max(7,Math.min(30,Math.hypot(dx,dy)*.10+4))*(area.terrain==='hills'?1.22:area.terrain==='forest'?1.17:1)*REALTIME_SCALE*100)/100);}
+ return Math.max(.15,Math.round(([from,to].sort().join(':')==='helsinki:stockholm'?60:Math.max(7,Math.min(30,Math.hypot(dx,dy)*.10+4)))*(area.terrain==='hills'?1.22:area.terrain==='forest'?1.17:1)*REALTIME_SCALE*100)/100);}
 function travelTime(from,route){let t=0,p=from;for(const dest of route){t+=legTime(p,dest);p=dest;}return t;}
 function dateLabel(){const date=new Date(Date.UTC(1780,0,1)+Math.floor(game.elapsedDays)*86400000);return date.toISOString().slice(0,10)}
 function nationWars(a,b){return a!==b&&game.wars.some(w=>w.includes(a)&&w.includes(b))}

@@ -155,6 +155,10 @@ function updateDetail(){if(!state)return;const actions=$('actions');if(actions.c
   $('selectionInfo').textContent='Day '+((battle.rounds||0)+1)+' · '+battle.daysRemaining+' days remaining';
   $('detail').textContent=battle.sides.map(side=>(state.nations[side.nation]||side.nation)+': '+side.troops+' troops · '+side.morale+'% morale').join(' | ');
   const hint=document.createElement('small');hint.textContent='Send nearby armies to this province to reinforce.';actions.append(hint);
+  const engaged=Object.values(state.armies).filter(a=>a.location===battle.province&&a.status==='engaged');
+  const leaders=(state.commanders||[]).filter(l=>engaged.some(a=>a.id===l.army)&&l.status==='assigned');
+  if(leaders.length){const line=document.createElement('small');line.textContent='Commanders: '+leaders.map(l=>l.name).join(' · ');actions.append(line);}
+  if(engaged.some(a=>a.nation===state.player?.nation))action('Retreat · −10 morale',()=>{if(confirm('Withdraw your engaged troops? Without a safe neighboring province they may surrender.'))issue({action:'retreat_battle',province:battle.province});});
   action('Close battle',()=>{armySelected=null;selection=null;destination=null;render();$('commandDeck').classList.add('deckClosed');});return;
  }
  const dispatch=()=>{const events=$('events');events.classList.toggle('hidden');events.replaceChildren();for(const x of state.log){const row=document.createElement('div');row.textContent=fmt(x.at)+' · '+x.message;row.style.padding='6px 0';row.style.borderBottom='1px solid #ffffff22';events.append(row)}};

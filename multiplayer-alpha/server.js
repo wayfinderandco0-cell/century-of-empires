@@ -879,7 +879,7 @@ function order(user,msg){if(!user)throw Error('Choose a nation before issuing or
  const lead=game.armies[msg.army];
  if(!lead||lead.nation!==nation||lead.status!=='stationed')throw Error('Select a stationary friendly army.');
  const assignments=provinceArmyAssignments(game.armies),group=assignments.get(lead.id);
- const ids=group?[...assignments].filter(([id,key])=>key===group&&game.armies[id].nation===nation).map(([id])=>id):[lead.id];
+ const ids=lead.detached&&lead.groupId?Object.values(game.armies).filter(a=>a.detached&&a.groupId===lead.groupId&&a.nation===nation&&a.location===lead.location&&a.status==='stationed').map(a=>a.id):group?[...assignments].filter(([id,key])=>key===group&&game.armies[id].nation===nation).map(([id])=>id):[lead.id];
  if(ids.length===1)return order(user,{...msg,action:'march',army:lead.id});
  return order(user,{...msg,action:'march_group',armies:ids});
  }

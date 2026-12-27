@@ -849,6 +849,12 @@ function order(user,msg){if(!user)throw Error('Choose a nation before issuing or
  const combined=[...new Set([...members(),...Object.values(game.fleets).filter(x=>x.nation===nation&&(x.id===e.id||(e.fleetGroup&&x.fleetGroup===e.fleetGroup)))])];if(combined.some(x=>x.route.length||x.location!==f.location))throw Error('All fleet members must be together in port.');const id=f.fleetGroup||f.id;for(const x of combined)x.fleetGroup=id;return;}
  const ships=members();if(ships.some(x=>x.route.length||x.location!==f.location))throw Error('All fleet members must be together in port.');const route=seaRoute(f.location,msg.destination);if(!route?.length)throw Error('No maritime route.');const speed=Math.min(...ships.map(x=>SHIPS[x.shipType].speed));const arrival=Date.now()+seaLegTime(f.location,route[0],speed);for(const x of ships){x.route=[...route];x.convoySpeed=speed;x.arriveAt=arrival;}event(NAMES[nation]+' dispatched a fleet of '+ships.length+' ships.');return;
  }
+ if(msg.action==='fleet_group_attack'||msg.action==='fleet_group_retreat'){
+ const f=game.fleets?.[msg.fleet];if(!f||f.nation!==nation||!f.fleetGroup)throw Error('Choose your grouped fleet.');
+ const ships=Object.values(game.fleets).filter(x=>x.nation===nation&&x.fleetGroup===f.fleetGroup);if(ships.some(x=>x.route.length||x.location!==f.location))throw Error('All ships must be together and stationary.');
+ if(msg.action==='fleet_group_attack'){const e=game.fleets?.[msg.target];if(!e||e.location!==f.location||e.route.length||!nationWars(nation,e.nation)||allied(nation,e.nation))throw Error('Choose a hostile ship at this port.');for(const x of ships)x.attackTarget=e.id;event(NAMES[nation]+' ordered a coordinated fleet attack.');return;}
+ const destination=msg.destination;if(!PORTS.has(destination)||game.provinces[destination]?.controller!==nation||blockadedPorts().includes(destination))throw Error('Choose an unblocked friendly port.');const route=seaRoute(f.location,destination);if(!route?.length)throw Error('No maritime route.');const speed=Math.min(...ships.map(x=>SHIPS[x.shipType].speed)),arrival=Date.now()+seaLegTime(f.location,route[0],speed);for(const x of ships){delete x.attackTarget;x.route=[...route];x.convoySpeed=speed;x.arriveAt=arrival;}event(NAMES[nation]+' ordered a fleet withdrawal.');return;
+ }
  if(msg.action==='naval_attack'||msg.action==='naval_retreat'){
  const f=game.fleets?.[msg.fleet];if(!f||f.nation!==nation||!SHIPS[f.shipType])throw Error('Choose your own ship.');
  if(f.route.length)throw Error('Wait until the ship reaches its next port.');

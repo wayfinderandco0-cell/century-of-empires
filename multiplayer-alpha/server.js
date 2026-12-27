@@ -164,7 +164,7 @@ function formationBonus(a,context){
  const type=a.unitType||(a.shipType?'naval':'infantry');
  const leader=game.commanders?.[a.commander];
  const direct=leader?.army===a.id&&leader.status==='assigned'?leader:null;
- const groupLeader=a.groupId&&Object.values(game.armies).filter(b=>b.id!==a.id&&b.nation===a.nation&&b.groupId===a.groupId&&b.location===a.location).map(b=>game.commanders?.[b.commander]).filter(l=>l?.status==='assigned').sort((l,r)=>commanderCombatMultiplier(r,type,context)-commanderCombatMultiplier(l,type,context))[0];
+ const groupLeader=(a.groupId||a.provinceArmyId)&&Object.values(game.armies).filter(b=>b.id!==a.id&&b.nation===a.nation&&b.location===a.location&&((a.groupId&&b.groupId===a.groupId)||(a.provinceArmyId&&b.provinceArmyId===a.provinceArmyId))).map(b=>{const l=game.commanders?.[b.commander];return l?.army===b.id&&l.status==='assigned'?l:null;}).filter(Boolean).sort((l,r)=>commanderCombatMultiplier(r,type,context)-commanderCombatMultiplier(l,type,context))[0];
  const active=direct||groupLeader||null;
  const traits=NATIONAL_TRAITS[a.nation]||{};
  return commanderCombatMultiplier(active,type,context)*(traits[type]||1)*(context==='defense'&&type!=='defense'?(traits.defense||1):1);

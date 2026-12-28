@@ -1,0 +1,175 @@
+{
+  "status": "exact saved Library manifests and repository row-major atlas cells verified; generated historical illustrations are not authenticated likenesses",
+  "datePolicy": "Gregorian dates, all period ends exclusive. Dates represent conventional historical references only: Ferdinand VII's second window begins at physical return to Spain on 22 March 1814, not treaty recognition during captivity; Louis XVIII shows the two Bourbon restorations separated by the Hundred Days; Mahmud II uses the archival 28 June 1839 death date rather than public succession announcement on 1 July.",
+  "leaders": [
+    {
+      "id": "historical_es_ferdinand_vii",
+      "name": "Ferdinand VII of Spain",
+      "nation": "ES",
+      "birth": "1784-10-14",
+      "death": "1833-09-29",
+      "periods": [
+        {
+          "from": "1808-03-19",
+          "until": "1808-05-06"
+        },
+        {
+          "from": "1814-03-22",
+          "until": "1833-09-29"
+        }
+      ],
+      "title": "King of Spain",
+      "profile": "es_historical_01_05",
+      "atlas": "ES_HISTORICAL_01",
+      "cell": 5,
+      "sourceManifest": "ES_HISTORICAL_01_manifest.json",
+      "manifestIdentity": "Ferdinand VII of Spain",
+      "depictedAge": 30,
+      "bio": "Son of Charles IV. His brief first reign ended in May 1808. The second reference period starts at his return to Spain on 22 March 1814; it does not treat captivity as personal rule.",
+      "sources": [
+        "https://pares.cultura.gob.es/ParesBusquedas20/catalogo/autoridad/46890",
+        "https://www.cervantesvirtual.com/portales/trienio_liberal/cronologia/",
+        "https://www.cervantesvirtual.com/portales/reyes_y_reinas_espana_contemporanea/fernando_vii_biografia/"
+      ]
+    },
+    {
+      "id": "historical_fr_louis_xviii",
+      "name": "Louis XVIII",
+      "nation": "FR",
+      "birth": "1755-11-17",
+      "death": "1824-09-16",
+      "periods": [
+        {
+          "from": "1814-04-06",
+          "until": "1815-03-20"
+        },
+        {
+          "from": "1815-07-08",
+          "until": "1824-09-16"
+        }
+      ],
+      "title": "King of France",
+      "profile": "fr_historical_01_05",
+      "atlas": "FR_HISTORICAL_01",
+      "cell": 5,
+      "sourceManifest": "FR_HISTORICAL_01_manifest.json",
+      "manifestIdentity": "Louis XVIII",
+      "depictedAge": 55,
+      "bio": "Brother of Louis XVI. Called to the throne by the Senate on 6 April 1814, displaced during the Hundred Days, and returned to Paris on 8 July 1815.",
+      "sources": [
+        "https://www.senat.fr/connaitre-le-senat/lhistoire-du-senat/dossiers-dhistoire/le-proces-du-marechal-ney/la-charte-constitutionnelle-du-4-juin-1814.html",
+        "https://www.assemblee-nationale.fr/gouv_parl/regimes.asp",
+        "https://en.chateauversailles.fr/discover/history/great-characters/louis-xviii",
+        "https://catalogue.bnf.fr/ark%3A/12148/cb12170342t"
+      ]
+    },
+    {
+      "id": "historical_ot_selim_iii",
+      "name": "Selim III",
+      "nation": "OT",
+      "birth": "1761-12-24",
+      "death": "1808-07-28",
+      "from": "1789-04-07",
+      "until": "1807-05-29",
+      "title": "Sultan of the Ottoman Empire",
+      "profile": "ot_historical_01_04",
+      "atlas": "OT_HISTORICAL_01",
+      "cell": 4,
+      "sourceManifest": "OT_HISTORICAL_01_manifest.json",
+      "manifestIdentity": "Selim III",
+      "depictedAge": 40,
+      "bio": "Son of Mustafa III and Mihrişah Sultan. Reigned from April 1789 until his deposition in May 1807.",
+      "sources": [
+        "https://islamansiklopedisi.org.tr/selim-iii",
+        "https://islamansiklopedisi.org.tr/mustafa-iv"
+      ]
+    },
+    {
+      "id": "historical_ot_mustafa_iv",
+      "name": "Mustafa IV",
+      "nation": "OT",
+      "birth": "1779-09-08",
+      "death": "1808-11-17",
+      "from": "1807-05-29",
+      "until": "1808-07-28",
+      "title": "Sultan of the Ottoman Empire",
+      "profile": "ot_historical_01_05",
+      "atlas": "OT_HISTORICAL_01",
+      "cell": 5,
+      "sourceManifest": "OT_HISTORICAL_01_manifest.json",
+      "manifestIdentity": "Mustafa IV",
+      "depictedAge": 25,
+      "bio": "Son of Abdul Hamid I. Briefly reigned between Selim III and Mahmud II.",
+      "sources": [
+        "https://islamansiklopedisi.org.tr/mustafa-iv",
+        "https://islamansiklopedisi.org.tr/mahmud-ii--osmanli"
+      ]
+    },
+    {
+      "id": "historical_ot_mahmud_ii",
+      "name": "Mahmud II",
+      "nation": "OT",
+      "birth": "1785-07-20",
+      "death": "1839-06-28",
+      "from": "1808-07-28",
+      "until": "1839-06-28",
+      "title": "Sultan of the Ottoman Empire",
+      "profile": "ot_historical_01_06",
+      "atlas": "OT_HISTORICAL_01",
+      "cell": 6,
+      "sourceManifest": "OT_HISTORICAL_01_manifest.json",
+      "manifestIdentity": "Mahmud II",
+      "depictedAge": 30,
+      "bio": "Son of Abdul Hamid I and Nakşidil Sultan. His death on 28 June 1839 was concealed until 30 June; his successor's accession was publicly dated 1 July.",
+      "sources": [
+        "https://islamansiklopedisi.org.tr/mahmud-ii--osmanli",
+        "https://islamansiklopedisi.org.tr/abdulmecid"
+      ]
+    }
+  ],
+  "consorts": [
+    {
+      "id": "historical_gb_queen_charlotte",
+      "name": "Queen Charlotte of Mecklenburg-Strelitz",
+      "nation": "GB",
+      "birth": "1744-05-19",
+      "death": "1818-11-17",
+      "from": "1761-09-08",
+      "until": "1818-11-17",
+      "title": "Queen consort of George III",
+      "profile": "gb_historical_02_01",
+      "atlas": "GB_HISTORICAL_02",
+      "cell": 1,
+      "sourceManifest": "GB_HISTORICAL_02_manifest.json",
+      "manifestIdentity": "Charlotte of Mecklenburg-Strelitz",
+      "depictedAge": 55,
+      "bio": "Married George III on 8 September 1761. Distinct from their daughter Charlotte, Princess Royal. Already married at the 1780 opening.",
+      "sources": [
+        "https://www.royal.uk/encyclopedia/queen-charlotte-19-may-1744-17-november-1818?page=2",
+        "https://www.royal.uk/royal-archives-coronation"
+      ]
+    },
+    {
+      "id": "historical_fr_marie_antoinette",
+      "name": "Marie Antoinette",
+      "nation": "FR",
+      "birth": "1755-11-02",
+      "death": "1793-10-16",
+      "from": "1774-05-10",
+      "until": "1792-09-21",
+      "title": "Queen consort of Louis XVI",
+      "profile": "fr_historical_01_01",
+      "atlas": "FR_HISTORICAL_01",
+      "cell": 1,
+      "sourceManifest": "FR_HISTORICAL_01_manifest.json",
+      "manifestIdentity": "Marie Antoinette",
+      "depictedAge": 30,
+      "bio": "Married the future Louis XVI in 1770. Consort from his accession in 1774 until the abolition of the French monarchy on 21 September 1792; not an eligible marriage candidate.",
+      "sources": [
+        "https://en.chateauversailles.fr/discover/history/great-characters/marie-antoinette",
+        "https://www.assemblee-nationale.fr/dyn/histoire-et-patrimoine/revolution-francaise/la-convention-nationale-et-la-fin-de-la-royaute"
+      ]
+    }
+  ],
+  "ottManifests": "Original OT_HISTORICAL_01 Library manifest recovered and all nine cell positions cross-checked with repository atlas. Only three sultans installed; other Ottoman identities retained for later research. No forced succession, marriage candidate eligibility changes, automatic spouses, or operational ratings."
+}

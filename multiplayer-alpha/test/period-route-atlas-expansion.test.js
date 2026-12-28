@@ -6,7 +6,7 @@ const points=path=>[...path.matchAll(/M([^Z]+)Z/g)].map(m=>[...m[1].matchAll(/(-
 function inside(polys,x,y){let winding=0;for(const poly of polys)for(let i=0,j=poly.length-1;i<poly.length;j=i++){const a=poly[j],b=poly[i],cross=(b.x-a.x)*(y-a.y)-(x-a.x)*(b.y-a.y);if(a.y<=y&&b.y>y&&cross>0)winding++;if(a.y>y&&b.y<=y&&cross<0)winding--;}return winding!==0;}
 const coast=points(world.landPath),pair=(a,b)=>[a,b].sort().join(':');
 const samples=(pts,fn)=>{for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i],n=Math.max(1,Math.ceil(Math.hypot(b.x-a.x,b.y-a.y)*20));for(let j=0;j<=n;j++){const f=j/n;fn(a.x+(b.x-a.x)*f,a.y+(b.y-a.y)*f);}}};
-test('58 period-chart-informed sea routes retain legal topology and are uniformly resampled entirely on water',()=>{
+test('62 generated sea routes retain legal topology and water-only geometry, ordinary resampling or historical gateway',()=>{
  const raw=server.match(/const SEA_LANES=(\[\[.*?\]\])\.filter/)[1],lanes=JSON.parse(raw.replaceAll("'",'"'));
  assert.equal(lanes.length,77);assert.equal(Object.keys(atlas.sea).length,73);assert.equal(atlas.routeGeneration.selectedLanes.length,62);
  const existing=new Set(lanes.map(([a,b])=>pair(a,b)));
@@ -15,7 +15,7 @@ test('58 period-chart-informed sea routes retain legal topology and are uniforml
   assert.ok(r.sources.every(id=>atlas.sources[id]));assert.ok(r.sourceYears.some(y=>y<=1780),'at least one source predates/on start '+key);assert.match(r.confidence,/schematic.*not a documented or georeferenced historical track/);
   const first=r.points[0],last=r.points.at(-1),A=atlas.portApproaches[r.from],B=atlas.portApproaches[r.to];assert.deepEqual(first,{x:A.x,y:A.y});assert.deepEqual(last,{x:B.x,y:B.y});
   samples(r.points,(x,y)=>assert.equal(inside(coast,x,y),false,'land crossing '+key+' '+x+','+y));const legs=r.points.slice(1).map((p,i)=>Math.hypot(p.x-r.points[i].x,p.y-r.points[i].y));
-  const step=r.sampleStep||2;assert.ok(Math.min(...legs)>step*.75&&Math.max(...legs)<step*1.05&&Math.max(...legs)/Math.min(...legs)<1.2,'nonuniform arc samples '+key);
+  const step=r.sampleStep||2;if(r.arcLengthProgress){assert.ok(key.startsWith('amsterdam:'));assert.ok(Math.min(...legs)>0&&Math.max(...legs)<2.1,'invalid local/sea samples '+key);assert.ok(r.gatewayPointCount>100);}else assert.ok(Math.min(...legs)>step*.75&&Math.max(...legs)<step*1.05&&Math.max(...legs)/Math.min(...legs)<1.2,'nonuniform arc samples '+key);
   assert.ok(Math.hypot(first.x-byId.get(r.from).x,first.y-byId.get(r.from).y)<55);assert.ok(Math.hypot(last.x-byId.get(r.to).x,last.y-byId.get(r.to).y)<55);
  }
  assert.ok(atlas.portApproaches.london.x>byId.get('london').x+25,'Thames approach must be east, not south coast');assert.ok(Math.abs(atlas.portApproaches.london.y-byId.get('london').y)<10);

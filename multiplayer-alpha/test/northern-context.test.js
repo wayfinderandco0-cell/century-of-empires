@@ -4,7 +4,7 @@ const world=require('../data/world.json'),atlas=require('../data/route-atlas-178
 const area=p=>Math.abs(p.reduce((s,a,i)=>{const b=p[(i+1)%p.length];return s+a[0]*b[1]-a[1]*b[0]},0)/2);
 test('source-referenced northern physical context extends 70N frontier without altering gameplay extent or ownership',()=>{
  assert.deepEqual(atlas.viewport,{x:0,y:-90,w:1500,h:1015});assert.equal(world.w,1500);assert.equal(world.h,925);
- assert.ok(world.regions.length===110);assert.ok(world.regions.filter(r=>r.owner==='SW').length>=6);
+ assert.ok(world.regions.length===113);assert.ok(world.regions.filter(r=>r.owner==='SW').length>=6);
  assert.ok(world.regions.every(r=>[...r.path.matchAll(/(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/g)].every(m=>Number(m[2])>=0)));
  assert.ok(world.regions.some(r=>r.id==='helsinki'&&r.path.includes(',0.00')));
  assert.equal(context.referenceYear,1780);assert.equal(context.clipLatitude,70);assert.deepEqual(context.projection,atlas.projection);

@@ -1,0 +1,36 @@
+name: Historical Savoy dynastic eligibility and actual AI proposals
+on:
+  push:
+    branches: [dot/savoy-dynasty]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  dynasty:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Install browsers
+        timeout-minutes: 8
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps webkit chromium
+      - name: Actual human and AI proposals, rejection rules, consent, historical dates
+        env:
+          SAVOY_DYNASTY_QA_OUT: ${{ runner.temp }}/savoy-qa/dynasty
+        run: node scripts/savoy-dynasty-browser-qa.cjs
+      - name: Prior actual major diplomacy choices and morale
+        env:
+          DIPLOMACY_QA_OUT: ${{ runner.temp }}/savoy-qa/diplomacy
+        run: node scripts/diplomacy-decisions-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: savoy-dynasty-mobile-evidence
+          path: ${{ runner.temp }}/savoy-qa

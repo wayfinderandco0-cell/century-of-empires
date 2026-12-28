@@ -8,7 +8,7 @@ test('expanded royal roster respects exact adult, marriage and death boundaries'
 let date='1780-01-01';
 const game={marriages:[],eliminated:[]};
 const ctx={game,dateLabel:()=>date};
-vm.createContext(ctx);
+ctx.SAVOY_CANDIDATES=require('../savoy-dynasty').SAVOY_CANDIDATES;vm.createContext(ctx);
 vm.runInContext(s.slice(s.indexOf('const ROYAL_CANDIDATES='),s.indexOf('function marriageAcceptanceChance'))+'\n'+s.split('\n').find(l=>l.startsWith('function royalEligible('))+'\nthis.roster=ROYAL_CANDIDATES;',ctx);
 for(const c of candidates){
 const rows=ctx.roster.filter(x=>x[0]===c.id);

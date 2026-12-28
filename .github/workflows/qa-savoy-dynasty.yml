@@ -1,0 +1,73 @@
+name: Historical Savoy dynastic eligibility and actual AI proposals
+on:
+  push:
+    branches: [dot/savoy-dynasty-combined]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  dynasty:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Install browsers
+        timeout-minutes: 12
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps webkit chromium
+      - name: Actual human and AI proposals, rejection rules, consent, historical dates
+        env:
+          SAVOY_DYNASTY_QA_OUT: ${{ runner.temp }}/savoy-qa/dynasty
+        run: node scripts/savoy-dynasty-browser-qa.cjs
+      - name: Prior actual major diplomacy choices and morale
+        env:
+          DIPLOMACY_QA_OUT: ${{ runner.temp }}/savoy-qa/diplomacy
+        run: node scripts/diplomacy-decisions-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: savoy-dynasty-mobile-evidence
+          path: ${{ runner.temp }}/savoy-qa
+  compatibility:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Install browsers
+        timeout-minutes: 12
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps webkit chromium
+      - name: Actual secure boot and full 113-region camera
+        env:
+          BOOT_QA_OUT: ${{ runner.temp }}/savoy-compat/boot
+          BOOT_ENGINE: webkit
+          BOOT_ORIENTATION: portrait
+          CAMERA_QA_OUT: ${{ runner.temp }}/savoy-compat/camera
+        run: |
+          node scripts/campaign-boot-browser-qa.cjs
+          node scripts/full-world-camera-browser-qa.cjs
+      - name: Real all minor AI diplomacy, secure roster and previous captures
+        env:
+          MINOR_QA_OUT: ${{ runner.temp }}/savoy-compat/minor
+        run: node scripts/ai-minor-polities-browser-qa.cjs
+      - name: Real Swiss passage and Ragusa conquest
+        env:
+          CH_RG_QA_OUT: ${{ runner.temp }}/savoy-compat/swiss-ragusa
+        run: node scripts/ch-rg-minor-polities-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: savoy-combined-major-minor-world
+          path: ${{ runner.temp }}/savoy-compat

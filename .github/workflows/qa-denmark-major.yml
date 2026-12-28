@@ -1,0 +1,112 @@
+name: Denmark–Norway major roster and Atlantic historical geography
+on:
+  push:
+    branches: [dot/denmark-norway-major]
+  workflow_dispatch:
+concurrency:
+  group: denmark-major-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  major:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Install browsers
+        timeout-minutes: 12
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps webkit chromium
+      - name: Actual Denmark human claim, old Swedish migration, lawful withdrawal and historical commander
+        run: |
+          DK_MAJOR_QA_OUT="$RUNNER_TEMP/dk-qa/dk_major_qa_out" node scripts/dk-major-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dk-major-mobile-evidence
+          path: ${{ runner.temp }}/dk-qa
+  camera:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Install browsers
+        timeout-minutes: 12
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps webkit chromium
+      - name: Full 122-region and Atlantic mobile map, actual active movement, all labels
+        run: |
+          CAMERA_QA_OUT="$RUNNER_TEMP/dk-qa/camera_qa_out" node scripts/full-world-camera-browser-qa.cjs
+          LABEL_QA_OUT="$RUNNER_TEMP/dk-qa/label_qa_out" node scripts/province-label-completeness-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dk-camera-mobile-evidence
+          path: ${{ runner.temp }}/dk-qa
+  diplomacy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Install browsers
+        timeout-minutes: 12
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps webkit chromium
+      - name: Previous Savoy marriage, major diplomacy and five minor states
+        run: |
+          SAVOY_DYNASTY_QA_OUT="$RUNNER_TEMP/dk-qa/savoy_dynasty_qa_out" node scripts/savoy-dynasty-browser-qa.cjs
+          DIPLOMACY_QA_OUT="$RUNNER_TEMP/dk-qa/diplomacy_qa_out" node scripts/diplomacy-decisions-browser-qa.cjs
+          MINOR_QA_OUT="$RUNNER_TEMP/dk-qa/minor_qa_out" node scripts/ai-minor-polities-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dk-diplomacy-mobile-evidence
+          path: ${{ runner.temp }}/dk-qa
+  boot-heritage:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Install browsers
+        timeout-minutes: 12
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps webkit chromium
+      - name: Secure boot/reconnect and historical standards
+        run: |
+          BOOT_QA_OUT="$RUNNER_TEMP/dk-qa/boot_qa_out" BOOT_ENGINE=webkit BOOT_ORIENTATION=portrait node scripts/campaign-boot-browser-qa.cjs
+          RECONNECT_QA_OUT="$RUNNER_TEMP/dk-qa/reconnect_qa_out" node scripts/campaign-reconnect-browser-qa.cjs
+          HERALDRY_QA_OUT="$RUNNER_TEMP/dk-qa/heraldry_qa_out" node scripts/heraldry-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dk-boot-heritage-mobile-evidence
+          path: ${{ runner.temp }}/dk-qa

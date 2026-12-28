@@ -52,7 +52,9 @@ async function run(){
    for(let i=0;i<12;i++){const width=await p.locator('#atlas').evaluate(s=>s.viewBox.baseVal.width);if(width<=122)break;await p.locator('#zoomIn').tap();}
    await p.waitForFunction(ids=>ids.every(id=>document.querySelector('[data-army="'+id+'"]'))&&document.querySelector('#atlas').viewBox.baseVal.width<=140,localIds);
    const hitWidths={};for(const id of localIds){
-    const g=p.locator('[data-army="'+id+'"]');const width=await g.evaluate(el=>{const rect=el.querySelector('rect[fill="transparent"]').getBoundingClientRect();let best=0;for(let fy of [.35,.5,.65]){let max=0,run=0;for(let x=rect.left+1;x<rect.right-1;x+=1){const hit=document.elementFromPoint(x,rect.top+rect.height*fy);if(hit?.closest('[data-army]')===el&&!hit.closest('[data-commander-hit]')){run++;max=Math.max(max,run);}else run=0;}best=Math.max(best,max);}return best;});
+    // The real view may still be recomputing position after rapid zoom/render updates.
+    // Measure only an independently hittable current marker, with no weaker target threshold.
+    const width=await p.waitForFunction(armyId=>{const el=document.querySelector('[data-army="'+armyId+'"]');const rect=el?.querySelector('rect[fill="transparent"]')?.getBoundingClientRect();if(!rect?.width||!rect?.height)return false;let best=0;for(let fy of [.35,.5,.65]){let max=0,run=0;for(let x=rect.left+1;x<rect.right-1;x+=1){const hit=document.elementFromPoint(x,rect.top+rect.height*fy);if(hit?.closest('[data-army]')===el&&!hit.closest('[data-commander-hit]')){run++;max=Math.max(max,run);}else run=0;}best=Math.max(best,max);}return best>=24?best:false;},id,{timeout:5000,polling:'raf'}).then(handle=>handle.jsonValue());
     assert.ok(width>=24,'close formation hit width too narrow '+id+' '+width);hitWidths[id]=width;
     await tapArmy(p,id);assert.equal(await p.locator('[data-local-formation="'+id+'"]').getAttribute('aria-pressed'),'true','actual close map tap selected wrong formation '+id);
    }

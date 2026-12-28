@@ -40,7 +40,7 @@ async function voyage(f,engine,viewport){
 }
 async function run(){
  await until(async()=>{try{return (await fetch(base+'/health')).ok}catch{return false}},20000);
- const api=await req('/api/world');assert.equal(api.regions.length,86);assert.equal(api.routeAtlas.version,4);assert.equal(Object.keys(api.routeAtlas.sea).length,40);assert.equal(Object.keys(api.routeAtlas.land).length,3);
+ const api=await req('/api/world');assert.equal(api.regions.length,89);assert.equal(api.routeAtlas.version,5);assert.equal(Object.keys(api.routeAtlas.sea).length,44);assert.equal(Object.keys(api.routeAtlas.land).length,3);
  const gb=await join('GB'),sw=await join('SW'),nl=await join('NL'),it=await join('IT');
  const f=[{token:gb,origin:'london',destination:'norwich'},{token:gb,origin:'dublin',destination:'glasgow'},{token:nl,origin:'rotterdam',destination:'london'},{token:sw,origin:'gothenburg',destination:'oslo'},{token:it,origin:'naples',destination:'salonika'}];
  await Promise.all(f.map(async x=>{x.fleet=await build(x.token,x.origin);}));

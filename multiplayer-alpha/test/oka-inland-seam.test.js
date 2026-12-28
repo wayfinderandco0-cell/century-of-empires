@@ -11,7 +11,7 @@ const inside=(pp,x,y)=>pp.reduce((s,p)=>p.reduce((v,a,i)=>{const b=p[(i+1)%p.len
 const orient=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);
 const proper=(a,b,c,d)=>orient(a,b,c)*orient(a,b,d)<-1e-9&&orient(c,d,a)*orient(c,d,b)<-1e-9;
 test('Oka terrain-guided Moscow–Tula 1780 seam preserves the original region ids, owner/weights and pair partition',()=>{
- assert.equal(world.regions.length,104);const actual=before.map(r=>world.regions.find(p=>p.id===r.id));
+ assert.equal(world.regions.length,107);const actual=before.map(r=>world.regions.find(p=>p.id===r.id));
  for(let i=0;i<before.length;i++){const {path:old,...metadata}=before[i],{path:newPath,...current}=actual[i];if(i===0)assert.deepEqual(current,metadata);else{const child=world.regions.find(r=>r.id==='taganrog');assert.equal(child.splitFrom,'tula');assert.deepEqual({...current,neighbors:current.neighbors.filter(n=>n!=='taganrog'),territoryWeight:undefined,baseYield:undefined},{...metadata,territoryWeight:undefined,baseYield:undefined});assert.ok(Math.abs(current.territoryWeight+child.territoryWeight-1)<1e-6);assert.equal(current.baseYield+child.baseYield,2);}assert.ok(inside(parse(newPath),actual[i].x,actual[i].y));}
  const old=before.map(r=>parse(r.path)),after=actual.map(r=>parse(r.path));after[1].push(...parse(world.regions.find(r=>r.id==='taganrog').path));assert.deepEqual(exterior(after),exterior(old),'pair exterior changed');
  assert.ok(Math.abs(after.reduce((s,p)=>s+area(p),0)-old.reduce((s,p)=>s+area(p),0))<1e-7,'pair area changed');

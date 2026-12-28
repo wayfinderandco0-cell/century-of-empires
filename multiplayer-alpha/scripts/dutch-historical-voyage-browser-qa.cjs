@@ -65,9 +65,9 @@ async function visual(token,engine,viewport,label){
  const c=await open(engine,token,viewport),p=c.page;for(const [id,x,y]of [['netherlands',460,525],['zuiderzee',466,516],['rotterdam',444,535],['marsdiep',453,509]]){await p.locator('#zoomHome').tap();await zoomAt(p,x,y,145);await p.screenshot({path:path.join(out,label+'-'+id+'-regional.png')});await zoomAt(p,x,y,70);await p.screenshot({path:path.join(out,label+'-'+id+'-close.png')});}await close(c);
 }
 async function run(){
- await start();const api=await req('/api/world');assert.equal(api.regions.length,104);const group=process.env.DUTCH_GATEWAY_GROUP||'west';
+ await start();const api=await req('/api/world');assert.equal(api.regions.length,107);const group=process.env.DUTCH_GATEWAY_GROUP||'west';
  if(group==='visual'){const nl=await join('NL');await visual(nl,webkit,{width:390,height:844},'mobile');await visual(nl,chromium,{width:844,height:390},'landscape');return;}
- assert.equal(Object.keys(api.routeAtlas.sea).length,79);const groups={west:[['NL','amsterdam','london'],['NL','rotterdam','amsterdam'],['SW','gothenburg','amsterdam']],east:[['FR','bordeaux','amsterdam'],['PT','lisbon','amsterdam'],['PR','koenigsberg','amsterdam']],restart:[['NL','amsterdam','copenhagen']]};const entries=groups[group];assert.ok(entries);const tokens={};for(const [n]of entries)if(!tokens[n])tokens[n]=await join(n);
+ assert.equal(Object.keys(api.routeAtlas.sea).length,86);const groups={west:[['NL','amsterdam','london'],['NL','rotterdam','amsterdam'],['SW','gothenburg','amsterdam']],east:[['FR','bordeaux','amsterdam'],['PT','lisbon','amsterdam'],['PR','koenigsberg','amsterdam']],restart:[['NL','amsterdam','copenhagen']]};const entries=groups[group];assert.ok(entries);const tokens={};for(const [n]of entries)if(!tokens[n])tokens[n]=await join(n);
  for(let i=0;i<entries.length;i++){const [n,origin,destination]=entries[i],token=tokens[n],fleet=group==='restart'?await stackedAmsterdam(token):await build(token,origin);await voyage({token,origin,destination,fleet},i%2===0?webkit:chromium,i%2===0?{width:390,height:844}:{width:844,height:390},group==='restart');}
  fs.writeFileSync(path.join(out,'results.json'),JSON.stringify(results,null,2));
 }

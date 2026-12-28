@@ -1,0 +1,151 @@
+{
+  "status": "verified dates and identity mapping; generated illustrations not authenticated likenesses",
+  "candidatePolicy": "Existing campaign age gate 16, historical marriage and death exclusive, existing in-game marriage restrictions unchanged. Alternate history availability not a forced historical wedding.",
+  "candidates": [
+    {
+      "id": "fr_josephine",
+      "name": "Joséphine de Beauharnais",
+      "nation": "FR",
+      "birth": "1763-06-23",
+      "death": "1814-05-29",
+      "marriage": "1796-03-09",
+      "availableFrom": "1794-08-06",
+      "sex": "F",
+      "profile": "fr_historical_01_02",
+      "atlas": "FR_HISTORICAL_01",
+      "cell": 2,
+      "sourceManifest": "FR_HISTORICAL_01_manifest.json",
+      "manifestIdentity": "Joséphine de Beauharnais",
+      "depictedAge": 40,
+      "bio": "French aristocrat, widowed in July 1794 and released from prison on 6 August. Alternate-history candidate until her historical remarriage in 1796.",
+      "sources": [
+        "https://www.napoleon.org/en/history-of-the-two-empires/timelines/life-of-josephine-marie-joseph-rose-de-tascher-de-la-pagerie/",
+        "https://www.napoleon.org/wp-content/themes/napoleon/annexes/genealogie/detaillee/en/detail/42.html"
+      ]
+    },
+    {
+      "id": "pr_wilhelmina",
+      "name": "Princess Wilhelmina of Prussia",
+      "nation": "PR",
+      "birth": "1774-11-18",
+      "death": "1837-10-12",
+      "marriage": "1791-10-01",
+      "availableFrom": "1790-11-18",
+      "sex": "F",
+      "profile": "pr_historical_02_02",
+      "atlas": "PR_HISTORICAL_02",
+      "cell": 2,
+      "sourceManifest": "PR_HISTORICAL_02_manifest.json",
+      "manifestIdentity": "Wilhelmine of Prussia",
+      "depictedAge": 35,
+      "bio": "Hohenzollern princess and daughter of Frederick William II; alternate-history candidate before her historical marriage to the Dutch Prince Willem Frederik.",
+      "sources": [
+        "https://www.koninklijkhuis.nl/onderwerpen/koninklijk-huis/overlijden/koninklijke-grafkelder",
+        "https://www.royal-house.nl/topics/history/kings-and-queens/king-willem-i-1772-1843",
+        "https://www.deutsche-biographie.de/gnd136679366.html"
+      ]
+    }
+  ],
+  "leaders": [
+    {
+      "id": "historical_pr_frederick_william_ii",
+      "name": "Frederick William II",
+      "nation": "PR",
+      "birth": "1744-09-25",
+      "death": "1797-11-16",
+      "from": "1786-08-17",
+      "until": "1797-11-16",
+      "title": "King of Prussia",
+      "profile": "pr_historical_01_02",
+      "atlas": "PR_HISTORICAL_01",
+      "cell": 2,
+      "sourceManifest": "PR_HISTORICAL_01_manifest.json",
+      "manifestIdentity": "Frederick William II",
+      "depictedAge": 50,
+      "bio": "Nephew of Frederick II and member of the House of Hohenzollern.",
+      "sources": [
+        "https://www.deutsche-biographie.de/gnd11869362X.html"
+      ]
+    },
+    {
+      "id": "historical_pr_frederick_william_iii",
+      "name": "Frederick William III",
+      "nation": "PR",
+      "birth": "1770-08-03",
+      "death": "1840-06-07",
+      "from": "1797-11-16",
+      "until": "1840-06-07",
+      "title": "King of Prussia",
+      "profile": "pr_historical_01_03",
+      "atlas": "PR_HISTORICAL_01",
+      "cell": 3,
+      "sourceManifest": "PR_HISTORICAL_01_manifest.json",
+      "manifestIdentity": "Frederick William III",
+      "depictedAge": 40,
+      "bio": "Son of Frederick William II; member of the House of Hohenzollern.",
+      "sources": [
+        "https://www.deutsche-biographie.de/gnd11869362X.html",
+        "https://www.deutsche-biographie.de/118535986.html"
+      ]
+    },
+    {
+      "id": "historical_at_leopold_ii",
+      "name": "Leopold II",
+      "nation": "AT",
+      "birth": "1747-05-05",
+      "death": "1792-03-01",
+      "from": "1790-02-20",
+      "until": "1792-03-01",
+      "title": "Ruler of the Habsburg Monarchy",
+      "profile": "at_historical_01_04",
+      "atlas": "AT_HISTORICAL_01",
+      "cell": 4,
+      "sourceManifest": "AT_HISTORICAL_01_manifest.json",
+      "manifestIdentity": "Leopold II",
+      "depictedAge": 40,
+      "bio": "Former Grand Duke of Tuscany, younger brother and successor of Joseph II.",
+      "sources": [
+        "https://www.habsburger.net/en/persons/habsburg-emperor/joseph-ii",
+        "https://www.habsburger.net/en/persons/habsburg-emperor/leopold-ii"
+      ]
+    },
+    {
+      "id": "historical_at_francis",
+      "name": "Francis of Austria",
+      "nation": "AT",
+      "birth": "1768-02-12",
+      "death": "1835-03-02",
+      "from": "1792-03-01",
+      "until": "1835-03-02",
+      "title": "Ruler of the Habsburg Monarchy",
+      "profile": "at_historical_01_05",
+      "atlas": "AT_HISTORICAL_01",
+      "cell": 5,
+      "sourceManifest": "AT_HISTORICAL_01_manifest.json",
+      "manifestIdentity": "Francis II / Francis I",
+      "depictedAge": 40,
+      "bio": "Son and successor of Leopold II. The title is deliberately general across the changing imperial institutions.",
+      "sources": [
+        "https://www.habsburger.net/en/persons/habsburg-emperor/franz-ii-i",
+        "https://www.habsburger.net/en/chapter/emperor-franz-iii-and-napoleon"
+      ]
+    }
+  ],
+  "deferred": [
+    {
+      "profile": "at_historical_01_03",
+      "name": "Maria Theresa of Naples and Sicily",
+      "reason": "Exact marriage cutoff needs reconciliation between sources dated 15 and 19 September 1790. Italian States candidate if approved before marriage; Austrian consort only after that marriage."
+    },
+    {
+      "profile": "pr_historical_01_01",
+      "name": "Louise of Mecklenburg-Strelitz",
+      "reason": "Birth dynasty outside the playable Prussian nation; do not treat as Prussian before marriage without an explicit dynastic-affiliation model."
+    },
+    {
+      "profile": "ru_historical_01_01",
+      "name": "Elizabeth Alexeievna (Louise of Baden)",
+      "reason": "Baden origin; do not treat as Russian candidate before marriage solely because saved in Russian sheet."
+    }
+  ]
+}

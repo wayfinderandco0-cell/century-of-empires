@@ -1,0 +1,39 @@
+name: Exact map LOD and persistent stationary fleet order controls
+on:
+  push:
+    branches: [dot/zoom-lod-nautical-stable-fleet]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lod:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [webkit, chromium]
+        orientation: [portrait, landscape]
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Install browser
+        timeout-minutes: 12
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Actual overview, natural zoom, pinch, hidden hit surfaces and active route
+        env:
+          LOD_ENGINE: ${{ matrix.engine }}
+          LOD_ORIENTATION: ${{ matrix.orientation }}
+          LOD_QA_OUT: ${{ runner.temp }}/lod
+        run: node scripts/zoom-military-lod-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lod-${{ matrix.engine }}-${{ matrix.orientation }}
+          path: ${{ runner.temp }}/lod

@@ -167,18 +167,31 @@
       "deathDate": "1813-06-28",
       "specialty": "artillery",
       "portrait": "PR_HISTORICAL_01/04.webp",
-      "reviewStatus": "pending_external_verification"
+      "reviewStatus": "pending_external_verification",
+      "proposedEntryDate": "1807-07-17",
+      "proposedCombatBonus": 0.12,
+      "historicalReview": {
+        "status": "career_verified",
+        "source": "https://www.napoleon-series.org/research/biographies/Prussia/PrussianGenerals/c_Prussiangenerals99.html",
+        "finding": "Major-general 17 July 1807; artillery and staff experience."
+      }
     },
     {
       "id": "gneisenau",
       "profile": "pr_historical_01_05",
       "name": "August Neidhardt von Gneisenau",
       "nation": "PR",
-      "proposedEntryYear": 1807,
+      "proposedEntryYear": 1813,
       "deathDate": "1831-08-23",
       "specialty": "defense",
       "portrait": "PR_HISTORICAL_01/05.webp",
-      "reviewStatus": "pending_external_verification"
+      "reviewStatus": "pending_external_verification",
+      "proposedCombatBonus": 0.12,
+      "historicalReview": {
+        "status": "career_verified",
+        "source": "https://www.archives.gov/files/research/captured-german-records/microfilm/m211.pdf",
+        "finding": "Kolberg defense 1807; major-general 1813; year-level eligibility pending exact date."
+      }
     },
     {
       "id": "yorck",

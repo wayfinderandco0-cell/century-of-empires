@@ -15,7 +15,19 @@
       "portraitStatus": "missing",
       "officeEligible": false,
       "ratings": null,
-      "lifespanStatus": "pending"
+      "lifespanStatus": "birth_exact_death_year_supported",
+      "birth": "1732-04-13",
+      "deathYear": 1792,
+      "officeEntry": "1770-01-28",
+      "proposedAttributes": {
+        "administration": 74,
+        "economics": 70,
+        "diplomacy": 43
+      },
+      "evidence": [
+        "https://doi.org/10.1093/ref:odnb/20304",
+        "https://victorianweb.org/history/pms/north.html"
+      ]
     },
     {
       "id": "fr_vergennes",
@@ -43,7 +55,19 @@
       "portraitStatus": "missing",
       "officeEligible": false,
       "ratings": null,
-      "lifespanStatus": "pending"
+      "lifespanStatus": "exact_dates_secondary_source_pending_confirmation",
+      "birth": "1732-09-30",
+      "death": "1804-04-09",
+      "officeEntry": "1777-06-29",
+      "proposedAttributes": {
+        "economics": 82,
+        "administration": 76
+      },
+      "evidence": [
+        "https://en.chateauversailles.fr/discover/history/great-characters/jacques-necker",
+        "https://en.wikipedia.org/wiki/Jacques_Necker",
+        "https://www.worldhistory.org/Jacques_Necker/"
+      ]
     },
     {
       "id": "at_kaunitz",

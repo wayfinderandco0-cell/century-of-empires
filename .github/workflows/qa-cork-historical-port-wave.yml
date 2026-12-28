@@ -1,0 +1,62 @@
+name: Actual historical Cork port capture and voyages
+on:
+  push:
+    branches: [dot/cork-historical-port-wave]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browsers
+        timeout-minutes: 12
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps webkit
+      - name: Actual Cork touch, label, historical march, capture and v7 migration/restart
+        env:
+          CORK_CAPTURE_QA_OUT: ${{ runner.temp }}/cork-capture
+        run: node scripts/cork-historical-capture-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cork-capture-evidence
+          path: ${{ runner.temp }}/cork-capture
+  voyages:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browsers
+        timeout-minutes: 12
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium webkit
+      - name: Actual Cork–Plymouth and Cork–Lisbon voyages
+        env:
+          OUT: ${{ runner.temp }}/cork-voyages
+        run: |
+          set -euo pipefail
+          for group in plymouth lisbon; do
+            CORK_VOYAGE_GROUP="$group" CORK_VOYAGE_QA_OUT="$OUT/$group" node scripts/cork-historical-voyage-browser-qa.cjs
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cork-voyage-evidence
+          path: ${{ runner.temp }}/cork-voyages

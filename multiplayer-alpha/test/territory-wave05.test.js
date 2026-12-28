@@ -8,9 +8,9 @@ const key=p=>p.map(x=>x.toFixed(2)).join(',');const edges=r=>new Set(pts(r.path)
 function contains(polys,x,y){let z=false;for(const poly of polys)for(let i=0,j=poly.length-1;i<poly.length;j=i++)if((poly[i][1]>y)!==(poly[j][1]>y)&&x<(poly[j][0]-poly[i][0])*(y-poly[i][1])/(poly[j][1]-poly[i][1])+poly[i][0])z=!z;return z;}
 
 test('all 12 nations have at least six starting provinces, preserving aggregate tax/score and PT/PL/SW base production',()=>{
- assert.equal(world.mapRevision,7);assert.equal(world.regions.length,101);assert.equal(new Set(world.regions.map(r=>r.id)).size,101);
+ assert.equal(world.mapRevision,8);assert.equal(world.regions.length,102);assert.equal(new Set(world.regions.map(r=>r.id)).size,102);
  const counts=Object.fromEntries([...new Set(world.regions.map(r=>r.owner))].sort().map(n=>[n,world.regions.filter(r=>r.owner===n).length]));
- assert.deepEqual(counts,{AT:10,ES:8,FR:11,GB:9,IT:7,NL:6,OT:13,PL:6,PR:9,PT:6,RU:10,SW:6});
+ assert.deepEqual(counts,{AT:10,ES:8,FR:11,GB:10,IT:7,NL:6,OT:13,PL:6,PR:9,PT:6,RU:10,SW:6});
  for(const [n,expectedWeight,expectedYield] of [['PT',2,6],['PL',4,12],['SW',5,14],['NL',2,6]]){
   const regions=world.regions.filter(r=>r.owner===n);assert.equal(weightedTerritoryCount(regions.map(r=>[r.id,{}]),byId),expectedWeight);assert.equal(regions.reduce((n,r)=>n+baseProvinceYield(r.id,byId),0),expectedYield);
  }
@@ -29,5 +29,5 @@ test('all new or requoted adjacent land routes are strictly within their two cel
 test('v4 saved campaign migration preserves actual occupiers, and nested old route substitutions across all waves',()=>{
  const provinces=Object.fromEntries(world.regions.filter(r=>!pairs.some(([,id])=>id===r.id)&&!['varna','sinop','taganrog'].includes(r.id)).map(r=>[r.id,{owner:r.owner,controller:r.owner,industry:2,fort:1,morale:87,unrest:3}]));
  provinces.lisbon.controller='FR';const state={mapRevision:4,provinces,armies:{a:{id:'a',location:'porto',status:'marching',route:['seville']},b:{id:'b',location:'stockholm',status:'marching',route:['gothenburg']},c:{id:'c',location:'warsaw',status:'marching',route:['vilnius']}},commanders:{},treasury:{FR:90}};
- const r=migrateTerritoryState(state,world);assert.deepEqual(r.changed,['evora','viseu','braganca','grodno','kielce','falun','varna','sinop','taganrog']);assert.deepEqual(state.provinces.evora,{owner:'PT',controller:'FR',industry:0,fort:0,morale:87,unrest:3});assert.equal(state.provinces.lisbon.industry,2);assert.equal(state.treasury.FR,90);assert.deepEqual(state.armies.a.route,['coimbra','viseu','seville']);assert.deepEqual(state.armies.b.route,['falun','gothenburg']);assert.deepEqual(state.armies.c.route,['grodno','vilnius']);assert.equal(state.mapRevision,7);assert.equal(migrateTerritoryState(state,world).modified,false);
+ const r=migrateTerritoryState(state,world);assert.deepEqual(r.changed,['evora','viseu','braganca','grodno','kielce','falun','varna','sinop','taganrog']);assert.deepEqual(state.provinces.evora,{owner:'PT',controller:'FR',industry:0,fort:0,morale:87,unrest:3});assert.equal(state.provinces.lisbon.industry,2);assert.equal(state.treasury.FR,90);assert.deepEqual(state.armies.a.route,['coimbra','viseu','seville']);assert.deepEqual(state.armies.b.route,['falun','gothenburg']);assert.deepEqual(state.armies.c.route,['grodno','vilnius']);assert.equal(state.mapRevision,8);assert.equal(migrateTerritoryState(state,world).modified,false);
 });

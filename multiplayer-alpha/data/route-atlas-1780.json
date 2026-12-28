@@ -6162,6 +6162,39 @@
       "title": "Giovanni Battista Ghigi, Nuova ed esatta carta corografica della Sicilia (1779)",
       "url": "https://gallica.bnf.fr/accueil/fr/html/la-carte-chorographique-nouvelle-et-exacte-de-la-sicile-en-1779?mode=desktop",
       "note": "Contemporaneous map with Palermo city inset; no claim exact 1779 engineering shoreline."
+    },
+    "corkHarbour1780": {
+      "title": "Cork Harbour chart, Royal Museums Greenwich GREN2C/4",
+      "year": 1780,
+      "url": "https://www.rmg.co.uk/collections/objects/rmgc-object-541882",
+      "note": "Period chart context for Cork Harbour and offshore entrance; not exact surveyed route."
+    },
+    "scale1776": {
+      "title": "Bernard Scale, Hibernian Atlas (1776)",
+      "year": 1776,
+      "url": "https://askaboutireland.ie/reading-room/digital-book-collection/digital-books-by-subject/geography-of-ireland/scale-hibernian-atlas/",
+      "note": "Historical context for provinces and county boundaries."
+    },
+    "naturalEarthAdmin1": {
+      "title": "Natural Earth 1:10m admin1 states and provinces",
+      "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-1-states-provinces/",
+      "download": "https://naturalearth.s3.amazonaws.com/10m_cultural/ne_10m_admin_1_states_provinces.zip",
+      "sha256": "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05",
+      "license": "Public domain per Natural Earth Terms https://www.naturalearthdata.com/about/terms-of-use/",
+      "note": "Traditional Munster county aggregate used only as geographic approximation of historically corroborated provincial seam; not exact 1780 survey."
+    },
+    "taylorSkinner1777": {
+      "title": "Taylor and Skinner, Maps of the Roads of Ireland surveyed 1777, route Dublin–Cork via Kilkenny and Kilworth",
+      "year": 1777,
+      "url": "https://www.askaboutireland.ie/reading-room/digital-book-collection/digital-books-by-subject/geography-of-ireland/taylor-skinner-maps-of-th/index.xml",
+      "routeIndex": "https://www.swilson.info/tandsdets.php?pg=116&rt=145",
+      "note": "Period route anchors; modern geographic seat coordinates, inferred schematic path between historical waypoints, not exact road survey."
+    },
+    "corkTrade1778": {
+      "title": "Arthur Young, A Tour in Ireland 1776–78 (University College Cork CELT)",
+      "year": 1778,
+      "url": "https://celt.ucc.ie/published/E780001-001/text028.html",
+      "note": "Period Cork port provisioning/trade context; route paths are gameplay abstraction."
     }
   },
   "landmarks": [
@@ -44039,6 +44072,846 @@
       ],
       "validFromYear": 1780,
       "availabilityNote": "Playable from campaign start; existing diplomacy/sea permissions unaffected."
+    },
+    "cork:plymouth": {
+      "from": "cork",
+      "to": "plymouth",
+      "validFromYear": 1780,
+      "referenceYear": 1780,
+      "sourceYears": [
+        1778,
+        1780
+      ],
+      "sources": [
+        "corkHarbour1780",
+        "corkTrade1778"
+      ],
+      "confidence": "Period port-informed strategic route, not exact recorded sailing track.",
+      "notes": "Water-only path between approximate historical offshore approaches; existing center-distance gameplay ETA rule retained.",
+      "points": [
+        {
+          "x": 132.5,
+          "y": 537.5
+        },
+        {
+          "x": 134.189,
+          "y": 538.539
+        },
+        {
+          "x": 135.878,
+          "y": 539.578
+        },
+        {
+          "x": 137.566,
+          "y": 540.618
+        },
+        {
+          "x": 139.255,
+          "y": 541.657
+        },
+        {
+          "x": 140.944,
+          "y": 542.696
+        },
+        {
+          "x": 142.633,
+          "y": 543.735
+        },
+        {
+          "x": 144.321,
+          "y": 544.775
+        },
+        {
+          "x": 146.01,
+          "y": 545.814
+        },
+        {
+          "x": 147.699,
+          "y": 546.853
+        },
+        {
+          "x": 149.388,
+          "y": 547.892
+        },
+        {
+          "x": 151.076,
+          "y": 548.932
+        },
+        {
+          "x": 152.765,
+          "y": 549.971
+        },
+        {
+          "x": 154.454,
+          "y": 551.01
+        },
+        {
+          "x": 156.143,
+          "y": 552.049
+        },
+        {
+          "x": 157.832,
+          "y": 553.089
+        },
+        {
+          "x": 159.52,
+          "y": 554.128
+        },
+        {
+          "x": 161.209,
+          "y": 555.167
+        },
+        {
+          "x": 162.898,
+          "y": 556.206
+        },
+        {
+          "x": 164.587,
+          "y": 557.246
+        },
+        {
+          "x": 166.275,
+          "y": 558.285
+        },
+        {
+          "x": 167.964,
+          "y": 559.324
+        },
+        {
+          "x": 169.653,
+          "y": 560.363
+        },
+        {
+          "x": 171.342,
+          "y": 561.403
+        },
+        {
+          "x": 173.03,
+          "y": 562.442
+        },
+        {
+          "x": 174.719,
+          "y": 563.481
+        },
+        {
+          "x": 176.408,
+          "y": 564.52
+        },
+        {
+          "x": 178.097,
+          "y": 565.56
+        },
+        {
+          "x": 179.786,
+          "y": 566.599
+        },
+        {
+          "x": 181.474,
+          "y": 567.638
+        },
+        {
+          "x": 183.163,
+          "y": 568.677
+        },
+        {
+          "x": 184.852,
+          "y": 569.717
+        },
+        {
+          "x": 186.541,
+          "y": 570.756
+        },
+        {
+          "x": 188.229,
+          "y": 571.795
+        },
+        {
+          "x": 189.918,
+          "y": 572.834
+        },
+        {
+          "x": 191.623,
+          "y": 573.846
+        },
+        {
+          "x": 193.393,
+          "y": 574.737
+        },
+        {
+          "x": 195.239,
+          "y": 575.461
+        },
+        {
+          "x": 197.139,
+          "y": 576.025
+        },
+        {
+          "x": 199.087,
+          "y": 576.387
+        },
+        {
+          "x": 201.06,
+          "y": 576.581
+        },
+        {
+          "x": 203.042,
+          "y": 576.58
+        },
+        {
+          "x": 205.017,
+          "y": 576.414
+        },
+        {
+          "x": 206.981,
+          "y": 576.146
+        },
+        {
+          "x": 208.944,
+          "y": 575.865
+        },
+        {
+          "x": 210.907,
+          "y": 575.585
+        },
+        {
+          "x": 212.87,
+          "y": 575.304
+        },
+        {
+          "x": 214.833,
+          "y": 575.024
+        },
+        {
+          "x": 216.796,
+          "y": 574.743
+        },
+        {
+          "x": 218.759,
+          "y": 574.463
+        },
+        {
+          "x": 220.722,
+          "y": 574.183
+        },
+        {
+          "x": 222.685,
+          "y": 573.902
+        },
+        {
+          "x": 224.648,
+          "y": 573.622
+        },
+        {
+          "x": 226.611,
+          "y": 573.341
+        },
+        {
+          "x": 228.574,
+          "y": 573.061
+        },
+        {
+          "x": 230.537,
+          "y": 572.78
+        },
+        {
+          "x": 232.5,
+          "y": 572.5
+        }
+      ],
+      "referenceControlPoints": [
+        {
+          "x": 132.5,
+          "y": 537.5
+        },
+        {
+          "x": 232.5,
+          "y": 572.5
+        }
+      ],
+      "availabilityNote": "New strategic connection to historic Cork port, same Crown abstraction.",
+      "sampleStep": 2
+    },
+    "cork:lisbon": {
+      "from": "cork",
+      "to": "lisbon",
+      "validFromYear": 1780,
+      "referenceYear": 1780,
+      "sourceYears": [
+        1778,
+        1780
+      ],
+      "sources": [
+        "corkHarbour1780",
+        "corkTrade1778"
+      ],
+      "confidence": "Period port-informed strategic route, not exact recorded sailing track.",
+      "notes": "Water-only path between approximate historical offshore approaches; existing center-distance gameplay ETA rule retained.",
+      "points": [
+        {
+          "x": 132.5,
+          "y": 537.5
+        },
+        {
+          "x": 132.157,
+          "y": 539.46
+        },
+        {
+          "x": 131.814,
+          "y": 541.419
+        },
+        {
+          "x": 131.471,
+          "y": 543.379
+        },
+        {
+          "x": 131.128,
+          "y": 545.338
+        },
+        {
+          "x": 130.785,
+          "y": 547.298
+        },
+        {
+          "x": 130.442,
+          "y": 549.258
+        },
+        {
+          "x": 130.099,
+          "y": 551.217
+        },
+        {
+          "x": 129.757,
+          "y": 553.177
+        },
+        {
+          "x": 129.414,
+          "y": 555.136
+        },
+        {
+          "x": 129.071,
+          "y": 557.096
+        },
+        {
+          "x": 128.728,
+          "y": 559.056
+        },
+        {
+          "x": 128.385,
+          "y": 561.015
+        },
+        {
+          "x": 128.042,
+          "y": 562.975
+        },
+        {
+          "x": 127.699,
+          "y": 564.934
+        },
+        {
+          "x": 127.356,
+          "y": 566.894
+        },
+        {
+          "x": 127.013,
+          "y": 568.854
+        },
+        {
+          "x": 126.67,
+          "y": 570.813
+        },
+        {
+          "x": 126.327,
+          "y": 572.773
+        },
+        {
+          "x": 125.984,
+          "y": 574.732
+        },
+        {
+          "x": 125.641,
+          "y": 576.692
+        },
+        {
+          "x": 125.298,
+          "y": 578.652
+        },
+        {
+          "x": 124.956,
+          "y": 580.611
+        },
+        {
+          "x": 124.613,
+          "y": 582.571
+        },
+        {
+          "x": 124.27,
+          "y": 584.53
+        },
+        {
+          "x": 123.927,
+          "y": 586.49
+        },
+        {
+          "x": 123.584,
+          "y": 588.45
+        },
+        {
+          "x": 123.241,
+          "y": 590.409
+        },
+        {
+          "x": 122.898,
+          "y": 592.369
+        },
+        {
+          "x": 122.555,
+          "y": 594.328
+        },
+        {
+          "x": 122.212,
+          "y": 596.288
+        },
+        {
+          "x": 121.869,
+          "y": 598.248
+        },
+        {
+          "x": 121.526,
+          "y": 600.207
+        },
+        {
+          "x": 121.183,
+          "y": 602.167
+        },
+        {
+          "x": 120.84,
+          "y": 604.126
+        },
+        {
+          "x": 120.497,
+          "y": 606.086
+        },
+        {
+          "x": 120.155,
+          "y": 608.046
+        },
+        {
+          "x": 119.812,
+          "y": 610.005
+        },
+        {
+          "x": 119.469,
+          "y": 611.965
+        },
+        {
+          "x": 119.126,
+          "y": 613.925
+        },
+        {
+          "x": 118.783,
+          "y": 615.884
+        },
+        {
+          "x": 118.44,
+          "y": 617.844
+        },
+        {
+          "x": 118.097,
+          "y": 619.803
+        },
+        {
+          "x": 117.754,
+          "y": 621.763
+        },
+        {
+          "x": 117.411,
+          "y": 623.723
+        },
+        {
+          "x": 117.068,
+          "y": 625.682
+        },
+        {
+          "x": 116.725,
+          "y": 627.642
+        },
+        {
+          "x": 116.382,
+          "y": 629.601
+        },
+        {
+          "x": 116.039,
+          "y": 631.561
+        },
+        {
+          "x": 115.696,
+          "y": 633.521
+        },
+        {
+          "x": 115.353,
+          "y": 635.48
+        },
+        {
+          "x": 115.011,
+          "y": 637.44
+        },
+        {
+          "x": 114.668,
+          "y": 639.399
+        },
+        {
+          "x": 114.325,
+          "y": 641.359
+        },
+        {
+          "x": 113.982,
+          "y": 643.319
+        },
+        {
+          "x": 113.639,
+          "y": 645.278
+        },
+        {
+          "x": 113.296,
+          "y": 647.238
+        },
+        {
+          "x": 112.953,
+          "y": 649.197
+        },
+        {
+          "x": 112.61,
+          "y": 651.157
+        },
+        {
+          "x": 112.267,
+          "y": 653.117
+        },
+        {
+          "x": 111.924,
+          "y": 655.076
+        },
+        {
+          "x": 111.581,
+          "y": 657.036
+        },
+        {
+          "x": 111.238,
+          "y": 658.995
+        },
+        {
+          "x": 110.895,
+          "y": 660.955
+        },
+        {
+          "x": 110.552,
+          "y": 662.915
+        },
+        {
+          "x": 110.21,
+          "y": 664.874
+        },
+        {
+          "x": 109.867,
+          "y": 666.834
+        },
+        {
+          "x": 109.524,
+          "y": 668.793
+        },
+        {
+          "x": 109.181,
+          "y": 670.753
+        },
+        {
+          "x": 108.838,
+          "y": 672.713
+        },
+        {
+          "x": 108.495,
+          "y": 674.672
+        },
+        {
+          "x": 108.152,
+          "y": 676.632
+        },
+        {
+          "x": 107.809,
+          "y": 678.591
+        },
+        {
+          "x": 107.466,
+          "y": 680.551
+        },
+        {
+          "x": 107.123,
+          "y": 682.511
+        },
+        {
+          "x": 106.78,
+          "y": 684.47
+        },
+        {
+          "x": 106.437,
+          "y": 686.43
+        },
+        {
+          "x": 106.094,
+          "y": 688.389
+        },
+        {
+          "x": 105.751,
+          "y": 690.349
+        },
+        {
+          "x": 105.408,
+          "y": 692.309
+        },
+        {
+          "x": 105.066,
+          "y": 694.268
+        },
+        {
+          "x": 104.723,
+          "y": 696.228
+        },
+        {
+          "x": 104.38,
+          "y": 698.187
+        },
+        {
+          "x": 104.037,
+          "y": 700.147
+        },
+        {
+          "x": 103.694,
+          "y": 702.107
+        },
+        {
+          "x": 103.351,
+          "y": 704.066
+        },
+        {
+          "x": 103.008,
+          "y": 706.026
+        },
+        {
+          "x": 102.665,
+          "y": 707.985
+        },
+        {
+          "x": 102.322,
+          "y": 709.945
+        },
+        {
+          "x": 101.979,
+          "y": 711.905
+        },
+        {
+          "x": 101.636,
+          "y": 713.864
+        },
+        {
+          "x": 101.293,
+          "y": 715.824
+        },
+        {
+          "x": 100.95,
+          "y": 717.783
+        },
+        {
+          "x": 100.607,
+          "y": 719.743
+        },
+        {
+          "x": 100.265,
+          "y": 721.703
+        },
+        {
+          "x": 99.922,
+          "y": 723.662
+        },
+        {
+          "x": 99.579,
+          "y": 725.622
+        },
+        {
+          "x": 99.236,
+          "y": 727.581
+        },
+        {
+          "x": 98.893,
+          "y": 729.541
+        },
+        {
+          "x": 98.572,
+          "y": 731.504
+        },
+        {
+          "x": 98.29,
+          "y": 733.474
+        },
+        {
+          "x": 98.05,
+          "y": 735.448
+        },
+        {
+          "x": 97.856,
+          "y": 737.428
+        },
+        {
+          "x": 97.703,
+          "y": 739.412
+        },
+        {
+          "x": 97.593,
+          "y": 741.398
+        },
+        {
+          "x": 97.527,
+          "y": 743.386
+        },
+        {
+          "x": 97.501,
+          "y": 745.375
+        },
+        {
+          "x": 97.5,
+          "y": 747.365
+        },
+        {
+          "x": 97.5,
+          "y": 749.354
+        },
+        {
+          "x": 97.5,
+          "y": 751.343
+        },
+        {
+          "x": 97.5,
+          "y": 753.333
+        },
+        {
+          "x": 97.5,
+          "y": 755.322
+        },
+        {
+          "x": 97.5,
+          "y": 757.312
+        },
+        {
+          "x": 97.5,
+          "y": 759.301
+        },
+        {
+          "x": 97.5,
+          "y": 761.29
+        },
+        {
+          "x": 97.5,
+          "y": 763.28
+        },
+        {
+          "x": 97.5,
+          "y": 765.269
+        },
+        {
+          "x": 97.5,
+          "y": 767.259
+        },
+        {
+          "x": 97.5,
+          "y": 769.248
+        },
+        {
+          "x": 97.5,
+          "y": 771.237
+        },
+        {
+          "x": 97.5,
+          "y": 773.227
+        },
+        {
+          "x": 97.5,
+          "y": 775.216
+        },
+        {
+          "x": 97.5,
+          "y": 777.205
+        },
+        {
+          "x": 97.5,
+          "y": 779.195
+        },
+        {
+          "x": 97.5,
+          "y": 781.184
+        },
+        {
+          "x": 97.5,
+          "y": 783.174
+        },
+        {
+          "x": 97.5,
+          "y": 785.163
+        },
+        {
+          "x": 97.5,
+          "y": 787.152
+        },
+        {
+          "x": 97.5,
+          "y": 789.142
+        },
+        {
+          "x": 97.5,
+          "y": 791.131
+        },
+        {
+          "x": 97.5,
+          "y": 793.121
+        },
+        {
+          "x": 97.5,
+          "y": 795.11
+        },
+        {
+          "x": 97.5,
+          "y": 797.099
+        },
+        {
+          "x": 97.5,
+          "y": 799.089
+        },
+        {
+          "x": 97.5,
+          "y": 801.078
+        },
+        {
+          "x": 98.521,
+          "y": 802.491
+        },
+        {
+          "x": 100.511,
+          "y": 802.5
+        },
+        {
+          "x": 102.5,
+          "y": 802.5
+        }
+      ],
+      "referenceControlPoints": [
+        {
+          "x": 132.5,
+          "y": 537.5
+        },
+        {
+          "x": 102.5,
+          "y": 802.5
+        }
+      ],
+      "availabilityNote": "New strategic connection to historic Cork port, same Crown abstraction.",
+      "sampleStep": 2
     }
   },
   "portApproaches": {
@@ -44462,9 +45335,20 @@
         "taganrog1774"
       ],
       "note": "Offshore schematic approach to existing historical seaport, not exact berth or modern harbor infrastructure."
+    },
+    "cork": {
+      "x": 132.5,
+      "y": 537.5,
+      "referenceYear": 1780,
+      "validFromYear": 1780,
+      "sources": [
+        "corkHarbour1780",
+        "corkTrade1778"
+      ],
+      "note": "Strategic offshore approach southeast of Cork Harbour mouth near Roches Point, avoiding invented inner river berth."
     }
   },
-  "notes": " Additional 14 strategic maritime lanes and two source-backed road corridors use coast-safe smoothed gameplay geometry; period evidence is not a claim of exact historical voyage/road track. Second reviewed batch adds 19 existing Atlantic, North Sea, Baltic, Gulf of Finland and Aegean/Med lanes. Existing topology and travel timing unchanged. Bounded residual corridor review adds six period-supported water-only records; remaining seven fallback lanes documented for coastline and harbor refinement. North African pilot: seven period-port, water-validated strategic connections. Distinct autonomous regencies under nominal Ottoman suzerainty (faction abstraction); no Moroccan or Oran ownership asserted. RCE Dutch stable exterior water from 1500 and 1850 source intersection; true Zuiderzee–Marsdiep approach, no 1876 canal. Historical port additions in Black Sea/Azov are route-local abstractions. Sicily 1779 chart context and local north coastline derived from pinned 1:10m physical vector; city/port location unchanged.",
+  "notes": " Additional 14 strategic maritime lanes and two source-backed road corridors use coast-safe smoothed gameplay geometry; period evidence is not a claim of exact historical voyage/road track. Second reviewed batch adds 19 existing Atlantic, North Sea, Baltic, Gulf of Finland and Aegean/Med lanes. Existing topology and travel timing unchanged. Bounded residual corridor review adds six period-supported water-only records; remaining seven fallback lanes documented for coastline and harbor refinement. North African pilot: seven period-port, water-validated strategic connections. Distinct autonomous regencies under nominal Ottoman suzerainty (faction abstraction); no Moroccan or Oran ownership asserted. RCE Dutch stable exterior water from 1500 and 1850 source intersection; true Zuiderzee–Marsdiep approach, no 1876 canal. Historical port additions in Black Sea/Azov are route-local abstractions. Sicily 1779 chart context and local north coastline derived from pinned 1:10m physical vector; city/port location unchanged. Cork historic provisioning port, two period-supported maritime lanes and source-anchored Dublin road.",
   "routeGeneration": {
     "method": "5-map-unit water grid A-star, land-safe greedy simplification, quadratic corner rounding, equal-arc resampling and sub-map-unit land validation; final subunit water validation tightened to 0.05 map units; 17 local 1:10m physical shoreline arcs, exact existing Naples/Valencia offshore targets. Two period-informed manual Loire routes validated independently.",
     "selectedLanes": [
@@ -44715,6 +45599,14 @@
       [
         "varna",
         "taganrog"
+      ],
+      [
+        "cork",
+        "plymouth"
+      ],
+      [
+        "cork",
+        "lisbon"
       ]
     ],
     "approachTargets": {
@@ -45563,6 +46455,10 @@
       "taganrog": {
         "x": 1297.5,
         "y": 637.5
+      },
+      "cork": {
+        "x": 132.5,
+        "y": 537.5
       }
     },
     "deferred": {

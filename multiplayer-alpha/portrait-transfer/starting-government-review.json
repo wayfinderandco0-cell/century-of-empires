@@ -1,0 +1,63 @@
+{
+  "status": "research_queue_not_active",
+  "campaignStart": "1780-01-01",
+  "candidates": [
+    {
+      "id": "gb_lord_north",
+      "nation": "GB",
+      "name": "Frederick North",
+      "offices": [
+        "treasury",
+        "administration"
+      ],
+      "career": "First minister 1770–1782",
+      "source": "https://www.cambridge.org/core/books/abs/an-enlightenment-statesman-in-whig-britain/shelburne-the-european-powers-and-the-peace-of-1783/8ABB02C8EBB328F80DF179282EE850FA",
+      "portraitStatus": "missing",
+      "officeEligible": false,
+      "ratings": null,
+      "lifespanStatus": "pending"
+    },
+    {
+      "id": "fr_vergennes",
+      "nation": "FR",
+      "name": "Charles Gravier, comte de Vergennes",
+      "offices": [
+        "foreign_affairs"
+      ],
+      "career": "Foreign minister July 1774–February 1787",
+      "source": "https://etheses.whiterose.ac.uk/5070/1/Seaward_L_History_PhD_2013.pdf",
+      "portraitStatus": "missing",
+      "officeEligible": false,
+      "ratings": null,
+      "lifespanStatus": "pending"
+    },
+    {
+      "id": "fr_necker",
+      "nation": "FR",
+      "name": "Jacques Necker",
+      "offices": [
+        "treasury"
+      ],
+      "career": "Director general of treasury in 1780",
+      "source": "https://hit-u.repo.nii.ac.jp/record/2043237/files/HJlaw0110000010.pdf",
+      "portraitStatus": "missing",
+      "officeEligible": false,
+      "ratings": null,
+      "lifespanStatus": "pending"
+    },
+    {
+      "id": "at_kaunitz",
+      "nation": "AT",
+      "name": "Wenzel Anton von Kaunitz",
+      "offices": [
+        "foreign_affairs"
+      ],
+      "career": "State chancellor from May 1753",
+      "source": "https://doi.org/10.1017/CBO9780511523489.003",
+      "portraitStatus": "missing",
+      "officeEligible": false,
+      "ratings": null,
+      "lifespanStatus": "pending"
+    }
+  ]
+}

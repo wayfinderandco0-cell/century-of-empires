@@ -1,0 +1,32 @@
+name: Ottoman authentic full-bleed flag QA
+on:
+  push:
+    branches: [dot/ottoman-full-bleed-source]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --package-lock=false playwright
+      - run: npx playwright install --with-deps chromium webkit
+      - name: Check all 12 flags and Ottoman full-bleed textile pixels
+        env:
+          HERALDRY_QA_OUT: ${{ runner.temp }}/heraldry-qa
+        run: node scripts/heraldry-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ottoman-full-bleed-mobile
+          path: ${{ runner.temp }}/heraldry-qa

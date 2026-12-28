@@ -6,7 +6,7 @@ fs.mkdirSync(out,{recursive:true});const port=18825,base='http://127.0.0.1:'+por
 let server,browser;
 const fixtures=[{nation:'FR',target:'toledo',from:'seville',owner:'ES'},{nation:'GB',target:'coimbra',from:'lisbon',owner:'PT'},{nation:'PR',target:'utrecht',from:'rotterdam',owner:'NL'},{nation:'IT',target:'pilsen',from:'salzburg',owner:'AT'}];
 async function until(fn,timeout=30000){const start=Date.now();while(Date.now()-start<timeout){const r=await fn();if(r)return r;await sleep(200);}throw Error('Timed out waiting for wave 03');}
-async function start(){server=spawn(process.execPath,['server.js'],{cwd:root,env:{...process.env,PORT:String(port),DAY_SEC:'86400',REALTIME_SCALE:'.25',SAVE_FILE:save,UPSTASH_REDIS_REST_URL:'',UPSTASH_REDIS_REST_TOKEN:''},stdio:'inherit'});await until(async()=>{try{return (await fetch(base+'/health')).ok}catch{return false}},20000);}
+async function start(){server=spawn(process.execPath,['server.js'],{cwd:root,env:{...process.env,PORT:String(port),DAY_SEC:'86400',REALTIME_SCALE:'.25',AI_ENABLED:'0',SAVE_FILE:save,UPSTASH_REDIS_REST_URL:'',UPSTASH_REDIS_REST_TOKEN:''},stdio:'inherit'});await until(async()=>{try{return (await fetch(base+'/health')).ok}catch{return false}},20000);}
 async function stop(){if(!server)return;const p=server;server=null;if(p.exitCode===null){const e=once(p,'exit');p.kill('SIGTERM');await e;}}
 async function req(url,body,token){let r=await fetch(base+url,{method:body?'POST':'GET',headers:{...(body?{'content-type':'application/json'}:{}),...(token?{authorization:'Bearer '+token}:{})},...(body?{body:JSON.stringify(body)}:{})});const data=await r.json();assert.ok(r.ok,JSON.stringify({url,response:data,status:r.status}));return data;}
 const state=token=>req('/api/state',null,token),order=(token,body)=>req('/api/order',body,token);
@@ -23,12 +23,16 @@ async function open(f){
 async function run(){
  await start();for(const f of fixtures)f.token=(await req('/api/join',{nation:f.nation,name:'Isolated wave03 '+f.nation})).token;
  const observer=(await req('/api/join',{nation:'OT',name:'Isolated fog observer'})).token;await stop();
- const saved=JSON.parse(fs.readFileSync(save,'utf8'));for(const f of fixtures){delete saved.provinces[f.target];saved.provinces[f.from].controller=f.nation;saved.armies[f.nation+'_1'].location=f.from;saved.armies[f.nation+'_1'].status='stationed';}
+ const saved=JSON.parse(fs.readFileSync(save,'utf8'));const origins=new Set(fixtures.map(f=>f.from));
+ // Isolate capture from unrelated battles: clear active fixture routes and move any defending capital army away from the attacker launch cell.
+ for(const f of fixtures){delete saved.provinces[f.target];saved.provinces[f.from].controller=f.nation;}
+ for(const a of Object.values(saved.armies)){a.status='stationed';a.route=[];a.arriveAt=0;a.departAt=0;a.origin=null;delete a.pausedAt;delete a.transferUntil;const attack=fixtures.find(f=>a.id===f.nation+'_1');if(attack)a.location=attack.from;else if(origins.has(a.location)&&saved.provinces[a.location]?.controller!==a.nation){const safe=Object.keys(saved.provinces).find(id=>!origins.has(id)&&saved.provinces[id].controller===a.nation);assert.ok(safe,'no isolated safe province for '+a.id);a.location=safe;}}
+ saved.battles={};saved.roadEngagements={};
  saved.mapRevision=2;saved.wars=fixtures.map(f=>[f.nation,f.owner]);fs.writeFileSync(save,JSON.stringify(saved));await start();
  const api=await req('/api/world');assert.equal(api.regions.length,86);assert.equal(api.regions.reduce((s,r)=>s+r.neighbors.length,0)/2,178);
  const fog=await state(observer);for(const f of fixtures){const a=await state(f.token);assert.equal(a.provinces[f.target].controller,f.owner);assert.ok(a.visibleProvinces.includes(f.target));assert.ok(a.provinces[f.target].dailyYield>0);assert.ok(!fog.visibleProvinces.includes(f.target));assert.equal(fog.provinces[f.target].industry,null);}
  browser=await webkit.launch({headless:true});const pages=[];for(const f of fixtures)pages.push(await open(f));
- for(const f of fixtures)await order(f.token,{action:'march',army:f.nation+'_1',destination:f.target,attack:true});
+ for(const f of fixtures){const live=await state(f.token),a=live.armies[f.nation+'_1'];console.log(JSON.stringify({launch:f.nation,target:f.target,location:a.location,status:a.status,route:a.route}));assert.equal(a.location,f.from);assert.equal(a.status,'stationed');await order(f.token,{action:'march',army:f.nation+'_1',destination:f.target,attack:true});}
  const captured=await until(async()=>{const states=await Promise.all(fixtures.map(f=>state(f.token)));return states.every((s,i)=>s.provinces[fixtures[i].target].controller===fixtures[i].nation)?states:null;});
  for(let i=0;i<fixtures.length;i++){
   const f=fixtures[i],s=captured[i],p=pages[i];assert.equal(s.provinces[f.target].owner,f.owner);assert.ok(s.provinces[f.target].dailyYield>0);assert.ok(s.visibleProvinces.includes(f.target));

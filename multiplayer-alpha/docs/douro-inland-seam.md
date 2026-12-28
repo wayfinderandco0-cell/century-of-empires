@@ -1,0 +1,13 @@
+# Douro inland shared seam comparison, 1780
+
+Scope: only the existing same-faction Portuguese Viseu (Beira) / Bragança (Trás-os-Montes) shared polygon edge. The 95 region count, faction owners, independently conquerable IDs, legal 196 adjacency edges, city anchors, resources, terrain and tax/score weights are unchanged. No coastal or naval work overlaps.
+
+Period reason: Portugal's Instituto Geográfico do Exército catalogue reproduces Charles Grandpré's 1730 **Província da Beira** map on PDF page 29 and describes the Douro as Beira's northern boundary, with Trás-os-Montes north of it: https://www.igeoe.pt/downloads/Mapas_das_Regioes_Portugal_t.pdf#page=29 . The 1778 Tomás López general map is catalogued by Spain's official Instituto Geográfico Nacional: https://contenido.ign.es/web/catalogo-cartoteca/resources/html/030971.html . These support a geographic river boundary here, not an exact cadastral reconstruction. The exact modern-projected river ordinates already in this game's Natural Earth-derived hydrography are used as geographic proxies for the historical course. They are not asserted to be a surveyed eighteenth-century river centerline.
+
+The old straight endpoints (183.62,743.54) and (146.48,753.21) remain fixed to all third-region joins. Between them, twelve existing Douro vertex coordinates, one interpolated river segment point, and a short connector to the western fixed endpoint replace the straight seam in both polygons in exact reverse order. No new land or gap. Combined area remains 3162.83005 map-square units; Viseu shifts -17.82405 (1.53%), Bragança +17.82405 (0.89%), same faction, with all economic weights retained exactly. This intentionally transfers a small same-owner strip between two previous wave05 parent descendants. Historical parent split QA retains its exact before geometry assertions and new independent test enforces actual pair union, exact common edges, dense no-overlap/no-gap and no metadata changes.
+
+All 158 inferred/29 authored land route records and 9 documented deferrals regenerate byte-equivalent from the existing ETOPO grid (and existing 35 wave05 routes remain densely checked). No route data edit needed.
+
+This wave does **not** alter Polish or Swedish seams: sources support the historic cities and regional boundaries, but the present schematic Kielce/Grodno/Falun joins are not close enough to confidently reconstruct from those sources without broader territory reallocation. Neither arbitrary decorative bends nor modern political lines are asserted as historic.
+
+Comparison remains draft pending exact regression and true touch/capture/fog/production/save/reload QA. No deployment.

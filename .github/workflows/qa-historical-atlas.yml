@@ -1,7 +1,7 @@
 name: Historical atlas browser QA
 on:
   push:
-    branches: ['dot/map-cartography-phase2', 'dot/map-cartography-integrated']
+    branches: ['dot/map-cartography-phase2', 'dot/map-cartography-integrated', 'dot/territory-expansion-pilot']
     paths:
       - 'multiplayer-alpha/**'
       - '.github/workflows/qa-historical-atlas.yml'

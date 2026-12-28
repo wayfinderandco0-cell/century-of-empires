@@ -1,0 +1,40 @@
+name: Open marker actual touch recovery
+on:
+  push:
+    branches: [dot/open-marker-touch-recovery]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  marker:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browsers
+        timeout-minutes: 12
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium webkit
+      - name: Actual independent flag, count, commander taps and movement
+        env:
+          MARKER_QA_OUT: ${{ runner.temp }}/open-labels/after
+        run: |
+          node scripts/formation-marker-browser-qa.cjs
+      - name: Real stacked marker selection and command drafts
+        env:
+          DRAFT_QA_OUT: ${{ runner.temp }}/open-labels/stacked
+        run: node scripts/command-draft-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: open-marker-touch-recovery
+          path: ${{ runner.temp }}/open-labels

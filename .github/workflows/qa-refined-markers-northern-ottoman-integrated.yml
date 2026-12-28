@@ -1,0 +1,251 @@
+name: Integrated open markers, full-bleed flags and northern terrain
+on:
+  push:
+    branches: [dot/refined-markers-northern-ottoman-integrated]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  marker:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browsers
+        timeout-minutes: 12
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium webkit
+      - name: Baseline oval marker screenshots
+        env:
+          MARKER_BASELINE: '1'
+          MARKER_QA_OUT: ${{ runner.temp }}/open-labels/before
+        run: |
+          git show fe955e59:multiplayer-alpha/public/index.html > public/index.html
+          node scripts/formation-marker-browser-qa.cjs
+      - name: Actual independent flag, count, commander taps and movement
+        env:
+          MARKER_QA_OUT: ${{ runner.temp }}/open-labels/after
+        run: |
+          git restore public/index.html
+          node scripts/formation-marker-browser-qa.cjs
+      - name: Real stacked marker selection and command drafts
+        env:
+          DRAFT_QA_OUT: ${{ runner.temp }}/open-labels/stacked
+        run: node scripts/command-draft-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: open-marker-before-after
+          path: ${{ runner.temp }}/open-labels
+  heraldry:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browsers
+        timeout-minutes: 12
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium webkit
+      - name: All historical flags and Poland full-field frame
+        env:
+          HERALDRY_QA_OUT: ${{ runner.temp }}/open-heraldry
+        run: node scripts/heraldry-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: open-marker-heraldry
+          path: ${{ runner.temp }}/open-heraldry
+  geography:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browsers
+        timeout-minutes: 12
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium webkit
+      - name: All province names and Dutch selected labels
+        env:
+          LABEL_QA_OUT: ${{ runner.temp }}/open-geo/labels
+        run: node scripts/province-label-completeness-browser-qa.cjs
+      - name: Actual route permissions and redirects
+        env:
+          ROUTE_PERMISSION_QA_OUT: ${{ runner.temp }}/open-geo/permissions
+        run: node scripts/land-route-permissions-browser-qa.cjs
+      - name: Actual period routes and voyages
+        env:
+          ROUTE_EXPANSION_QA_OUT: ${{ runner.temp }}/open-geo/routes
+        run: node scripts/period-route-expansion-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: open-marker-geography
+          path: ${{ runner.temp }}/open-geo
+  strategy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify reproducible portrait inventory
+        run: |
+          node scripts/portrait-coverage-report.cjs
+          git diff --exit-code -- portrait-transfer/PORTRAIT-COVERAGE-REPORT.md
+      - name: Install browsers
+        timeout-minutes: 12
+        timeout-minutes: 8
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium webkit
+      - name: Actual diplomacy decisions and confirmations
+        env:
+          DIPLOMACY_QA_OUT: ${{ runner.temp }}/visual-label-heraldry-qa/diplomacy
+        run: node scripts/diplomacy-decisions-browser-qa.cjs
+      - name: Character batch 01 mobile QA
+        env:
+          SAVED_CHARACTER_QA_OUT: ${{ runner.temp }}/visual-label-heraldry-qa/character01
+        run: node scripts/saved-character-browser-qa.cjs
+      - name: Character batch 02 mobile QA
+        env:
+          SAVED_CHARACTER_QA_OUT: ${{ runner.temp }}/visual-label-heraldry-qa/character02
+        run: node scripts/saved-character-batch02-browser-qa.cjs
+      - name: Character batch 03 period boundaries, consorts and mobile portrait QA
+        env:
+          SAVED_CHARACTER_QA_OUT: ${{ runner.temp }}/visual-label-heraldry-qa/character03
+        run: node scripts/saved-character-batch03-browser-qa.cjs
+      - name: Character batch 04 consort references mobile QA
+        env:
+          SAVED_CHARACTER_QA_OUT: ${{ runner.temp }}/visual-label-heraldry-qa/character04
+        run: node scripts/saved-character-batch04-browser-qa.cjs
+      - name: Character batch 05 court and office references mobile QA
+        env:
+          SAVED_CHARACTER_QA_OUT: ${{ runner.temp }}/visual-label-heraldry-qa/character05
+        run: node scripts/saved-character-batch05-browser-qa.cjs
+      - name: Character batch 06 final military reference dates and crop QA
+        env:
+          SAVED_CHARACTER_BATCH06_QA_OUT: ${{ runner.temp }}/visual-label-heraldry-qa/character06
+        run: node scripts/saved-character-batch06-browser-qa.cjs
+      - name: Field Guide portrait and landscape mobile QA
+        env:
+          GUIDE_QA_OUT: ${{ runner.temp }}/visual-label-heraldry-qa/field-guide
+        run: node scripts/field-guide-browser-qa.cjs
+      - name: Market exchange mobile QA
+        env:
+          MARKET_QA_OUT: ${{ runner.temp }}/visual-label-heraldry-qa/market
+        run: node scripts/market-exchange-browser-qa.cjs
+      - name: Province production mobile QA
+        env:
+          PRODUCTION_QA_OUT: ${{ runner.temp }}/visual-label-heraldry-qa/production
+        run: node scripts/province-production-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: visual-label-heraldry-strategy-evidence
+          path: ${{ runner.temp }}/visual-label-heraldry-qa
+  north:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browsers
+        timeout-minutes: 12
+        run: |
+          npm install --no-save --package-lock=false playwright pngjs
+          npx playwright install --with-deps chromium webkit
+      - name: Verify unchanged simulation source and exact northern metadata only
+        run: |
+          git diff --exit-code fe955e59 -- server.js data/world.json data/terrain-land-routes-1780.json
+          git show fe955e59:multiplayer-alpha/data/route-atlas-1780.json > "$RUNNER_TEMP/before-atlas.json"
+          node -e 'const fs=require("fs"),assert=require("node:assert/strict"),a=JSON.parse(fs.readFileSync(process.argv[1])),b=require("./data/route-atlas-1780.json");delete a.northernContext.relief.assetSha256;delete b.northernContext.relief.assetSha256;delete a.northernContext.relief.note;delete b.northernContext.relief.note;assert.deepEqual(a,b)' "$RUNNER_TEMP/before-atlas.json"
+      - name: Actual mobile before northern terrain screenshots
+        env:
+          NORTH_BLEND_BASELINE: '1'
+          NORTH_BLEND_OUT: ${{ runner.temp }}/north-tone/before
+        run: |
+          git show fe955e59:multiplayer-alpha/public/assets/map/north-scandinavia-context.webp > public/assets/map/north-scandinavia-context.webp
+          node scripts/northern-terrain-blend-browser-qa.cjs
+      - name: Actual mobile revised northern terrain and paired pixels
+        env:
+          NORTH_BLEND_OUT: ${{ runner.temp }}/north-tone/after
+          NORTH_BLEND_BEFORE: ${{ runner.temp }}/north-tone/before/results.json
+        run: |
+          git restore public/assets/map/north-scandinavia-context.webp
+          node scripts/northern-terrain-blend-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: combined-north-visual
+          path: ${{ runner.temp }}/north-tone
+  reconnect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browsers
+        timeout-minutes: 12
+        run: |
+          npm install --no-save --package-lock=false playwright pngjs
+          npx playwright install --with-deps chromium webkit
+      - name: Actual secure campaign reconnect, delayed polls and lost join response
+        env:
+          RECONNECT_QA_OUT: ${{ runner.temp }}/combined-reconnect
+        run: node scripts/campaign-reconnect-browser-qa.cjs
+      - name: Actual mobile full-world camera and route focus
+        env:
+          CAMERA_QA_OUT: ${{ runner.temp }}/combined-reconnect/camera
+        run: node scripts/full-world-camera-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: combined-reconnect-and-camera
+          path: ${{ runner.temp }}/combined-reconnect

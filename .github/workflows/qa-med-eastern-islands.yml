@@ -1,0 +1,129 @@
+name: Historical Menorca Crete Cyprus ports, source water and mobile capture
+on:
+  push:
+    branches: [dot/mediterranean-east-islands]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  voyages:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        sector: [west, east]
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Install browsers
+        timeout-minutes: 8
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps webkit chromium
+      - name: Actual direct voyages on source-water paths and unchanged ETA
+        env:
+          SECTOR: ${{ matrix.sector }}
+        run: |
+          if [[ "$SECTOR" == "west" ]]; then groups="mahon-west mahon-north mahon-south corrected"; else groups="aegean cretewest cyprus anatolia"; fi
+          for group in $groups; do EAST_ISLAND_VOYAGE_GROUP="$group" EAST_ISLAND_VOYAGE_QA_OUT="$RUNNER_TEMP/east-island-qa/$group" node scripts/med-island-eastern-voyage-browser-qa.cjs; done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: east-island-voyages-${{ matrix.sector }}
+          path: ${{ runner.temp }}/east-island-qa
+  captures:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Install browsers
+        timeout-minutes: 8
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps webkit chromium
+      - name: Actual unit transport, enemy blockade, capture/recolor, fog and restart, v9 migration of three named land seats
+        run: |
+          for group in mahon candia larnaca; do EAST_ISLAND_CAPTURE_GROUP="$group" EAST_ISLAND_CAPTURE_QA_OUT="$RUNNER_TEMP/east-island-qa/$group" node scripts/med-island-eastern-capture-browser-qa.cjs; done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: east-island-mobile-capture-evidence
+          path: ${{ runner.temp }}/east-island-qa
+  compatibility:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Install browsers
+        timeout-minutes: 8
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps webkit chromium
+      - name: Full world camera and all 110 actual named seat labels
+        env:
+          CAMERA_QA_OUT: ${{ runner.temp }}/east-island-qa/camera
+          LABEL_QA_OUT: ${{ runner.temp }}/east-island-qa/labels
+        run: |
+          node scripts/full-world-camera-browser-qa.cjs
+          node scripts/province-label-completeness-browser-qa.cjs
+      - name: Existing secure reconnect and human claim proof
+        env:
+          RECONNECT_QA_OUT: ${{ runner.temp }}/east-island-qa/reconnect
+        run: node scripts/campaign-reconnect-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: east-island-world-label-session
+          path: ${{ runner.temp }}/east-island-qa
+  prior:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Install browsers
+        timeout-minutes: 8
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps webkit chromium
+      - name: Prior Sardinian sovereignty migration and real Cork capture
+        env:
+          SA_MIGRATION_QA_OUT: ${{ runner.temp }}/east-island-qa/sardinia
+          CORK_CAPTURE_QA_OUT: ${{ runner.temp }}/east-island-qa/cork
+        run: |
+          node scripts/sardinia-migration-browser-qa.cjs
+          node scripts/cork-historical-capture-browser-qa.cjs
+      - name: All prior flags and secure national report/private chat
+        env:
+          HERALDRY_QA_OUT: ${{ runner.temp }}/east-island-qa/flags
+          BRIEFING_QA_OUT: ${{ runner.temp }}/east-island-qa/status
+          BRIEFING_ENGINE: webkit
+          BRIEFING_ORIENTATION: portrait
+        run: |
+          node scripts/heraldry-browser-qa.cjs
+          node scripts/national-status-chat-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: east-island-prior-heritage
+          path: ${{ runner.temp }}/east-island-qa

@@ -52,9 +52,9 @@ async function visual(token,engine,viewport,label){
 }
 async function run(){
  await until(async()=>{try{return (await fetch(base+'/health')).ok}catch{return false}},20000);
- const group=process.env.SEA_WAVE06_GROUP||'atlantic',api=await req('/api/world');assert.equal(api.regions.length,process.env.BASELINE_ONLY?95:107);assert.equal(api.routeAtlas.version,5);assert.equal(Object.keys(api.routeAtlas.land).length,process.env.BASELINE_ONLY?3:6);
+ const group=process.env.SEA_WAVE06_GROUP||'atlantic',api=await req('/api/world');assert.equal(api.regions.length,process.env.BASELINE_ONLY?95:110);assert.equal(api.routeAtlas.version,5);assert.equal(Object.keys(api.routeAtlas.land).length,process.env.BASELINE_ONLY?3:6);
  if(group==='visual'){let gb=await join('GB');await visual(gb,webkit,{width:390,height:844},'mobile');await visual(gb,chromium,{width:844,height:390},'landscape');return;}
- assert.equal(Object.keys(api.routeAtlas.sea).length,86);
+ assert.equal(Object.keys(api.routeAtlas.sea).length,93);
  const groups={
  atlantic:[['GB','glasgow','plymouth'],['GB','dublin','lisbon'],['PT','porto','plymouth'],['FR','bordeaux','amsterdam']],
  northsea:[['PT','lisbon','amsterdam'],['FR','rouen','rotterdam'],['GB','edinburgh','rotterdam'],['FR','nantes','bordeaux']],

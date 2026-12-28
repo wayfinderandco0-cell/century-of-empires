@@ -39,7 +39,7 @@ async function voyage(f,engine,viewport){
 }
 async function run(){
  await until(async()=>{try{return (await fetch(base+'/health')).ok}catch{return false}},20000);
- const api=await req('/api/world');assert.equal(api.regions.length,107);assert.equal(Object.keys(api.routeAtlas.sea).length,86);assert.equal(api.routeAtlas.version,5);
+ const api=await req('/api/world');assert.equal(api.regions.length,110);assert.equal(Object.keys(api.routeAtlas.sea).length,93);assert.equal(api.routeAtlas.version,5);
  const group=process.env.BLACK_SEA_VOYAGE_GROUP||'bosporus',groups={bosporus:['OT','constantinople','varna'],central:['OT','varna','sinop'],azov:['RU','taganrog','sinop'],long:['OT','varna','taganrog'],'palermo-tunis':['IT','palermo','tunis'],'palermo-tripoli':['IT','palermo','tripoli'],lisbon:['PT','lisbon','seville']};const e=groups[group];assert.ok(e);const [nation,origin,destination]=e,token=await join(nation),fleet=await build(token,origin);await voyage({token,origin,destination,fleet},group==='central'||group==='long'?chromium:webkit,group==='central'||group==='long'?{width:844,height:390}:{width:390,height:844});
  fs.writeFileSync(path.join(out,'results.json'),JSON.stringify(results,null,2));
 }

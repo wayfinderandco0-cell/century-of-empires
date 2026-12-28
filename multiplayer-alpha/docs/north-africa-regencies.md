@@ -13,3 +13,5 @@ New region IDs are independently selectable and captureable; old campaigns initi
 
 ## Validation
 98 regions, 12 playable nations, 198 legal land connections; existing 158 terrain-inferred records regenerate identically; two new authored roads avoid water and unrelated regions. New seven curved sea links are sampled at 0.05 map units for no land crossing, including cross-Mediterranean access to Marseille, Barcelona, Palermo and Izmir. Automated test checks source boundaries, exact previous European geometry retained, independent capture colors, migration, economic totals. Dedicated mobile QA uses isolated fictional saves, real WebKit touch, real marching captures, persisted reload, province autonomy note, and actual WebKit/Chromium sea voyages.
+
+Known prior geometry limitation: the Palermo seat coordinate was already outside its own old strategic polygon in d1102a8a. This pilot removes only its detached African mainland fragment; actual Sicily path and anchor remain byte-for-byte, and membership remains identical. A separate source-coast correction should address the Sicily shore/seat mismatch, not silently move its seat or change timing here.

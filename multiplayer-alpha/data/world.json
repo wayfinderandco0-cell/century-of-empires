@@ -289,7 +289,7 @@
       "lon": 7.75,
       "x": 526.86,
       "y": 605.16,
-      "path": "M477.86,578.46 L501.76,640.10 L537.40,640.97 L571.13,621.99 L583.40,580.96 L574.77,566.52 L485.27,570.16 L477.86,578.46Z",
+      "path": "M501.760000,640.100000 L501.921108,640.103933 L503.250000,639.490000 L504.960000,639.060000 L506.990000,637.670000 L508.800000,636.880000 L511.370000,636.080000 L513.720000,634.990000 L515.640000,633.710000 L517.780000,633.340000 L519.060000,631.450000 L521.740000,630.040000 L521.200000,628.810000 L522.910000,626.970000 L525.370000,626.180000 L527.510000,626.480000 L529.860000,626.050000 L532.530000,626.180000 L535.410000,626.850000 L537.870000,625.870000 L540.860000,626.730000 L543.750000,626.610000 L544.930000,625.500000 L546.320000,625.310000 L547.060000,624.510000 L545.780000,623.280000 L547.170000,622.110000 L549.090000,622.420000 L551.340000,623.710000 L552.730000,625.010000 L554.440000,625.130000 L555.930000,625.560000 L557.860000,625.380000 L560.530000,626.360000 L562.497086,626.847773 L571.130000,621.990000 L583.400000,580.960000 L574.770000,566.520000 L485.270000,570.160000 L477.860000,578.460000Z",
       "terrain": "plains",
       "resource": "food",
       "neighbors": [
@@ -297,10 +297,13 @@
         "halle",
         "munster",
         "innsbruck",
-        "turin",
         "milan",
-        "breda"
-      ]
+        "breda",
+        "berne",
+        "zurich"
+      ],
+      "territoryWeight": 0.91,
+      "baseYield": 3
     },
     {
       "id": "dijon",
@@ -310,7 +313,7 @@
       "lon": 5.04,
       "x": 459.67,
       "y": 631.21,
-      "path": "M414.40,640.16 L493.17,652.60 L501.76,640.10 L477.86,578.46 L456.13,581.52 L435.55,595.98 L420.56,627.29 L414.40,640.16Z",
+      "path": "M487.667434,651.730990 L486.790000,650.360000 L486.470000,648.490000 L485.510000,647.230000 L488.180000,645.480000 L491.060000,643.490000 L493.840000,641.910000 L496.730000,640.520000 L499.610000,641.310000 L501.540000,640.280000 L501.681100,640.214813 L501.760000,640.100000 L477.860000,578.460000 L456.130000,581.520000 L435.550000,595.980000 L420.560000,627.290000 L414.400000,640.160000Z M493.170000,652.600000 L495.695876,648.924394 L493.420000,649.280000 L490.850000,650.000000 L489.460000,651.020000 L487.928648,651.772243Z",
       "terrain": "plains",
       "resource": "food",
       "neighbors": [
@@ -318,10 +321,12 @@
         "lyon",
         "lille",
         "strasbourg",
-        "turin",
         "orleans",
-        "breda"
-      ]
+        "breda",
+        "berne"
+      ],
+      "territoryWeight": 0.98,
+      "baseYield": 3
     },
     {
       "id": "rouen",
@@ -1153,7 +1158,7 @@
       "lon": 18.41,
       "x": 791.16,
       "y": 699.71,
-      "path": "M759.97,764.55 L774.51,766.57 L788.27,775.01 L792.90,768.54 L790.33,765.15 L769.07,755.64 L752.28,750.56 L759.97,764.55Z M837.45,748.22 L807.51,665.47 L775.08,658.45 L742.97,709.26 L754.46,712.13 L768.84,718.95 L802.86,729.64 L809.81,735.73 L815.00,737.17 L819.17,740.10 L815.79,745.85 L813.70,758.38 L815.85,767.05 L825.14,771.17 L837.45,748.22Z",
+      "path": "M788.270000,775.010000 L792.900000,768.540000 L790.330000,765.150000 L769.070000,755.640000 L752.280000,750.560000 L759.970000,764.550000 L774.510000,766.570000Z M775.080000,658.450000 L742.970000,709.260000 L754.460000,712.130000 L762.315852,715.855793 L762.870000,715.890000 L763.590000,716.130000 L763.820000,716.050000 L764.770000,716.140000 L764.800000,716.240000 L765.200000,716.380000 L765.780000,716.460000 L765.880000,716.600000 L766.430000,716.740000 L766.640000,716.940000 L767.740000,717.070000 L767.970000,717.520000 L768.400000,717.730000 L768.430000,717.900000 L769.240000,717.790000 L769.520000,718.030000 L769.820000,718.030000 L769.860000,717.890000 L769.640000,717.850000 L769.660000,717.580000 L769.840000,717.560000 L770.050000,717.720000 L770.500000,717.720000 L770.820000,717.900000 L770.850000,718.040000 L771.210000,718.040000 L771.430000,718.200000 L772.440000,718.410000 L772.650000,718.680000 L773.750000,718.810000 L773.850000,718.950000 L774.540000,719.170000 L774.600000,719.290000 L774.720000,719.190000 L774.210000,718.990000 L774.190000,718.690000 L773.680000,718.730000 L773.130000,718.630000 L773.280000,717.900000 L775.410000,717.910000 L775.630000,717.950000 L775.840000,718.150000 L776.060000,718.150000 L776.200000,718.350000 L776.500000,718.310000 L776.540000,718.180000 L776.880000,718.080000 L776.960000,717.960000 L777.540000,717.970000 L777.580000,718.060000 L777.940000,718.190000 L777.930000,718.300000 L778.220000,718.350000 L778.400000,719.100000 L778.730000,719.120000 L779.050000,719.340000 L779.040000,719.500000 L778.890000,719.540000 L779.020000,719.850000 L780.230000,719.920000 L780.510000,720.160000 L780.960000,720.120000 L781.510000,720.840000 L782.610000,720.930000 L782.630000,721.100000 L783.460000,721.520000 L783.680000,721.530000 L783.850000,721.700000 L784.430000,721.940000 L784.460000,722.080000 L784.860000,722.110000 L784.960000,722.360000 L785.390000,722.400000 L785.820000,722.720000 L786.260000,722.770000 L786.540000,723.040000 L786.900000,723.050000 L786.970000,723.160000 L787.190000,723.170000 L787.390000,723.520000 L787.830000,723.640000 L788.210000,723.330000 L788.730000,723.330000 L788.800000,723.410000 L789.980000,723.340000 L790.190000,723.540000 L790.480000,723.540000 L790.510000,723.640000 L790.730000,723.680000 L790.720000,723.920000 L791.120000,723.940000 L791.470000,724.300000 L791.840000,724.300000 L791.870000,724.400000 L792.160000,724.480000 L792.180000,725.460000 L792.010000,725.820000 L793.090000,726.260000 L793.300000,726.570000 L793.300000,726.635991 L802.860000,729.640000 L809.810000,735.730000 L815.000000,737.170000 L819.170000,740.100000 L815.790000,745.850000 L813.700000,758.380000 L815.850000,767.050000 L825.140000,771.170000 L837.450000,748.220000 L807.510000,665.470000Z",
       "terrain": "hills",
       "resource": "food",
       "neighbors": [
@@ -1161,8 +1166,11 @@
         "zagreb",
         "salonika",
         "belgrade",
-        "naples"
-      ]
+        "naples",
+        "ragusa"
+      ],
+      "territoryWeight": 0.9,
+      "baseYield": 2
     },
     {
       "id": "stockholm",
@@ -1459,18 +1467,17 @@
       "lon": 7.68,
       "x": 525.12,
       "y": 676.23,
-      "path": "M488.03,679.17 L505.95,709.18 L519.05,702.90 L519.00,702.01 L520.08,701.16 L526.53,700.89 L534.74,699.00 L537.23,697.86 L536.85,697.34 L538.43,696.15 L539.42,694.54 L542.85,693.50 L543.68,692.56 L547.78,691.62 L537.40,640.97 L501.76,640.10 L493.17,652.60 L488.03,679.17Z",
+      "path": "M505.950000,709.180000 L519.050000,702.900000 L519.000000,702.010000 L520.080000,701.160000 L526.530000,700.890000 L534.740000,699.000000 L537.230000,697.860000 L536.850000,697.340000 L538.430000,696.150000 L539.420000,694.540000 L542.850000,693.500000 L543.680000,692.560000 L547.780000,691.620000 L538.766260,647.636770 L537.230000,647.890000 L535.310000,648.490000 L533.700000,649.460000 L531.350000,650.780000 L528.900000,650.840000 L526.650000,650.540000 L524.090000,651.380000 L521.840000,651.740000 L519.490000,651.920000 L517.140000,650.960000 L514.470000,651.620000 L511.800000,652.760000 L509.340000,653.300000 L506.770000,653.960000 L505.280000,653.540000 L504.530000,651.920000 L503.670000,650.600000 L501.750000,649.460000 L500.470000,648.610000 L496.940000,648.730000 L495.695876,648.924394 L493.170000,652.600000 L488.030000,679.170000Z M501.760000,640.100000 L501.681100,640.214813 L501.921108,640.103933Z",
       "terrain": "hills",
       "resource": "food",
       "neighbors": [
         "lyon",
         "marseille",
-        "strasbourg",
-        "dijon",
         "milan",
-        "florence"
+        "florence",
+        "berne"
       ],
-      "territoryWeight": 0.7,
+      "territoryWeight": 0.6,
       "baseYield": 2
     },
     {
@@ -1481,15 +1488,18 @@
       "lon": 9.19,
       "x": 562.56,
       "y": 668.56,
-      "path": "M537.40,640.97 L547.78,691.62 L555.10,689.95 L575.27,696.32 L580.23,697.22 L600.32,666.02 L571.13,621.99 L537.40,640.97Z",
+      "path": "M547.780000,691.620000 L555.100000,689.950000 L575.270000,696.320000 L580.230000,697.220000 L600.320000,666.020000 L571.130000,621.990000 L562.497086,626.847773 L562.990000,626.970000 L564.270000,627.710000 L562.560000,628.690000 L560.850000,629.370000 L561.490000,630.040000 L563.840000,630.280000 L565.550000,630.530000 L567.800000,630.160000 L570.570000,630.710000 L570.470000,631.870000 L569.080000,632.730000 L570.250000,633.890000 L570.250000,635.230000 L569.400000,636.450000 L569.510000,637.360000 L568.330000,637.970000 L566.410000,638.520000 L564.270000,639.850000 L562.130000,640.760000 L559.460000,641.610000 L556.250000,642.340000 L553.800000,642.940000 L552.510000,644.630000 L550.700000,646.020000 L549.950000,647.050000 L551.120000,647.950000 L554.440000,648.490000 L556.900000,649.940000 L558.500000,651.380000 L558.930000,653.000000 L557.640000,654.500000 L557.750000,656.110000 L556.360000,656.530000 L556.680000,657.840000 L555.400000,658.680000 L554.120000,658.080000 L554.010000,657.010000 L552.730000,655.930000 L552.090000,654.440000 L549.310000,653.300000 L547.600000,651.500000 L544.390000,650.300000 L542.360000,649.400000 L540.650000,648.860000 L539.050000,647.590000 L538.766260,647.636770Z",
       "terrain": "hills",
       "resource": "food",
       "neighbors": [
         "strasbourg",
         "innsbruck",
         "turin",
-        "florence"
-      ]
+        "florence",
+        "zurich"
+      ],
+      "territoryWeight": 0.85,
+      "baseYield": 2
     },
     {
       "id": "venice",
@@ -2240,10 +2250,84 @@
         "source": "https://www.rmg.co.uk/collections/objects/rmgc-object-541882",
         "evidence": "Actual 1780 Cork Harbour chart, period 1776 Scale provincial atlas; public-domain Natural Earth admin1 aggregated traditional Munster shared inland boundary, approximate strategic seam; not exact 1780 jurisdiction or independent nation."
       }
+    },
+    {
+      "id": "berne",
+      "name": "Berne",
+      "owner": "CH",
+      "lat": 46.948,
+      "lon": 7.447,
+      "x": 519.35,
+      "y": 638.78,
+      "path": "M490.850000,650.000000 L493.420000,649.280000 L496.940000,648.730000 L500.470000,648.610000 L501.750000,649.460000 L503.670000,650.600000 L504.530000,651.920000 L505.280000,653.540000 L506.770000,653.960000 L509.340000,653.300000 L511.800000,652.760000 L514.470000,651.620000 L517.140000,650.960000 L519.490000,651.920000 L521.840000,651.740000 L524.090000,651.380000 L526.650000,650.540000 L528.900000,650.840000 L531.350000,650.780000 L533.700000,649.460000 L535.310000,648.490000 L537.230000,647.890000 L539.050000,647.590000 L539.150000,645.240000 L536.380000,642.820000 L532.850000,640.400000 L531.350000,637.970000 L530.820000,634.320000 L533.170000,631.870000 L534.240000,629.430000 L535.410000,626.850000 L532.530000,626.180000 L529.860000,626.050000 L527.510000,626.480000 L525.370000,626.180000 L522.910000,626.970000 L521.200000,628.810000 L521.740000,630.040000 L519.060000,631.450000 L517.780000,633.340000 L515.640000,633.710000 L513.720000,634.990000 L511.370000,636.080000 L508.800000,636.880000 L506.990000,637.670000 L504.960000,639.060000 L503.250000,639.490000 L501.540000,640.280000 L499.610000,641.310000 L496.730000,640.520000 L493.840000,641.910000 L491.060000,643.490000 L488.180000,645.480000 L485.510000,647.230000 L486.470000,648.490000 L486.790000,650.360000 L487.667434,651.730990 L487.928648,651.772243 L489.460000,651.020000Z",
+      "terrain": "hills",
+      "resource": "food",
+      "neighbors": [
+        "strasbourg",
+        "dijon",
+        "turin",
+        "zurich"
+      ],
+      "initialRegion": true,
+      "territoryWeight": 0.18,
+      "baseYield": 1,
+      "history": {
+        "year": 1780,
+        "district": "Old Swiss Confederacy, western strategic core and subject districts; sovereign AI confederation, not an exact historical canton boundary",
+        "source": "https://doi.org/10.3931/e-rara-79154"
+      }
+    },
+    {
+      "id": "zurich",
+      "name": "Zurich",
+      "owner": "CH",
+      "lat": 47.3769,
+      "lon": 8.5417,
+      "x": 546.49,
+      "y": 630.05,
+      "path": "M540.650000,648.860000 L542.360000,649.400000 L544.390000,650.300000 L547.600000,651.500000 L549.310000,653.300000 L552.090000,654.440000 L552.730000,655.930000 L554.010000,657.010000 L554.120000,658.080000 L555.400000,658.680000 L556.680000,657.840000 L556.360000,656.530000 L557.750000,656.110000 L557.640000,654.500000 L558.930000,653.000000 L558.500000,651.380000 L556.900000,649.940000 L554.440000,648.490000 L551.120000,647.950000 L549.950000,647.050000 L550.700000,646.020000 L552.510000,644.630000 L553.800000,642.940000 L556.250000,642.340000 L559.460000,641.610000 L562.130000,640.760000 L564.270000,639.850000 L566.410000,638.520000 L568.330000,637.970000 L569.510000,637.360000 L569.400000,636.450000 L570.250000,635.230000 L570.250000,633.890000 L569.080000,632.730000 L570.470000,631.870000 L570.570000,630.710000 L567.800000,630.160000 L565.550000,630.530000 L563.840000,630.280000 L561.490000,630.040000 L560.850000,629.370000 L562.560000,628.690000 L564.270000,627.710000 L562.990000,626.970000 L560.530000,626.360000 L557.860000,625.380000 L555.930000,625.560000 L554.440000,625.130000 L552.730000,625.010000 L551.340000,623.710000 L549.090000,622.420000 L547.170000,622.110000 L545.780000,623.280000 L547.060000,624.510000 L546.320000,625.310000 L544.930000,625.500000 L543.750000,626.610000 L540.860000,626.730000 L537.870000,625.870000 L535.410000,626.850000 L534.240000,629.430000 L533.170000,631.870000 L530.820000,634.320000 L531.350000,637.970000 L532.850000,640.400000 L536.380000,642.820000 L539.150000,645.240000 L539.050000,647.590000Z",
+      "terrain": "hills",
+      "resource": "food",
+      "neighbors": [
+        "strasbourg",
+        "milan",
+        "berne"
+      ],
+      "initialRegion": true,
+      "territoryWeight": 0.18,
+      "baseYield": 1,
+      "history": {
+        "year": 1780,
+        "district": "Old Swiss Confederacy, eastern strategic core and subject districts; sovereign AI confederation, not an exact historical canton boundary",
+        "source": "https://doi.org/10.3931/e-rara-79154"
+      }
+    },
+    {
+      "id": "ragusa",
+      "name": "Ragusa",
+      "owner": "RG",
+      "lat": 42.641,
+      "lon": 18.108,
+      "x": 783.68,
+      "y": 722.89,
+      "path": "M793.300000,726.570000 L793.090000,726.260000 L792.010000,725.820000 L792.180000,725.460000 L792.160000,724.480000 L791.870000,724.400000 L791.840000,724.300000 L791.470000,724.300000 L791.120000,723.940000 L790.720000,723.920000 L790.730000,723.680000 L790.510000,723.640000 L790.480000,723.540000 L790.190000,723.540000 L789.980000,723.340000 L788.800000,723.410000 L788.730000,723.330000 L788.210000,723.330000 L787.830000,723.640000 L787.390000,723.520000 L787.190000,723.170000 L786.970000,723.160000 L786.900000,723.050000 L786.540000,723.040000 L786.260000,722.770000 L785.820000,722.720000 L785.390000,722.400000 L784.960000,722.360000 L784.860000,722.110000 L784.460000,722.080000 L784.430000,721.940000 L783.850000,721.700000 L783.680000,721.530000 L783.460000,721.520000 L782.630000,721.100000 L782.610000,720.930000 L781.510000,720.840000 L780.960000,720.120000 L780.510000,720.160000 L780.230000,719.920000 L779.020000,719.850000 L778.890000,719.540000 L779.040000,719.500000 L779.050000,719.340000 L778.730000,719.120000 L778.400000,719.100000 L778.220000,718.350000 L777.930000,718.300000 L777.940000,718.190000 L777.580000,718.060000 L777.540000,717.970000 L776.960000,717.960000 L776.880000,718.080000 L776.540000,718.180000 L776.500000,718.310000 L776.200000,718.350000 L776.060000,718.150000 L775.840000,718.150000 L775.630000,717.950000 L775.410000,717.910000 L773.280000,717.900000 L773.130000,718.630000 L773.680000,718.730000 L774.190000,718.690000 L774.210000,718.990000 L774.720000,719.190000 L774.600000,719.290000 L774.540000,719.170000 L773.850000,718.950000 L773.750000,718.810000 L772.650000,718.680000 L772.440000,718.410000 L771.430000,718.200000 L771.210000,718.040000 L770.850000,718.040000 L770.820000,717.900000 L770.500000,717.720000 L770.050000,717.720000 L769.840000,717.560000 L769.660000,717.580000 L769.640000,717.850000 L769.860000,717.890000 L769.820000,718.030000 L769.520000,718.030000 L769.240000,717.790000 L768.430000,717.900000 L768.400000,717.730000 L767.970000,717.520000 L767.740000,717.070000 L766.640000,716.940000 L766.430000,716.740000 L765.880000,716.600000 L765.780000,716.460000 L765.200000,716.380000 L764.800000,716.240000 L764.770000,716.140000 L763.820000,716.050000 L763.590000,716.130000 L762.870000,715.890000 L762.315852,715.855793 L768.840000,718.950000 L793.300000,726.635991Z",
+      "terrain": "hills",
+      "resource": "food",
+      "neighbors": [
+        "sarajevo"
+      ],
+      "initialRegion": true,
+      "territoryWeight": 0.1,
+      "baseYield": 1,
+      "history": {
+        "year": 1780,
+        "district": "Autonomous Republic of Ragusa under Ottoman suzerainty and protection; historical bounded port territory",
+        "source": "https://commons.wikimedia.org/wiki/File:Dubrovacka_republika.png"
+      }
     }
   ],
-  "note": "Alpha regions are modern-geographic Voronoi gameplay approximations, not historically validated 1780 borders. Expansion pilot adds Oxford and Orléans based on documented period districts; gameplay polygons are exact subdivisions of the existing schematic map, not claimed administrative boundaries. Additional strategic cells Toledo, Coimbra, Utrecht and Pilsen use documented period centers and exact subdivisions of the schematic 82-cell map; their polygon cuts are not claimed as historical district boundaries.; Wave 04 Dutch Republic subdivisions, historical city anchors only and unchanged schematic coast. West Scottish mainland shoreline pilot replaces one exposed Glasgow-region coast arc with Natural Earth 1:10m source geometry, projected and end-snapped to existing coastline, with the same exact region and world arc; no claim of a historically surveyed 1780 boundary.; Wave 05 completes minimum six starting provinces across all playable factions. | Geographic wave: 17 Natural Earth source-coast arcs shared exactly between physical land mask and owning region polygons; same 95 region IDs, ownership, economic weights and legal land adjacency. Historical port approaches and modern-sensitive coasts retained. | Douro seam: Viseu–Bragança same-faction strategic boundary follows source-guided river line, exact shared vertices; no historical cadastral claim.  | North African coastal regencies of Algiers, Tunis and Tripoli represent autonomous historical governments under nominal Ottoman suzerainty for the existing 12-faction game; Morocco and historically Spanish Oran are not assigned to another faction. | Moscow–Tula shared seam follows source-informed Oka River; ownership, timing and production unchanged. Historical Dutch stable exterior-water source, three historical Black Sea/Azov same-faction port subdivisions, and source north-Sicily coastal arc. Existing ownership, rules and aggregate OT/RU weight, yield conserved. | Independent Morocco and Order of St John represented as AI-only minor polities, not human-selectable. Malta physical shoreline added using public-domain Natural Earth and contemporary Roux/Bellin charts; existing major holdings unaltered. Historically sourced Corsica and Sardinia main-island coastline and named capturable Ajaccio (French Crown) and Cagliari (AI-only Kingdom of Sardinia, together with transferred Turin). Removed seven anonymous detached island fragments only. France funded Ajaccio from Marseille, Turin+Cagliari conserve transferred Turin aggregate, all existing mainland IDs and other owners unchanged. Cork actual historical port district on source-grounded Munster seam, same Crown abstraction; original Irish outer coastline retained and aggregate production/weight conserved.",
-  "mapRevision": 9,
+  "note": "Alpha regions are modern-geographic Voronoi gameplay approximations, not historically validated 1780 borders. Expansion pilot adds Oxford and Orléans based on documented period districts; gameplay polygons are exact subdivisions of the existing schematic map, not claimed administrative boundaries. Additional strategic cells Toledo, Coimbra, Utrecht and Pilsen use documented period centers and exact subdivisions of the schematic 82-cell map; their polygon cuts are not claimed as historical district boundaries.; Wave 04 Dutch Republic subdivisions, historical city anchors only and unchanged schematic coast. West Scottish mainland shoreline pilot replaces one exposed Glasgow-region coast arc with Natural Earth 1:10m source geometry, projected and end-snapped to existing coastline, with the same exact region and world arc; no claim of a historically surveyed 1780 boundary.; Wave 05 completes minimum six starting provinces across all playable factions. | Geographic wave: 17 Natural Earth source-coast arcs shared exactly between physical land mask and owning region polygons; same 95 region IDs, ownership, economic weights and legal land adjacency. Historical port approaches and modern-sensitive coasts retained. | Douro seam: Viseu–Bragança same-faction strategic boundary follows source-guided river line, exact shared vertices; no historical cadastral claim.  | North African coastal regencies of Algiers, Tunis and Tripoli represent autonomous historical governments under nominal Ottoman suzerainty for the existing 12-faction game; Morocco and historically Spanish Oran are not assigned to another faction. | Moscow–Tula shared seam follows source-informed Oka River; ownership, timing and production unchanged. Historical Dutch stable exterior-water source, three historical Black Sea/Azov same-faction port subdivisions, and source north-Sicily coastal arc. Existing ownership, rules and aggregate OT/RU weight, yield conserved. | Independent Morocco and Order of St John represented as AI-only minor polities, not human-selectable. Malta physical shoreline added using public-domain Natural Earth and contemporary Roux/Bellin charts; existing major holdings unaltered. Historically sourced Corsica and Sardinia main-island coastline and named capturable Ajaccio (French Crown) and Cagliari (AI-only Kingdom of Sardinia, together with transferred Turin). Removed seven anonymous detached island fragments only. France funded Ajaccio from Marseille, Turin+Cagliari conserve transferred Turin aggregate, all existing mainland IDs and other owners unchanged. Cork actual historical port district on source-grounded Munster seam, same Crown abstraction; original Irish outer coastline retained and aggregate production/weight conserved. | Swiss/Ragusa source-core: 1780 Swiss Confederacy represented by two strategic cells Berne and Zurich, bounded 13-canton/subject-area approximation (not cadastral). Ragusa autonomous port territory follows historical inland source and existing physical coast, no unverified island additions. Existing seats and land mask unchanged, global weighted territory and food base yield conserved.",
+  "mapRevision": 10,
   "splitRouteMigrations": {
     "bristol:london": "oxford",
     "london:manchester": "oxford",
@@ -2270,7 +2354,9 @@
     "krakow:warsaw": "kielce",
     "vilnius:warsaw": "grodno",
     "porto:toledo": "braganca",
-    "coimbra:toledo": "viseu"
+    "coimbra:toledo": "viseu",
+    "strasbourg:turin": "berne",
+    "dijon:turin": "berne"
   },
   "splitRouteWaypoints": {
     "manchester:oxford": [
@@ -2878,6 +2964,9 @@
     "braganca:toledo": "Schematic shared-boundary connection; not a surveyed historical road.",
     "grodno:warsaw": "Schematic shared-boundary connection; not a surveyed historical road.",
     "kielce:lublin": "Schematic shared-boundary connection; not a surveyed historical road.",
-    "falun:stockholm": "Historic strategic Falun–Västerås cart-road direction, Dalarna Museum archive; later leg to Stockholm is geographic approximation, not surveyed route. https://dalarnasmuseum.se/wp-content/uploads/Dagsverket2019/Dv2021/DV-nr-4-2021.pdf#page=5"
+    "falun:stockholm": "Historic strategic Falun–Västerås cart-road direction, Dalarna Museum archive; later leg to Stockholm is geographic approximation, not surveyed route. https://dalarnasmuseum.se/wp-content/uploads/Dagsverket2019/Dv2021/DV-nr-4-2021.pdf#page=5",
+    "strasbourg:turin": "Existing direct connection crosses new independent Swiss territory; route via Berne with normal passage permissions.",
+    "dijon:turin": "Existing direct connection crosses new independent Swiss territory; route via Berne with normal passage permissions.",
+    "milan:strasbourg": "Terrain-inferred alternative confined to remaining pair; avoids new independent Swiss territory, not a surveyed historical road."
   }
 }

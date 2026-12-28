@@ -12,7 +12,7 @@ if(!eligibleForSpecificOffice(office,person,nation,date)||person.attribute_ratin
 return combinedModifier(OFFICES[office].map(k=>attributeModifier(person.attributes?.[k],.05)));
 }
 function appointOffice(game,office,person,nation,date){
-if(!Object.hasOwn(OFFICES,office)||!eligibleForOffice(person,nation,date)||!person.id)throw new Error('Ineligible appointment');
+if(!eligibleForSpecificOffice(office,person,nation,date)||!person.id)throw new Error('Ineligible appointment');
 const existing=game.characterOffices?.[nation]||{};
 if(Object.entries(existing).some(([key,id])=>key!==office&&id===person.id))throw new Error('Character already holds office');
 game.characterOffices??={};

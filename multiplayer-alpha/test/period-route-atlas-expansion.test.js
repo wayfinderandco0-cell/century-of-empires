@@ -6,9 +6,9 @@ const points=path=>[...path.matchAll(/M([^Z]+)Z/g)].map(m=>[...m[1].matchAll(/(-
 function inside(polys,x,y){let winding=0;for(const poly of polys)for(let i=0,j=poly.length-1;i<poly.length;j=i++){const a=poly[j],b=poly[i],cross=(b.x-a.x)*(y-a.y)-(x-a.x)*(b.y-a.y);if(a.y<=y&&b.y>y&&cross>0)winding++;if(a.y>y&&b.y<=y&&cross<0)winding--;}return winding!==0;}
 const coast=points(world.landPath),pair=(a,b)=>[a,b].sort().join(':');
 const samples=(pts,fn)=>{for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i],n=Math.max(1,Math.ceil(Math.hypot(b.x-a.x,b.y-a.y)*20));for(let j=0;j<=n;j++){const f=j/n;fn(a.x+(b.x-a.x)*f,a.y+(b.y-a.y)*f);}}};
-test('43 period-chart-informed sea routes retain legal topology and are uniformly resampled entirely on water',()=>{
+test('58 period-chart-informed sea routes retain legal topology and are uniformly resampled entirely on water',()=>{
  const raw=server.match(/const SEA_LANES=(\[\[.*?\]\])\.filter/)[1],lanes=JSON.parse(raw.replaceAll("'",'"'));
- assert.equal(lanes.length,51);assert.equal(Object.keys(atlas.sea).length,44);assert.equal(atlas.routeGeneration.selectedLanes.length,43);
+ assert.equal(lanes.length,66);assert.equal(Object.keys(atlas.sea).length,60);assert.equal(atlas.routeGeneration.selectedLanes.length,58);
  const existing=new Set(lanes.map(([a,b])=>pair(a,b)));
  for(const [a,b] of atlas.routeGeneration.selectedLanes){
   const key=pair(a,b),r=atlas.sea[key];assert.ok(existing.has(key));assert.ok(r);assert.equal(r.validFromYear,1780);assert.equal(r.from+':'+r.to,key);
@@ -33,5 +33,5 @@ test('both period documented land corridors follow legal neighboring polygons an
  assert.ok(html.includes("data-atlas-label-max"));assert.ok(html.includes("activeAtlasRecord('portApproaches',p.id)"));
 });
 test('offline water geometry reproduces committed shared points without external dependencies',()=>{
- const r=buildSeaGeometry(world,atlas.routeGeneration.selectedLanes,atlas.routeGeneration.approachTargets);assert.equal(r.out.filter(x=>x.ok).length,43);for(const [k,v] of Object.entries(r.records))assert.deepEqual(v.points,atlas.sea[k].points,k);
+ const r=buildSeaGeometry(world,atlas.routeGeneration.selectedLanes,atlas.routeGeneration.approachTargets);assert.equal(r.out.filter(x=>x.ok).length,58);for(const [k,v] of Object.entries(r.records))assert.deepEqual(v.points,atlas.sea[k].points,k);
 });

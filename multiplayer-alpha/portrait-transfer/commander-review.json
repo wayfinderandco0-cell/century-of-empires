@@ -217,22 +217,36 @@
       "profile": "at_historical_01_07",
       "name": "Karl Philipp, Prince of Schwarzenberg",
       "nation": "AT",
-      "proposedEntryYear": 1794,
+      "proposedEntryYear": 1796,
       "deathDate": "1820-10-15",
       "specialty": "cavalry",
       "portrait": "AT_HISTORICAL_01/07.webp",
-      "reviewStatus": "pending_external_verification"
+      "reviewStatus": "pending_external_verification",
+      "proposedEntryDate": "1796-09-06",
+      "proposedCombatBonus": 0.12,
+      "historicalReview": {
+        "status": "career_verified",
+        "source": "https://www.napoleon-series.org/research/biographies/Austria/AustrianGenerals/c_AustrianGeneralsS1.html",
+        "finding": "Major-general promotion 1796-09-06; lifespan from biographical dictionary."
+      }
     },
     {
       "id": "mack",
       "profile": "at_historical_01_08",
       "name": "Karl Mack von Leiberich",
       "nation": "AT",
-      "proposedEntryYear": 1789,
-      "deathDate": "1828-12-22",
+      "proposedEntryYear": 1794,
+      "deathDate": "1828-10-22",
       "specialty": "defense",
       "portrait": "AT_HISTORICAL_01/08.webp",
-      "reviewStatus": "pending_external_verification"
+      "reviewStatus": "pending_external_verification",
+      "proposedEntryDate": "1794-02-24",
+      "proposedCombatBonus": 0.08,
+      "historicalReview": {
+        "status": "career_verified",
+        "source": "https://www.napoleon-series.org/research/biographies/Austria/AustrianGenerals/c_AustrianGeneralsM.html",
+        "finding": "Major-general promotion 1794-02-24; lifespan from biographical dictionary."
+      }
     },
     {
       "id": "potemkin",

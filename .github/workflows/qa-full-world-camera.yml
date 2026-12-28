@@ -1,0 +1,51 @@
+name: Full continent mobile camera and clean underway cues
+on:
+  push:
+    branches: [dot/full-world-camera-order-cues-v1]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browsers
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium webkit
+      - name: Baseline real mobile maximum zoom
+        env:
+          CAMERA_BASELINE: '1'
+          CAMERA_QA_OUT: ${{ runner.temp }}/camera-evidence/before
+        run: |
+          git show 21f770b5e0bedcff27f43f2658a58f81daaf827b:multiplayer-alpha/public/index.html > public/index.html
+          node scripts/full-world-camera-browser-qa.cjs
+      - name: Actual map-only view and traveling land/naval formation cues
+        env:
+          CAMERA_QA_OUT: ${{ runner.temp }}/camera-evidence/after
+        run: |
+          git restore public/index.html
+          node scripts/full-world-camera-browser-qa.cjs
+      - name: Existing real mobile route permissions and redirects
+        env:
+          ROUTE_PERMISSION_QA_OUT: ${{ runner.temp }}/camera-evidence/permissions
+        run: node scripts/land-route-permissions-browser-qa.cjs
+      - name: Existing mobile stacked selection and draft controls
+        env:
+          DRAFT_QA_OUT: ${{ runner.temp }}/camera-evidence/drafts
+        run: node scripts/command-draft-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: full-world-camera-mobile-before-after
+          path: ${{ runner.temp }}/camera-evidence

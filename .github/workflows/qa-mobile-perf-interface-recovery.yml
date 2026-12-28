@@ -1,0 +1,50 @@
+name: Exact optimized command draft and live interface recovery
+on:
+  push:
+    branches: [dot/mobile-perf-interface-recovery]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  interface:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [drafts, session]
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Install browsers
+        timeout-minutes: 12
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps webkit chromium
+      - name: Actual interface semantic changes, input stability and session
+        env:
+          SUITE: ${{ matrix.suite }}
+        run: |
+          case "$SUITE" in
+          drafts)
+            DRAFT_QA_OUT="$RUNNER_TEMP/perf-interface/drafts" node scripts/command-draft-browser-qa.cjs
+            MARKET_QA_OUT="$RUNNER_TEMP/perf-interface/market" node scripts/market-exchange-browser-qa.cjs
+            PRODUCTION_QA_OUT="$RUNNER_TEMP/perf-interface/production" node scripts/province-production-browser-qa.cjs
+            ;;
+          session)
+            DIPLOMACY_QA_OUT="$RUNNER_TEMP/perf-interface/diplomacy" node scripts/diplomacy-decisions-browser-qa.cjs
+            BRIEFING_QA_OUT="$RUNNER_TEMP/perf-interface/briefing" BRIEFING_ENGINE=webkit BRIEFING_ORIENTATION=portrait node scripts/national-status-chat-browser-qa.cjs
+            BOOT_QA_OUT="$RUNNER_TEMP/perf-interface/boot" node scripts/campaign-boot-browser-qa.cjs
+            RECONNECT_QA_OUT="$RUNNER_TEMP/perf-interface/reconnect" node scripts/campaign-reconnect-browser-qa.cjs
+            ;;
+          esac
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: perf-interface-${{ matrix.suite }}
+          path: ${{ runner.temp }}/perf-interface

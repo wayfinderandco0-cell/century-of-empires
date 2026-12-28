@@ -22,10 +22,12 @@ async function tapProvince(page,id){
  }
  assert.ok(point,'could not find province tap target '+id);await page.touchscreen.tap(point.x,point.y);
 }
-async function forceRefresh(page,selector){
- // The existing visibilitychange listener invokes real /api/state refresh, simulating app return.
+async function forceRefresh(page,selector,expectStable=true){
+ // Simulate app return and verify an actual state response without requiring an unnecessary DOM replacement.
+ const reply=page.waitForResponse(r=>r.url().endsWith('/api/state')&&r.request().method()==='GET');
  await page.evaluate(sel=>{window.__draftPrevious=document.querySelector(sel);if(!window.__draftPrevious)throw Error('Missing pre-refresh control '+sel);document.dispatchEvent(new Event('visibilitychange'));},selector);
- await page.waitForFunction(()=>window.__draftPrevious&&!window.__draftPrevious.isConnected);
+ assert.ok((await reply).ok());await page.waitForTimeout(1200);assert.ok(await page.locator(selector).count());
+ if(expectStable)assert.ok(await page.evaluate(sel=>window.__draftPrevious===document.querySelector(sel)&&window.__draftPrevious.isConnected,selector),'clock-only network refresh replaced a live command control');
 }
 async function run(){
  let healthy=false;for(let i=0;i<50;i++){try{if((await fetch(base+'/health')).ok){healthy=true;break}}catch{}await sleep(200);}assert.ok(healthy,'server did not start');
@@ -79,6 +81,11 @@ async function run(){
    await forceRefresh(p,'[data-deck-draft="additional-formations"]');
    assert.ok(await chosen.isChecked(),'selected formation lost across live state refresh');assert.ok(await panel.locator('[data-deck-draft="merge-on-arrival"]').isChecked(),'merge choice lost');
    assert.equal(await panel.getAttribute('open'),'');assert.match(await panel.locator('p[aria-live="polite"]').textContent(),/^2 formations/);
+   // A real semantic update must rebuild live resource information while restoring the draft.
+   const foodBefore=(await(await fetch(base+'/api/state',{headers:{authorization:'Bearer '+token}})).json()).resources[nation].food;
+   await p.evaluate(()=>{window.__semanticPrevious=document.querySelector('[data-deck-draft="additional-formations"]')});await order(token,{action:'market_buy',resource:'food',amount:1});
+   await p.waitForFunction(food=>!window.__semanticPrevious.isConnected&&document.querySelector('#reserveBar').textContent.includes('Food '+food),foodBefore+1);
+   assert.ok(await chosen.isChecked());assert.ok(await panel.locator('[data-deck-draft="merge-on-arrival"]').isChecked());assert.equal(await panel.getAttribute('open'),'');assert.match(await panel.locator('p[aria-live="polite"]').textContent(),/^2 formations/);
    const after=await p.locator('#commandDeck').evaluate(e=>e.scrollTop);assert.ok(Math.abs(before-after)<=3,'command deck scroll jumped '+JSON.stringify({before,after}));
    await p.screenshot({path:path.join(out,kind+'-'+orientation+'-restored.png')});
    // Move one selected formation away via another authorized local client. Use a separate
@@ -94,7 +101,7 @@ async function run(){
    assert.equal(await panel.getAttribute('open'),null);
    assert.equal(await panel.locator('input:checked').count(),0,'cancelled context retained old draft');
    await p.locator('#navMarket').tap();const amount=p.locator('[data-deck-draft="market-quantity:food"]');await amount.fill('37');await amount.evaluate(el=>el.blur());
-   await forceRefresh(p,'[data-deck-draft="market-quantity:food"]');assert.equal(await amount.inputValue(),'37','market quantity reset on refresh');
+   await forceRefresh(p,'[data-deck-draft="market-quantity:food"]',false);assert.equal(await amount.inputValue(),'37','market quantity reset on refresh');
    await p.screenshot({path:path.join(out,kind+'-'+orientation+'-market.png')});
    assert.equal(orders.length,0,'client issued unintended order');assert.equal(errors.length,0,errors.join('\n'));
    const result={kind,orientation,nation,restoredSelection:true,retainedDetails:true,retainedScroll:[before,after],staleFormationRemoved:true,cancelClearsDraft:true,marketQuantity:37,unintendedOrders:orders.length};results.push(result);console.log(JSON.stringify(result));

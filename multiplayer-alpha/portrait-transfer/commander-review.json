@@ -268,7 +268,13 @@
       "deathDate": "1812-09-24",
       "specialty": "infantry",
       "portrait": "RU_HISTORICAL_01/07.webp",
-      "reviewStatus": "pending_external_verification"
+      "reviewStatus": "pending_external_verification",
+      "proposedCombatBonus": 0.15,
+      "historicalReview": {
+        "status": "career_verified",
+        "source": "https://www.napoleon-series.org/research/russians/c_bagration.html",
+        "finding": "1799 campaign command; senior rank year corroborated; exact entry date pending."
+      }
     },
     {
       "id": "barclay",
@@ -279,7 +285,13 @@
       "deathDate": "1818-05-26",
       "specialty": "defense",
       "portrait": "RU_HISTORICAL_01/08.webp",
-      "reviewStatus": "pending_external_verification"
+      "reviewStatus": "pending_external_verification",
+      "proposedCombatBonus": 0.12,
+      "historicalReview": {
+        "status": "career_verified",
+        "source": "https://www.napoleon.org/en/history-of-the-two-empires/biographies/barclay-de-tolly-michael-andreas-prince/",
+        "finding": "Major-general 1799; exact calendar conversion pending."
+      }
     },
     {
       "id": "ushakov",

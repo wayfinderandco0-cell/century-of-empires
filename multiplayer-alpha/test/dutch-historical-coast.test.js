@@ -1,0 +1,46 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const world=require('../data/world.json'),atlas=require('../data/route-atlas-1780.json'),landRoutes=require('../data/terrain-land-routes-1780.json'),proof=require('../data/dutch-historical-coast-1780.json'),server=fs.readFileSync(require.resolve('../server.js'),'utf8'),html=fs.readFileSync(require('node:path').join(__dirname,'../public/index.html'),'utf8');
+const hash=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(16).padStart(8,'0')};
+const pts=d=>d.split('Z').filter(Boolean).map(s=>Array.from(s.matchAll(/(-?[\d.]+),(-?[\d.]+)/g),m=>[+m[1],+m[2]]));
+function shape(rings){const all=rings.flat(),box=[Math.min(...all.map(p=>p[0])),Math.min(...all.map(p=>p[1])),Math.max(...all.map(p=>p[0])),Math.max(...all.map(p=>p[1]))],bins=new Map();for(const r of rings)for(let i=0,j=r.length-1;i<r.length;j=i++){const a=r[j],b=r[i];if(a[1]===b[1])continue;for(let k=Math.floor(Math.min(a[1],b[1])/2);k<=Math.floor(Math.max(a[1],b[1])/2);k++){if(!bins.has(k))bins.set(k,[]);bins.get(k).push([a,b]);}}return {box,inside(x,y){if(x<box[0]||x>box[2]||y<box[1]||y>box[3])return false;let n=0;for(const [a,b]of bins.get(Math.floor(y/2))||[]){let c=(b[0]-a[0])*(y-a[1])-(x-a[0])*(b[1]-a[1]);if(a[1]<=y&&b[1]>y&&c>0)n++;if(a[1]>y&&b[1]<=y&&c<0)n--;}return n!==0;}};}
+const currentLand=shape(pts(world.landPath)),oldLand=shape(pts(proof.baseline.worldLandPath)),waterShapes=proof.stableOpenWater.coordinates.map(r=>shape(r));
+const by=new Map(world.regions.map(r=>[r.id,r])),candidate=r=>r.s.box[0]<516&&r.s.box[2]>415&&r.s.box[1]<548&&r.s.box[3]>495,oldRegions=world.regions.map(r=>({id:r.id,s:shape(pts(proof.baseline.regionPaths[r.id]||r.path))})).filter(candidate),newRegions=world.regions.map(r=>({id:r.id,s:shape(pts(r.path))})).filter(candidate);
+const coastEdges=new Map();
+for(const ring of pts(world.landPath))for(let i=1;i<ring.length;i++){const [x1,y1]=ring[i-1],[x2,y2]=ring[i],e={a:{x:x1,y:y1},b:{x:x2,y:y2},minX:Math.min(x1,x2),maxX:Math.max(x1,x2),minY:Math.min(y1,y2),maxY:Math.max(y1,y2)};for(let k=Math.floor(e.minY/2);k<=Math.floor(e.maxY/2);k++){if(!coastEdges.has(k))coastEdges.set(k,[]);coastEdges.get(k).push(e);}}
+function noShoreCross(a,b){const minX=Math.min(a.x,b.x),maxX=Math.max(a.x,b.x),minY=Math.min(a.y,b.y),maxY=Math.max(a.y,b.y),seen=new Set,orient=(a,b,c)=>(b.x-a.x)*(c.y-a.y)-(b.y-a.y)*(c.x-a.x);for(let j=Math.floor(minY/2);j<=Math.floor(maxY/2);j++)for(const e of coastEdges.get(j)||[]){if(seen.has(e))continue;seen.add(e);if(minX>e.maxX||maxX<e.minX||minY>e.maxY||maxY<e.minY)continue;if(orient(a,b,e.a)*orient(a,b,e.b)<-1e-14&&orient(e.a,e.b,a)*orient(e.a,e.b,b)<-1e-14)return false;}return true;}
+const sample=(points,fn,step=.05)=>{for(let i=1;i<points.length;i++){const a=points[i-1],b=points[i],n=Math.max(1,Math.ceil(Math.hypot(b.x-a.x,b.y-a.y)/step));for(let j=0;j<=n;j++){let t=j/n;fn(a.x+(b.x-a.x)*t,a.y+(b.y-a.y)*t)}}};
+test('conservative historical Dutch source removes stable open water without new overlap/gaps or political/economic changes',()=>{
+ assert.equal(proof.source.layers.length,2);assert.deepEqual(proof.source.mapYears,[1500,1850]);assert.ok(proof.source.license.includes('CC0'));assert.equal(world.regions.length,95);assert.equal(world.mapRevision,5);assert.ok(proof.stats.removedWorldArea>430&&proof.stats.removedWorldArea<450);
+ assert.deepEqual(world.regions.map(({path,...r})=>({id:r.id,hash:hash(JSON.stringify(r))})),proof.baseline.regionMetadata);
+ const dutch=world.regions.filter(r=>r.owner==='NL');assert.equal(dutch.length,6);for(const r of dutch){assert.ok(currentLand.inside(r.x,r.y),r.id);assert.ok(shape(pts(r.path)).inside(r.x,r.y),r.id);}
+ let oldBad=0,newBad=0,changed=0;for(let x=415.037;x<=516;x+=.15)for(let y=495.071;y<=548;y+=.15){const a=oldLand.inside(x,y),b=currentLand.inside(x,y),old=oldRegions.filter(r=>r.s.inside(x,y)).map(r=>r.id),now=newRegions.filter(r=>r.s.inside(x,y)).map(r=>r.id),issue0=old.length!==(a?1:0),issue1=now.length!==(b?1:0);
+  if(issue0)oldBad++;if(issue1)newBad++;assert.ok(!(issue1&&!issue0),'new partition gap/overlap');if(a===b&&!issue0&&!issue1)assert.deepEqual(now,old,'stable-land owner changed');if(a!==b){changed++;assert.ok(a&&!b,'new land invented');assert.ok(waterShapes.some(s=>s.inside(x,y))||[[.001,0],[-.001,0],[0,.001],[0,-.001]].some(([dx,dy])=>waterShapes.some(s=>s.inside(x+dx,y+dy))),'removed land outside stable-water source');}}
+ assert.ok(changed>19000);assert.ok(newBad<=oldBad);
+});
+test('196 legal land links retained; only Lille–Rotterdam inferred geometry adjusted by local finer-grid source',()=>{
+ assert.equal(landRoutes.legal,196);assert.equal(landRoutes.authored,29);assert.equal(Object.keys(landRoutes.records).length,158);assert.equal(Object.keys(landRoutes.deferred).length,9);
+ for(const [k,v]of Object.entries(proof.baseline.landRouteHashes))assert.equal(hash(JSON.stringify(landRoutes.records[k])),v,k);
+ const r=landRoutes.records['lille:rotterdam'],a=by.get(r.from),b=by.get(r.to),A=shape(pts(a.path)),B=shape(pts(b.path));assert.ok(a.neighbors.includes(b.id)&&b.neighbors.includes(a.id));sample([a,...r.waypoints,b],(x,y)=>{assert.ok(currentLand.inside(x,y),'Lille–Rotterdam water');assert.ok(A.inside(x,y)||B.inside(x,y),'third territory');});
+});
+test('all 62 mapped sea paths water-only; seven Amsterdam paths use source gateway and scoped arc-length progress with unchanged ETA',()=>{
+ const flagged=Object.entries(atlas.sea).filter(([k,r])=>r.arcLengthProgress);assert.equal(Object.keys(atlas.sea).length,62);assert.equal(flagged.length,7);assert.ok(flagged.every(([k])=>k.startsWith('amsterdam:')));assert.equal(atlas.routeGeneration.selectedLanes.length,59);assert.equal(Object.keys(atlas.routeGeneration.deferred).length,4);
+ assert.equal(server.split('\n').find(x=>x.startsWith('function seaLegTime')),proof.baseline.etaFormula);for(const [k,h]of Object.entries(proof.baseline.nonAmsterdamSeaHashes))assert.equal(hash(JSON.stringify(atlas.sea[k].points)),h,k);
+ const gateway=proof.gateway.points;assert.deepEqual(atlas.portApproaches.amsterdam.x,proof.gateway.historicalPort.x);assert.deepEqual(atlas.portApproaches.amsterdam.y,proof.gateway.historicalPort.y);for(const [k,r]of flagged){assert.deepEqual(r.points.slice(0,gateway.length),gateway,k);assert.equal(r.gatewayPointCount,gateway.length);assert.deepEqual(r.points[0],proof.gateway.historicalPort);assert.ok(r.points.some(p=>Math.hypot(p.x-proof.gateway.marsdiepReference.x,p.y-proof.gateway.marsdiepReference.y)<2.1));assert.ok(r.points.slice(1).every((q,i)=>noShoreCross(r.points[i],q)),k+' exact coastline crossing');}
+ for(const [k,r]of Object.entries(atlas.sea))sample(r.points,(x,y)=>assert.equal(currentLand.inside(x,y),false,k+' enters land'),r.arcLengthProgress ? .025 : .05);
+ const code=s=>s.split('\n').filter(x=>x.startsWith('const seaArcLengths=')||x.startsWith('function seaArcPoint(')).join('\n');assert.equal(code(server),code(html));const A={},B={};vm.createContext(A);vm.createContext(B);vm.runInContext(code(server),A);vm.runInContext(code(html),B);
+ for(const [k,r]of flagged){const len=r.points.slice(1).reduce((n,p,i)=>n+Math.hypot(p.x-r.points[i].x,p.y-r.points[i].y),0),n=Math.ceil(len/.05);for(let i=0;i<=n;i++){const t=i/n,p=A.seaArcPoint(r.points,t),q=B.seaArcPoint(r.points,t);assert.deepEqual(JSON.parse(JSON.stringify(p)),JSON.parse(JSON.stringify(q)),k);assert.equal(currentLand.inside(p.x,p.y),false,k+' progress');}assert.deepEqual(JSON.parse(JSON.stringify(A.seaArcPoint(r.points,0))),r.points[0]);assert.deepEqual(JSON.parse(JSON.stringify(A.seaArcPoint(r.points,1))),r.points.at(-1));}
+});
+
+test('authoritative fleet and displayed trajectory use same flagged arc distance; unflagged interpolation unchanged',()=>{
+ const helper=s=>s.split('\n').filter(x=>x.startsWith('const seaArcLengths=')||x.startsWith('function seaArcPoint(')).join('\n');
+ const C={SHIPS:{transport:{speed:1.35}},seaLegTime:()=>1000,atlasCampaignYear:()=>1780,atlasRouteRecord:(kind,k)=>atlas.sea[k],seaGeometry:(from,to)=>{const r=atlas.sea[[from,to].sort().join(':')];return from===r.from?r.points:r.points.slice().reverse();}};
+ const U={activeAtlasRecord:(kind,k)=>atlas.sea[k]};vm.createContext(C);vm.createContext(U);
+ vm.runInContext(helper(server)+'\n'+server.split('\n').find(l=>l.startsWith('function fleetPosition(')),C);
+ vm.runInContext(helper(html)+'\n'+html.split('\n').find(l=>l.startsWith('function seaRenderPoint(')),U);
+ for(const [k,r]of Object.entries(atlas.sea))for(const [from,to]of [[r.from,r.to],[r.to,r.from]])for(const t of [0,.01,.17,.49,.73,.99,1]){
+  C.routePosition=()=>({x:0,y:0,progress:t});const points=C.seaGeometry(from,to),s=C.fleetPosition({location:from,route:[to],shipType:'transport'},12345),u=U.seaRenderPoint(from,to,t,points);
+  assert.equal(s.x,u.x,k+' x');assert.equal(s.y,u.y,k+' y');assert.equal(s.progress,t);
+  if(!r.arcLengthProgress){const j=t*(points.length-1),i=Math.min(points.length-2,Math.floor(j)),f=j-i;assert.equal(s.x,points[i].x+(points[i+1].x-points[i].x)*f,k+' old x');assert.equal(s.y,points[i].y+(points[i+1].y-points[i].y)*f,k+' old y');}
+ }
+});

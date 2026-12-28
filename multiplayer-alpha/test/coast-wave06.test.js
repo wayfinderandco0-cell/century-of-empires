@@ -17,10 +17,10 @@ test('17 source-coast arcs use exact identical edges for terrain and ownership, 
   for(let x=box.minX+.031;x<=box.maxX;x+=.5)for(let y=box.minY+.043;y<=box.maxY;y+=.5){const old=b0.filter(r=>r.shape.inside(x,y)).map(r=>r.id),now=b1.filter(r=>r.shape.inside(x,y)).map(r=>r.id),land=coast.inside(x,y),oldLand=previous.inside(x,y);if(oldLand===land){assert.deepEqual(now,old,a.id+' unchanged surface partition');}else if(land){assert.equal(now.length,1,a.id+' added land ownership count');assert.ok(wave.arcs.some(a=>a.id===now[0]),a.id+' added land owner must be an accepted coastal region');}else{assert.deepEqual(now,[],a.id+' removed land ownership');}}
  }
 });
-test('66 legal sea connections include 60 water-only historical-chart informed paths; existing port anchors and regeneration exact',()=>{
- const raw=server.match(/const SEA_LANES=(\[[^\n]+?\])\.filter/)[1],lanes=JSON.parse(raw.replace(/'/g,'"')),keys=new Set(lanes.map(p=>p.slice().sort().join(':')));assert.equal(keys.size,66);assert.equal(Object.keys(atlas.sea).length,60);
+test('66 legal sea connections include 62 water-only historical-chart informed paths; existing port anchors and regeneration exact',()=>{
+ const raw=server.match(/const SEA_LANES=(\[[^\n]+?\])\.filter/)[1],lanes=JSON.parse(raw.replace(/'/g,'"')),keys=new Set(lanes.map(p=>p.slice().sort().join(':')));assert.equal(keys.size,66);assert.equal(Object.keys(atlas.sea).length,62);
  for(const [k,r] of Object.entries(atlas.sea)){assert.ok(keys.has(k),k);assert.equal(r.validFromYear,1780,k);for(const [id,p]of [[r.from,r.points[0]],[r.to,r.points.at(-1)]]){const a=atlas.portApproaches[id];assert.ok(a,k+' missing approach '+id);if(k==='nantes:plymouth'&&id==='plymouth'){assert.deepEqual(p,{x:232.07,y:569.61},'original pilot offshore endpoint');assert.ok(Math.hypot(p.x-a.x,p.y-a.y)<3);}else assert.deepEqual(p,{x:a.x,y:a.y},k+' approach '+id);}
  sampled(r.points,(x,y)=>assert.equal(coast.inside(x,y),false,k+' route intersects land'));}
- const result=buildSeaGeometry(world,atlas.routeGeneration.selectedLanes,atlas.routeGeneration.approachTargets);assert.equal(result.out.filter(r=>r.ok).length,58);for(const [k,r] of Object.entries(result.records))assert.deepEqual(r.points,atlas.sea[k].points,k+' generator drift');
- assert.equal(Object.keys(atlas.routeGeneration.deferred).length,6);assert.ok(atlas.routeGeneration.manualValidated.includes('bordeaux:nantes'));
+ const result=buildSeaGeometry(world,atlas.routeGeneration.selectedLanes,atlas.routeGeneration.approachTargets);assert.equal(result.out.filter(r=>r.ok).length,59);for(const [k,r] of Object.entries(result.records))assert.deepEqual(r.points,atlas.sea[k].points,k+' generator drift');
+ assert.equal(Object.keys(atlas.routeGeneration.deferred).length,4);assert.ok(atlas.routeGeneration.manualValidated.includes('bordeaux:nantes'));
 });

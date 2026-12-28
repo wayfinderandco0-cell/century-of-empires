@@ -1,0 +1,171 @@
+name: Historical Dutch coast and Amsterdam voyages actual mobile QA
+on:
+  push:
+    branches: [dot/dutch-historic-coast-gateway]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  capture-west:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browsers
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium webkit
+      - name: Actual three Dutch touch selection, conquest, land route and saved reload
+        env:
+          DUTCH_CAPTURE_GROUP: west
+          DUTCH_COAST_CAPTURE_QA_OUT: ${{ runner.temp }}/dutch-historical/capture-west
+        run: node scripts/dutch-historical-capture-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dutch-historical-capture-west
+          path: ${{ runner.temp }}/dutch-historical
+  capture-east:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browsers
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium webkit
+      - name: Actual three Dutch touch selection, conquest, land route and saved reload
+        env:
+          DUTCH_CAPTURE_GROUP: east
+          DUTCH_COAST_CAPTURE_QA_OUT: ${{ runner.temp }}/dutch-historical/capture-east
+        run: node scripts/dutch-historical-capture-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dutch-historical-capture-east
+          path: ${{ runner.temp }}/dutch-historical
+  voyages-west:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browsers
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium webkit
+      - name: Actual historical gateway sail, water progress, arrival and interaction
+        env:
+          DUTCH_GATEWAY_GROUP: west
+          DUTCH_GATEWAY_QA_OUT: ${{ runner.temp }}/dutch-historical/voyages-west
+        run: node scripts/dutch-historical-voyage-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dutch-historical-voyages-west
+          path: ${{ runner.temp }}/dutch-historical
+  voyages-east:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browsers
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium webkit
+      - name: Actual historical gateway sail, water progress, arrival and interaction
+        env:
+          DUTCH_GATEWAY_GROUP: east
+          DUTCH_GATEWAY_QA_OUT: ${{ runner.temp }}/dutch-historical/voyages-east
+        run: node scripts/dutch-historical-voyage-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dutch-historical-voyages-east
+          path: ${{ runner.temp }}/dutch-historical
+  voyages-restart:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browsers
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium webkit
+      - name: Actual historical gateway sail, water progress, arrival and interaction
+        env:
+          DUTCH_GATEWAY_GROUP: restart
+          DUTCH_GATEWAY_QA_OUT: ${{ runner.temp }}/dutch-historical/voyages-restart
+        run: node scripts/dutch-historical-voyage-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dutch-historical-voyages-restart
+          path: ${{ runner.temp }}/dutch-historical
+  visual:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browsers
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium webkit
+      - name: Real mobile historical baseline
+        env:
+          DUTCH_GATEWAY_GROUP: visual
+          BASELINE_ONLY: '1'
+          DUTCH_GATEWAY_QA_OUT: ${{ runner.temp }}/dutch-historical/before
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/pre-dutch-coast" d1102a8abc9c0b117268a767679de64ac111412e
+          ln -s "$PWD/node_modules" "$RUNNER_TEMP/pre-dutch-coast/multiplayer-alpha/node_modules"
+          cp scripts/dutch-historical-voyage-browser-qa.cjs "$RUNNER_TEMP/pre-dutch-coast/multiplayer-alpha/scripts/"
+          cd "$RUNNER_TEMP/pre-dutch-coast/multiplayer-alpha"
+          node scripts/dutch-historical-voyage-browser-qa.cjs
+      - name: Real mobile and landscape source shoreline
+        env:
+          DUTCH_GATEWAY_GROUP: visual
+          DUTCH_GATEWAY_QA_OUT: ${{ runner.temp }}/dutch-historical/after
+        run: node scripts/dutch-historical-voyage-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dutch-historical-visual-before-after
+          path: ${{ runner.temp }}/dutch-historical

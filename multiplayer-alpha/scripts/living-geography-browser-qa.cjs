@@ -55,7 +55,7 @@ async function run(){
  for(const [engine,name] of [[webkit,'webkit'],[chromium,'chromium']])for(const [viewport,orient] of [[{width:390,height:844},'portrait'],[{width:844,height:390},'landscape']])await visual(gb,engine,viewport,name+'-'+orient);
  if(!process.env.BASELINE_ONLY){
  const tile=atlas.regionalRelief[0],asset=await fetch(base+tile.path);assert.ok(asset.ok);assert.equal(asset.headers.get('content-type'),'image/webp');const h=require('node:crypto').createHash('sha256').update(Buffer.from(await asset.arrayBuffer())).digest('hex');assert.equal(h,tile.assetSha256);
- const api=await req('/api/world');assert.equal(api.regions.length,95);assert.equal(api.routeAtlas.version,5);assert.equal(Object.keys(api.routeAtlas.sea).length,44);
+ const api=await req('/api/world');assert.equal(api.regions.length,95);assert.equal(api.routeAtlas.version,5);assert.equal(Object.keys(api.routeAtlas.sea).length,60);
  const sw=await join('SW'),nl=await join('NL');
  const f=[{token:gb,origin:'edinburgh',destination:'gothenburg'},{token:nl,origin:'amsterdam',destination:'gothenburg'},{token:sw,origin:'stockholm',destination:'koenigsberg'},{token:sw,origin:'helsinki',destination:'stettin'},{token:gb,origin:'dublin',destination:'glasgow'}];
  for(let i=0;i<f.length;i++){f[i].fleet=await build(f[i].token,f[i].origin);await voyage(f[i],i%2===0?webkit:chromium,i%2===0?{width:390,height:844}:{width:844,height:390});}

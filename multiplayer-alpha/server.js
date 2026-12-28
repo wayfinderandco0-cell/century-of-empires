@@ -1120,6 +1120,9 @@ const server=http.createServer(async(req,res)=>{
    catch(e){respond(res,404,{error:'Preview asset unavailable'})}return;
   }
  }
+ if(['GET','HEAD'].includes(req.method)&&/^\/assets\/flags\/(?:PR|AT|RU|ES|OT|PL|PT|IT)\.webp$|^\/assets\/flags\/credits\.html$/.test(p)){
+  try{const data=fs.readFileSync(path.join(__dirname,'public',p.slice(1)));res.writeHead(200,{'content-type':p.endsWith('.webp')?'image/webp':'text/html; charset=utf-8','content-length':data.length,'cache-control':'no-cache','x-content-type-options':'nosniff'});res.end(req.method==='HEAD'?undefined:data)}catch(e){respond(res,404,{error:'Historical flag asset unavailable'})}return;
+ }
  if(req.method==='GET'&&/^\/assets\/naval\/(transport|frigate|line)\.webp$/.test(p)){
   try{const data=fs.readFileSync(path.join(__dirname,'public',p.slice(1)));res.writeHead(200,{'content-type':'image/webp','cache-control':'no-cache','x-content-type-options':'nosniff'});res.end(data)}catch(e){respond(res,404,{error:'Naval asset unavailable'})}return;
  }

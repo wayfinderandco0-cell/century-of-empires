@@ -60,13 +60,13 @@ async function run(){
    const {p,ctx,errors}=await open(browser,fr,viewport);await p.locator('#zoomHome').click();
    const broad=await metrics(p);assertPilot(broad);assert.ok(broad.landmarks.every(l=>l.display==='none'));
    await p.screenshot({path:path.join(out,kind+'-'+orientation+'-overview.png')});
-   for(let i=0;i<4;i++)await p.locator('#zoomIn').click();
+   const zoomTimes=[];for(let i=0;i<4;i++){const started=Date.now();await p.locator('#zoomIn').click();zoomTimes.push(Date.now()-started);}
    const regional=await metrics(p);assertPilot(regional);assert.ok(regional.width<=280);
    await p.screenshot({path:path.join(out,kind+'-'+orientation+'-regional.png')});
-   for(let i=0;i<8;i++)await p.locator('#zoomIn').click();
+   for(let i=0;i<8;i++){const started=Date.now();await p.locator('#zoomIn').click();zoomTimes.push(Date.now()-started);}
    const close=await metrics(p);assertPilot(close);assert.equal(close.width,35);assert.equal(close.seaLabelsHidden,true,'close sea labels must not cover land');assert.ok(close.landmarks.every(l=>l.display===''),'every historically valid town dot remains visible');assert.ok(close.landmarks.some(l=>l.label===''),'close map retains optional town context');assert.equal(close.collisions,0,'visible atlas labels do not overlap');
    assert.equal(errors.length,0,errors.join('\n'));await p.screenshot({path:path.join(out,kind+'-'+orientation+'-close.png')});
-   const result={kind,orientation,visual:close.visual,provinces:close.provinces,rivers:close.rivers,relief:close.relief,borderLength:close.borderLength,landPoints:parsePoints(close.road).length,seaPoints:parsePoints(close.sea).length,closeLandmarks:close.landmarks};results.push(result);console.log(JSON.stringify(result));await ctx.close();activePage=null;
+   const result={kind,orientation,zoomClickMs:zoomTimes,visual:close.visual,provinces:close.provinces,rivers:close.rivers,relief:close.relief,borderLength:close.borderLength,landPoints:parsePoints(close.road).length,seaPoints:parsePoints(close.sea).length,closeLandmarks:close.landmarks};results.push(result);console.log(JSON.stringify(result));await ctx.close();activePage=null;
   }
   if(kind==='webkit'){
    const {p,ctx,errors}=await open(browser,au,{width:390,height:844});await p.locator('#zoomHome').click();await p.locator('#zoomIn').click();

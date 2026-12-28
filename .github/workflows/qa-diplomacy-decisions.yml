@@ -1,0 +1,32 @@
+name: Diplomacy decisions mobile QA
+on:
+  push:
+    branches: ['dot/game-usability-diplomacy']
+    paths: ['multiplayer-alpha/**', '.github/workflows/qa-diplomacy-decisions.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium webkit
+      - name: Verify actual diplomacy decisions
+        env:
+          DIPLOMACY_QA_OUT: ${{ runner.temp }}/diplomacy-qa
+        run: node scripts/diplomacy-decisions-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: diplomacy-decisions-browser-evidence
+          path: ${{ runner.temp }}/diplomacy-qa

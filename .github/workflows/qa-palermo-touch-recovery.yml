@@ -1,0 +1,37 @@
+name: Actual corrected Palermo touch and maritime recovery
+on:
+  push:
+    branches: [dot/geographic-palermo-touch-recovery]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  palermo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browsers
+        timeout-minutes: 8
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium webkit
+      - name: Actual Palermo seat and two sea lanes, Lisbon micro-corrected route
+        env:
+          OUT: ${{ runner.temp }}/palermo-touch-recovery
+        run: |
+          set -euo pipefail
+          for group in palermo-tunis palermo-tripoli lisbon; do
+            BLACK_SEA_VOYAGE_GROUP="$group" BLACK_SEA_VOYAGE_QA_OUT="$OUT/$group" node scripts/black-sea-port-voyage-browser-qa.cjs
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: palermo-touch-recovery-evidence
+          path: ${{ runner.temp }}/palermo-touch-recovery

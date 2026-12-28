@@ -1,0 +1,53 @@
+name: Living geographic pilot and Baltic routes QA
+on:
+  push:
+    branches: [dot/living-geography-scotland-baltic-pilot]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  mobile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browsers
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium webkit
+      - name: Original exact production baseline
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/living-geography-baseline" 21f770b5e0bedcff27f43f2658a58f81daaf827b
+          cp scripts/living-geography-browser-qa.cjs "$RUNNER_TEMP/living-geography-baseline/multiplayer-alpha/scripts/"
+          ln -s "$PWD/node_modules" "$RUNNER_TEMP/living-geography-baseline/multiplayer-alpha/node_modules"
+          cd "$RUNNER_TEMP/living-geography-baseline/multiplayer-alpha"
+          BASELINE_ONLY=1 LIVING_GEOGRAPHY_QA_OUT="$RUNNER_TEMP/living-geography/old" node scripts/living-geography-browser-qa.cjs
+      - name: New coast, real relief and four new Swedish sea voyages
+        env:
+          LIVING_GEOGRAPHY_QA_OUT: ${{ runner.temp }}/living-geography/new
+        run: node scripts/living-geography-browser-qa.cjs
+      - name: Actual new coast polygon tap, conquest and save reload
+        env:
+          COAST_CAPTURE_QA_OUT: ${{ runner.temp }}/living-geography/capture
+        run: node scripts/coast-capture-browser-qa.cjs
+      - name: Prior route regression
+        env:
+          ROUTE_FINAL_QA_OUT: ${{ runner.temp }}/living-geography/prior-routes
+        run: node scripts/residual-maritime-browser-qa.cjs
+      - name: Prior atlas regression
+        env:
+          ATLAS_QA_OUT: ${{ runner.temp }}/living-geography/prior-atlas
+        run: node scripts/atlas-v5-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: living-geography-mobile
+          path: ${{ runner.temp }}/living-geography

@@ -9,8 +9,9 @@ const server=spawn(process.execPath,['server.js'],{cwd:root,env:{...process.env,
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));let activeBrowser,activePage;const results=[];
 async function order(token,body){const r=await fetch(base+'/api/order',{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+token},body:JSON.stringify(body)});assert.ok(r.ok,'fixture order rejected: '+(await r.text()));}
 async function tapArmy(page,id){
- const marker=page.locator('[data-army="'+id+'"]');await marker.waitFor({state:'attached'});
- const point=await marker.evaluate(g=>{const r=g.getBoundingClientRect();for(const [fx,fy] of [[.5,.5],[.3,.45],[.7,.45],[.4,.55],[.6,.55],[.2,.65],[.8,.65]]){const x=r.left+r.width*fx,y=r.top+r.height*fy,e=document.elementFromPoint(x,y);if(e?.closest('[data-army]')===g&&!e.closest('[data-commander-hit]'))return {x,y}}return null;});
+ // Marker DOM is recreated on live state refresh; wait for a connected actual touch rectangle,
+ // not a transient group bounding box including decorative flag/cartouche/shadow.
+ const point=await page.waitForFunction(armyId=>{const g=document.querySelector('[data-army="'+armyId+'"]'),hitRect=g?.querySelector('rect[fill="transparent"]');const r=hitRect?.getBoundingClientRect();if(!g?.isConnected||!r?.width||!r?.height)return false;for(const [fx,fy] of [[.5,.58],[.4,.52],[.6,.52],[.3,.58],[.7,.58],[.5,.72],[.25,.70],[.75,.70]]){const x=r.left+r.width*fx,y=r.top+r.height*fy;const samples=[[0,0],[-2,0],[2,0],[0,-2],[0,2]];if(samples.every(([dx,dy])=>{const e=document.elementFromPoint(x+dx,y+dy);return e?.closest('[data-army]')===g&&!e.closest('[data-commander-hit]');}))return {x,y};}return false;},id,{timeout:10000,polling:'raf'}).then(h=>h.jsonValue());
  assert.ok(point,'could not find army tap target '+id);await page.touchscreen.tap(point.x,point.y);
 }
 async function tapProvince(page,id){

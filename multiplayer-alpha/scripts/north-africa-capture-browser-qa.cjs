@@ -14,7 +14,7 @@ async function open(f){
  const context=await browser.newContext({viewport:{width:390,height:844},deviceScaleFactor:2,isMobile:true,hasTouch:true});await context.addInitScript(t=>localStorage.setItem('coe_alpha_token',t),f.token);
  const page=await context.newPage();page.setDefaultTimeout(15000);const errors=[];page.on('pageerror',err=>errors.push(err.message));await page.goto(base,{waitUntil:'domcontentloaded'});await page.locator('#lobby').waitFor({state:'hidden'});
  const cell=world.regions.find(r=>r.id===f.target),node=page.locator('#territories [data-province="'+f.target+'"]'),friendly=page.locator('#territories [data-province="'+f.from+'"]');
- await node.waitFor({state:'attached'});assert.equal(await page.locator('#territories [data-province]').count(),110);await page.locator('#zoomHome').tap();
+ await node.waitFor({state:'attached'});assert.equal(await page.locator('#territories [data-province]').count(),113);await page.locator('#zoomHome').tap();
  await page.evaluate(({x,y})=>{const svg=document.querySelector('#atlas');for(let i=0;i<15&&svg.viewBox.baseVal.width>100;i++){const p=new DOMPoint(x,y).matrixTransform(svg.getScreenCTM());svg.dispatchEvent(new WheelEvent('wheel',{deltaY:-120,clientX:p.x,clientY:p.y,bubbles:true,cancelable:true}));}},cell);await page.waitForTimeout(250);
  const hit=await page.evaluate(id=>{const node=document.querySelector('#territories [data-province="'+id+'"]'),svg=document.querySelector('#atlas'),m=svg.getScreenCTM(),b=node.getBBox(),test=(x,y)=>document.elementFromPoint(x,y)?.closest('[data-province="'+id+'"]');const candidates=[];for(let x=b.x+.5;x<b.x+b.width;x+=1)for(let y=b.y+.5;y<b.y+b.height;y+=1){if(!node.isPointInFill(new DOMPoint(x,y)))continue;const p=new DOMPoint(x,y).matrixTransform(m);if([[0,0],[-4,0],[4,0],[0,-4],[0,4]].every(([dx,dy])=>test(p.x+dx,p.y+dy)))candidates.push({x:p.x,y:p.y,dist:Math.hypot(x-(b.x+b.width/2),y-(b.y+b.height/2))});}return candidates.sort((a,b)=>a.dist-b.dist)[0]||null;},f.target);
  assert.ok(hit,'no actual touch target for '+f.target);await page.touchscreen.tap(hit.x,hit.y);await page.waitForFunction(id=>document.querySelector('#territories [data-province="'+id+'"]')?.classList.contains('selected')===true,f.target);assert.ok(await node.evaluate(el=>el.classList.contains('selected')),'real touch selected wrong territory '+f.target);
@@ -24,7 +24,7 @@ async function open(f){
 async function run(){
  await start();const attacker=(await req('/api/join',{nation:'ES',name:'Isolated North Africa QA'})).token,observer=(await req('/api/join',{nation:'NL',name:'Isolated fog observer'})).token;await stop();
  const saved=JSON.parse(fs.readFileSync(save,'utf8'));for(const f of fixtures)delete saved.provinces[f.target];saved.mapRevision=5;fs.writeFileSync(save,JSON.stringify(saved));await start();
- const api=await req('/api/world');assert.equal(api.regions.length,110);assert.equal(api.regions.reduce((s,r)=>s+r.neighbors.length,0)/2,208);
+ const api=await req('/api/world');assert.equal(api.regions.length,113);assert.equal(api.regions.reduce((s,r)=>s+r.neighbors.length,0)/2,208);
  for(const f of fixtures)assert.equal((await state(attacker)).provinces[f.target].owner,'OT');
  await stop();const migrated=JSON.parse(fs.readFileSync(save,'utf8'));browser=await webkit.launch({headless:true});
  for(const f of fixtures){
@@ -37,6 +37,6 @@ async function run(){
   await p.page.waitForFunction(({id,fill})=>document.querySelector('#territories [data-province="'+id+'"]').style.fill===fill,{id:f.target,fill:p.ownColor});assert.notEqual(await p.node.evaluate(e=>e.style.fill),p.before);assert.equal(p.errors.length,0,p.errors.join('\n'));await p.page.screenshot({path:path.join(out,'captured-'+f.target+'.png')});await p.context.close();
   await stop();await start();const persisted=await state(attacker);assert.equal(persisted.provinces[f.target].controller,'ES');assert.equal(persisted.provinces[f.target].owner,'OT');assert.equal(persisted.armies.ES_1.location,f.target);await stop();
  }
- await browser.close();browser=null;fs.writeFileSync(path.join(out,'capture-results.json'),JSON.stringify({provinces:110,legalLandEdges:208,captured:fixtures.map(({target,nation,owner})=>({target,nation,owner})),actualWebKitTouchSelection:true,controllerRecolor:true,fog:true,production:true,migratedV5:true,persistedRestart:true,autonomyContext:true},null,2));
+ await browser.close();browser=null;fs.writeFileSync(path.join(out,'capture-results.json'),JSON.stringify({provinces:113,legalLandEdges:208,captured:fixtures.map(({target,nation,owner})=>({target,nation,owner})),actualWebKitTouchSelection:true,controllerRecolor:true,fog:true,production:true,migratedV5:true,persistedRestart:true,autonomyContext:true},null,2));
 }
 run().catch(e=>{console.error(e);process.exitCode=1;}).finally(async()=>{if(browser)await browser.close();await stop();});

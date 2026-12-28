@@ -1,0 +1,39 @@
+name: Eastern island camera arrow and 110-seat compatibility recovery
+on:
+  push:
+    branches: [dot/mediterranean-east-islands-compat]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compatibility:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Install browsers
+        timeout-minutes: 8
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps webkit chromium
+      - name: Full world camera and all 110 actual named seat labels
+        env:
+          CAMERA_QA_OUT: ${{ runner.temp }}/east-island-qa/camera
+          LABEL_QA_OUT: ${{ runner.temp }}/east-island-qa/labels
+        run: |
+          node scripts/full-world-camera-browser-qa.cjs
+          node scripts/province-label-completeness-browser-qa.cjs
+      - name: Existing secure reconnect and human claim proof
+        env:
+          RECONNECT_QA_OUT: ${{ runner.temp }}/east-island-qa/reconnect
+        run: node scripts/campaign-reconnect-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: east-island-world-label-session
+          path: ${{ runner.temp }}/east-island-qa

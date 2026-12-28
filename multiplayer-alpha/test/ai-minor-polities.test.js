@@ -19,7 +19,7 @@ test('AI-only polity roster distinct from original human 12; preserve every prio
 });
 test('source true Malta island group adds land without overlapping actual prior strategic polygons; Morocco subdivisions valid',()=>{
  assert.equal(proof.naturalEarth.sha256,'e547d749445eaa0964aba76738090ec88f5e63c4585122170f98c67a7ea922dc');
- const malta=proof.naturalEarth.projected.map(pathOf).join(' ');assert.equal(by.get('valletta').path,malta);assert.ok(world.landPath.endsWith(malta));assert.ok(proof.naturalEarth.rings.length===3);
+ const malta=proof.naturalEarth.projected.map(pathOf).join(' ');assert.equal(by.get('valletta').path,malta);assert.ok(priorLand(world.landPath).endsWith(malta));assert.ok(world.landPath.includes(malta));assert.ok(proof.naturalEarth.rings.length===3);
  const a=by.get('rabat'),b=by.get('fez'),c=by.get('valletta');for(const r of [a,b,c]){assert.ok(inside(coast,r.x,r.y));assert.ok(inside(pts(r.path),r.x,r.y));assert.match(r.history.source,/^https:/);}
  const old=proof.previousMajorRegions.map(r=>pts(by.get(r.id).path));const newShapes=[a,b,c].map(r=>pts(r.path));
  for(const [xmin,xmax,ymin,ymax] of [[90,280,844,925],[685,697,840,846]])for(let x=xmin+.017;x<xmax;x+=.23)for(let y=ymin+.033;y<ymax;y+=.23){const number=newShapes.filter(q=>inside(q,x,y)).length;assert.ok(number<=1);if(number){assert.ok(inside(coast,x,y));assert.ok(!old.some(q=>inside(q,x,y)));}}

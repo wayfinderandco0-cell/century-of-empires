@@ -1,0 +1,41 @@
+name: Integrated North Africa and Oka strategic geography
+on:
+  push:
+    branches: [dot/geographic-integrated-africa-north-oka]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  geography:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browsers
+        timeout-minutes: 8
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium webkit
+      - name: Three new independent North African captures, fog, migration and restarts
+        env:
+          AFRICA_QA_OUT: ${{ runner.temp }}/geo-integrated/africa-capture
+        run: node scripts/north-africa-capture-browser-qa.cjs
+      - name: Three actual North African maritime voyages
+        env:
+          AFRICA_NAVAL_QA_OUT: ${{ runner.temp }}/geo-integrated/africa-voyage
+        run: node scripts/north-africa-voyage-browser-qa.cjs
+      - name: Actual source Oka seam, mobile touch, captures and restart
+        env:
+          OKA_QA_OUT: ${{ runner.temp }}/geo-integrated/oka
+        run: node scripts/oka-inland-seam-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: africa-oka-integrated-evidence
+          path: ${{ runner.temp }}/geo-integrated

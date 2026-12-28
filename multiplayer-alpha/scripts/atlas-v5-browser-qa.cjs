@@ -34,13 +34,13 @@ async function metrics(p){
   let wet=true;
   // Nantes–Plymouth is a validated corridor; decoration must stay wet at sub-map-unit intervals.
   if(ink){const length=ink.getTotalLength();for(let t=0;t<=length;t+=.3)if(ground.isPointInFill(ink.getPointAtLength(t))){wet=false;break;}}
-  const visual={shelf:[...mask.querySelectorAll('path')].every(p=>p.getAttribute('d')===ground.getAttribute('d')),inkCurve:ink?.getAttribute('d')?.includes('Q'),compared,wet,fillOpacity:Number(getComputedStyle(province).fillOpacity),seaLineOpacity:Number(getComputedStyle(sea).strokeOpacity),coastMask:getComputedStyle(mask).pointerEvents};
+  const north=document.querySelector('[data-northern-context-land]')?.getAttribute('d'),outline=ground.getAttribute('d')+(north?' '+north:'');const visual={shelf:!!north&&document.querySelector('#seaMaskLand').getAttribute('d')===outline&&[...mask.querySelectorAll('path')].length===3&&[...mask.querySelectorAll('path')].every(p=>p.getAttribute('d')===outline),inkCurve:ink?.getAttribute('d')?.includes('Q'),compared,wet,fillOpacity:Number(getComputedStyle(province).fillOpacity),seaLineOpacity:Number(getComputedStyle(sea).strokeOpacity),coastMask:getComputedStyle(mask).pointerEvents};
   return {visual,relief:[image.naturalWidth,image.naturalHeight],provinces:document.querySelectorAll('#territories [data-province]').length,rivers:document.querySelectorAll('[data-atlas-river]').length,borderLength:border?.getAttribute('d')?.length||0,road:road?.getAttribute('points'),sea:sea?.getAttribute('points'),landmarks,collisions:collisions.length,width:a.viewBox.baseVal.width,seaLabelsHidden:[...document.querySelectorAll('.seaLabel')].every(n=>getComputedStyle(n).display==='none'),nonInteractive:['geography','rivers','nationalBorders','atlasLandmarks'].every(id=>getComputedStyle(document.getElementById(id)).pointerEvents==='none')};
  });
 }
 function parsePoints(s){return s.trim().split(/\s+/).map(p=>p.split(',').map(Number));}
 function assertPilot(m){
- assert.equal(m.visual.shelf,true);assert.equal(m.visual.coastMask,'none');assert.ok(m.visual.inkCurve);assert.ok(m.visual.compared>=30);assert.ok(m.visual.wet);assert.ok(m.visual.fillOpacity<=.52);assert.equal(m.visual.seaLineOpacity,0);assert.deepEqual(m.relief,[3000,1850]);assert.equal(m.provinces,95);assert.equal(m.rivers,23);assert.ok(m.borderLength>100);assert.ok(m.nonInteractive);
+ assert.equal(m.visual.shelf,true);assert.equal(m.visual.coastMask,'none');assert.ok(m.visual.inkCurve);assert.ok(m.visual.compared>=30);assert.ok(m.visual.wet);assert.ok(m.visual.fillOpacity<=.52);assert.equal(m.visual.seaLineOpacity,0);assert.deepEqual(m.relief,[3000,1850]);assert.equal(m.provinces,98);assert.equal(m.rivers,23);assert.ok(m.borderLength>100);assert.ok(m.nonInteractive);
  const rd=parsePoints(m.road),se=parsePoints(m.sea),rp=atlas.land['paris:rouen'],sp=atlas.sea['nantes:plymouth'];
  assert.equal(rd.length,rp.waypoints.length+2);assert.deepEqual(rd.slice(1,-1),rp.waypoints.map(q=>[q.x,q.y]));
  // Existing SEA_LANES data lists Plymouth first; rendering should reverse shared Nantes-first geometry exactly.
@@ -50,7 +50,7 @@ async function run(){
  await until(async()=>{try{return (await fetch(base+'/health')).ok}catch{return false}},20000);
  const image=await fetch(base+atlas.terrain.path);assert.ok(image.ok);assert.equal(image.headers.get('content-type'),'image/webp');const bytes=Buffer.from(await image.arrayBuffer());assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'),atlas.terrain.assetSha256);
  const head=await fetch(base+atlas.terrain.path,{method:'HEAD'});assert.equal(+head.headers.get('content-length'),bytes.length);assert.equal((await fetch(base+atlas.terrain.path,{headers:{'if-none-match':head.headers.get('etag')}})).status,304);
- const api=await request('/api/world');assert.equal(api.regions.length,95);assert.equal(api.regions.reduce((n,r)=>n+r.neighbors.length,0)/2,196);assert.deepEqual(api.routeAtlas.sea['nantes:plymouth'].points,atlas.sea['nantes:plymouth'].points);
+ const api=await request('/api/world');assert.equal(api.regions.length,98);assert.equal(api.regions.reduce((n,r)=>n+r.neighbors.length,0)/2,198);assert.deepEqual(api.routeAtlas.sea['nantes:plymouth'].points,atlas.sea['nantes:plymouth'].points);
  assert.ok(!api.regions.find(r=>r.id==='plymouth').neighbors.includes('nantes'),'sea-only edge was accidentally reopened to land');
  const fr=(await request('/api/join',{nation:'FR',name:'Atlas QA France'})).token;
  const au=(await request('/api/join',{nation:'AT',name:'Atlas QA Austria'})).token;
@@ -60,13 +60,13 @@ async function run(){
    const {p,ctx,errors}=await open(browser,fr,viewport);await p.locator('#zoomHome').click();
    const broad=await metrics(p);assertPilot(broad);assert.ok(broad.landmarks.every(l=>l.display==='none'));
    await p.screenshot({path:path.join(out,kind+'-'+orientation+'-overview.png')});
-   const zoomTimes=[];for(let i=0;i<4;i++){const started=Date.now();await p.locator('#zoomIn').click();zoomTimes.push(Date.now()-started);}
+   for(let i=0;i<4;i++)await p.locator('#zoomIn').click();
    const regional=await metrics(p);assertPilot(regional);assert.ok(regional.width<=280);
    await p.screenshot({path:path.join(out,kind+'-'+orientation+'-regional.png')});
-   for(let i=0;i<8;i++){const started=Date.now();await p.locator('#zoomIn').click();zoomTimes.push(Date.now()-started);}
+   for(let i=0;i<8;i++)await p.locator('#zoomIn').click();
    const close=await metrics(p);assertPilot(close);assert.equal(close.width,35);assert.equal(close.seaLabelsHidden,true,'close sea labels must not cover land');assert.ok(close.landmarks.every(l=>l.display===''),'every historically valid town dot remains visible');assert.ok(close.landmarks.some(l=>l.label===''),'close map retains optional town context');assert.equal(close.collisions,0,'visible atlas labels do not overlap');
    assert.equal(errors.length,0,errors.join('\n'));await p.screenshot({path:path.join(out,kind+'-'+orientation+'-close.png')});
-   const result={kind,orientation,zoomClickMs:zoomTimes,visual:close.visual,provinces:close.provinces,rivers:close.rivers,relief:close.relief,borderLength:close.borderLength,landPoints:parsePoints(close.road).length,seaPoints:parsePoints(close.sea).length,closeLandmarks:close.landmarks};results.push(result);console.log(JSON.stringify(result));await ctx.close();activePage=null;
+   const result={kind,orientation,visual:close.visual,provinces:close.provinces,rivers:close.rivers,relief:close.relief,borderLength:close.borderLength,landPoints:parsePoints(close.road).length,seaPoints:parsePoints(close.sea).length,closeLandmarks:close.landmarks};results.push(result);console.log(JSON.stringify(result));await ctx.close();activePage=null;
   }
   if(kind==='webkit'){
    const {p,ctx,errors}=await open(browser,au,{width:390,height:844});await p.locator('#zoomHome').click();await p.locator('#zoomIn').click();

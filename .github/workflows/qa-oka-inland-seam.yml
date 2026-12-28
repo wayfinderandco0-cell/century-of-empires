@@ -1,0 +1,45 @@
+name: Oka source-aligned inland seam and capture QA
+on:
+  push:
+    branches: [dot/oka-inland-seam-comparison]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 16
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify all existing terrain-route records still regenerate exactly
+        run: node scripts/generate-terrain-land-routes.cjs
+      - name: Install existing browser QA tools
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium webkit
+      - name: Exact pre-refinement map comparison at matching close zoom
+        env:
+          OKA_BASELINE: '1'
+          OKA_QA_OUT: ${{ runner.temp }}/oka-seam-evidence/before
+        run: |
+          git show b8390fdb4cf57da5d95c7b8d6e1f19008c957328:multiplayer-alpha/data/world.json > data/world.json
+          node scripts/oka-inland-seam-browser-qa.cjs
+      - name: Actual new shared province seam and independent captures, fog and restart
+        env:
+          OKA_QA_OUT: ${{ runner.temp }}/oka-seam-evidence/after
+        run: |
+          git restore data/world.json
+          node scripts/oka-inland-seam-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: oka-seam-mobile-evidence
+          path: ${{ runner.temp }}/oka-seam-evidence

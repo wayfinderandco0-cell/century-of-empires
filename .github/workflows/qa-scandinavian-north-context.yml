@@ -44,6 +44,10 @@ jobs:
         env:
           DRAFT_QA_OUT: ${{ runner.temp }}/camera-evidence/drafts
         run: node scripts/command-draft-browser-qa.cjs
+      - name: Existing real six-province capture, including Swedish Falun
+        env:
+          WAVE05_QA_OUT: ${{ runner.temp }}/camera-evidence/captures
+        run: node scripts/territory-wave05-browser-qa.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:

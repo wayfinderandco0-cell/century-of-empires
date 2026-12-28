@@ -12,4 +12,4 @@ Historical context: [1751 Treaty of Strömstad, Archives Portal Europe](https://
 
 ## Verification
 
-Existing world file and all gameplay arrays are unchanged. Full camera QA exercises touch on the new non-playable source land, exact full display bounds, all six Sweden provinces visible, >40 map-unit northern margin, actual marching/sailing orders, portrait and landscape Chromium/WebKit; baseline and candidate screenshots. Main regression tests remain intact, with only camera expectations updated to the newly explicit extent.
+Existing world file and all gameplay arrays are unchanged; only the static map asset allowlist adds the northern relief tile. Full camera QA exercises touch on the new non-playable source land, exact full display bounds, all six Sweden provinces visible, >40 map-unit northern margin, actual marching/sailing orders, portrait and landscape Chromium/WebKit; baseline and candidate screenshots. Existing six-province capture suite includes Swedish Falun and checks real touch, capture recolor, fog, production and saved restart. Main regression tests remain intact, with only camera expectations updated to the newly explicit extent.

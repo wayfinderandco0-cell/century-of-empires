@@ -14,5 +14,6 @@ test('source-referenced northern physical context extends 70N frontier without a
  assert.ok(atlas.viewport.y+40<Math.min(...pts.map(p=>p[1])));assert.ok(context.periodSources.some(s=>s.url.includes('archivesportaleurope')));
  assert.match(context.note,/Non-playable/);assert.match(context.note,/not be assigned to Sweden or Russia/);
  const tile=fs.readFileSync(path.join(__dirname,'../public',context.relief.path));assert.equal(crypto.createHash('sha256').update(tile).digest('hex'),context.relief.assetSha256);
+ const server=fs.readFileSync(path.join(__dirname,'../server.js'),'utf8');assert.ok(server.includes("'/assets/map/north-scandinavia-context.webp'].includes(p)"));
  const html=fs.readFileSync(path.join(__dirname,'../public/index.html'),'utf8');assert.match(html,/id="northernContext" pointer-events="none"/);assert.match(html,/landclipPath'\).setAttribute\('d',d\)/);
 });

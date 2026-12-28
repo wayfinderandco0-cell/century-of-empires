@@ -1,0 +1,31 @@
+name: Exact Denmark performance eastern historical sea continuity
+on:
+  push:
+    branches: [dot/denmark-perf-eastern-recovery]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  continuity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Install browsers
+        timeout-minutes: 12
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps webkit chromium
+      - name: Real Maó to Algiers and Cyprus to Candia, exact water and ETA
+        run: |
+          for g in mahon-south cyprus; do EAST_ISLAND_VOYAGE_GROUP="$g" EAST_ISLAND_VOYAGE_QA_OUT="$RUNNER_TEMP/dk-perf-east/$g" node scripts/med-island-eastern-voyage-browser-qa.cjs; done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: exact-dk-perf-eastern-continuity
+          path: ${{ runner.temp }}/dk-perf-east

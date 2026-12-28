@@ -1,6 +1,6 @@
 'use strict';
 // Human-selectable majors are deliberately distinct from all simulation polities.
-const PLAYABLE_NATIONS=Object.freeze(['GB','FR','PR','AT','RU','ES','OT','SW','PL','NL','PT','IT']);
+const PLAYABLE_NATIONS=Object.freeze(['GB','FR','PR','AT','RU','ES','OT','SW','PL','NL','PT','IT','DK']);
 const MINOR_POLITIES=Object.freeze({
  MA:Object.freeze({name:'Morocco',capital:'fez',port:'rabat',color:'#a8735d',accent:'#dcb29a',troops:18,treasury:80,stock:{food:80,iron:35,timber:40},portFort:0,reference:'Independent Alaouite Sultanate. Fez is the scenario administrative seat, not a claim of court residence in 1780.'}),
  MT:Object.freeze({name:'Order of St John',capital:'valletta',port:'valletta',color:'#9e6f83',accent:'#dfb6c7',troops:14,treasury:70,stock:{food:45,iron:35,timber:40},portFort:1,reference:'Order of St John governed Malta under Grand Master Emmanuel de Rohan; the island is a sovereign AI polity.'}),

@@ -16,8 +16,9 @@ async function sample(page,armyId,fleetId){
   const capital=marker?.querySelector('circle');
   const atlas=document.querySelector('#atlas');const vb=atlas.viewBox.baseVal;
   const bounds=atlas.getBoundingClientRect(),arm=army?.getBoundingClientRect(),cap=capital?.getBoundingClientRect();
+  const anchors=[...document.querySelectorAll('[data-unit-anchor] > circle')].map(c=>c.getBoundingClientRect().width);
   const onScreen=r=>!!r&&r.left+r.width/2>=bounds.left&&r.left+r.width/2<=bounds.right&&r.top+r.height/2>=bounds.top&&r.top+r.height/2<=bounds.bottom;
-  return {viewWidth:vb.width,armyWidth:arm?.width,fleetWidth:fleet?.getBoundingClientRect().width,capitalWidth:cap?.width,armyOnScreen:onScreen(arm),capitalOnScreen:onScreen(cap),viewCenter:[vb.x+vb.width/2,vb.y+vb.height/2]};
+  return {viewWidth:vb.width,armyWidth:arm?.width,fleetWidth:fleet?.getBoundingClientRect().width,capitalWidth:cap?.width,largestAnchor:Math.max(0,...anchors),armyOnScreen:onScreen(arm),capitalOnScreen:onScreen(cap),viewCenter:[vb.x+vb.width/2,vb.y+vb.height/2]};
  },{armyId,fleetId});
 }
 async function run(){
@@ -52,6 +53,7 @@ async function run(){
     const m=measurements[i],prev=measurements[i-1];
     assert.ok(m.armyWidth>0&&m.armyWidth<=57,'army size '+JSON.stringify(m));
     assert.ok(m.capitalWidth>0&&m.capitalWidth<=9.5,'oversized capital '+JSON.stringify(m));
+    assert.ok(m.largestAnchor<=4.5,'oversized geographic army anchor '+JSON.stringify(m));
     if(prev&&m.viewWidth<prev.viewWidth)assert.ok(m.armyWidth>=prev.armyWidth-.5,'shrinking land sprite '+JSON.stringify({prev,m}));
     if(ids.fleetId){assert.ok(m.fleetWidth>0&&m.fleetWidth<=69.5,'fleet size '+JSON.stringify(m));if(prev&&m.viewWidth<prev.viewWidth)assert.ok(m.fleetWidth>=prev.fleetWidth-.5,'shrinking fleet '+JSON.stringify({prev,m}));}
    }
@@ -67,6 +69,38 @@ async function run(){
    await ctx.close();activePage=null;
   }await browser.close();activeBrowser=null;
  }
+ await checkRoutes(token);
  fs.writeFileSync(path.join(out,'results.json'),JSON.stringify(results,null,2));
+}
+
+async function checkRoutes(token){
+ const browser=await webkit.launch({headless:true});activeBrowser=browser;
+ const ctx=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:2});
+ const p=await ctx.newPage();activePage=p;p.setDefaultTimeout(15000);const errors=[];p.on('pageerror',e=>errors.push(e.message));
+ await ctx.addInitScript(t=>localStorage.setItem('coe_alpha_token',t),token);
+ await p.goto(base,{waitUntil:'domcontentloaded'});await p.locator('#lobby').waitFor({state:'hidden'});
+ await p.locator('#zoomHome').click();
+ const army=p.locator('[data-army="FR_1"] > rect[fill="transparent"]').first();
+ await army.waitFor({state:'visible'});await army.click({force:true});
+ await p.locator('#landRoads polyline[stroke="#83cab5"]').first().waitFor({state:'attached'});
+ const target=require('../data/world.json').regions.find(r=>r.id==='rouen');
+ const point=await p.evaluate(({x,y})=>{
+  const a=document.querySelector('#atlas'),m=a.getScreenCTM();
+  for(const [dx,dy] of [[0,0],[-5,0],[5,0],[0,-5],[0,5],[-8,-8],[8,8],[8,-8],[-8,8],[-12,0],[12,0]]){
+   const s=new DOMPoint(x+dx,y+dy).matrixTransform(m);
+   if(document.elementFromPoint(s.x,s.y)?.closest('[data-province="rouen"]'))return {x:s.x,y:s.y};
+  }return null;
+ },target);
+ assert.ok(point,'Rouen must have a visible province tap target');await p.mouse.click(point.x,point.y);
+ const preview=p.locator('#landRoads polyline[stroke="#83d3b2"]').first();await preview.waitFor({state:'attached'});
+ assert.equal(await preview.getAttribute('vector-effect'),'non-scaling-stroke');assert.equal(await p.locator('#marches .preview').count(),0);
+ await p.screenshot({path:path.join(out,'webkit-portrait-selected-route.png')});
+ const order=await fetch(base+'/api/order',{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+token},body:JSON.stringify({action:'march',army:'FR_1',destination:'rouen'})});assert.ok(order.ok,'isolated local march rejected: '+(await order.text()));
+ await p.locator('#marches polyline[style*="#83d3b2"]').first().waitFor({state:'attached'});
+ const before=await sample(p,'FR_1',null);await p.locator('#zoomIn').click();const after=await sample(p,'FR_1',null);
+ assert.ok(after.armyWidth>=before.armyWidth-.5,'marching sprite shrank while zooming');assert.equal(errors.length,0,errors.join('\n'));
+ await p.screenshot({path:path.join(out,'webkit-portrait-marching-route.png')});
+ const result={kind:'webkit',orientation:'portrait',routePreview:true,marchColor:true,marchingWidth:[before.armyWidth,after.armyWidth]};results.push(result);console.log(JSON.stringify(result));
+ await ctx.close();activePage=null;await browser.close();activeBrowser=null;
 }
 run().catch(async e=>{console.error(e);process.exitCode=1;try{if(activePage)await activePage.screenshot({path:path.join(out,'failure.png'),timeout:5000});}catch{}fs.writeFileSync(path.join(out,'results.json'),JSON.stringify(results,null,2));}).finally(async()=>{if(activeBrowser)await activeBrowser.close();server.kill('SIGTERM');});

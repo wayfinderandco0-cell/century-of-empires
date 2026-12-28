@@ -39,6 +39,9 @@ test('compact settlement marks and distinct non-gold friendly routes preserve ma
  assert.ok(html.includes("const color=friendly?'#83d3b2':ally?'#65b9ef':'#e34c4c'"));
  assert.ok(html.includes("appendMapCommanderArtwork(g,l.id,x,y)"));
  assert.ok(!html.includes("class:'march preview'"));
+ assert.ok(html.includes('color:#83cab5">━</span> Available road'));
+ assert.ok(html.includes("anchor.setAttribute('data-unit-anchor','true')"));
+ assert.ok(html.includes("armySites?.has(t.dataset.cityId)?30/pixels:0"));
 });
 
 test('button zoom keeps intended nation center after a broad portrait camera clamps',()=>{

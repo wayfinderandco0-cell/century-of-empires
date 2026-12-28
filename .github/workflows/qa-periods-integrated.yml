@@ -1,0 +1,56 @@
+name: Combined historical character, atlas and controls QA
+on:
+  push:
+    branches: [dot/next-release-character-periods]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify reproducible portrait inventory
+        run: |
+          node scripts/portrait-coverage-report.cjs
+          git diff --exit-code -- portrait-transfer/PORTRAIT-COVERAGE-REPORT.md
+      - name: Install browsers
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium webkit
+      - name: Character batch 01 mobile QA
+        env:
+          SAVED_CHARACTER_QA_OUT: ${{ runner.temp }}/periods-integrated-qa/character01
+        run: node scripts/saved-character-browser-qa.cjs
+      - name: Character batch 02 mobile QA
+        env:
+          SAVED_CHARACTER_QA_OUT: ${{ runner.temp }}/periods-integrated-qa/character02
+        run: node scripts/saved-character-batch02-browser-qa.cjs
+      - name: Character batch 03 period boundaries, consorts and mobile portrait QA
+        env:
+          SAVED_CHARACTER_QA_OUT: ${{ runner.temp }}/periods-integrated-qa/character03
+        run: node scripts/saved-character-batch03-browser-qa.cjs
+      - name: Field Guide portrait and landscape mobile QA
+        env:
+          GUIDE_QA_OUT: ${{ runner.temp }}/periods-integrated-qa/field-guide
+        run: node scripts/field-guide-browser-qa.cjs
+      - name: Historical atlas, land routes and maritime voyages
+        env:
+          ATLAS_QA_OUT: ${{ runner.temp }}/periods-integrated-qa/atlas
+        run: node scripts/historical-atlas-browser-qa.cjs
+      - name: Live command draft controls
+        env:
+          DRAFT_QA_OUT: ${{ runner.temp }}/periods-integrated-qa/command-drafts
+        run: node scripts/command-draft-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: periods-integrated-mobile-evidence
+          path: ${{ runner.temp }}/periods-integrated-qa

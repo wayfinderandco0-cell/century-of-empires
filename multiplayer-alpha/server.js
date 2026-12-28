@@ -1101,8 +1101,14 @@ const server=http.createServer(async(req,res)=>{
  if(req.method==='POST'&&p==='/api/join'){
   try{const msg=await readBody(req);const selected=String(msg.nation||'');const name=String(msg.name||'Commander').trim().slice(0,24);
    if(!nations.includes(selected))throw Error('Unknown nation.');
-   if(Object.values(game.players).some(x=>x.nation===selected))throw Error('Nation already claimed; choose another.');
-   const id=crypto.randomBytes(20).toString('hex');game.players[id]={nation:selected,name:name||'Commander',joinedAt:Date.now()};event(`${name} took command of ${NAMES[selected]}.`);respond(res,200,{token:id,nation:selected});save();}
+   // A random client-held retry proof handles an interrupted join response. Only its hash is stored.
+   // It never authorizes a different nation, and no name-based claim recovery is permitted.
+   const proof=msg.joinProof;
+   if(proof!=null&&(typeof proof!=='string'||!/^[0-9a-f]{64}$/.test(proof)))throw Error('Invalid saved join proof.');
+   const proofHash=proof?crypto.createHash('sha256').update(proof,'utf8').digest('hex'):null;
+   if(proofHash){const existing=Object.entries(game.players).find(([,seat])=>seat.joinProofHash===proofHash);if(existing){const [id,seat]=existing;if(seat.nation!==selected)throw Error('Saved join belongs to a different nation.');respond(res,200,{token:id,nation:seat.nation,recovered:true});return;}}
+   if(Object.values(game.players).some(x=>x.nation===selected))throw Error('Nation already claimed; return to your original campaign browser or choose an unclaimed nation.');
+   const id=crypto.randomBytes(20).toString('hex');game.players[id]={nation:selected,name:name||'Commander',joinedAt:Date.now(),...(proofHash?{joinProofHash:proofHash}:{})};event(`${name} took command of ${NAMES[selected]}.`);respond(res,200,{token:id,nation:selected});save();}
   catch(e){respond(res,400,{error:e.message})}return;
  }
  if(req.method==='POST'&&p==='/api/order'){

@@ -1076,6 +1076,9 @@ const server=http.createServer(async(req,res)=>{
  if(req.method==='GET'&&/^\/assets\/naval\/(transport|frigate|line)\.webp$/.test(p)){
   try{const data=fs.readFileSync(path.join(__dirname,'public',p.slice(1)));res.writeHead(200,{'content-type':'image/webp','cache-control':'no-cache','x-content-type-options':'nosniff'});res.end(data)}catch(e){respond(res,404,{error:'Naval asset unavailable'})}return;
  }
+ if(req.method==='GET'&&/^\/assets\/portraits\/(?:AT_HISTORICAL_01|ES_HISTORICAL_01|FR_HISTORICAL_01|GB_HISTORICAL_01|GB_HISTORICAL_02|OT_HISTORICAL_01|PR_HISTORICAL_01|PR_HISTORICAL_02|RU_HISTORICAL_01)\.webp$/.test(p)){
+  try{const name=path.basename(p).replace(/\.webp$/,'.b64');const data=Buffer.from(fs.readFileSync(path.join(__dirname,'portrait-transfer',name),'utf8').trim(),'base64');res.writeHead(200,{'content-type':'image/webp','cache-control':'public, max-age=3600','x-content-type-options':'nosniff'});res.end(data)}catch(e){respond(res,404,{error:'Portrait asset unavailable'})}return;
+ }
  if(req.method==='GET'&&['/assets/land/land-units-atlas.webp','/assets/land/land-units-atlas.json'].includes(p)){
   try{const data=fs.readFileSync(path.join(__dirname,'public',p.slice(1)));res.writeHead(200,{'content-type':p.endsWith('.webp')?'image/webp':'application/json; charset=utf-8','cache-control':'no-cache','x-content-type-options':'nosniff'});res.end(data)}catch(e){respond(res,404,{error:'Land atlas unavailable'})}return;
  }

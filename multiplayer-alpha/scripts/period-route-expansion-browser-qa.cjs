@@ -43,17 +43,19 @@ async function tapProvince(page,id){const point=await page.evaluate(id=>{const n
 async function march(token,nation,from,to){
  const c=await open(webkit,token,{width:390,height:844}),p=c.page,k=pair(from,to),r=atlas.land[k],a=byId.get(from),b=byId.get(to);await zoomAt(p,(a.x+b.x)/2,(a.y+b.y)/2,115);
  const army=nation+'_1';await tapArmy(p,army);await tapProvince(p,to);const preview=p.locator('#landRoads polyline[stroke="#83d3b2"]').first();await preview.waitFor({state:'attached'});
- const via=r.from===from?r.waypoints:r.waypoints.slice().reverse(),expected=[a,...via,b].map(q=>[q.x,q.y]);assert.deepEqual(parse(await preview.getAttribute('points')),expected);
+ const via=r.from===from?r.waypoints:r.waypoints.slice().reverse(),expected=[a,...via,b].map(q=>[q.x,q.y]);assert.deepEqual(parse(await preview.getAttribute('points')),expected);assert.equal(await p.locator('[data-route-direction]').count(),1);assert.equal(await p.locator('[data-route-direction="'+from+':'+to+'"]').count(),1);assert.equal(await p.locator('[data-route-stop="'+to+'"]').count(),1);
  const ids=atlas.landmarks.filter(z=>z.routeKey===k).map(z=>z.id);
  for(const id of ids){const n=p.locator('[data-atlas-landmark="'+id+'"]');await n.waitFor({state:'attached'});assert.equal(await n.evaluate(e=>getComputedStyle(e).pointerEvents),'none');}
- await zoomAt(p,(a.x+b.x)/2,(a.y+b.y)/2,48);for(const id of ids)assert.equal(await p.locator('[data-atlas-landmark="'+id+'"] [data-atlas-landmark-label]').evaluate(e=>e.style.display),'');
+ await zoomAt(p,(a.x+b.x)/2,(a.y+b.y)/2,48);
+ const placement=await p.evaluate(ids=>{const rect=n=>{const r=n.getBoundingClientRect();return r.width&&r.height?{left:r.left,right:r.right,top:r.top,bottom:r.bottom}:null;},overlaps=(a,b)=>a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top,view=document.querySelector('#atlas').getBoundingClientRect(),records=ids.map(id=>{const g=document.querySelector('[data-atlas-landmark="'+id+'"]'),label=g.querySelector('text'),dot=g.querySelector('circle');return {id,dot:rect(dot),label:label.style.display!=='none'?rect(label):null,interactive:getComputedStyle(g).pointerEvents!=='none'}}),others=[...document.querySelectorAll('.provinceLabel,[data-army],[data-fleet],[data-atlas-landmark] circle')].map(rect).filter(Boolean),visible=records.filter(r=>r.label);return {records,viewport:{left:view.left,right:view.right,top:view.top,bottom:view.bottom},collisions:visible.flatMap((r,i)=>[...visible.slice(i+1).filter(s=>overlaps(r.label,s.label)).map(s=>[r.id,s.id]),...others.filter(o=>overlaps(r.label,o)).map(()=>[r.id,'priority'])])};},ids);
+ assert.ok(placement.records.every(r=>r.dot&&!r.interactive),'all town dots remain noninteractive');assert.ok(placement.records.some(r=>r.label),'optional route context remains visible');assert.equal(placement.collisions.length,0,JSON.stringify(placement.collisions));console.log('LABEL_PLACEMENT '+JSON.stringify({road:k,...placement}));
  await p.screenshot({path:path.join(out,'road-'+k.replace(':','-')+'.png')});
  await order(token,{action:'march',army,destination:to});const end=await until(async()=>{const s=await state(token),u=s.armies[army];return u.location===to&&u.status==='stationed'?u:null;});
  assert.equal(end.location,to);results.push({march:k,points:expected.length,actualArrival:end.location,landmarks:ids});console.log(JSON.stringify(results.at(-1)));await close(c);
 }
 async function run(){
  await until(async()=>{try{return (await fetch(base+'/health')).ok}catch{return false}},20000);
- const api=await req('/api/world');assert.equal(api.regions.length,86);assert.equal(api.routeAtlas.version,3);assert.equal(Object.keys(api.routeAtlas.sea).length,34);assert.equal(Object.keys(api.routeAtlas.land).length,3);
+ const api=await req('/api/world');assert.equal(api.regions.length,86);assert.equal(api.routeAtlas.version,4);assert.equal(Object.keys(api.routeAtlas.sea).length,40);assert.equal(Object.keys(api.routeAtlas.land).length,3);
  const gb=await join('GB'),sw=await join('SW'),fr=await join('FR'),pt=await join('PT');
  const f=[{token:gb,origin:'london',destination:'amsterdam'},{token:sw,origin:'stockholm',destination:'copenhagen'},{token:fr,origin:'marseille',destination:'naples'},{token:pt,origin:'lisbon',destination:'seville'}];
  await Promise.all(f.map(async x=>{x.fleet=await build(x.token,x.origin);}));

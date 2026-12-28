@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 4,
   "referenceYear": 1780,
   "description": "Historical-atlas pilot: period-confirmed Paris–Rouen settlement corridor, approximate navigable Plymouth–Nantes port approaches; idealized stable physical geography, not surveyed 1780 boundaries or exact roads. Expanded period-chart-informed strategic maritime routes (14 new shared lanes) and two documented historical road corridors; no claim of exact recorded voyage or road survey.",
   "projection": {
@@ -6009,6 +6009,29 @@
       "year": 1682,
       "url": "https://www.rmg.co.uk/collections/objects/rmgc-object-542937",
       "notes": "Early modern nautical atlas of the Aegean, Dardanelles, Sea of Marmara and Smyrna gulf. Used with 1745/1764 Mediterranean charts; no modern canals."
+    },
+    "yarmouth1764": {
+      "title": "Jacques-Nicolas Bellin, Plan de la Ville d'Yarmouth et Environs",
+      "year": 1764,
+      "url": "https://catalogue.bnf.fr/ark:/12148/cb41315592d",
+      "notes": "Contemporary port plan of Great Yarmouth, maritime gateway for Norwich via River Yare; do not imply later sea-going navigation works."
+    },
+    "yarmouthHistoric": {
+      "title": "Norfolk Historic Environment Record, Great Yarmouth medieval topography",
+      "url": "https://nhe.esdm.co.uk/Theme/TNF436",
+      "notes": "Documents longstanding Yare mouth trading gateway carrying Norwich goods; no later canal claimed."
+    },
+    "greenock1776": {
+      "title": "Town and Harbour of Greenock, 1776",
+      "year": 1776,
+      "url": "https://www.rmg.co.uk/collections/objects/rmgc-object-496260",
+      "notes": "Period harbour view corroborating upper Firth of Clyde port context; schematic offshore approach, not exact Clyde channel."
+    },
+    "maas1666": {
+      "title": "Jacob Quack, Kaart van de Maas van Rotterdam tot de Noordzee",
+      "year": 1666,
+      "url": "https://www.rijksmuseum.nl/en/collection/object/Kaart-van-de-Maas-van-Rotterdam-tot-de-Noordzee--289cccf927208209eb05bb4a7c542e6e",
+      "notes": "Original chart first issued 1666, depicts Lower Maas waterway to North Sea before later modern canals and port infrastructure."
     }
   },
   "landmarks": [
@@ -18726,6 +18749,1624 @@
           "y": 352.5
         }
       ]
+    },
+    "london:norwich": {
+      "from": "london",
+      "to": "norwich",
+      "validFromYear": 1780,
+      "referenceYear": 1780,
+      "sourceYears": [
+        1770,
+        1777,
+        1764
+      ],
+      "sources": [
+        "channel1770",
+        "northSea1777",
+        "yarmouth1764",
+        "yarmouthHistoric"
+      ],
+      "confidence": "Period chart-informed existing strategic lane; computed schematic coast geometry, not a documented or georeferenced historical track.",
+      "notes": "Thames mouth to Great Yarmouth offshore maritime gateway for inland Norwich; River Yare transshipment is not modeled, no modern Norwich sea canal. Exact existing legal lane and center-distance gameplay ETA retained.",
+      "referenceControlPoints": [
+        {
+          "x": 367.5,
+          "y": 542.5
+        },
+        {
+          "x": 377.5,
+          "y": 517.5
+        }
+      ],
+      "sampleStep": 2,
+      "availabilityNote": "Existing strategic connection, no additional legal topology introduced.",
+      "points": [
+        {
+          "x": 367.5,
+          "y": 542.5
+        },
+        {
+          "x": 368.373,
+          "y": 540.755
+        },
+        {
+          "x": 369.245,
+          "y": 539.009
+        },
+        {
+          "x": 370.118,
+          "y": 537.264
+        },
+        {
+          "x": 370.991,
+          "y": 535.519
+        },
+        {
+          "x": 371.863,
+          "y": 533.774
+        },
+        {
+          "x": 372.736,
+          "y": 532.028
+        },
+        {
+          "x": 373.608,
+          "y": 530.283
+        },
+        {
+          "x": 374.481,
+          "y": 528.538
+        },
+        {
+          "x": 375.354,
+          "y": 526.793
+        },
+        {
+          "x": 376.226,
+          "y": 525.047
+        },
+        {
+          "x": 377.09,
+          "y": 523.298
+        },
+        {
+          "x": 377.498,
+          "y": 521.403
+        },
+        {
+          "x": 377.5,
+          "y": 519.451
+        },
+        {
+          "x": 377.5,
+          "y": 517.5
+        }
+      ]
+    },
+    "edinburgh:norwich": {
+      "from": "edinburgh",
+      "to": "norwich",
+      "validFromYear": 1780,
+      "referenceYear": 1780,
+      "sourceYears": [
+        1777,
+        1764
+      ],
+      "sources": [
+        "northSea1777",
+        "yarmouth1764",
+        "yarmouthHistoric"
+      ],
+      "confidence": "Period chart-informed existing strategic lane; computed schematic coast geometry, not a documented or georeferenced historical track.",
+      "notes": "Firth of Forth to Great Yarmouth offshore maritime gateway for inland Norwich; no later canal. Exact existing legal lane and center-distance gameplay ETA retained.",
+      "referenceControlPoints": [
+        {
+          "x": 262.5,
+          "y": 437.5
+        },
+        {
+          "x": 377.5,
+          "y": 517.5
+        }
+      ],
+      "sampleStep": 2,
+      "availabilityNote": "Existing strategic connection, no additional legal topology introduced.",
+      "points": [
+        {
+          "x": 262.5,
+          "y": 437.5
+        },
+        {
+          "x": 264.495,
+          "y": 437.5
+        },
+        {
+          "x": 266.489,
+          "y": 437.5
+        },
+        {
+          "x": 268.484,
+          "y": 437.5
+        },
+        {
+          "x": 270.478,
+          "y": 437.5
+        },
+        {
+          "x": 272.473,
+          "y": 437.5
+        },
+        {
+          "x": 274.467,
+          "y": 437.5
+        },
+        {
+          "x": 276.462,
+          "y": 437.5
+        },
+        {
+          "x": 278.457,
+          "y": 437.5
+        },
+        {
+          "x": 280.451,
+          "y": 437.5
+        },
+        {
+          "x": 282.446,
+          "y": 437.5
+        },
+        {
+          "x": 284.44,
+          "y": 437.5
+        },
+        {
+          "x": 286.434,
+          "y": 437.535
+        },
+        {
+          "x": 288.416,
+          "y": 437.746
+        },
+        {
+          "x": 290.368,
+          "y": 438.151
+        },
+        {
+          "x": 292.259,
+          "y": 438.781
+        },
+        {
+          "x": 294.071,
+          "y": 439.612
+        },
+        {
+          "x": 295.784,
+          "y": 440.631
+        },
+        {
+          "x": 297.376,
+          "y": 441.83
+        },
+        {
+          "x": 298.885,
+          "y": 443.134
+        },
+        {
+          "x": 300.381,
+          "y": 444.454
+        },
+        {
+          "x": 301.877,
+          "y": 445.773
+        },
+        {
+          "x": 303.372,
+          "y": 447.093
+        },
+        {
+          "x": 304.868,
+          "y": 448.413
+        },
+        {
+          "x": 306.363,
+          "y": 449.732
+        },
+        {
+          "x": 307.859,
+          "y": 451.052
+        },
+        {
+          "x": 309.355,
+          "y": 452.372
+        },
+        {
+          "x": 310.85,
+          "y": 453.691
+        },
+        {
+          "x": 312.346,
+          "y": 455.011
+        },
+        {
+          "x": 313.841,
+          "y": 456.331
+        },
+        {
+          "x": 315.337,
+          "y": 457.65
+        },
+        {
+          "x": 316.833,
+          "y": 458.97
+        },
+        {
+          "x": 318.328,
+          "y": 460.29
+        },
+        {
+          "x": 319.824,
+          "y": 461.609
+        },
+        {
+          "x": 321.319,
+          "y": 462.929
+        },
+        {
+          "x": 322.815,
+          "y": 464.249
+        },
+        {
+          "x": 324.311,
+          "y": 465.568
+        },
+        {
+          "x": 325.806,
+          "y": 466.888
+        },
+        {
+          "x": 327.302,
+          "y": 468.207
+        },
+        {
+          "x": 328.797,
+          "y": 469.527
+        },
+        {
+          "x": 330.293,
+          "y": 470.847
+        },
+        {
+          "x": 331.789,
+          "y": 472.166
+        },
+        {
+          "x": 333.284,
+          "y": 473.486
+        },
+        {
+          "x": 334.78,
+          "y": 474.806
+        },
+        {
+          "x": 336.275,
+          "y": 476.125
+        },
+        {
+          "x": 337.771,
+          "y": 477.445
+        },
+        {
+          "x": 339.267,
+          "y": 478.765
+        },
+        {
+          "x": 340.762,
+          "y": 480.084
+        },
+        {
+          "x": 342.258,
+          "y": 481.404
+        },
+        {
+          "x": 343.753,
+          "y": 482.724
+        },
+        {
+          "x": 345.249,
+          "y": 484.043
+        },
+        {
+          "x": 346.745,
+          "y": 485.363
+        },
+        {
+          "x": 348.24,
+          "y": 486.683
+        },
+        {
+          "x": 349.736,
+          "y": 488.002
+        },
+        {
+          "x": 351.231,
+          "y": 489.322
+        },
+        {
+          "x": 352.727,
+          "y": 490.642
+        },
+        {
+          "x": 354.223,
+          "y": 491.961
+        },
+        {
+          "x": 355.718,
+          "y": 493.281
+        },
+        {
+          "x": 357.214,
+          "y": 494.6
+        },
+        {
+          "x": 358.71,
+          "y": 495.92
+        },
+        {
+          "x": 360.205,
+          "y": 497.24
+        },
+        {
+          "x": 361.701,
+          "y": 498.559
+        },
+        {
+          "x": 363.196,
+          "y": 499.879
+        },
+        {
+          "x": 364.692,
+          "y": 501.199
+        },
+        {
+          "x": 366.188,
+          "y": 502.518
+        },
+        {
+          "x": 367.683,
+          "y": 503.838
+        },
+        {
+          "x": 369.179,
+          "y": 505.158
+        },
+        {
+          "x": 370.674,
+          "y": 506.477
+        },
+        {
+          "x": 372.17,
+          "y": 507.797
+        },
+        {
+          "x": 373.666,
+          "y": 509.117
+        },
+        {
+          "x": 375.161,
+          "y": 510.436
+        },
+        {
+          "x": 376.655,
+          "y": 511.758
+        },
+        {
+          "x": 377.493,
+          "y": 513.511
+        },
+        {
+          "x": 377.5,
+          "y": 515.505
+        },
+        {
+          "x": 377.5,
+          "y": 517.5
+        }
+      ]
+    },
+    "dublin:glasgow": {
+      "from": "dublin",
+      "to": "glasgow",
+      "validFromYear": 1780,
+      "referenceYear": 1780,
+      "sourceYears": [
+        1770,
+        1776,
+        1800
+      ],
+      "sources": [
+        "channel1770",
+        "greenock1776",
+        "dublin1800"
+      ],
+      "confidence": "Period chart-informed existing strategic lane; computed schematic coast geometry, not a documented or georeferenced historical track.",
+      "notes": "Dublin Bay to outer Firth of Clyde gateway, corroborated period Greenock harbor. Upper Clyde channel is not geographically resolved at game map scale. Exact existing legal lane and center-distance gameplay ETA retained.",
+      "referenceControlPoints": [
+        {
+          "x": 187.5,
+          "y": 502.5
+        },
+        {
+          "x": 212.5,
+          "y": 447.5
+        }
+      ],
+      "sampleStep": 2,
+      "availabilityNote": "Existing strategic connection, no additional legal topology introduced.",
+      "points": [
+        {
+          "x": 187.5,
+          "y": 502.5
+        },
+        {
+          "x": 188.306,
+          "y": 500.726
+        },
+        {
+          "x": 189.113,
+          "y": 498.952
+        },
+        {
+          "x": 189.919,
+          "y": 497.177
+        },
+        {
+          "x": 190.726,
+          "y": 495.403
+        },
+        {
+          "x": 191.532,
+          "y": 493.629
+        },
+        {
+          "x": 192.339,
+          "y": 491.855
+        },
+        {
+          "x": 193.145,
+          "y": 490.081
+        },
+        {
+          "x": 193.952,
+          "y": 488.306
+        },
+        {
+          "x": 194.758,
+          "y": 486.532
+        },
+        {
+          "x": 195.565,
+          "y": 484.758
+        },
+        {
+          "x": 196.371,
+          "y": 482.984
+        },
+        {
+          "x": 197.177,
+          "y": 481.21
+        },
+        {
+          "x": 197.984,
+          "y": 479.435
+        },
+        {
+          "x": 198.79,
+          "y": 477.661
+        },
+        {
+          "x": 199.597,
+          "y": 475.887
+        },
+        {
+          "x": 200.403,
+          "y": 474.113
+        },
+        {
+          "x": 201.21,
+          "y": 472.339
+        },
+        {
+          "x": 202.016,
+          "y": 470.565
+        },
+        {
+          "x": 202.823,
+          "y": 468.79
+        },
+        {
+          "x": 203.629,
+          "y": 467.016
+        },
+        {
+          "x": 204.435,
+          "y": 465.242
+        },
+        {
+          "x": 205.242,
+          "y": 463.468
+        },
+        {
+          "x": 206.048,
+          "y": 461.694
+        },
+        {
+          "x": 206.855,
+          "y": 459.919
+        },
+        {
+          "x": 207.661,
+          "y": 458.145
+        },
+        {
+          "x": 208.468,
+          "y": 456.371
+        },
+        {
+          "x": 209.274,
+          "y": 454.597
+        },
+        {
+          "x": 210.081,
+          "y": 452.823
+        },
+        {
+          "x": 210.887,
+          "y": 451.048
+        },
+        {
+          "x": 211.694,
+          "y": 449.274
+        },
+        {
+          "x": 212.5,
+          "y": 447.5
+        }
+      ]
+    },
+    "london:rotterdam": {
+      "from": "london",
+      "to": "rotterdam",
+      "validFromYear": 1780,
+      "referenceYear": 1780,
+      "sourceYears": [
+        1770,
+        1777,
+        1666
+      ],
+      "sources": [
+        "channel1770",
+        "northSea1777",
+        "maas1666"
+      ],
+      "confidence": "Period chart-informed existing strategic lane; computed schematic coast geometry, not a documented or georeferenced historical track.",
+      "notes": "Thames mouth to historical lower Maas offshore gateway, not modern Rotterdam port extension or Nieuwe Waterweg. Exact existing legal lane and center-distance gameplay ETA retained.",
+      "referenceControlPoints": [
+        {
+          "x": 367.5,
+          "y": 542.5
+        },
+        {
+          "x": 432.5,
+          "y": 532.5
+        }
+      ],
+      "sampleStep": 2,
+      "availabilityNote": "Existing strategic connection, no additional legal topology introduced.",
+      "points": [
+        {
+          "x": 367.5,
+          "y": 542.5
+        },
+        {
+          "x": 369.47,
+          "y": 542.197
+        },
+        {
+          "x": 371.439,
+          "y": 541.894
+        },
+        {
+          "x": 373.409,
+          "y": 541.591
+        },
+        {
+          "x": 375.379,
+          "y": 541.288
+        },
+        {
+          "x": 377.348,
+          "y": 540.985
+        },
+        {
+          "x": 379.318,
+          "y": 540.682
+        },
+        {
+          "x": 381.288,
+          "y": 540.379
+        },
+        {
+          "x": 383.258,
+          "y": 540.076
+        },
+        {
+          "x": 385.227,
+          "y": 539.773
+        },
+        {
+          "x": 387.197,
+          "y": 539.47
+        },
+        {
+          "x": 389.167,
+          "y": 539.167
+        },
+        {
+          "x": 391.136,
+          "y": 538.864
+        },
+        {
+          "x": 393.106,
+          "y": 538.561
+        },
+        {
+          "x": 395.076,
+          "y": 538.258
+        },
+        {
+          "x": 397.045,
+          "y": 537.955
+        },
+        {
+          "x": 399.015,
+          "y": 537.652
+        },
+        {
+          "x": 400.985,
+          "y": 537.348
+        },
+        {
+          "x": 402.955,
+          "y": 537.045
+        },
+        {
+          "x": 404.924,
+          "y": 536.742
+        },
+        {
+          "x": 406.894,
+          "y": 536.439
+        },
+        {
+          "x": 408.864,
+          "y": 536.136
+        },
+        {
+          "x": 410.833,
+          "y": 535.833
+        },
+        {
+          "x": 412.803,
+          "y": 535.53
+        },
+        {
+          "x": 414.773,
+          "y": 535.227
+        },
+        {
+          "x": 416.742,
+          "y": 534.924
+        },
+        {
+          "x": 418.712,
+          "y": 534.621
+        },
+        {
+          "x": 420.682,
+          "y": 534.318
+        },
+        {
+          "x": 422.652,
+          "y": 534.015
+        },
+        {
+          "x": 424.621,
+          "y": 533.712
+        },
+        {
+          "x": 426.591,
+          "y": 533.409
+        },
+        {
+          "x": 428.561,
+          "y": 533.106
+        },
+        {
+          "x": 430.53,
+          "y": 532.803
+        },
+        {
+          "x": 432.5,
+          "y": 532.5
+        }
+      ]
+    },
+    "gothenburg:oslo": {
+      "from": "gothenburg",
+      "to": "oslo",
+      "validFromYear": 1780,
+      "referenceYear": 1780,
+      "sourceYears": [
+        1777,
+        1779
+      ],
+      "sources": [
+        "northSea1777",
+        "baltic1779"
+      ],
+      "confidence": "Period chart-informed existing strategic lane; computed schematic coast geometry, not a documented or georeferenced historical track.",
+      "notes": "Skagerrak approximate coastal approaches; no modern port infrastructure implied. Exact existing legal lane and center-distance gameplay ETA retained.",
+      "referenceControlPoints": [
+        {
+          "x": 622.5,
+          "y": 392.5
+        },
+        {
+          "x": 592.5,
+          "y": 352.5
+        }
+      ],
+      "sampleStep": 2,
+      "availabilityNote": "Existing strategic connection, no additional legal topology introduced.",
+      "points": [
+        {
+          "x": 622.5,
+          "y": 392.5
+        },
+        {
+          "x": 621.3,
+          "y": 390.9
+        },
+        {
+          "x": 620.1,
+          "y": 389.3
+        },
+        {
+          "x": 618.9,
+          "y": 387.7
+        },
+        {
+          "x": 617.7,
+          "y": 386.1
+        },
+        {
+          "x": 616.5,
+          "y": 384.5
+        },
+        {
+          "x": 615.3,
+          "y": 382.9
+        },
+        {
+          "x": 614.1,
+          "y": 381.3
+        },
+        {
+          "x": 612.9,
+          "y": 379.7
+        },
+        {
+          "x": 611.7,
+          "y": 378.1
+        },
+        {
+          "x": 610.5,
+          "y": 376.5
+        },
+        {
+          "x": 609.3,
+          "y": 374.9
+        },
+        {
+          "x": 608.1,
+          "y": 373.3
+        },
+        {
+          "x": 606.9,
+          "y": 371.7
+        },
+        {
+          "x": 605.7,
+          "y": 370.1
+        },
+        {
+          "x": 604.5,
+          "y": 368.5
+        },
+        {
+          "x": 603.3,
+          "y": 366.9
+        },
+        {
+          "x": 602.1,
+          "y": 365.3
+        },
+        {
+          "x": 600.9,
+          "y": 363.7
+        },
+        {
+          "x": 599.7,
+          "y": 362.1
+        },
+        {
+          "x": 598.5,
+          "y": 360.5
+        },
+        {
+          "x": 597.3,
+          "y": 358.9
+        },
+        {
+          "x": 596.1,
+          "y": 357.3
+        },
+        {
+          "x": 594.9,
+          "y": 355.7
+        },
+        {
+          "x": 593.7,
+          "y": 354.1
+        },
+        {
+          "x": 592.5,
+          "y": 352.5
+        }
+      ]
+    },
+    "naples:salonika": {
+      "from": "naples",
+      "to": "salonika",
+      "validFromYear": 1780,
+      "referenceYear": 1780,
+      "sourceYears": [
+        1745,
+        1764,
+        1682
+      ],
+      "sources": [
+        "med1745",
+        "med1764",
+        "aegean1682"
+      ],
+      "confidence": "Period chart-informed existing strategic lane; computed schematic coast geometry, not a documented or georeferenced historical track.",
+      "notes": "Existing route follows water around southern Italian and Greek schematic coastline; avoids anachronistic Corinth Canal. Aegean chart evidence not exact voyage. Exact existing legal lane and center-distance gameplay ETA retained.",
+      "referenceControlPoints": [
+        {
+          "x": 682.5,
+          "y": 757.5
+        },
+        {
+          "x": 902.5,
+          "y": 767.5
+        }
+      ],
+      "sampleStep": 2,
+      "availabilityNote": "Existing strategic connection, no additional legal topology introduced.",
+      "points": [
+        {
+          "x": 682.5,
+          "y": 757.5
+        },
+        {
+          "x": 683.824,
+          "y": 758.99
+        },
+        {
+          "x": 685.149,
+          "y": 760.48
+        },
+        {
+          "x": 686.473,
+          "y": 761.97
+        },
+        {
+          "x": 687.798,
+          "y": 763.46
+        },
+        {
+          "x": 689.122,
+          "y": 764.95
+        },
+        {
+          "x": 690.446,
+          "y": 766.44
+        },
+        {
+          "x": 691.771,
+          "y": 767.93
+        },
+        {
+          "x": 693.095,
+          "y": 769.42
+        },
+        {
+          "x": 694.42,
+          "y": 770.909
+        },
+        {
+          "x": 695.744,
+          "y": 772.399
+        },
+        {
+          "x": 697.068,
+          "y": 773.889
+        },
+        {
+          "x": 698.393,
+          "y": 775.379
+        },
+        {
+          "x": 699.717,
+          "y": 776.869
+        },
+        {
+          "x": 701.041,
+          "y": 778.359
+        },
+        {
+          "x": 702.366,
+          "y": 779.849
+        },
+        {
+          "x": 703.69,
+          "y": 781.339
+        },
+        {
+          "x": 705.015,
+          "y": 782.829
+        },
+        {
+          "x": 706.339,
+          "y": 784.319
+        },
+        {
+          "x": 707.663,
+          "y": 785.809
+        },
+        {
+          "x": 708.988,
+          "y": 787.299
+        },
+        {
+          "x": 710.312,
+          "y": 788.789
+        },
+        {
+          "x": 711.637,
+          "y": 790.279
+        },
+        {
+          "x": 712.961,
+          "y": 791.769
+        },
+        {
+          "x": 714.285,
+          "y": 793.259
+        },
+        {
+          "x": 715.61,
+          "y": 794.749
+        },
+        {
+          "x": 716.934,
+          "y": 796.238
+        },
+        {
+          "x": 718.259,
+          "y": 797.728
+        },
+        {
+          "x": 719.583,
+          "y": 799.218
+        },
+        {
+          "x": 720.907,
+          "y": 800.708
+        },
+        {
+          "x": 721.986,
+          "y": 802.375
+        },
+        {
+          "x": 722.471,
+          "y": 804.299
+        },
+        {
+          "x": 722.5,
+          "y": 806.291
+        },
+        {
+          "x": 722.5,
+          "y": 808.285
+        },
+        {
+          "x": 722.508,
+          "y": 810.278
+        },
+        {
+          "x": 723.203,
+          "y": 812.094
+        },
+        {
+          "x": 725.013,
+          "y": 812.84
+        },
+        {
+          "x": 726.989,
+          "y": 813.107
+        },
+        {
+          "x": 728.964,
+          "y": 813.374
+        },
+        {
+          "x": 730.94,
+          "y": 813.64
+        },
+        {
+          "x": 732.915,
+          "y": 813.907
+        },
+        {
+          "x": 734.891,
+          "y": 814.174
+        },
+        {
+          "x": 736.866,
+          "y": 814.441
+        },
+        {
+          "x": 738.842,
+          "y": 814.708
+        },
+        {
+          "x": 740.817,
+          "y": 814.975
+        },
+        {
+          "x": 742.793,
+          "y": 815.242
+        },
+        {
+          "x": 744.768,
+          "y": 815.509
+        },
+        {
+          "x": 746.744,
+          "y": 815.776
+        },
+        {
+          "x": 748.719,
+          "y": 816.043
+        },
+        {
+          "x": 750.695,
+          "y": 816.31
+        },
+        {
+          "x": 752.67,
+          "y": 816.577
+        },
+        {
+          "x": 754.646,
+          "y": 816.844
+        },
+        {
+          "x": 756.621,
+          "y": 817.111
+        },
+        {
+          "x": 758.597,
+          "y": 817.378
+        },
+        {
+          "x": 760.572,
+          "y": 817.645
+        },
+        {
+          "x": 762.548,
+          "y": 817.912
+        },
+        {
+          "x": 764.523,
+          "y": 818.179
+        },
+        {
+          "x": 766.499,
+          "y": 818.446
+        },
+        {
+          "x": 768.474,
+          "y": 818.713
+        },
+        {
+          "x": 770.45,
+          "y": 818.98
+        },
+        {
+          "x": 772.426,
+          "y": 819.247
+        },
+        {
+          "x": 774.401,
+          "y": 819.514
+        },
+        {
+          "x": 776.377,
+          "y": 819.781
+        },
+        {
+          "x": 778.352,
+          "y": 820.048
+        },
+        {
+          "x": 780.328,
+          "y": 820.315
+        },
+        {
+          "x": 782.303,
+          "y": 820.582
+        },
+        {
+          "x": 784.279,
+          "y": 820.848
+        },
+        {
+          "x": 786.254,
+          "y": 821.115
+        },
+        {
+          "x": 788.23,
+          "y": 821.382
+        },
+        {
+          "x": 790.205,
+          "y": 821.649
+        },
+        {
+          "x": 792.181,
+          "y": 821.916
+        },
+        {
+          "x": 794.156,
+          "y": 822.183
+        },
+        {
+          "x": 796.132,
+          "y": 822.45
+        },
+        {
+          "x": 798.107,
+          "y": 822.717
+        },
+        {
+          "x": 800.083,
+          "y": 822.984
+        },
+        {
+          "x": 802.058,
+          "y": 823.251
+        },
+        {
+          "x": 804.034,
+          "y": 823.518
+        },
+        {
+          "x": 806.009,
+          "y": 823.785
+        },
+        {
+          "x": 807.985,
+          "y": 824.052
+        },
+        {
+          "x": 809.96,
+          "y": 824.319
+        },
+        {
+          "x": 811.936,
+          "y": 824.586
+        },
+        {
+          "x": 813.911,
+          "y": 824.853
+        },
+        {
+          "x": 815.887,
+          "y": 825.12
+        },
+        {
+          "x": 817.862,
+          "y": 825.387
+        },
+        {
+          "x": 819.838,
+          "y": 825.654
+        },
+        {
+          "x": 821.813,
+          "y": 825.921
+        },
+        {
+          "x": 823.789,
+          "y": 826.188
+        },
+        {
+          "x": 825.764,
+          "y": 826.455
+        },
+        {
+          "x": 827.74,
+          "y": 826.722
+        },
+        {
+          "x": 829.716,
+          "y": 826.989
+        },
+        {
+          "x": 831.691,
+          "y": 827.256
+        },
+        {
+          "x": 833.667,
+          "y": 827.523
+        },
+        {
+          "x": 835.642,
+          "y": 827.789
+        },
+        {
+          "x": 837.618,
+          "y": 828.056
+        },
+        {
+          "x": 839.593,
+          "y": 828.323
+        },
+        {
+          "x": 841.569,
+          "y": 828.59
+        },
+        {
+          "x": 843.544,
+          "y": 828.857
+        },
+        {
+          "x": 845.52,
+          "y": 829.124
+        },
+        {
+          "x": 847.495,
+          "y": 829.391
+        },
+        {
+          "x": 849.471,
+          "y": 829.658
+        },
+        {
+          "x": 851.446,
+          "y": 829.925
+        },
+        {
+          "x": 853.422,
+          "y": 830.192
+        },
+        {
+          "x": 855.397,
+          "y": 830.459
+        },
+        {
+          "x": 857.373,
+          "y": 830.726
+        },
+        {
+          "x": 859.348,
+          "y": 830.993
+        },
+        {
+          "x": 861.324,
+          "y": 831.26
+        },
+        {
+          "x": 863.299,
+          "y": 831.527
+        },
+        {
+          "x": 865.275,
+          "y": 831.794
+        },
+        {
+          "x": 867.25,
+          "y": 832.061
+        },
+        {
+          "x": 869.226,
+          "y": 832.328
+        },
+        {
+          "x": 871.201,
+          "y": 832.595
+        },
+        {
+          "x": 873.177,
+          "y": 832.862
+        },
+        {
+          "x": 875.152,
+          "y": 833.129
+        },
+        {
+          "x": 877.128,
+          "y": 833.396
+        },
+        {
+          "x": 879.103,
+          "y": 833.663
+        },
+        {
+          "x": 881.079,
+          "y": 833.93
+        },
+        {
+          "x": 883.054,
+          "y": 834.197
+        },
+        {
+          "x": 885.03,
+          "y": 834.464
+        },
+        {
+          "x": 887.005,
+          "y": 834.73
+        },
+        {
+          "x": 888.981,
+          "y": 834.997
+        },
+        {
+          "x": 890.957,
+          "y": 835.264
+        },
+        {
+          "x": 892.932,
+          "y": 835.531
+        },
+        {
+          "x": 894.908,
+          "y": 835.798
+        },
+        {
+          "x": 896.883,
+          "y": 836.065
+        },
+        {
+          "x": 898.859,
+          "y": 836.332
+        },
+        {
+          "x": 900.84,
+          "y": 836.553
+        },
+        {
+          "x": 902.831,
+          "y": 836.568
+        },
+        {
+          "x": 904.811,
+          "y": 836.352
+        },
+        {
+          "x": 906.742,
+          "y": 835.867
+        },
+        {
+          "x": 908.593,
+          "y": 835.133
+        },
+        {
+          "x": 910.323,
+          "y": 834.147
+        },
+        {
+          "x": 911.925,
+          "y": 832.963
+        },
+        {
+          "x": 913.389,
+          "y": 831.611
+        },
+        {
+          "x": 914.798,
+          "y": 830.202
+        },
+        {
+          "x": 916.208,
+          "y": 828.792
+        },
+        {
+          "x": 917.618,
+          "y": 827.382
+        },
+        {
+          "x": 919.027,
+          "y": 825.973
+        },
+        {
+          "x": 920.437,
+          "y": 824.563
+        },
+        {
+          "x": 921.846,
+          "y": 823.154
+        },
+        {
+          "x": 923.256,
+          "y": 821.744
+        },
+        {
+          "x": 924.666,
+          "y": 820.334
+        },
+        {
+          "x": 926.075,
+          "y": 818.925
+        },
+        {
+          "x": 927.485,
+          "y": 817.515
+        },
+        {
+          "x": 928.894,
+          "y": 816.106
+        },
+        {
+          "x": 930.292,
+          "y": 814.685
+        },
+        {
+          "x": 931.458,
+          "y": 813.073
+        },
+        {
+          "x": 932.201,
+          "y": 811.229
+        },
+        {
+          "x": 932.488,
+          "y": 809.261
+        },
+        {
+          "x": 932.5,
+          "y": 807.268
+        },
+        {
+          "x": 932.5,
+          "y": 805.274
+        },
+        {
+          "x": 932.5,
+          "y": 803.281
+        },
+        {
+          "x": 932.5,
+          "y": 801.287
+        },
+        {
+          "x": 932.326,
+          "y": 799.305
+        },
+        {
+          "x": 931.707,
+          "y": 797.416
+        },
+        {
+          "x": 930.647,
+          "y": 795.733
+        },
+        {
+          "x": 929.282,
+          "y": 794.282
+        },
+        {
+          "x": 927.873,
+          "y": 792.873
+        },
+        {
+          "x": 926.463,
+          "y": 791.463
+        },
+        {
+          "x": 925.054,
+          "y": 790.054
+        },
+        {
+          "x": 923.644,
+          "y": 788.644
+        },
+        {
+          "x": 922.234,
+          "y": 787.234
+        },
+        {
+          "x": 920.825,
+          "y": 785.825
+        },
+        {
+          "x": 919.415,
+          "y": 784.415
+        },
+        {
+          "x": 918.006,
+          "y": 783.006
+        },
+        {
+          "x": 916.596,
+          "y": 781.596
+        },
+        {
+          "x": 915.186,
+          "y": 780.186
+        },
+        {
+          "x": 913.777,
+          "y": 778.777
+        },
+        {
+          "x": 912.367,
+          "y": 777.367
+        },
+        {
+          "x": 910.958,
+          "y": 775.958
+        },
+        {
+          "x": 909.548,
+          "y": 774.548
+        },
+        {
+          "x": 908.138,
+          "y": 773.138
+        },
+        {
+          "x": 906.729,
+          "y": 771.729
+        },
+        {
+          "x": 905.319,
+          "y": 770.319
+        },
+        {
+          "x": 903.91,
+          "y": 768.91
+        },
+        {
+          "x": 902.5,
+          "y": 767.5
+        }
+      ]
     }
   },
   "portApproaches": {
@@ -19033,9 +20674,43 @@
         "northSea1777"
       ],
       "note": "Schematic Forth offshore approach, not exact historical berth."
+    },
+    "norwich": {
+      "x": 377.5,
+      "y": 517.5,
+      "validFromYear": 1780,
+      "sources": [
+        "channel1770",
+        "northSea1777",
+        "yarmouth1764",
+        "yarmouthHistoric"
+      ],
+      "note": "Thames mouth to Great Yarmouth offshore maritime gateway for inland Norwich; River Yare transshipment is not modeled, no modern Norwich sea canal."
+    },
+    "glasgow": {
+      "x": 212.5,
+      "y": 447.5,
+      "validFromYear": 1780,
+      "sources": [
+        "channel1770",
+        "greenock1776",
+        "dublin1800"
+      ],
+      "note": "Dublin Bay to outer Firth of Clyde gateway, corroborated period Greenock harbor. Upper Clyde channel is not geographically resolved at game map scale."
+    },
+    "rotterdam": {
+      "x": 432.5,
+      "y": 532.5,
+      "validFromYear": 1780,
+      "sources": [
+        "channel1770",
+        "northSea1777",
+        "maas1666"
+      ],
+      "note": "Thames mouth to historical lower Maas offshore gateway, not modern Rotterdam port extension or Nieuwe Waterweg."
     }
   },
-  "notes": " Additional 14 strategic maritime lanes and two source-backed road corridors use coast-safe smoothed gameplay geometry; period evidence is not a claim of exact historical voyage/road track. Second reviewed batch adds 19 existing Atlantic, North Sea, Baltic, Gulf of Finland and Aegean/Med lanes. Existing topology and travel timing unchanged.",
+  "notes": " Additional 14 strategic maritime lanes and two source-backed road corridors use coast-safe smoothed gameplay geometry; period evidence is not a claim of exact historical voyage/road track. Second reviewed batch adds 19 existing Atlantic, North Sea, Baltic, Gulf of Finland and Aegean/Med lanes. Existing topology and travel timing unchanged. Bounded residual corridor review adds six period-supported water-only records; remaining seven fallback lanes documented for coastline and harbor refinement.",
   "routeGeneration": {
     "method": "5-map-unit water grid A-star, land-safe greedy simplification, quadratic corner rounding, equal-arc resampling and sub-map-unit land validation; final subunit water validation tightened to 0.05 map units",
     "selectedLanes": [
@@ -19170,6 +20845,30 @@
       [
         "barcelona",
         "valencia"
+      ],
+      [
+        "london",
+        "norwich"
+      ],
+      [
+        "edinburgh",
+        "norwich"
+      ],
+      [
+        "dublin",
+        "glasgow"
+      ],
+      [
+        "london",
+        "rotterdam"
+      ],
+      [
+        "gothenburg",
+        "oslo"
+      ],
+      [
+        "naples",
+        "salonika"
       ]
     ],
     "approachTargets": {
@@ -19200,6 +20899,18 @@
       "amsterdam": {
         "x": 442.6,
         "y": 520.1
+      },
+      "norwich": {
+        "x": 379,
+        "y": 517
+      },
+      "rotterdam": {
+        "x": 436.4,
+        "y": 531.4
+      },
+      "glasgow": {
+        "x": 213.7,
+        "y": 437.9
       }
     },
     "deferred": {
@@ -19208,7 +20919,8 @@
       "barcelona:lisbon": "No acceptable smooth water-only record at existing schematic coast and verified approach resolution; retain existing fallback pending geographic correction.",
       "naples:venice": "No acceptable smooth water-only record at existing schematic coast and verified approach resolution; retain existing fallback pending geographic correction.",
       "seville:valencia": "No acceptable smooth water-only record at existing schematic coast and verified approach resolution; retain existing fallback pending geographic correction.",
-      "amsterdam:copenhagen": "The 0.2-unit coast test found a tiny Jutland coast crossing. Keep the existing strategic connection unchanged until finer coast geometry can support a water-only route."
+      "amsterdam:copenhagen": "The 0.2-unit coast test found a tiny Jutland coast crossing. Keep the existing strategic connection unchanged until finer coast geometry can support a water-only route.",
+      "amsterdam:rotterdam": "Direct schematic offshore route is too short and does not faithfully represent the pre-1876 Dutch waterway system or North Sea approaches. Keep original legal lane and fallback pending map/coast refinement."
     },
     "generator": "scripts/generate-period-route-atlas.cjs"
   }

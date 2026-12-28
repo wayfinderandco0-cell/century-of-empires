@@ -1,0 +1,41 @@
+name: Exact mobile entry report compatibility recovery
+on:
+  push:
+    branches: [dot/mobile-entry-report-recovery-35ea]
+permissions:
+  contents: read
+jobs:
+  actual:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - engine: webkit
+            orientation: portrait
+          - engine: chromium
+            orientation: landscape
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Bounded Playwright install
+        run: |
+          timeout 100 npm install --no-save --package-lock=false playwright || timeout 100 npm install --no-save --package-lock=false playwright
+          timeout 180 npx playwright install --with-deps ${{ matrix.engine }} || timeout 180 npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Actual report and scoped chat exact application source
+        env:
+          BRIEFING_ENGINE: ${{ matrix.engine }}
+          BRIEFING_ORIENTATION: ${{ matrix.orientation }}
+          BRIEFING_QA_OUT: ${{ runner.temp }}/report
+        run: node scripts/national-status-chat-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: exact-entry-report-${{ matrix.engine }}-${{ matrix.orientation }}
+          path: ${{ runner.temp }}/report

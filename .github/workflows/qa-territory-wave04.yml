@@ -1,0 +1,44 @@
+name: Dutch strategic territory and historical atlas QA
+on:
+  push:
+    branches: [dot/territory-wave04-dutch]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browsers
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium webkit
+      - name: Dutch capture and migration
+        env:
+          WAVE04_QA_OUT: ${{ runner.temp }}/wave04-qa/dutch
+        run: node scripts/territory-wave04-browser-qa.cjs
+      - name: Four prior territory capture and migration
+        env:
+          WAVE03_QA_OUT: ${{ runner.temp }}/wave04-qa/wave03
+        run: node scripts/territory-wave03-browser-qa.cjs
+      - name: Original territory capture and migration
+        env:
+          TERRITORY_QA_OUT: ${{ runner.temp }}/wave04-qa/original
+        run: node scripts/territory-pilot-browser-qa.cjs
+      - name: Existing atlas and real voyages
+        env:
+          ATLAS_QA_OUT: ${{ runner.temp }}/wave04-qa/atlas
+        run: node scripts/historical-atlas-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: territory-wave04-mobile-evidence
+          path: ${{ runner.temp }}/wave04-qa

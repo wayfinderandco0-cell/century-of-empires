@@ -102,7 +102,8 @@ function formationHeader(parent,nation,count,y,commanderIds=[],kind='troops'){
  const header=el('g',{'data-formation-header':kind,'pointer-events':'none'},parent);
  // The ensign and troop number share a single cartouche, with a fine brass divider.
  el('rect',{x:left,y:y-6,width:w,height:12,rx:6,fill:'#20363e',stroke:'#d7bd83','stroke-width':.85,'data-count-cartouche':'true','data-combined-formation-badge':'true'},header);
- el('rect',{x:left+2.3,y:y-4.5,width:15,height:9,rx:1.2,fill:'#e8dfcb'},header);
+ // Match the original Commonwealth artwork's crimson edge so its 4:3 field fills the wider cartouche without clipping the arms.
+ el('rect',{x:left+2.3,y:y-4.5,width:15,height:9,rx:1.2,fill:nation==='PL'?'#a02135':'#e8dfcb','data-formation-flag-backing':nation},header);
  el('image',{x:left+2.8,y:y-4,width:14,height:8,href:flagUri(nation),preserveAspectRatio:'xMidYMid meet','data-formation-flag':'true'},header);
  el('line',{x1:left+19,y1:y-3.7,x2:left+19,y2:y+3.7,stroke:'#b79c65','stroke-width':.7,opacity:.8},header);
  const countText=el('text',{x:left+20+countW/2,y:y+3,'text-anchor':'middle',class:'unitCount',style:'font-family:Georgia,serif;font-size:9px;font-weight:700;fill:#f2e2bf;stroke:none;letter-spacing:.13px','data-formation-count':kind},header);countText.textContent=label;

@@ -1,0 +1,35 @@
+name: Exact combined startup map battle and diplomacy labels
+on:
+  push:
+    branches: [dot/diplomacy-labels-combined-proof]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [webkit, chromium]
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Actual real fresh and restored campaigns retain polity labels and controls
+        env:
+          DIP_LABEL_ENGINE: ${{ matrix.engine }}
+          DIP_LABEL_QA_OUT: ${{ runner.temp }}/combined-dip
+        run: node scripts/diplomacy-polity-labels-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: combined-diplomacy-${{ matrix.engine }}
+          path: ${{ runner.temp }}/combined-dip

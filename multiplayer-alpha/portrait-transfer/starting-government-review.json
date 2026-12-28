@@ -110,6 +110,86 @@
         "administration": 80
       },
       "lifespanStatus": "pending"
+    },
+    {
+      "id": "ot_seyyid_mehmed",
+      "nation": "OT",
+      "name": "Seyyid Mehmed Pasha",
+      "offices": [
+        "administration"
+      ],
+      "portraitStatus": "missing",
+      "officeEligible": false,
+      "ratings": null,
+      "lifespanStatus": "pending"
+    },
+    {
+      "id": "sw_scheffer",
+      "nation": "SW",
+      "name": "Ulrik Scheffer",
+      "offices": [
+        "foreign_affairs"
+      ],
+      "portraitStatus": "missing",
+      "officeEligible": false,
+      "ratings": null,
+      "lifespanStatus": "source_supported",
+      "birth": "1716-08-05",
+      "death": "1799-03-04",
+      "officeEntry": "1772-08-22",
+      "source": "https://readruneberg.org/nf/scheffer-2",
+      "career": "Chancellery president 1772–1783"
+    },
+    {
+      "id": "pl_chreptowicz",
+      "nation": "PL",
+      "name": "Joachim Chreptowicz",
+      "offices": [
+        "administration"
+      ],
+      "portraitStatus": "missing",
+      "officeEligible": false,
+      "ratings": null,
+      "lifespanStatus": "pending",
+      "source": "https://www.pogon.lt/index.php/biblioteka/41-ostatni-kanclerz-litewski.html",
+      "career": "Lithuanian vice-chancellor from June 1773; education reform"
+    },
+    {
+      "id": "nl_bleiswijk",
+      "nation": "NL",
+      "name": "Pieter van Bleiswijk",
+      "offices": [
+        "administration"
+      ],
+      "portraitStatus": "missing",
+      "officeEligible": false,
+      "ratings": null,
+      "lifespanStatus": "pending"
+    },
+    {
+      "id": "pt_melo_castro",
+      "nation": "PT",
+      "name": "Martinho de Melo e Castro",
+      "offices": [
+        "administration"
+      ],
+      "portraitStatus": "missing",
+      "officeEligible": false,
+      "ratings": null,
+      "lifespanStatus": "pending"
+    },
+    {
+      "id": "it_gianni",
+      "nation": "IT",
+      "name": "Francesco Maria Gianni",
+      "offices": [
+        "treasury"
+      ],
+      "portraitStatus": "missing",
+      "officeEligible": false,
+      "ratings": null,
+      "lifespanStatus": "pending",
+      "factionReview": "Tuscan official; confirm Italian faction mapping"
     }
   ]
 }

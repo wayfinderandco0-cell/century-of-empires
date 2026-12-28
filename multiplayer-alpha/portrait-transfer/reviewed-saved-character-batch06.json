@@ -1,0 +1,114 @@
+{
+  "status": "Exact original manifest positions and existing atlas artwork confirmed. Generated historical illustrations, not authenticated likenesses or uniforms.",
+  "datePolicy": "Gregorian ISO dates, starts inclusive and ends exclusive. Henry begins at campaign start rather than implying an appointment; modern NDB death date (5 Aug) preferred over older ADB (3 Aug). Bülow tenure starts with lieutenant-general promotion; Clausewitz only Berlin administrative directorship; Yusuf Ziya second tenure exact dated appointment, actual arrival noted, first starting month only. No rating or game authority.",
+  "military": [
+    {
+      "atlas": "PR_HISTORICAL_02",
+      "cell": 7,
+      "id": "historical_pr_prince_henry_veteran",
+      "name": "Prince Henry of Prussia",
+      "nation": "PR",
+      "birth": "1726-01-18",
+      "death": "1802-08-05",
+      "from": "1780-01-01",
+      "until": "1802-08-05",
+      "title": "Royal prince and military veteran",
+      "bio": "Younger brother of Frederick II. His last field campaign ended in 1779; he remained a prominent royal figure and diplomat, associated with Rheinsberg. This reference starts at the opening campaign date and does not indicate an active field command or a continuous formal advisory appointment.",
+      "sources": [
+        "https://www.deutsche-biographie.de/gnd11870978X.html#ndbcontent",
+        "https://www.deutsche-biographie.de/sfz29169.html",
+        "https://www.spsg.de/schloesser-gaerten/angebot/h300"
+      ],
+      "profile": "pr_historical_02_07",
+      "sourceManifest": "PR_HISTORICAL_02_manifest.json",
+      "manifestIdentity": "Prince Henry of Prussia",
+      "depictedAge": 60
+    },
+    {
+      "atlas": "PR_HISTORICAL_02",
+      "cell": 5,
+      "id": "historical_pr_bulow_senior_general",
+      "name": "Friedrich Wilhelm von Bülow",
+      "nation": "PR",
+      "birth": "1755-02-16",
+      "death": "1816-02-25",
+      "from": "1813-03-14",
+      "until": "1816-02-25",
+      "title": "Prussian senior general",
+      "bio": "Promoted lieutenant-general on 14 March 1813 and general of infantry in 1814. Remembered for his service during the later Napoleonic Wars. This is a dated historical career reference, not an active campaign field command.",
+      "sources": [
+        "https://www.deutsche-biographie.de/sfz6356.html",
+        "https://www.deutsche-biographie.de/gnd118666029.html#ndbcontent"
+      ],
+      "profile": "pr_historical_02_05",
+      "sourceManifest": "PR_HISTORICAL_02_manifest.json",
+      "manifestIdentity": "Friedrich Wilhelm Freiherr von Bülow",
+      "depictedAge": 55
+    },
+    {
+      "atlas": "PR_HISTORICAL_01",
+      "cell": 6,
+      "id": "historical_pr_clausewitz_war_school",
+      "name": "Carl von Clausewitz",
+      "nation": "PR",
+      "birth": "1780-06-01",
+      "death": "1831-11-16",
+      "from": "1818-05-09",
+      "until": "1830-08-19",
+      "title": "Administrative director, Berlin General War School",
+      "bio": "Returned to Prussian service in March 1815 after years in Russian service. Directed the administration of Berlin's General War School from May 1818 to August 1830. This reference covers that educational office only, not a continuous military posting.",
+      "sources": [
+        "https://www.deutsche-biographie.de/sfz56746.html",
+        "https://www.deutsche-biographie.de/gnd11852111X.html#ndbcontent"
+      ],
+      "profile": "pr_historical_01_06",
+      "sourceManifest": "PR_HISTORICAL_01_manifest.json",
+      "manifestIdentity": "Carl von Clausewitz",
+      "depictedAge": 35
+    }
+  ],
+  "offices": [
+    {
+      "atlas": "OT_HISTORICAL_01",
+      "cell": 9,
+      "id": "historical_ot_yusuf_ziya_grand_vizier",
+      "name": "Yusuf Ziya Pasha",
+      "nation": "OT",
+      "birth": null,
+      "death": "1817-08-26",
+      "from": "1809-01-01",
+      "until": "1811-03-26",
+      "title": "Ottoman Grand Vizier · second tenure",
+      "bio": "Returned to the grand vizierate by appointment on 1 January 1809; arrived in Istanbul on 24 April, and was dismissed on 26 March 1811. Earlier tenure is intentionally not shown because only its starting month is verified. Exact birth date is unknown.",
+      "sources": [
+        "https://islamansiklopedisi.org.tr/yusuf-ziya-pasa",
+        "https://kutuphane.isam.org.tr/?-max=1&MaddeKodu=220339&blm=sonucdkm",
+        "https://islamansiklopedisi.org.tr/Sadrazam"
+      ],
+      "profile": "ot_historical_01_09",
+      "sourceManifest": "OT_HISTORICAL_01_manifest.json",
+      "manifestIdentity": "Yusuf Ziya Pasha",
+      "depictedAge": 50
+    }
+  ],
+  "held": [
+    {
+      "atlas": "PR_HISTORICAL_02",
+      "cell": 3,
+      "name": "Augusta of Prussia",
+      "reason": "Probable identity married in 1797 after betrothal while underage; art depicts adult age, later affiliation Hesse-Kassel; not eligible for active Prussian marriage pool."
+    },
+    {
+      "atlas": "OT_HISTORICAL_01",
+      "cell": 7,
+      "name": "Alemdar Mustafa Pasha",
+      "reason": "Exact formal grand vizier appointment day still needs verification; future regional reference may fit better."
+    },
+    {
+      "atlas": "OT_HISTORICAL_01",
+      "cell": 8,
+      "name": "Ahmed al-Jazzar (Cezzar Ahmed Pasha)",
+      "reason": "Regional Acre/Sidon governor with uncertain birth and fluctuating tenure; not empire-wide leader. No current regional context."
+    }
+  ]
+}

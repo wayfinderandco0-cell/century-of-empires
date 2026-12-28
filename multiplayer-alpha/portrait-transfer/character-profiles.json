@@ -427,13 +427,15 @@
     "nation": "AT",
     "birth": "1773-05-15",
     "death": "1859-06-11",
-    "officeEntry": "1809-10-01",
+    "officeEntry": "1809-10-08",
     "officeEligible": false,
-    "officeReviewStatus": "pending_external_verification",
-    "officeEntryPrecision": "provisional gameplay date",
+    "officeReviewStatus": "career_date_supported_pending_remaining_review",
+    "officeEntryPrecision": "source_supported",
     "allowedOffices": [
       "foreign_affairs"
-    ]
+    ],
+    "officeCareerSource": "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica%2FMetternich-Winneburg%2C_Clemens_Wenzel_Lothar",
+    "officeCareerNote": "Foreign minister appointment confirmed; exact lifespan still pending."
   },
   {
     "id": "es_historical_01_01",
@@ -1255,13 +1257,15 @@
     "nation": "FR",
     "birth": "1754-02-02",
     "death": "1838-05-17",
-    "officeEntry": "1797-07-01",
+    "officeEntry": "1797-07-16",
     "officeEligible": false,
-    "officeReviewStatus": "pending_external_verification",
-    "officeEntryPrecision": "provisional gameplay date",
+    "officeReviewStatus": "career_date_supported_pending_remaining_review",
+    "officeEntryPrecision": "source_supported",
     "allowedOffices": [
       "foreign_affairs"
-    ]
+    ],
+    "officeCareerSource": "https://www.napoleon.org/en/history-of-the-two-empires/biographies/talleyrand-perigord-charles-maurice-de/",
+    "officeCareerNote": "Foundation Napoleon gives July 15; Archontology gives July 16; conservative later date selected."
   },
   {
     "id": "gb_historical_01_01",
@@ -3276,14 +3280,16 @@
     "nation": "PR",
     "birth": "1750-05-31",
     "death": "1822-11-26",
-    "officeEntry": "1810-06-01",
+    "officeEntry": "1810-06-06",
     "officeEligible": false,
-    "officeReviewStatus": "pending_external_verification",
-    "officeEntryPrecision": "provisional gameplay date",
+    "officeReviewStatus": "career_date_supported_pending_remaining_review",
+    "officeEntryPrecision": "source_supported",
     "allowedOffices": [
       "administration",
       "treasury"
-    ]
+    ],
+    "officeCareerSource": "https://book.wiki/full-en/pg38454.html",
+    "officeCareerNote": "Chancellorship date supported by 1911 Britannica reproduction; exact lifespan still pending."
   },
   {
     "id": "pr_historical_01_09",

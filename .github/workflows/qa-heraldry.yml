@@ -1,0 +1,32 @@
+name: Historical heraldry mobile QA
+on:
+  push:
+    branches: [dot/historical-heraldry-v1]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --package-lock=false playwright
+      - run: npx playwright install --with-deps chromium webkit
+      - name: All twelve flags and actual mobile formations
+        env:
+          HERALDRY_QA_OUT: ${{ runner.temp }}/heraldry-qa
+        run: node scripts/heraldry-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: heraldry-mobile-evidence
+          path: ${{ runner.temp }}/heraldry-qa

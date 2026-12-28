@@ -1,0 +1,48 @@
+name: Atlas v5 mobile cartography comparison
+on:
+  push:
+    branches: [dot/atlas-v5-cartographic-graphics]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  atlas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 24
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: d571685c68d45b88ab5b5602fe72045cef393934
+          path: before
+      - uses: actions/checkout@v4
+        with:
+          path: after
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browser engines
+        working-directory: after/multiplayer-alpha
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium webkit
+      - name: Original atlas baseline at identical mobile dimensions
+        working-directory: before/multiplayer-alpha
+        env:
+          ATLAS_QA_OUT: ${{ runner.temp }}/atlas-v5-comparison/before
+          NODE_PATH: ${{ github.workspace }}/after/multiplayer-alpha/node_modules
+        run: node scripts/historical-atlas-browser-qa.cjs
+      - name: New atlas and coastline, visibility and actual road and sea movement
+        working-directory: after/multiplayer-alpha
+        env:
+          ATLAS_QA_OUT: ${{ runner.temp }}/atlas-v5-comparison/after
+        run: node scripts/atlas-v5-browser-qa.cjs
+      - name: New maritime route regression
+        working-directory: after/multiplayer-alpha
+        env:
+          ROUTE_WAVE04_QA_OUT: ${{ runner.temp }}/atlas-v5-comparison/wave04
+        run: node scripts/maritime-wave04-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: atlas-v5-before-after-evidence
+          path: ${{ runner.temp }}/atlas-v5-comparison

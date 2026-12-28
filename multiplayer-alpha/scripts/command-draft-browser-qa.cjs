@@ -9,14 +9,15 @@ const server=spawn(process.execPath,['server.js'],{cwd:root,env:{...process.env,
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));let activeBrowser,activePage;const results=[];
 async function order(token,body){const r=await fetch(base+'/api/order',{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+token},body:JSON.stringify(body)});assert.ok(r.ok,'fixture order rejected: '+(await r.text()));}
 async function tapArmy(page,id){
- const marker=page.locator('[data-army="'+id+'"]');await marker.waitFor({state:'attached'});
- const point=await marker.evaluate(g=>{const r=g.getBoundingClientRect();for(const [fx,fy] of [[.5,.5],[.3,.45],[.7,.45],[.4,.55],[.6,.55],[.2,.65],[.8,.65]]){const x=r.left+r.width*fx,y=r.top+r.height*fy,e=document.elementFromPoint(x,y);if(e?.closest('[data-army]')===g&&!e.closest('[data-commander-hit]'))return {x,y}}return null;});
+ // Marker DOM is recreated on live state refresh; wait for a connected actual touch rectangle,
+ // not a transient group bounding box including decorative flag/cartouche/shadow.
+ const point=await page.waitForFunction(armyId=>{const g=document.querySelector('[data-army="'+armyId+'"]'),hitRect=g?.querySelector('rect[fill="transparent"]');const r=hitRect?.getBoundingClientRect();if(!g?.isConnected||!r?.width||!r?.height)return false;for(const [fx,fy] of [[.5,.58],[.4,.52],[.6,.52],[.3,.58],[.7,.58],[.5,.72],[.25,.70],[.75,.70]]){const x=r.left+r.width*fx,y=r.top+r.height*fy;const samples=[[0,0],[-2,0],[2,0],[0,-2],[0,2]];if(samples.every(([dx,dy])=>{const e=document.elementFromPoint(x+dx,y+dy);return e?.closest('[data-army]')===g&&!e.closest('[data-commander-hit]');}))return {x,y};}return false;},id,{timeout:10000,polling:'raf'}).then(h=>h.jsonValue());
  assert.ok(point,'could not find army tap target '+id);await page.touchscreen.tap(point.x,point.y);
 }
 async function tapProvince(page,id){
  const target=world.regions.find(r=>r.id===id);let point=null;
  for(let i=0;i<5&&!point;i++){
-  point=await page.evaluate(({x,y,id})=>{const atlas=document.querySelector('#atlas'),m=atlas.getScreenCTM(),land=document.querySelector('[data-province="'+id+'"]');if(!land)return null;const b=land.getBBox();const points=[[x,y]];for(let ix=1;ix<10;ix++)for(let iy=1;iy<10;iy++)points.push([b.x+b.width*ix/10,b.y+b.height*iy/10]);for(const [px,py] of points){const s=new DOMPoint(px,py).matrixTransform(m);if(document.elementFromPoint(s.x,s.y)?.closest('[data-province="'+id+'"]'))return {x:s.x,y:s.y};}return null;},{x:target.x,y:target.y,id});
+  point=await page.evaluate(({x,y,id})=>{const atlas=document.querySelector('#atlas'),m=atlas.getScreenCTM(),land=document.querySelector('[data-province="'+id+'"]');if(!land||!m)return null;const b=land.getBBox(),points=[[x,y]],markers=[...atlas.querySelectorAll('[data-army],[data-fleet],[data-independent-commander]')].map(g=>g.getBoundingClientRect()).filter(r=>r.width&&r.height);for(let ix=1;ix<20;ix++)for(let iy=1;iy<20;iy++)points.push([b.x+b.width*ix/20,b.y+b.height*iy/20]);let best=null;for(const [px,py] of points){const s=new DOMPoint(px,py).matrixTransform(m);if(markers.some(r=>s.x>r.left-7&&s.x<r.right+7&&s.y>r.top-7&&s.y<r.bottom+7))continue;const samples=[[0,0],[3,0],[-3,0],[0,3],[0,-3]];if(!samples.every(([dx,dy])=>document.elementFromPoint(s.x+dx,s.y+dy)?.closest('[data-province="'+id+'"]')))continue;const d=Math.min(...markers.map(r=>Math.hypot(Math.max(r.left-s.x,0,s.x-r.right),Math.max(r.top-s.y,0,s.y-r.bottom))),1e6);if(!best||d>best.clearance)best={x:s.x,y:s.y,clearance:d};}return best;},{x:target.x,y:target.y,id});
   if(!point)await page.locator('#zoomOut').tap();
  }
  assert.ok(point,'could not find province tap target '+id);await page.touchscreen.tap(point.x,point.y);

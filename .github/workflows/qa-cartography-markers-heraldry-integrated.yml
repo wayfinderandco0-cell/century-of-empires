@@ -1,0 +1,170 @@
+name: Integrated cartography, formations, heraldry and full gameplay QA
+on:
+  push:
+    branches: [dot/cartography-markers-heraldry-integrated]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  visual:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify reproducible portrait inventory
+        run: |
+          node scripts/portrait-coverage-report.cjs
+          git diff --exit-code -- portrait-transfer/PORTRAIT-COVERAGE-REPORT.md
+      - name: Install browsers
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium webkit
+      - name: Formation marker visual and actual commander movement checks
+        env:
+          MARKER_QA_OUT: ${{ runner.temp }}/cartography-markers-heraldry-qa/markers
+        run: node scripts/formation-marker-browser-qa.cjs
+      - name: Historical heraldry in all twelve actual lobby flags and army markers
+        env:
+          HERALDRY_QA_OUT: ${{ runner.temp }}/cartography-markers-heraldry-qa/heraldry
+        run: node scripts/heraldry-browser-qa.cjs
+      - name: Live command draft controls
+        env:
+          DRAFT_QA_OUT: ${{ runner.temp }}/cartography-markers-heraldry-qa/command-drafts
+        run: node scripts/command-draft-browser-qa.cjs
+      - name: Cartography and sea ink, land routes and maritime voyages
+        env:
+          ATLAS_QA_OUT: ${{ runner.temp }}/cartography-markers-heraldry-qa/atlas-v5
+        run: node scripts/atlas-v5-browser-qa.cjs
+      - name: Historical atlas, land routes and maritime voyages
+        env:
+          ATLAS_QA_OUT: ${{ runner.temp }}/cartography-markers-heraldry-qa/atlas
+        run: node scripts/historical-atlas-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cartography-markers-heraldry-visual-evidence
+          path: ${{ runner.temp }}/cartography-markers-heraldry-qa
+  routes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify reproducible portrait inventory
+        run: |
+          node scripts/portrait-coverage-report.cjs
+          git diff --exit-code -- portrait-transfer/PORTRAIT-COVERAGE-REPORT.md
+      - name: Install browsers
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium webkit
+      - name: Six residual maritime voyages
+        env:
+          ROUTE_FINAL_QA_OUT: ${{ runner.temp }}/cartography-markers-heraldry-qa/residual
+        run: node scripts/residual-maritime-browser-qa.cjs
+      - name: Five new maritime wave 04 voyages
+        env:
+          ROUTE_WAVE04_QA_OUT: ${{ runner.temp }}/cartography-markers-heraldry-qa/wave04
+        run: node scripts/maritime-wave04-browser-qa.cjs
+      - name: Geographic period roads and voyages
+        env:
+          ROUTE_EXPANSION_QA_OUT: ${{ runner.temp }}/cartography-markers-heraldry-qa/period-routes
+        run: node scripts/period-route-expansion-browser-qa.cjs
+      - name: Land route permissions and actual mobile commands
+        env:
+          ROUTE_PERMISSION_QA_OUT: ${{ runner.temp }}/cartography-markers-heraldry-qa/route-permissions
+        run: node scripts/land-route-permissions-browser-qa.cjs
+      - name: Four additional territories, actual mobile selection, capture and saved restart
+        env:
+          WAVE03_QA_OUT: ${{ runner.temp }}/cartography-markers-heraldry-qa/wave03
+        run: node scripts/territory-wave03-browser-qa.cjs
+      - name: Strategic territory capture, fog, production and saved restart QA
+        env:
+          TERRITORY_QA_OUT: ${{ runner.temp }}/cartography-markers-heraldry-qa/territory-pilot
+        run: node scripts/territory-pilot-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cartography-markers-heraldry-routes-evidence
+          path: ${{ runner.temp }}/cartography-markers-heraldry-qa
+  strategy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify reproducible portrait inventory
+        run: |
+          node scripts/portrait-coverage-report.cjs
+          git diff --exit-code -- portrait-transfer/PORTRAIT-COVERAGE-REPORT.md
+      - name: Install browsers
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium webkit
+      - name: Actual diplomacy decisions and confirmations
+        env:
+          DIPLOMACY_QA_OUT: ${{ runner.temp }}/cartography-markers-heraldry-qa/diplomacy
+        run: node scripts/diplomacy-decisions-browser-qa.cjs
+      - name: Character batch 01 mobile QA
+        env:
+          SAVED_CHARACTER_QA_OUT: ${{ runner.temp }}/cartography-markers-heraldry-qa/character01
+        run: node scripts/saved-character-browser-qa.cjs
+      - name: Character batch 02 mobile QA
+        env:
+          SAVED_CHARACTER_QA_OUT: ${{ runner.temp }}/cartography-markers-heraldry-qa/character02
+        run: node scripts/saved-character-batch02-browser-qa.cjs
+      - name: Character batch 03 period boundaries, consorts and mobile portrait QA
+        env:
+          SAVED_CHARACTER_QA_OUT: ${{ runner.temp }}/cartography-markers-heraldry-qa/character03
+        run: node scripts/saved-character-batch03-browser-qa.cjs
+      - name: Character batch 04 consort references mobile QA
+        env:
+          SAVED_CHARACTER_QA_OUT: ${{ runner.temp }}/cartography-markers-heraldry-qa/character04
+        run: node scripts/saved-character-batch04-browser-qa.cjs
+      - name: Character batch 05 court and office references mobile QA
+        env:
+          SAVED_CHARACTER_QA_OUT: ${{ runner.temp }}/cartography-markers-heraldry-qa/character05
+        run: node scripts/saved-character-batch05-browser-qa.cjs
+      - name: Character batch 06 final military reference dates and crop QA
+        env:
+          SAVED_CHARACTER_BATCH06_QA_OUT: ${{ runner.temp }}/cartography-markers-heraldry-qa/character06
+        run: node scripts/saved-character-batch06-browser-qa.cjs
+      - name: Field Guide portrait and landscape mobile QA
+        env:
+          GUIDE_QA_OUT: ${{ runner.temp }}/cartography-markers-heraldry-qa/field-guide
+        run: node scripts/field-guide-browser-qa.cjs
+      - name: Market exchange mobile QA
+        env:
+          MARKET_QA_OUT: ${{ runner.temp }}/cartography-markers-heraldry-qa/market
+        run: node scripts/market-exchange-browser-qa.cjs
+      - name: Province production mobile QA
+        env:
+          PRODUCTION_QA_OUT: ${{ runner.temp }}/cartography-markers-heraldry-qa/production
+        run: node scripts/province-production-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cartography-markers-heraldry-strategy-evidence
+          path: ${{ runner.temp }}/cartography-markers-heraldry-qa

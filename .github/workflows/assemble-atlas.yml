@@ -1,0 +1,34 @@
+name: Assemble Land Units Atlas
+on:
+  push:
+    branches: [historical-land-artwork]
+    paths:
+      - '.staging/atlas-chunks/meta.json'
+permissions:
+  contents: write
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: historical-land-artwork
+      - name: Reconstruct and Verify Binary WebP
+        run: |
+          mkdir -p multiplayer-alpha/public/assets/land
+          cat .staging/atlas-chunks/chunk_*.txt | base64 -d > multiplayer-alpha/public/assets/land/land-units-atlas.webp
+          EXPECTED_SHA=$(jq -r '.sha256' .staging/atlas-chunks/meta.json)
+          ACTUAL_SHA=$(sha256sum multiplayer-alpha/public/assets/land/land-units-atlas.webp | awk '{print $1}')
+          if [ "$EXPECTED_SHA" != "$ACTUAL_SHA" ]; then
+            echo "SHA mismatch: expected $EXPECTED_SHA got $ACTUAL_SHA"
+            exit 1
+          fi
+          file multiplayer-alpha/public/assets/land/land-units-atlas.webp | grep -q "Web/P image"
+      - name: Clean Staging Chunks and Commit Binary Atlas
+        run: |
+          git rm -rf .staging/atlas-chunks
+          git add multiplayer-alpha/public/assets/land/land-units-atlas.webp
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@github.com"
+          git commit -m "feat(art): assemble verified 108-sprite land-units-atlas.webp"
+          git push

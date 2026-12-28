@@ -6,7 +6,7 @@ on:
 permissions:
   contents: read
 jobs:
-  browser:
+  visual:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     defaults:
@@ -35,6 +35,44 @@ jobs:
         env:
           HERALDRY_QA_OUT: ${{ runner.temp }}/cartography-markers-heraldry-qa/heraldry
         run: node scripts/heraldry-browser-qa.cjs
+      - name: Live command draft controls
+        env:
+          DRAFT_QA_OUT: ${{ runner.temp }}/cartography-markers-heraldry-qa/command-drafts
+        run: node scripts/command-draft-browser-qa.cjs
+      - name: Cartography and sea ink, land routes and maritime voyages
+        env:
+          ATLAS_QA_OUT: ${{ runner.temp }}/cartography-markers-heraldry-qa/atlas-v5
+        run: node scripts/atlas-v5-browser-qa.cjs
+      - name: Historical atlas, land routes and maritime voyages
+        env:
+          ATLAS_QA_OUT: ${{ runner.temp }}/cartography-markers-heraldry-qa/atlas
+        run: node scripts/historical-atlas-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cartography-markers-heraldry-visual-evidence
+          path: ${{ runner.temp }}/cartography-markers-heraldry-qa
+  routes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify reproducible portrait inventory
+        run: |
+          node scripts/portrait-coverage-report.cjs
+          git diff --exit-code -- portrait-transfer/PORTRAIT-COVERAGE-REPORT.md
+      - name: Install browsers
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium webkit
       - name: Six residual maritime voyages
         env:
           ROUTE_FINAL_QA_OUT: ${{ runner.temp }}/cartography-markers-heraldry-qa/residual
@@ -59,10 +97,32 @@ jobs:
         env:
           TERRITORY_QA_OUT: ${{ runner.temp }}/cartography-markers-heraldry-qa/territory-pilot
         run: node scripts/territory-pilot-browser-qa.cjs
-      - name: Live command draft controls
-        env:
-          DRAFT_QA_OUT: ${{ runner.temp }}/cartography-markers-heraldry-qa/command-drafts
-        run: node scripts/command-draft-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cartography-markers-heraldry-routes-evidence
+          path: ${{ runner.temp }}/cartography-markers-heraldry-qa
+  strategy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify reproducible portrait inventory
+        run: |
+          node scripts/portrait-coverage-report.cjs
+          git diff --exit-code -- portrait-transfer/PORTRAIT-COVERAGE-REPORT.md
+      - name: Install browsers
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium webkit
       - name: Actual diplomacy decisions and confirmations
         env:
           DIPLOMACY_QA_OUT: ${{ runner.temp }}/cartography-markers-heraldry-qa/diplomacy
@@ -95,14 +155,6 @@ jobs:
         env:
           GUIDE_QA_OUT: ${{ runner.temp }}/cartography-markers-heraldry-qa/field-guide
         run: node scripts/field-guide-browser-qa.cjs
-      - name: Cartography and sea ink, land routes and maritime voyages
-        env:
-          ATLAS_QA_OUT: ${{ runner.temp }}/cartography-markers-heraldry-qa/atlas-v5
-        run: node scripts/atlas-v5-browser-qa.cjs
-      - name: Historical atlas, land routes and maritime voyages
-        env:
-          ATLAS_QA_OUT: ${{ runner.temp }}/cartography-markers-heraldry-qa/atlas
-        run: node scripts/historical-atlas-browser-qa.cjs
       - name: Market exchange mobile QA
         env:
           MARKET_QA_OUT: ${{ runner.temp }}/cartography-markers-heraldry-qa/market
@@ -114,5 +166,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: cartography-markers-heraldry-mobile-evidence
+          name: cartography-markers-heraldry-strategy-evidence
           path: ${{ runner.temp }}/cartography-markers-heraldry-qa

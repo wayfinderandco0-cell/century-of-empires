@@ -1,0 +1,111 @@
+{
+  "status": "verified exact saved manifests and atlas cell identities, reference only; generated illustrations not authenticated likenesses",
+  "datePolicy": "Gregorian campaign dates; each end exclusive. Consort window follows relevant historical ruler's accession and terminates at abdication or death of either spouse. Not a campaign marriage or candidate; no authority, stats, rating or succession changes.",
+  "consorts": [
+    {
+      "id": "historical_es_maria_luisa_parma",
+      "name": "Maria Luisa of Parma",
+      "nation": "ES",
+      "birth": "1751-12-09",
+      "death": "1819-01-02",
+      "from": "1788-12-14",
+      "until": "1808-03-19",
+      "title": "Queen consort of Charles IV",
+      "profile": "es_historical_01_01",
+      "atlas": "ES_HISTORICAL_01",
+      "cell": 1,
+      "sourceManifest": "ES_HISTORICAL_01_manifest.json",
+      "manifestIdentity": "Maria Luisa of Parma",
+      "depictedAge": 50,
+      "bio": "Daughter of the Duke of Parma and already married to the future Charles IV before 1780. Her consort reference follows his historical reign; the March 1808 abdication ends this window, before the later Bayonne settlement.",
+      "sources": [
+        "https://pares.cultura.gob.es/ParesBusquedas20/catalogo/autoridad/67660",
+        "https://historia-hispanica.rah.es/biografias/28677-undefined",
+        "https://www.cervantesvirtual.com/portales/reyes_y_reinas_espana_contemporanea/carlos_iv_cronologia/"
+      ]
+    },
+    {
+      "id": "historical_pr_queen_louise",
+      "name": "Queen Louise of Mecklenburg-Strelitz",
+      "nation": "PR",
+      "birth": "1776-03-10",
+      "death": "1810-07-19",
+      "from": "1797-11-16",
+      "until": "1810-07-19",
+      "title": "Queen consort of Frederick William III",
+      "profile": "pr_historical_01_01",
+      "atlas": "PR_HISTORICAL_01",
+      "cell": 1,
+      "sourceManifest": "PR_HISTORICAL_01_manifest.json",
+      "manifestIdentity": "Louise of Mecklenburg-Strelitz",
+      "depictedAge": 30,
+      "bio": "Born into the Mecklenburg-Strelitz dynasty, married the crown prince in 1793 and became queen upon his accession in 1797. Distinct from Princess Louise of Prussia, who is a separate character.",
+      "sources": [
+        "https://www.deutsche-biographie.de/sfz57513.html",
+        "https://www.deutsche-biographie.de/sfz56984.html",
+        "https://www.spsg.de/blog/article/2018/03/09/zum-geburtstag-von-koenigin-luise-von-preussen-am-10-maerz-1776/"
+      ]
+    },
+    {
+      "id": "historical_at_maria_theresa_naples",
+      "name": "Maria Theresa of Naples and Sicily",
+      "nation": "AT",
+      "birth": "1772-06-06",
+      "death": "1807-04-13",
+      "from": "1792-03-01",
+      "until": "1807-04-13",
+      "title": "Royal consort of Francis of Austria",
+      "profile": "at_historical_01_03",
+      "atlas": "AT_HISTORICAL_01",
+      "cell": 3,
+      "sourceManifest": "AT_HISTORICAL_01_manifest.json",
+      "manifestIdentity": "Maria Theresa of Naples and Sicily",
+      "depictedAge": 30,
+      "bio": "Born into the Naples-Sicily royal family and married Francis in 1790. Reference begins at his accession as ruler of the Habsburg monarchy, rather than an uncertain wedding-day cutoff. She was a patron and performer of music at the Viennese court.",
+      "sources": [
+        "https://musiklexikon.ac.at/ml/musik_M/Maria_Theresia_2.xml",
+        "https://www.habsburger.net/en/chapter/franz-ii-i-upright-citizen-and-his-marriages",
+        "https://www.habsburger.net/en/persons/habsburg-emperor/franz-ii-i",
+        "https://www.deutsche-biographie.de/gnd118534955.html?language=de"
+      ]
+    },
+    {
+      "id": "historical_ru_elizabeth_alexeievna",
+      "name": "Elizabeth Alexeievna (Louise of Baden)",
+      "nation": "RU",
+      "birth": "1779-01-24",
+      "death": "1826-05-16",
+      "from": "1801-03-23",
+      "until": "1825-12-01",
+      "title": "Empress consort of Alexander I",
+      "profile": "ru_historical_01_01",
+      "atlas": "RU_HISTORICAL_01",
+      "cell": 1,
+      "sourceManifest": "RU_HISTORICAL_01_manifest.json",
+      "manifestIdentity": "Elizabeth Alexeievna (Louise of Baden)",
+      "depictedAge": 30,
+      "bio": "Born Louise of Baden; married Alexander before his accession. This reference covers Alexander's reign using Gregorian dates and ends at his death, rather than extending into her brief widowhood.",
+      "sources": [
+        "https://www.royalacademy.org.uk/art-artists/name/elizabeth-alexeyevna",
+        "https://www.prlib.ru/section/682903",
+        "https://www.prlib.ru/history/619833",
+        "https://www.prlib.ru/news/1722971",
+        "https://www.dspl.ru/upload/novosti/%D0%98%20%D1%8F%D0%B1%D0%BB%D0%BE%D0%BA%D0%BE%2C%20%D0%B8%20%D0%B7%D0%BC%D0%B5%D1%8F_%D0%BA%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3%20%D0%B2%D1%8B%D1%81%D1%82%D0%B0%D0%B2%D0%BA%D0%B8.pdf#page=13"
+      ]
+    }
+  ],
+  "deferred": [
+    {
+      "name": "Maria Theresa of Naples and Sicily",
+      "reason": "Marriage date variants remain unneeded and unresolved; no active candidate mechanics added, reference only as consort of ruler from 1792."
+    },
+    {
+      "name": "Queen Louise of Mecklenburg-Strelitz",
+      "reason": "Do not assign pre-marriage Prussian availability; Mecklenburg-Strelitz origin."
+    },
+    {
+      "name": "Elizabeth Alexeievna",
+      "reason": "Do not assign pre-marriage Russian availability; Baden origin and historical marriage at age 14."
+    }
+  ]
+}

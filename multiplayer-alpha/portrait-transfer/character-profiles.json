@@ -3740,7 +3740,16 @@
     },
     "traits": [],
     "modifiers": {},
-    "historical_evidence": [],
+    "historical_evidence": [
+      {
+        "source": "https://www.deutsche-biographie.de/sfz69023.html",
+        "summary": "Birth 1 October 1770; death 14 May 1840; educational administration and reform."
+      },
+      {
+        "source": "https://berlinerklassik.bbaw.de/personen/481",
+        "summary": "Finance minister from 1808; dismissed in 1810 after unsuccessful fiscal crisis management; education minister from 1817."
+      }
+    ],
     "portrait_paths": [
       "PR_HISTORICAL_02/08.webp"
     ],
@@ -3783,15 +3792,22 @@
       "status": "source_supported_anchor_pending_balance_and_activation"
     },
     "nation": "PR",
-    "birth": "1770-10-07",
+    "birth": "1770-10-01",
     "death": "1840-05-14",
-    "officeEntry": "1817-01-01",
+    "officeEntry": "1808-12-01",
     "officeEligible": false,
-    "officeReviewStatus": "pending_external_verification",
-    "officeEntryPrecision": "provisional gameplay date",
+    "officeReviewStatus": "career_and_lifespan_supported_pending_portrait_review",
+    "officeEntryPrecision": "gameplay approximation following November 1808 succession",
     "allowedOffices": [
-      "administration"
-    ]
+      "administration",
+      "treasury"
+    ],
+    "officeCareerSource": "https://berlinerklassik.bbaw.de/personen/481",
+    "officeCareerNote": "Finance minister 1808–1810; education minister from 1817. Earlier availability is a gameplay choice.",
+    "proposedAttributes": {
+      "administration": 82,
+      "economics": 40
+    }
   },
   {
     "id": "pr_historical_02_09",

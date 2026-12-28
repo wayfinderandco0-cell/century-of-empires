@@ -6,12 +6,8 @@ on:
 permissions:
   contents: read
 jobs:
-  voyages:
+  atlantic:
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        group: [atlantic, northsea, baltic, mediterranean]
     timeout-minutes: 25
     defaults:
       run:
@@ -27,13 +23,88 @@ jobs:
           npx playwright install --with-deps chromium webkit
       - name: Actual ships, movement and arrival
         env:
-          SEA_WAVE06_QA_OUT: ${{ runner.temp }}/sea-wave06/${{ matrix.group }}
-          SEA_WAVE06_GROUP: ${{ matrix.group }}
+          SEA_WAVE06_QA_OUT: ${{ runner.temp }}/sea-wave06/atlantic
+          SEA_WAVE06_GROUP: atlantic
         run: node scripts/sea-wave06-browser-qa.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: sea-wave06-${{ matrix.group }}
+          name: sea-wave06-atlantic
+          path: ${{ runner.temp }}/sea-wave06
+  northsea:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browsers
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium webkit
+      - name: Actual ships, movement and arrival
+        env:
+          SEA_WAVE06_QA_OUT: ${{ runner.temp }}/sea-wave06/northsea
+          SEA_WAVE06_GROUP: northsea
+        run: node scripts/sea-wave06-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sea-wave06-northsea
+          path: ${{ runner.temp }}/sea-wave06
+  baltic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browsers
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium webkit
+      - name: Actual ships, movement and arrival
+        env:
+          SEA_WAVE06_QA_OUT: ${{ runner.temp }}/sea-wave06/baltic
+          SEA_WAVE06_GROUP: baltic
+        run: node scripts/sea-wave06-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sea-wave06-baltic
+          path: ${{ runner.temp }}/sea-wave06
+  mediterranean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browsers
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium webkit
+      - name: Actual ships, movement and arrival
+        env:
+          SEA_WAVE06_QA_OUT: ${{ runner.temp }}/sea-wave06/mediterranean
+          SEA_WAVE06_GROUP: mediterranean
+        run: node scripts/sea-wave06-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sea-wave06-mediterranean
           path: ${{ runner.temp }}/sea-wave06
   coast:
     runs-on: ubuntu-latest

@@ -1,0 +1,9 @@
+# Maritime route and final saved portrait release
+
+This release batches independently validated #62 wave04 and #60 final saved portrait references from main eb5d3a72d397d5fcef7246100bf85987abfc0f2e. 34 of 47 existing strategic sea lanes now have period chart-informed, water-validated geometry (33 generated plus original pilot). All 86 conquerable territories, 178 legal land links, all 47 sea connections and authoritative movement rules and travel times remain unchanged. 175 role assignments from existing supplied portrait cells indexed, including four final historical military reference portraits; no fabricated career ratings, eligibility, or new game mechanics.
+
+## Remaining sea corridors
+
+Existing fallback navigation remains unchanged for these 13 connections. Six have a known schematic coastline/shared approach obstacle: Bristol–Dublin (Bristol Channel not represented adequately), Amsterdam–Copenhagen (tiny Jutland coast crossing when checked at fine resolution), Barcelona–Lisbon, Naples–Venice, Seville–Valencia (no satisfactory smooth water-only generated path with current coast and anchor data), and Bordeaux–Nantes (existing Nantes shared approach does not match generated endpoint). Seven others require further bounded period/port approach review before improved paths are claimed: London–Norwich, Edinburgh–Norwich, Dublin–Glasgow, Amsterdam–Rotterdam, London–Rotterdam, Gothenburg–Oslo, Naples–Salonika. Never imply that the schematic lane is an exact route historically sailed. No new modern canals or shipping infrastructure introduced.
+
+The separate optional close-zoom town-label declutter prototype is not included because its own exact mobile validation is incomplete. Full combined browser workflow validates five new wave04 voyages, all six prior route and territory tests, route permission interactions, real mobile dates/portraits, command stack controls, diplomacy, economy and Field Guide.

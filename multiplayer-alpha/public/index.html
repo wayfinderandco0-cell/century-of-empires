@@ -313,7 +313,7 @@ const section=document.createElement('section');section.style.cssText='border-to
 const h=document.createElement('h3');h.textContent=label;section.append(h);
 const current=candidates.find(c=>c.id===offices[office]);const info=document.createElement('p');info.textContent=current?current.name:offices[office]?'Office holder no longer eligible':'Vacant';section.append(info);
 if(offices[office])button(section,'Dismiss minister',async()=>{await issue({action:'dismiss_office',office});openGovernmentManager();});
-for(const c of candidates.filter(c=>c.id!==offices[office]&&!Object.values(offices).includes(c.id))){
+for(const c of candidates.filter(c=>c.allowedOffices?.includes(office)&&c.id!==offices[office]&&!Object.values(offices).includes(c.id))){
 const detail=document.createElement('p');detail.textContent=c.name+' · '+(c.attributes?'Approved ratings':'Ratings pending');section.append(detail);
 button(section,'Appoint '+c.name,async()=>{await issue({action:'appoint_office',office,character:c.id});openGovernmentManager();});
 }

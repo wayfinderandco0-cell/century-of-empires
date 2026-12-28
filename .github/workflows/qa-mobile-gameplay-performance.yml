@@ -1,4 +1,4 @@
-name: Actual mobile gameplay performance baseline
+name: Paired actual mobile gameplay performance and compatibility
 on:
   push:
     branches: [dot/mobile-gameplay-performance]
@@ -8,7 +8,7 @@ permissions:
 jobs:
   profile:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 35
     strategy:
       fail-fast: false
       matrix:
@@ -27,14 +27,69 @@ jobs:
         run: |
           npm install --no-save --package-lock=false playwright
           npx playwright install --with-deps ${{ matrix.engine }}
-      - name: Actual gameplay profile
+      - name: Paired baseline and optimized gameplay profile on same runner
         env:
           MOBILE_PERF_ENGINE: ${{ matrix.engine }}
           MOBILE_PERF_ORIENTATION: ${{ matrix.orientation }}
-          MOBILE_PERF_OUT: ${{ runner.temp }}/mobile-perf
-        run: node scripts/mobile-gameplay-performance-qa.cjs
+        run: |
+          cp public/index.html "$RUNNER_TEMP/perf-candidate.html"
+          trap 'cp "$RUNNER_TEMP/perf-candidate.html" public/index.html' EXIT
+          git show 9eed3efd08789651528dfaa045c70da04ba0226f:multiplayer-alpha/public/index.html > public/index.html
+          MOBILE_PERF_OUT="$RUNNER_TEMP/mobile-perf/baseline" node scripts/mobile-gameplay-performance-qa.cjs
+          cp "$RUNNER_TEMP/perf-candidate.html" public/index.html
+          MOBILE_PERF_OUT="$RUNNER_TEMP/mobile-perf/candidate" node scripts/mobile-gameplay-performance-qa.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: mobile-perf-${{ matrix.engine }}-${{ matrix.orientation }}
           path: ${{ runner.temp }}/mobile-perf
+  compatibility:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [map, interface, flags]
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Install browsers
+        timeout-minutes: 12
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps webkit chromium
+      - name: Actual regression suite
+        env:
+          SUITE: ${{ matrix.suite }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/perf-regression"
+          case "$SUITE" in
+          map)
+            CAMERA_QA_OUT="$RUNNER_TEMP/perf-regression/camera" node scripts/full-world-camera-browser-qa.cjs
+            LABEL_QA_OUT="$RUNNER_TEMP/perf-regression/labels" node scripts/province-label-completeness-browser-qa.cjs
+            PERMISSION_QA_OUT="$RUNNER_TEMP/perf-regression/permissions" node scripts/land-route-permissions-browser-qa.cjs
+            for p in mahon candia; do PORT_MARKER_TARGET="$p" PORT_MARKER_QA_OUT="$RUNNER_TEMP/perf-regression/$p" node scripts/port-stationary-marker-browser-qa.cjs; done
+            ;;
+          interface)
+            DRAFT_QA_OUT="$RUNNER_TEMP/perf-regression/drafts" node scripts/command-draft-browser-qa.cjs
+            DIPLOMACY_QA_OUT="$RUNNER_TEMP/perf-regression/diplomacy" node scripts/diplomacy-decisions-browser-qa.cjs
+            MARKET_QA_OUT="$RUNNER_TEMP/perf-regression/market" node scripts/market-exchange-browser-qa.cjs
+            BRIEFING_QA_OUT="$RUNNER_TEMP/perf-regression/briefing" BRIEFING_ENGINE=webkit BRIEFING_ORIENTATION=portrait node scripts/national-status-chat-browser-qa.cjs
+            BOOT_QA_OUT="$RUNNER_TEMP/perf-regression/boot" node scripts/campaign-boot-browser-qa.cjs
+            RECONNECT_QA_OUT="$RUNNER_TEMP/perf-regression/reconnect" node scripts/campaign-reconnect-browser-qa.cjs
+            ;;
+          flags)
+            MARKER_QA_OUT="$RUNNER_TEMP/perf-regression/markers" node scripts/formation-marker-browser-qa.cjs
+            HERALDRY_QA_OUT="$RUNNER_TEMP/perf-regression/flags" node scripts/heraldry-browser-qa.cjs
+            for g in mahon-south cyprus; do EAST_ISLAND_VOYAGE_GROUP="$g" EAST_ISLAND_VOYAGE_QA_OUT="$RUNNER_TEMP/perf-regression/$g" node scripts/med-island-eastern-voyage-browser-qa.cjs; done
+            ;;
+          esac
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: perf-regression-${{ matrix.suite }}
+          path: ${{ runner.temp }}/perf-regression

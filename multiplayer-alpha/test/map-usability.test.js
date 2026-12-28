@@ -1,9 +1,9 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const html=fs.readFileSync(path.join(__dirname,'../public/index.html'),'utf8');
-const names=['mapScreenPixels','mapMarkerScale','mapUnitScale','broadArmyStackView','mapOnlyOverview','cameraRatio','cameraHeight','settlementMarkerScale','markerScaleFor','zoomTo','zoomFromAnchor','pan'];
+const names=['mapScreenPixels','mapMarkerScale','mapUnitScale','broadArmyStackView','mapOnlyOverview','cameraRatio','mapExtent','cameraHeight','settlementMarkerScale','markerScaleFor','zoomTo','zoomFromAnchor','pan'];
 const declarations=html.split('\n').filter(line=>names.some(name=>line.startsWith('function '+name+'('))).join('\n');
-function setup(){let scale=.25;const attrs={};const c={svg:{clientWidth:390,clientHeight:650,getScreenCTM(){return {a:scale,b:0}},setAttribute(k,v){attrs[k]=v}},cam:{x:0,y:0,w:1500,h:925},world:null,state:null,render(){},updateMapScale(){}};vm.createContext(c);vm.runInContext('let mapZoomAnchor=null;\n'+declarations,c);return {c,attrs,scale(s){scale=s}};}
+function setup(){let scale=.25;const attrs={};const c={svg:{clientWidth:390,clientHeight:650,getScreenCTM(){return {a:scale,b:0}},setAttribute(k,v){attrs[k]=v}},cam:{x:0,y:-90,w:1500,h:1015},world:null,state:null,render(){},updateMapScale(){}};vm.createContext(c);vm.runInContext('let mapZoomAnchor=null;\n'+declarations,c);return {c,attrs,scale(s){scale=s}};}
 test('armies and fleets grow in screen pixels as the map zooms; fixed UI stays compact',()=>{
  const {c,scale}=setup();let last=0;const widths=[];
  for(const px of [.18,.26,.5,1,2,4,8,12]){
@@ -19,7 +19,7 @@ test('armies and fleets grow in screen pixels as the map zooms; fixed UI stays c
 test('closer zoom clamps at 35 map units and remains inside map bounds',()=>{
  const {c,attrs}=setup();for(const [w,h] of [[390,650],[844,300]]){
   c.svg.clientWidth=w;c.svg.clientHeight=h;
-  c.zoomTo(-100,-100,2);assert.equal(c.cam.w,35);assert.equal(c.cam.x,0);assert.equal(c.cam.y,0);
+  c.zoomTo(-100,-100,2);assert.equal(c.cam.w,35);assert.equal(c.cam.x,0);assert.equal(c.cam.y,-90);
   c.zoomTo(1800,1200,35);assert.ok(c.cam.x+c.cam.w<=1500+1e-8);assert.ok(c.cam.y+c.cam.h<=925+1e-8);
   assert.equal(attrs.viewBox.split(' ').length,4);
  }
@@ -64,5 +64,5 @@ test('crossing the formation-detail zoom threshold rebuilds display once, withou
 });
 
 
-test('full continental zoom fits both map axes in portrait and landscape and disables military LOD',()=>{const {c,attrs}=setup();for(const [w,h] of [[390,844],[844,390],[1024,768]]){c.svg.clientWidth=w;c.svg.clientHeight=h;c.zoomTo(780,150,3000);assert.equal(JSON.stringify(c.cam),JSON.stringify({x:0,y:0,w:1500,h:925}));assert.equal(attrs.viewBox,'0 0 1500 925');assert.ok(c.mapOnlyOverview());c.pan(500,-500);assert.equal(attrs.viewBox,'0 0 1500 925');c.zoomFromAnchor(.72);assert.equal(c.cam.w,1080);assert.ok(!c.mapOnlyOverview());assert.ok(c.cam.x>=0&&c.cam.y>=0&&c.cam.x+c.cam.w<=1500&&c.cam.y+c.cam.h<=925);}});
+test('full continental zoom fits both map axes in portrait and landscape and disables military LOD',()=>{const {c,attrs}=setup();for(const [w,h] of [[390,844],[844,390],[1024,768]]){c.svg.clientWidth=w;c.svg.clientHeight=h;c.zoomTo(780,150,3000);assert.equal(JSON.stringify(c.cam),JSON.stringify({x:0,y:-90,w:1500,h:1015}));assert.equal(attrs.viewBox,'0 -90 1500 1015');assert.ok(c.mapOnlyOverview());c.pan(500,-500);assert.equal(attrs.viewBox,'0 -90 1500 1015');c.zoomFromAnchor(.72);assert.equal(c.cam.w,1080);assert.ok(!c.mapOnlyOverview());assert.ok(c.cam.x>=0&&c.cam.y>=-90&&c.cam.x+c.cam.w<=1500&&c.cam.y+c.cam.h<=925);}});
 test('entering/exiting map-only overview rebuilds once and excludes stationary-only route alternatives',()=>{const {c}=setup();c.zoomTo(750,462,1000);let n=0;c.world={};c.state={};c.render=()=>n++;c.zoomTo(750,462,1500);assert.equal(n,1);c.zoomTo(750,462,1400);assert.equal(n,1);c.zoomTo(750,462,1000);assert.equal(n,2);assert.ok(html.includes('#atlas.mapOnlyOverview #units'));assert.ok(html.includes("selectedRoadArmy.status==='stationed'"));assert.ok(html.includes("unit.route?.length&&!unit.pausedAt"));});

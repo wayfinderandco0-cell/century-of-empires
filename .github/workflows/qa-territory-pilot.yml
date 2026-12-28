@@ -1,0 +1,35 @@
+name: Strategic territory pilot browser QA
+on:
+  push:
+    branches: ['dot/territory-expansion-pilot']
+    paths:
+      - 'multiplayer-alpha/**'
+      - '.github/workflows/qa-territory-pilot.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browsers
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium webkit
+      - name: Isolated province capture, recolor, fog and save migration QA
+        env:
+          TERRITORY_QA_OUT: ${{ runner.temp }}/territory-qa
+        run: node scripts/territory-pilot-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: territory-pilot-browser-evidence
+          path: ${{ runner.temp }}/territory-qa

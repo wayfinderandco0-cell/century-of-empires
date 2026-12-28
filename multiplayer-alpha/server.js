@@ -115,6 +115,8 @@ const COMMANDER_ENTRY_DATES={castanos:'1795-02-09',ushakov:'1790-04-01',schwarze
 function commanderEligible(id,year){return dateLabel()>=(COMMANDER_ENTRY_DATES[id]||year+'-01-01')&&!commanderExit(id);}
 function commanderExit(id){const exit=COMMANDER_EXIT[id]||(game.commanders?.[id]?.retireYear?{date:game.commanders[id].retireYear+'-01-01',status:'retired'}:null);return exit&&dateLabel()>=exit.date?exit:null;}
 const ROYAL_CANDIDATES=[
+["fr_josephine","FR","Joséphine de Beauharnais","1763-06-23","1814-05-29","1796-03-09","F","French aristocrat, widowed in July 1794 and released from prison on 6 August. Alternate-history candidate until her historical remarriage in 1796.","1794-08-06"],
+["pr_wilhelmina","PR","Princess Wilhelmina of Prussia","1774-11-18","1837-10-12","1791-10-01","F","Hohenzollern princess and daughter of Frederick William II; alternate-history candidate before her historical marriage to the Dutch Prince Willem Frederik.","1790-11-18"],
 ["gb_augusta_sophia","GB","Princess Augusta Sophia","1768-11-08","1840-09-22",null,"F","Daughter of George III and Queen Charlotte; Hanoverian princess. Historical dates provisional."],
 ["pr_augustus","PR","Prince Augustus of Prussia","1779-09-19","1843-07-19",null,"M","Son of Prince Augustus Ferdinand of Prussia; Hohenzollern prince. Historical dates provisional."],
 ["at_maria_clementina","AT","Maria Clementina of Austria","1777-04-24","1801-11-15","1797-06-25","F","Daughter of Leopold II; Habsburg archduchess. Historical dates provisional."],

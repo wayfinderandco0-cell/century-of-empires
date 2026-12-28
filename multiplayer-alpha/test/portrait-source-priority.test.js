@@ -4,7 +4,7 @@ const fs=require('node:fs');
 const vm=require('node:vm');
 const ui=fs.readFileSync(require('node:path').join(__dirname,'../public/index.html'),'utf8');
 function element(){return {style:{},dataset:{},children:[],setAttribute(k,v){this[k]=v},append(...v){this.children.push(...v)}}}
-const declarations=ui.split('\n').filter(l=>['const commanderPortraits=','const royalPortraits=','const localHistoricalPortraits=','function localHistoricalPortrait(','function appendCharacterArtwork(','function appendCommanderPortrait(','function appendRoyalCard('].some(p=>l.startsWith(p))).join('\n');
+const declarations=ui.split('\n').filter(l=>['const commanderPortraits=','const royalPortraits=','const reviewedRoyalSources=','const localHistoricalPortraits=','function localHistoricalPortrait(','function appendCharacterArtwork(','function appendCommanderPortrait(','function appendRoyalCard('].some(p=>l.startsWith(p))).join('\n');
 function context(){const c={document:{createElement:element},state:{date:'1780-01-01',nations:{GB:'Great Britain'}}};vm.createContext(c);vm.runInContext(declarations,c);return c;}
 function flatten(e){return [e,...e.children.flatMap(flatten)]}
 test('mapped commander uses custom local atlas even with an existing historical reference',()=>{const c=context(),p=element();c.appendCommanderPortrait(p,'rodney','George Rodney');const nodes=flatten(p);assert.ok(nodes.some(n=>n.src==='/assets/portraits/GB_HISTORICAL_01.webp'));assert.ok(nodes.some(n=>n.href?.includes('commons.wikimedia.org/wiki/File:')));assert.ok(nodes.every(n=>!n.src||n.src.startsWith('/assets/portraits/')));});

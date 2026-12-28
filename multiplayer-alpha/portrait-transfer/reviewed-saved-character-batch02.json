@@ -1,0 +1,50 @@
+{
+  "status": "verified original Library manifests and row-major repository atlas cells, dates and identity; generated illustrations not authenticated likenesses",
+  "datePolicy": "Gregorian campaign dates. Historical office end exclusive; Paul I conventional 23 March 1801 date used for day boundary despite sources describing the night 23–24 March. No rule, status, office appointment, or current campaign succession changed.",
+  "leaders": [
+    {
+      "id": "historical_es_charles_iv",
+      "name": "Charles IV of Spain",
+      "nation": "ES",
+      "birth": "1748-11-11",
+      "death": "1819-01-19",
+      "from": "1788-12-14",
+      "until": "1808-03-19",
+      "title": "King of Spain",
+      "profile": "es_historical_01_04",
+      "atlas": "ES_HISTORICAL_01",
+      "cell": 4,
+      "sourceManifest": "ES_HISTORICAL_01_manifest.json",
+      "manifestIdentity": "Charles IV of Spain",
+      "depictedAge": 55,
+      "bio": "Bourbon ruler who succeeded Charles III in 1788 and abdicated in March 1808.",
+      "sources": [
+        "https://pares.cultura.gob.es/ParesBusquedas20/catalogo/autoridad/46854/imprimir",
+        "https://www.cervantesvirtual.com/portales/reyes_y_reinas_espana_contemporanea/carlos_iv_cronologia/",
+        "https://pares.cultura.gob.es/ParesBusquedas20/catalogo/autoridad/46890"
+      ]
+    },
+    {
+      "id": "historical_ru_paul_i",
+      "name": "Paul I of Russia",
+      "nation": "RU",
+      "birth": "1754-10-01",
+      "death": "1801-03-23",
+      "from": "1796-11-17",
+      "until": "1801-03-23",
+      "title": "Emperor of Russia",
+      "profile": "ru_historical_01_04",
+      "atlas": "RU_HISTORICAL_01",
+      "cell": 4,
+      "sourceManifest": "RU_HISTORICAL_01_manifest.json",
+      "manifestIdentity": "Paul I of Russia",
+      "depictedAge": 45,
+      "bio": "Son and successor of Catherine II. Dates use the Gregorian calendar, with the conventional 23 March 1801 succession boundary.",
+      "sources": [
+        "https://static.prlib.ru/site_zemskiy_sobor/PavelI.html",
+        "https://www.prlib.ru/history/619588",
+        "https://www.getty.edu/vow/ULANFullDisplay?find=&nation=&page=&role=&subjectid=500354102"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+name: Polish flag cartouche framing QA
+on:
+  push:
+    branches: [dot/polish-flag-red-framing]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --package-lock=false playwright
+      - run: npx playwright install --with-deps chromium webkit
+      - name: Actual Polish flag and complete historical arms in map frame
+        env:
+          POLISH_FLAG_QA_OUT: ${{ runner.temp }}/polish-flag-qa
+        run: node scripts/polish-flag-framing-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: polish-flag-framing-mobile
+          path: ${{ runner.temp }}/polish-flag-qa

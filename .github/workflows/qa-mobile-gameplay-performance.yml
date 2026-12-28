@@ -35,7 +35,7 @@ jobs:
           cp public/index.html "$RUNNER_TEMP/perf-candidate.html"
           trap 'cp "$RUNNER_TEMP/perf-candidate.html" public/index.html' EXIT
           git show 9eed3efd08789651528dfaa045c70da04ba0226f:multiplayer-alpha/public/index.html > public/index.html
-          MOBILE_PERF_OUT="$RUNNER_TEMP/mobile-perf/baseline" node scripts/mobile-gameplay-performance-qa.cjs
+          MOBILE_PERF_BASELINE=1 MOBILE_PERF_OUT="$RUNNER_TEMP/mobile-perf/baseline" node scripts/mobile-gameplay-performance-qa.cjs
           cp "$RUNNER_TEMP/perf-candidate.html" public/index.html
           MOBILE_PERF_OUT="$RUNNER_TEMP/mobile-perf/candidate" node scripts/mobile-gameplay-performance-qa.cjs
       - uses: actions/upload-artifact@v4
@@ -55,6 +55,7 @@ jobs:
         working-directory: multiplayer-alpha
     steps:
       - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
       - uses: actions/setup-node@v4
         with: {node-version: '22'}
       - name: Install browsers
@@ -71,13 +72,14 @@ jobs:
           map)
             CAMERA_QA_OUT="$RUNNER_TEMP/perf-regression/camera" node scripts/full-world-camera-browser-qa.cjs
             LABEL_QA_OUT="$RUNNER_TEMP/perf-regression/labels" node scripts/province-label-completeness-browser-qa.cjs
-            PERMISSION_QA_OUT="$RUNNER_TEMP/perf-regression/permissions" node scripts/land-route-permissions-browser-qa.cjs
+            ROUTE_PERMISSION_QA_OUT="$RUNNER_TEMP/perf-regression/permissions" node scripts/land-route-permissions-browser-qa.cjs
             for p in mahon candia; do PORT_MARKER_TARGET="$p" PORT_MARKER_QA_OUT="$RUNNER_TEMP/perf-regression/$p" node scripts/port-stationary-marker-browser-qa.cjs; done
             ;;
           interface)
             DRAFT_QA_OUT="$RUNNER_TEMP/perf-regression/drafts" node scripts/command-draft-browser-qa.cjs
             DIPLOMACY_QA_OUT="$RUNNER_TEMP/perf-regression/diplomacy" node scripts/diplomacy-decisions-browser-qa.cjs
             MARKET_QA_OUT="$RUNNER_TEMP/perf-regression/market" node scripts/market-exchange-browser-qa.cjs
+            PRODUCTION_QA_OUT="$RUNNER_TEMP/perf-regression/production" node scripts/province-production-browser-qa.cjs
             BRIEFING_QA_OUT="$RUNNER_TEMP/perf-regression/briefing" BRIEFING_ENGINE=webkit BRIEFING_ORIENTATION=portrait node scripts/national-status-chat-browser-qa.cjs
             BOOT_QA_OUT="$RUNNER_TEMP/perf-regression/boot" node scripts/campaign-boot-browser-qa.cjs
             RECONNECT_QA_OUT="$RUNNER_TEMP/perf-regression/reconnect" node scripts/campaign-reconnect-browser-qa.cjs

@@ -30,10 +30,10 @@
       "specialty": "infantry",
       "portrait": "GB_HISTORICAL_02/06.webp",
       "historicalReview": {
+        "status": "career_verified",
         "source": "https://www.nam.ac.uk/explore/john-moore",
-        "finding": "Major-general by 1798 Irish campaign; light infantry reform; killed January 16 1809.",
-        "status": "partially_verified",
-        "exactDatesAndBalance": "pending"
+        "additionalSource": "https://www.dib.ie/biography/moore-sir-john-a5939",
+        "finding": "Major-general in 1798; light infantry reformer; died 1809-01-16. Exact promotion day disputed; year-level eligibility retained."
       },
       "proposedCombatBonus": 0.12
     },

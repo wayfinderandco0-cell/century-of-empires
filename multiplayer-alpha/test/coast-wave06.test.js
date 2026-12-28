@@ -26,9 +26,9 @@ test('17 source-coast arcs use exact identical edges for terrain and ownership, 
  }
 });
 test('66 legal sea connections include 60 water-only historical-chart informed paths; existing port anchors and regeneration exact',()=>{
- const raw=server.match(/const SEA_LANES=(\[[^\n]+?\])\.filter/)[1],lanes=JSON.parse(raw.replace(/'/g,'"')),keys=new Set(lanes.map(p=>p.slice().sort().join(':')));assert.equal(keys.size,107);assert.equal(Object.keys(atlas.sea).length,103);
+ const raw=server.match(/const SEA_LANES=(\[[^\n]+?\])\.filter/)[1],lanes=JSON.parse(raw.replace(/'/g,'"')),keys=new Set(lanes.map(p=>p.slice().sort().join(':')));assert.equal(keys.size,124);assert.equal(Object.keys(atlas.sea).length,124);
  for(const [k,r] of Object.entries(atlas.sea)){assert.ok(keys.has(k),k);assert.equal(r.validFromYear,1780,k);for(const [id,p]of [[r.from,r.points[0]],[r.to,r.points.at(-1)]]){const a=atlas.portApproaches[id];assert.ok(a,k+' missing approach '+id);if(k==='nantes:plymouth'&&id==='plymouth'){assert.deepEqual(p,{x:232.07,y:569.61},'original pilot offshore endpoint');assert.ok(Math.hypot(p.x-a.x,p.y-a.y)<3);}else assert.deepEqual(p,{x:a.x,y:a.y},k+' approach '+id);}
  sampled(r.points,(x,y)=>assert.equal(coast.inside(x,y),false,k+' route intersects land'));}
- const result=buildSeaGeometry(world,atlas.routeGeneration.selectedLanes,atlas.routeGeneration.approachTargets);assert.equal(result.out.filter(r=>r.ok).length,74);for(const [k,r] of Object.entries(result.records))assert.deepEqual(r.points,atlas.sea[k].points,k+' generator drift');
- assert.equal(Object.keys(atlas.routeGeneration.deferred).length,4);assert.ok(atlas.routeGeneration.manualValidated.includes('bordeaux:nantes'));
+ const result=buildSeaGeometry(world,atlas.routeGeneration.selectedLanes,atlas.routeGeneration.approachTargets);assert.equal(result.out.filter(r=>r.ok).length,73);for(const [k,r] of Object.entries(result.records))assert.deepEqual(r.points,atlas.sea[k].points,k+' generator drift');
+ assert.equal(Object.keys(atlas.routeGeneration.deferred).length,0);assert.ok(atlas.routeGeneration.manualValidated.includes('bordeaux:nantes'));
 });

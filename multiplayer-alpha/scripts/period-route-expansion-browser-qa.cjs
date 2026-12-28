@@ -43,7 +43,7 @@ async function tapProvince(page,id){const point=await page.evaluate(id=>{const n
 async function march(token,nation,from,to){
  const c=await open(webkit,token,{width:390,height:844}),p=c.page,k=pair(from,to),r=atlas.land[k],a=byId.get(from),b=byId.get(to);await zoomAt(p,(a.x+b.x)/2,(a.y+b.y)/2,115);
  const army=nation+'_1';await tapArmy(p,army);await tapProvince(p,to);const preview=p.locator('#landRoads polyline[stroke="#83d3b2"]').first();await preview.waitFor({state:'attached'});
- const via=r.from===from?r.waypoints:r.waypoints.slice().reverse(),expected=[a,...via,b].map(q=>[q.x,q.y]);assert.deepEqual(parse(await preview.getAttribute('points')),expected);
+ const via=r.from===from?r.waypoints:r.waypoints.slice().reverse(),expected=[a,...via,b].map(q=>[q.x,q.y]);assert.deepEqual(parse(await preview.getAttribute('points')),expected);assert.equal(await p.locator('[data-route-direction]').count(),1);assert.equal(await p.locator('[data-route-direction="'+from+':'+to+'"]').count(),1);assert.equal(await p.locator('[data-route-stop="'+to+'"]').count(),1);
  const ids=atlas.landmarks.filter(z=>z.routeKey===k).map(z=>z.id);
  for(const id of ids){const n=p.locator('[data-atlas-landmark="'+id+'"]');await n.waitFor({state:'attached'});assert.equal(await n.evaluate(e=>getComputedStyle(e).pointerEvents),'none');}
  await zoomAt(p,(a.x+b.x)/2,(a.y+b.y)/2,48);for(const id of ids)assert.equal(await p.locator('[data-atlas-landmark="'+id+'"] [data-atlas-landmark-label]').evaluate(e=>e.style.display),'');

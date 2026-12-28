@@ -1,0 +1,42 @@
+name: Combined static battlefield infantry-only manual-disabled and artillery costs
+on:
+  push:
+    branches: [dot/combined-artillery-no-gun-proof]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  artillery:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - engine: webkit
+            orientation: portrait
+          - engine: chromium
+            orientation: landscape
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Install browser
+        timeout-minutes: 12
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Actual no-gun disabled reason, toggle and real 8/4 manual and auto costs
+        env:
+          ARTILLERY_HELP_ENGINE: ${{ matrix.engine }}
+          ARTILLERY_HELP_ORIENTATION: ${{ matrix.orientation }}
+          ARTILLERY_HELP_QA_OUT: ${{ runner.temp }}/artillery
+        run: node scripts/tactical-artillery-help-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: combined-artillery-${{ matrix.engine }}-${{ matrix.orientation }}
+          path: ${{ runner.temp }}/artillery

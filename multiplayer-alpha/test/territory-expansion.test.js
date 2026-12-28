@@ -9,7 +9,7 @@ const edges=r=>new Set(points(r.path).flatMap(poly=>poly.map((p,i)=>[key(p),key(
 function contains(polys,x,y){let z=false;for(const poly of polys){for(let i=0,j=poly.length-1;i<poly.length;j=i++)if((poly[i][1]>y)!==(poly[j][1]>y)&&x<(poly[j][0]-poly[i][0])*(y-poly[i][1])/(poly[j][1]-poly[i][1])+poly[i][0])z=!z;}return z;}
 test('historically anchored strategic cells precisely partition their original game polygons and keep actual adjacency',()=>{
  assert.equal(world.regions.length,82);assert.equal(new Set(world.regions.map(r=>r.id)).size,82);
- assert.equal(world.regions.reduce((sum,r)=>sum+r.neighbors.length,0)/2,196);
+ assert.equal(world.regions.reduce((sum,r)=>sum+r.neighbors.length,0)/2,195);
  for(const [id,childId] of [['london','oxford'],['paris','orleans']]){
   const parent=byId.get(id),child=byId.get(childId),old=original[id];
   assert.equal(child.owner,parent.owner);assert.equal(child.splitFrom,id);assert.ok(child.history.year<=1780);assert.match(child.history.source,/^https:/);
@@ -47,4 +47,14 @@ test('new territorial boundaries recolor according to independent controller, no
   const n=data[0].owner,s={[parent]:{controller:n,owner:n},[child]:{controller:n,owner:n}};
   assert.equal(c.atlasNationalBorderPath(edges,s),'');s[child].controller=n==='GB'?'FR':'GB';assert.ok(c.atlasNationalBorderPath(edges,s).length>0);
  }
+});
+
+test('every new legal route remains on land and inside only its adjacent strategic cells',()=>{
+ const land=points(world.landPath);
+ assert.ok(!byId.get('oxford').neighbors.includes('norwich'));assert.ok(byId.get('oxford').neighbors.includes('london'));assert.ok(byId.get('london').neighbors.includes('norwich'));
+ for(const id of ['oxford','orleans'])for(const next of byId.get(id).neighbors){
+  const a=byId.get(id),b=byId.get(next),pair=[id,next].sort().join(':'),via=world.splitRouteWaypoints?.[pair]||[],rs=[a,...(id===pair.split(':')[0]?via:[...via].reverse()),b];
+  for(let i=1;i<rs.length;i++){const p=rs[i-1],q=rs[i],n=Math.max(100,Math.ceil(Math.hypot(q.x-p.x,q.y-p.y)*20));for(let j=0;j<=n;j++){const t=j/n,x=p.x+(q.x-p.x)*t,y=p.y+(q.y-p.y)*t;assert.ok(contains(land,x,y),'route enters water: '+pair);assert.ok(contains(points(a.path),x,y)||contains(points(b.path),x,y),'route enters unrelated territory: '+pair);}}
+ }
+ assert.equal(Object.keys(world.splitRouteWaypoints).length,3);assert.ok(Object.values(world.splitRouteWaypoints).every(p=>p.length===13));
 });

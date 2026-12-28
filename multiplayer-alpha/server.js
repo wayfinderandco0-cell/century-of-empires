@@ -33,7 +33,7 @@ const blockedLand=new Set(seaOnly.map(pair=>pair.sort().join(':')));
 for(const p of WORLD.regions)p.neighbors=p.neighbors.filter(id=>!blockedLand.has([p.id,id].sort().join(':')));
 const BYID=new Map(WORLD.regions.map(p=>[p.id,p]));
 // Northern mainland route skirts the Gulf of Bothnia, not a Baltic sea crossing.
-WORLD.landWaypoints={'helsinki:stockholm':[{x:960,y:100},{x:810,y:100}]};
+WORLD.landWaypoints={...(WORLD.splitRouteWaypoints||{}),'helsinki:stockholm':[{x:960,y:100},{x:810,y:100}]};
 const CAPITALS={GB:'london',FR:'paris',PR:'berlin',AT:'vienna',RU:'moscow',ES:'madrid',OT:'constantinople',SW:'stockholm',PL:'warsaw',NL:'amsterdam',PT:'lisbon',IT:'rome'};
 const NAMES={GB:'Great Britain',FR:'France',PR:'Prussia',AT:'Austria',RU:'Russia',ES:'Spain',OT:'Ottomans',SW:'Sweden',PL:'Poland',NL:'Netherlands',PT:'Portugal',IT:'Italian States'};
 const COLORS={GB:'#9b6060',FR:'#6d879c',PR:'#6f7890',AT:'#a59469',RU:'#739180',ES:'#b38b59',OT:'#668e87',SW:'#8d91a5',PL:'#a7808b',NL:'#9b846b',PT:'#879b6f',IT:'#a38d76'};

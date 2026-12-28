@@ -1,0 +1,36 @@
+name: Terrain-guided land route comparison
+on:
+  push:
+    branches: [dot/terrain-land-routes-comparison]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  mobile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browsers
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium webkit
+      - name: Terrain-guided actual army preview, march and arrival
+        env:
+          TERRAIN_ROUTE_QA_OUT: ${{ runner.temp }}/terrain-routes
+        run: node scripts/terrain-land-route-browser-qa.cjs
+      - name: Historical routes stay unchanged and prior movement permissions
+        env:
+          ROUTE_PERMISSION_QA_OUT: ${{ runner.temp }}/terrain-routes/prior
+        run: node scripts/land-route-permissions-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: terrain-land-route-mobile-evidence
+          path: ${{ runner.temp }}/terrain-routes

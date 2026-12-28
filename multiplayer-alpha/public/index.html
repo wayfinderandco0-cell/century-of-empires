@@ -126,7 +126,7 @@ function zoomFromAnchor(factor){const p=mapZoomAnchor||{x:cam.x+cam.w/2,y:cam.y+
 $('zoomIn').onclick=()=>zoomFromAnchor(.72);$('zoomOut').onclick=()=>zoomFromAnchor(1.38);$('zoomHome').onclick=()=>centerNation();
 function centerNation(){const cap=world?.regions.find(p=>p.id===({GB:'london',FR:'paris',PR:'berlin',AT:'vienna',RU:'moscow',ES:'madrid',OT:'constantinople',SW:'stockholm',PL:'warsaw',NL:'amsterdam',PT:'lisbon',IT:'rome'})[state?.player?.nation]);zoomTo(cap?.x||750,cap?.y||440,cam.w>900?1000:650)}
 let atlasEdges=[],atlasBorderCache='';
-function activeAtlasRecord(kind,key){const r=world?.routeAtlas?.[kind]?.[key],year=Number(String(state?.date||'1780-01-01').slice(0,4));return r&&(!r.validFromYear||year>=r.validFromYear)&&(!r.validToYear||year<=r.validToYear)?r:null;}
+function activeAtlasRecord(kind,key){const r=world?.routeAtlas?.[kind]?.[key]||(kind==='land'?world?.routeAtlas?.terrainLand?.[key]:null),year=Number(String(state?.date||'1780-01-01').slice(0,4));return r&&(!r.validFromYear||year>=r.validFromYear)&&(!r.validToYear||year<=r.validToYear)?r:null;}
 function atlasBoundaryEdges(regions){
  const edges=new Map(),keyFor=p=>p.join(',');
  const add=(a,b,id)=>{if(keyFor(a)===keyFor(b))return;const k=[keyFor(a),keyFor(b)].sort().join('|');const e=edges.get(k)||{a,b,ids:[]};if(!e.ids.includes(id))e.ids.push(id);edges.set(k,e);};

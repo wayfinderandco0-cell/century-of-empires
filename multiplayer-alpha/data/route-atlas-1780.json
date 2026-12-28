@@ -44086,7 +44086,7 @@
         "corkHarbour1780",
         "corkTrade1778"
       ],
-      "confidence": "Period port-informed strategic route, not exact recorded sailing track.",
+      "confidence": "Period chart-informed strategic lane; computed schematic coast geometry, not a documented or georeferenced historical track.",
       "notes": "Water-only path between approximate historical offshore approaches; existing center-distance gameplay ETA rule retained.",
       "points": [
         {
@@ -44344,7 +44344,7 @@
         "corkHarbour1780",
         "corkTrade1778"
       ],
-      "confidence": "Period port-informed strategic route, not exact recorded sailing track.",
+      "confidence": "Period chart-informed strategic lane; computed schematic coast geometry, not a documented or georeferenced historical track.",
       "notes": "Water-only path between approximate historical offshore approaches; existing center-distance gameplay ETA rule retained.",
       "points": [
         {

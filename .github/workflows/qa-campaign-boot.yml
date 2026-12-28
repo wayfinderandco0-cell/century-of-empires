@@ -1,0 +1,103 @@
+name: Mobile game boot and secure reconnect recovery
+on:
+  push:
+    branches: [dot/secure-boot-retry-v1]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  actual:
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+        orientation: [portrait, landscape]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Reproduce exact old empty connecting lobby
+        if: matrix.engine == 'webkit' && matrix.orientation == 'portrait'
+        env:
+          BOOT_BASELINE: '1'
+          BOOT_QA_OUT: ${{ runner.temp }}/boot/before
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/boot-exact-baseline" 4f889e1e6a109e5b35bfebb86f768194071ca5aa
+          ln -s "$PWD/node_modules" "$RUNNER_TEMP/boot-exact-baseline/multiplayer-alpha/node_modules"
+          cp scripts/campaign-boot-browser-qa.cjs "$RUNNER_TEMP/boot-exact-baseline/multiplayer-alpha/scripts/"
+          cd "$RUNNER_TEMP/boot-exact-baseline/multiplayer-alpha"
+          node scripts/campaign-boot-browser-qa.cjs
+      - name: Actual stalled world, malformed state, interrupted join and automatic retry
+        env:
+          BOOT_ENGINE: ${{ matrix.engine }}
+          BOOT_ORIENTATION: ${{ matrix.orientation }}
+          BOOT_QA_OUT: ${{ runner.temp }}/boot/after
+        run: node scripts/campaign-boot-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: boot-${{ matrix.engine }}-${{ matrix.orientation }}
+          path: ${{ runner.temp }}/boot
+  compatibility:
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [reconnect, report, gameplay]
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium webkit
+      - name: Exact existing secure session reconnect
+        if: matrix.suite == 'reconnect'
+        env:
+          RECONNECT_QA_OUT: ${{ runner.temp }}/compat/reconnect
+        run: node scripts/campaign-reconnect-browser-qa.cjs
+      - name: Actual national report and scoped chat WebKit portrait
+        if: matrix.suite == 'report'
+        env:
+          BRIEFING_ENGINE: webkit
+          BRIEFING_ORIENTATION: portrait
+          BRIEFING_QA_OUT: ${{ runner.temp }}/compat/report-webkit
+        run: node scripts/national-status-chat-browser-qa.cjs
+      - name: Actual national report and scoped chat Chromium landscape
+        if: matrix.suite == 'report'
+        env:
+          BRIEFING_ENGINE: chromium
+          BRIEFING_ORIENTATION: landscape
+          BRIEFING_QA_OUT: ${{ runner.temp }}/compat/report-chromium
+        run: node scripts/national-status-chat-browser-qa.cjs
+      - name: Actual command drafts and stacked selection
+        if: matrix.suite == 'gameplay'
+        env:
+          DRAFT_QA_OUT: ${{ runner.temp }}/compat/drafts
+        run: node scripts/command-draft-browser-qa.cjs
+      - name: Actual market exchange
+        if: matrix.suite == 'gameplay'
+        env:
+          MARKET_QA_OUT: ${{ runner.temp }}/compat/market
+        run: node scripts/market-exchange-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: boot-compat-${{ matrix.suite }}
+          path: ${{ runner.temp }}/compat

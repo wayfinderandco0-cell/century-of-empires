@@ -1,0 +1,125 @@
+name: Mobile entry latency and secure startup performance
+on:
+  push:
+    branches: [dot/mobile-entry-performance-v1]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  actual:
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+        orientation: [portrait, landscape]
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Measure exact live before under real local and controlled slow networking
+        env:
+          ENTRY_BEFORE: '1'
+          ENTRY_ENGINE: ${{ matrix.engine }}
+          ENTRY_ORIENTATION: ${{ matrix.orientation }}
+          ENTRY_QA_OUT: ${{ runner.temp }}/entry/before
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/entry-before" 13edcbcd9b3c22894f716050bff1490acb4a55eb
+          ln -s "$PWD/node_modules" "$RUNNER_TEMP/entry-before/multiplayer-alpha/node_modules"
+          cp scripts/mobile-entry-performance-browser-qa.cjs "$RUNNER_TEMP/entry-before/multiplayer-alpha/scripts/"
+          cd "$RUNNER_TEMP/entry-before/multiplayer-alpha"
+          node scripts/mobile-entry-performance-browser-qa.cjs
+      - name: Measure actual optimized selection join and saved reload
+        env:
+          ENTRY_ENGINE: ${{ matrix.engine }}
+          ENTRY_ORIENTATION: ${{ matrix.orientation }}
+          ENTRY_QA_OUT: ${{ runner.temp }}/entry/after
+        run: node scripts/mobile-entry-performance-browser-qa.cjs
+      - name: Actual stalled world, saved token, interrupted join and duplicate retry prevention
+        env:
+          BOOT_ENGINE: ${{ matrix.engine }}
+          BOOT_ORIENTATION: ${{ matrix.orientation }}
+          BOOT_QA_OUT: ${{ runner.temp }}/entry/faults
+        run: node scripts/campaign-boot-browser-qa.cjs
+      - name: Exact 122 territory label coverage and selected seats
+        env:
+          LABEL_ENGINE: ${{ matrix.engine }}
+          LABEL_ORIENTATION: ${{ matrix.orientation }}
+          LABEL_QA_OUT: ${{ runner.temp }}/entry/labels
+        run: node scripts/province-label-completeness-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: entry-${{ matrix.engine }}-${{ matrix.orientation }}
+          path: ${{ runner.temp }}/entry
+  compatibility:
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [reconnect, report-webkit, report-chromium, gameplay]
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          timeout 120 npm install --no-save --package-lock=false playwright || timeout 120 npm install --no-save --package-lock=false playwright
+          case '${{ matrix.suite }}' in
+            report-webkit) timeout 180 npx playwright install --with-deps webkit || timeout 180 npx playwright install --with-deps webkit ;;
+            report-chromium) timeout 180 npx playwright install --with-deps chromium || timeout 180 npx playwright install --with-deps chromium ;;
+            *) timeout 240 npx playwright install --with-deps chromium webkit || timeout 240 npx playwright install --with-deps chromium webkit ;;
+          esac
+      - name: Existing secure reconnect race and interrupted response
+        if: matrix.suite == 'reconnect'
+        env:
+          RECONNECT_QA_OUT: ${{ runner.temp }}/compat/reconnect
+        run: node scripts/campaign-reconnect-browser-qa.cjs
+      - name: Actual report and scoped chat WebKit portrait
+        if: matrix.suite == 'report-webkit'
+        env:
+          BRIEFING_ENGINE: webkit
+          BRIEFING_ORIENTATION: portrait
+          BRIEFING_QA_OUT: ${{ runner.temp }}/compat/report-webkit
+        run: node scripts/national-status-chat-browser-qa.cjs
+      - name: Actual report and scoped chat Chromium landscape
+        if: matrix.suite == 'report-chromium'
+        env:
+          BRIEFING_ENGINE: chromium
+          BRIEFING_ORIENTATION: landscape
+          BRIEFING_QA_OUT: ${{ runner.temp }}/compat/report-chromium
+        run: node scripts/national-status-chat-browser-qa.cjs
+      - name: Actual commander marker and movement
+        if: matrix.suite == 'gameplay'
+        env:
+          MARKER_QA_OUT: ${{ runner.temp }}/compat/markers
+        run: node scripts/formation-marker-browser-qa.cjs
+      - name: Actual command drafts and stacked selection
+        if: matrix.suite == 'gameplay'
+        env:
+          DRAFT_QA_OUT: ${{ runner.temp }}/compat/drafts
+        run: node scripts/command-draft-browser-qa.cjs
+      - name: Actual market exchange
+        if: matrix.suite == 'gameplay'
+        env:
+          MARKET_QA_OUT: ${{ runner.temp }}/compat/market
+        run: node scripts/market-exchange-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: entry-compat-${{ matrix.suite }}
+          path: ${{ runner.temp }}/compat

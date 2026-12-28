@@ -1,0 +1,40 @@
+name: Static battlefield overview with live campaign orders
+on:
+  push:
+    branches: [dot/static-battlefield-overview]
+  workflow_dispatch:
+concurrency:
+  group: battlefield-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  actual-mobile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [controls, outcome]
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Install actual WebKit and Chromium browsers
+        timeout-minutes: 12
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps webkit chromium
+      - name: Actual battle creation, mobile UI, real orders and campaign resolution
+        env:
+          STATIC_BATTLE_GROUP: ${{ matrix.group }}
+          STATIC_BATTLE_QA_OUT: ${{ runner.temp }}/battlefield-qa/${{ matrix.group }}
+        run: node scripts/static-battlefield-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: static-battlefield-${{ matrix.group }}
+          path: ${{ runner.temp }}/battlefield-qa

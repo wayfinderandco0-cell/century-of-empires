@@ -45,10 +45,9 @@
       "specialty": "naval",
       "portrait": "GB_HISTORICAL_02/07.webp",
       "historicalReview": {
-        "source": "https://www.rmg.co.uk/collections/objects/rmgc-object-14263",
-        "finding": "Channel Fleet command 1794; lifespan 1726–1799; earlier senior rank requires separate source.",
-        "status": "partially_verified",
-        "exactDatesAndBalance": "pending"
+        "status": "career_verified",
+        "source": "https://www.npg.org.uk/collections/search/personExtended/mp02297/richard-howe-1st-earl-howe?tab=biography",
+        "finding": "Rear-admiral 1770, vice-admiral 1775; alternate-history recruitment at campaign opening, despite historical service gap 1778–1782."
       }
     },
     {
@@ -77,10 +76,10 @@
       "specialty": "naval",
       "portrait": "GB_HISTORICAL_02/09.webp",
       "historicalReview": {
-        "source": "https://www.rmg.co.uk/collections/objects/rmgc-object-14099",
-        "finding": "Rear-admiral and later Mediterranean commander; lifespan 1748–1810; exact promotion year requires separate source.",
-        "status": "partially_verified",
-        "exactDatesAndBalance": "pending"
+        "status": "career_verified",
+        "source": "https://en.wikisource.org/wiki/Dictionary_of_National_Biography%2C_1885-1900/Collingwood%2C_Cuthbert",
+        "lifespanSource": "https://www.nationalarchives.gov.uk/trafalgarancestors/details_print.asp?id=13226",
+        "finding": "Rear-admiral 1799-02-14; death 1810-03-07."
       }
     },
     {

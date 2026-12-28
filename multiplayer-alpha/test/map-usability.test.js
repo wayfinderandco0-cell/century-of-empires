@@ -45,7 +45,9 @@ test('compact settlement marks and distinct non-gold friendly routes preserve ma
  assert.ok(html.includes('color:#f29b78">┄</span> Attack possible'));
  assert.ok(html.includes('color:#8b8176">┄</span> Blocked nearby road'));
  assert.ok(html.includes("anchor.setAttribute('data-unit-anchor','true')"));
- assert.ok(html.includes("armySites?.has(t.dataset.cityId)?30/pixels:0"));
+ assert.ok(html.includes("reserved.push({l:l-pad,r:r+pad,t:t-pad,b:b+pad})"));
+ assert.ok(html.includes("provinceLabelMetrics.set(t,cache)"));
+ assert.ok(html.includes("updateMapScale(false)"));
 });
 
 test('button zoom keeps intended nation center after a broad portrait camera clamps',()=>{
@@ -69,3 +71,6 @@ test('entering/exiting map-only overview rebuilds once and excludes stationary-o
 
 
 test('real territory labels have priority over optional landmarks and close seats are not dropped for overlap',()=>{assert.ok(html.includes('detail=cam.w<=240'));assert.ok(html.includes('(!detail&&!important&&best.conflict>0)'));assert.ok(html.includes("data-province-label-leader"));assert.ok(html.includes("selectedProvinceLabel"));assert.ok(html.includes("data-combined-formation-badge"));assert.ok(html.includes("data-formation-commander-medal"));});
+
+
+test('repeated minimum/maximum zoom avoids redundant layout without changing visible camera bounds',()=>{const {c,attrs}=setup();let layouts=0;c.updateMapScale=()=>layouts++;c.zoomTo(300,400,35);assert.equal(layouts,1);c.zoomTo(300,400,10);assert.equal(layouts,1);const min=attrs.viewBox;c.zoomTo(300,400,2);assert.equal(attrs.viewBox,min);c.zoomTo(300,400,1500);assert.equal(layouts,2);c.zoomTo(300,400,1800);assert.equal(layouts,2);assert.equal(attrs.viewBox,'0 0 1500 925');});

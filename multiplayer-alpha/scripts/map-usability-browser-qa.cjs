@@ -11,9 +11,13 @@ async function sample(page,armyId,fleetId){
  return page.evaluate(({armyId,fleetId})=>{
   const army=document.querySelector('[data-army="'+armyId+'"] > image[width="36"]');
   const fleet=fleetId?document.querySelector('[data-fleet="'+fleetId+'"] image[href^="/assets/naval/"]'):null;
-  const capital=document.querySelector('[data-settlement-marker="capital"] > circle');
+  const paris=[...document.querySelectorAll('.provinceLabel')].find(t=>t.textContent==='Paris');
+  const marker=[...document.querySelectorAll('[data-settlement-marker="capital"]')].find(g=>g.dataset.mapX===paris?.dataset.cityX&&g.dataset.mapY===paris?.dataset.cityY);
+  const capital=marker?.querySelector('circle');
   const atlas=document.querySelector('#atlas');const vb=atlas.viewBox.baseVal;
-  return {viewWidth:vb.width,armyWidth:army?.getBoundingClientRect().width,fleetWidth:fleet?.getBoundingClientRect().width,capitalWidth:capital?.getBoundingClientRect().width};
+  const bounds=atlas.getBoundingClientRect(),arm=army?.getBoundingClientRect(),cap=capital?.getBoundingClientRect();
+  const onScreen=r=>!!r&&r.left+r.width/2>=bounds.left&&r.left+r.width/2<=bounds.right&&r.top+r.height/2>=bounds.top&&r.top+r.height/2<=bounds.bottom;
+  return {viewWidth:vb.width,armyWidth:arm?.width,fleetWidth:fleet?.getBoundingClientRect().width,capitalWidth:cap?.width,armyOnScreen:onScreen(arm),capitalOnScreen:onScreen(cap),viewCenter:[vb.x+vb.width/2,vb.y+vb.height/2]};
  },{armyId,fleetId});
 }
 async function run(){
@@ -52,6 +56,7 @@ async function run(){
     if(ids.fleetId){assert.ok(m.fleetWidth>0&&m.fleetWidth<=69.5,'fleet size '+JSON.stringify(m));if(prev&&m.viewWidth<prev.viewWidth)assert.ok(m.fleetWidth>=prev.fleetWidth-.5,'shrinking fleet '+JSON.stringify({prev,m}));}
    }
    assert.ok(last.armyWidth>=first.armyWidth*1.2,'expected visible growth with zoom');
+   assert.ok(last.armyOnScreen&&last.capitalOnScreen,'maximum zoom lost the nation focus: '+JSON.stringify(last));
    assert.equal(await p.locator('#atlas image[href*="/assets/portraits/"]').count(),0);
    assert.ok(await p.locator('#atlas [data-commander-hit]').count(),'commander hit targets disappeared');
    await p.screenshot({path:path.join(out,kind+'-'+orientation+'-close.png')});

@@ -16,7 +16,7 @@ async function session(engine,token,id,label){
  const page=await context.newPage();page.setDefaultTimeout(15000);const errors=[];page.on('pageerror',err=>errors.push(err.message));
  await page.goto(base,{waitUntil:'domcontentloaded'});await page.locator('#lobby').waitFor({state:'hidden'});
  const cell=world.regions.find(r=>r.id===id),node=page.locator('#territories [data-province="'+id+'"]'),owned=page.locator('#territories [data-province="'+(id==='oxford'?'bristol':'lyon')+'"]');
- await node.waitFor({state:'attached'});assert.equal(await page.locator('#territories [data-province]').count(),95);
+ await node.waitFor({state:'attached'});assert.equal(await page.locator('#territories [data-province]').count(),98);
  await page.locator('#zoomHome').click();
  await page.evaluate(({x,y})=>{const svg=document.querySelector('#atlas');for(let i=0;i<15&&svg.viewBox.baseVal.width>100;i++){const p=new DOMPoint(x,y).matrixTransform(svg.getScreenCTM());svg.dispatchEvent(new WheelEvent('wheel',{deltaY:-120,clientX:p.x,clientY:p.y,bubbles:true,cancelable:true}));}},cell);await page.waitForTimeout(250);
  assert.ok(await page.locator('.seaLabel').evaluateAll(nodes=>nodes.every(n=>getComputedStyle(n).display==='none')),'sea labels must not obscure close territory selection');
@@ -29,7 +29,7 @@ async function after(s){await s.page.waitForFunction(({id,fill})=>document.query
 async function run(){
  await start();
  const gb=(await req('/api/join',{nation:'GB',name:'Territory QA Britain'})).token,fr=(await req('/api/join',{nation:'FR',name:'Territory QA France'})).token,at=(await req('/api/join',{nation:'AT',name:'Territory QA Austria'})).token;
- const fresh=await state(gb);assert.equal(Object.keys(fresh.provinces).length,95);assert.equal(fresh.provinces.oxford.controller,'GB');
+ const fresh=await state(gb);assert.equal(Object.keys(fresh.provinces).length,98);assert.equal(fresh.provinces.oxford.controller,'GB');
  // Simulate a v1 saved campaign lacking the cells. Fictional staging only: preserve actual legal ownership.
  await stop();const data=JSON.parse(fs.readFileSync(save,'utf8'));for(const r of world.regions)if(r.splitFrom)delete data.provinces[r.id];delete data.mapRevision;
  data.provinces.bristol.controller='FR';data.provinces.lyon.controller='GB';
@@ -39,7 +39,7 @@ async function run(){
  assert.equal(firstFR.provinces.oxford.controller,'GB');assert.equal(firstGB.provinces.orleans.controller,'FR');
  assert.ok(firstFR.visibleProvinces.includes('oxford'));assert.ok(firstGB.visibleProvinces.includes('orleans'));assert.ok(!firstAT.visibleProvinces.includes('oxford'));assert.equal(firstAT.provinces.oxford.industry,null);
  assert.ok(firstFR.provinces.oxford.dailyYield>0);assert.ok(firstGB.provinces.orleans.dailyYield>0);
- const api=await req('/api/world');assert.equal(api.regions.length,95);assert.equal(api.regions.reduce((s,r)=>s+r.neighbors.length,0)/2,196);
+ const api=await req('/api/world');assert.equal(api.regions.length,98);assert.equal(api.regions.reduce((s,r)=>s+r.neighbors.length,0)/2,198);
  const contexts=[];browser=await webkit.launch({headless:true});contexts.push(await session(webkit,fr,'oxford','webkit'),await session(webkit,gb,'orleans','webkit'));
  await order(fr,{action:'march',army:'FR_1',destination:'oxford',attack:true});await order(gb,{action:'march',army:'GB_1',destination:'orleans',attack:true});
  const result=await awaitUntil(async()=>{
@@ -53,7 +53,7 @@ async function run(){
  await stop();await start();const persistedFR=await state(fr),persistedGB=await state(gb);
  assert.equal(persistedFR.provinces.oxford.controller,'FR');assert.equal(persistedGB.provinces.orleans.controller,'GB');assert.equal(persistedFR.provinces.oxford.owner,'GB');assert.equal(persistedGB.provinces.orleans.owner,'FR');assert.equal(persistedFR.armies.FR_1.location,'oxford');assert.equal(persistedGB.armies.GB_1.location,'orleans');
  browser=await chromium.launch({headless:true});const context=await browser.newContext({viewport:{width:844,height:390},isMobile:true,hasTouch:true,deviceScaleFactor:2});await context.addInitScript(t=>localStorage.setItem('coe_alpha_token',t),fr);const page=await context.newPage();await page.goto(base,{waitUntil:'domcontentloaded'});await page.locator('#lobby').waitFor({state:'hidden'});await page.locator('#zoomHome').click();
- assert.equal(await page.locator('#territories [data-province]').count(),95);await page.screenshot({path:path.join(out,'chromium-landscape-persisted-campaign.png')});await browser.close();browser=null;
- fs.writeFileSync(path.join(out,'results.json'),JSON.stringify({provinces:95,legalLandEdges:196,captured:['oxford','orleans'],independentOwnership:true,visibleProduction:true,fog:true,webKitPolygonSelection:true,webKitControllerRecolor:true,chromiumReload:true,legacyMigrated:true,savedReload:true},null,2));
+ assert.equal(await page.locator('#territories [data-province]').count(),98);await page.screenshot({path:path.join(out,'chromium-landscape-persisted-campaign.png')});await browser.close();browser=null;
+ fs.writeFileSync(path.join(out,'results.json'),JSON.stringify({provinces:98,legalLandEdges:198,captured:['oxford','orleans'],independentOwnership:true,visibleProduction:true,fog:true,webKitPolygonSelection:true,webKitControllerRecolor:true,chromiumReload:true,legacyMigrated:true,savedReload:true},null,2));
 }
 run().catch(e=>{console.error(e);process.exitCode=1}).finally(async()=>{if(browser)await browser.close();await stop();});

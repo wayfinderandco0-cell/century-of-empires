@@ -437,6 +437,7 @@ function updateDetail(){if(!state)return;if(tacticalBattle&&!document.getElement
   action('Close',()=>{armySelected=null;destination=null;render()});
  }else if(selection){const p=find(selection),g=group(selection);$('selectionTitle').textContent=p.name;
   $('selectionInfo').textContent=state.nations[g.controller];$('detail').textContent=`Terrain: ${p.terrain} · ${p.resource} · owner ${state.nations[g.owner]}${g.owner!==g.controller?' · occupied':''} · morale ${g.industry==null?'Unknown':(g.morale??100)+'%'} · output ${g.dailyYield??'Unknown'}/day · workshops ${g.industry??'Unknown'} · fort ${g.fort==null?'Unknown':g.fort+'/3'}`;
+  if(p.initialRegion&&p.history?.district){const context=document.createElement('p');context.dataset.historicalRegency=p.id;context.style.cssText='font-size:13px;line-height:1.4;margin:4px 0';context.textContent='1780: '+p.history.district+'. Autonomous local administration; Ottoman faction representation is a gameplay abstraction.';actions.append(context);}
   renderProvinceProduction(p,g,actions);
   if(state.player&&g.controller!==state.player.nation&&!(state.visibleProvinces||[]).includes(p.id)){const report=state.intel?.[p.id];if(report){const line=document.createElement('div');line.textContent='Intelligence · day '+report.day+' · '+report.troops+' troops in '+report.armies+' armies · fort '+report.fort+'/3 · workshops '+report.industry+' · expires day '+report.expires;actions.append(line);}else action('Reconnaissance · 12◈',()=>issue({action:'recon',province:p.id}));}
   action('Clear',()=>{selection=null;render()});

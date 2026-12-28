@@ -1,0 +1,66 @@
+name: North African regencies capture and Mediterranean routes
+on:
+  push:
+    branches: [dot/north-africa-regency-pilot]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browsers
+        timeout-minutes: 8
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium webkit
+      - name: Three new regency captures and migration
+        env:
+          AFRICA_QA_OUT: ${{ runner.temp }}/africa/capture
+        run: node scripts/north-africa-capture-browser-qa.cjs
+      - name: Six previous minimum-faction captures
+        env:
+          WAVE05_QA_OUT: ${{ runner.temp }}/africa/previous
+        run: node scripts/territory-wave05-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: africa-capture-evidence
+          path: ${{ runner.temp }}/africa
+  routes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browsers
+        timeout-minutes: 8
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium webkit
+      - name: Three actual North African sea voyages
+        env:
+          AFRICA_NAVAL_QA_OUT: ${{ runner.temp }}/africa/routes
+        run: node scripts/north-africa-voyage-browser-qa.cjs
+      - name: Existing historical land and sea routes
+        env:
+          ROUTE_EXPANSION_QA_OUT: ${{ runner.temp }}/africa/prior-routes
+        run: node scripts/period-route-expansion-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: africa-maritime-evidence
+          path: ${{ runner.temp }}/africa

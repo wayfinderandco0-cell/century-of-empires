@@ -8,7 +8,7 @@ const sampled=(pts,fn)=>{for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i]
 const intersect=(a,b)=>a.minX<=b.maxX&&a.maxX>=b.minX&&a.minY<=b.maxY&&a.maxY>=b.minY;
 test('17 source-coast arcs use exact identical edges for terrain and ownership, preserving partition and centers',()=>{
  assert.equal(wave.arcs.length,17);assert.equal(wave.source.sha256,'e547d749445eaa0964aba76738090ec88f5e63c4585122170f98c67a7ea922dc');
- assert.equal(wave.arcs.reduce((n,r)=>n+r.oldN,0),84);assert.equal(wave.arcs.reduce((n,r)=>n+r.newN,0),820);assert.equal(world.regions.length,95);
+ assert.equal(wave.arcs.reduce((n,r)=>n+r.oldN,0),84);assert.equal(wave.arcs.reduce((n,r)=>n+r.newN,0),820);assert.equal(world.regions.length,98);
  let oldLand=world.landPath;const oldPaths=new Map(world.regions.map(r=>[r.id,r.path]));
  for(const a of wave.arcs){assert.ok(world.landPath.includes(a.new));assert.ok(by.get(a.id).path.includes(a.new));assert.deepEqual([seq(a.old)[0],seq(a.old).at(-1)],[seq(a.new)[0],seq(a.new).at(-1)]);oldLand=oldLand.replace(a.new,a.old);oldPaths.set(a.id,oldPaths.get(a.id).replace(a.new,a.old));}
  const previous=surface(oldLand),before=world.regions.map(r=>({id:r.id,shape:surface(oldPaths.get(r.id))})),after=world.regions.map(r=>({id:r.id,shape:surface(r.path)}));
@@ -18,7 +18,7 @@ test('17 source-coast arcs use exact identical edges for terrain and ownership, 
  }
 });
 test('66 legal sea connections include 60 water-only historical-chart informed paths; existing port anchors and regeneration exact',()=>{
- const raw=server.match(/const SEA_LANES=(\[[^\n]+?\])\.filter/)[1],lanes=JSON.parse(raw.replace(/'/g,'"')),keys=new Set(lanes.map(p=>p.slice().sort().join(':')));assert.equal(keys.size,66);assert.equal(Object.keys(atlas.sea).length,60);
+ const raw=server.match(/const SEA_LANES=(\[[^\n]+?\])\.filter/)[1],lanes=JSON.parse(raw.replace(/'/g,'"')),keys=new Set(lanes.map(p=>p.slice().sort().join(':')));assert.equal(keys.size,73);assert.equal(Object.keys(atlas.sea).length,67);
  for(const [k,r] of Object.entries(atlas.sea)){assert.ok(keys.has(k),k);assert.equal(r.validFromYear,1780,k);for(const [id,p]of [[r.from,r.points[0]],[r.to,r.points.at(-1)]]){const a=atlas.portApproaches[id];assert.ok(a,k+' missing approach '+id);if(k==='nantes:plymouth'&&id==='plymouth'){assert.deepEqual(p,{x:232.07,y:569.61},'original pilot offshore endpoint');assert.ok(Math.hypot(p.x-a.x,p.y-a.y)<3);}else assert.deepEqual(p,{x:a.x,y:a.y},k+' approach '+id);}
  sampled(r.points,(x,y)=>assert.equal(coast.inside(x,y),false,k+' route intersects land'));}
  const result=buildSeaGeometry(world,atlas.routeGeneration.selectedLanes,atlas.routeGeneration.approachTargets);assert.equal(result.out.filter(r=>r.ok).length,58);for(const [k,r] of Object.entries(result.records))assert.deepEqual(r.points,atlas.sea[k].points,k+' generator drift');

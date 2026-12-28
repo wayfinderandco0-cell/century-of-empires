@@ -326,7 +326,13 @@
       "deathDate": "1796-07-29",
       "specialty": "naval",
       "portrait": "ES_HISTORICAL_01/07.webp",
-      "reviewStatus": "pending_external_verification"
+      "reviewStatus": "pending_external_verification",
+      "proposedEntryDate": "1780-01-01",
+      "proposedCombatBonus": 0.15,
+      "historicalReview": {
+        "status": "provisional",
+        "finding": "Senior Spanish fleet commander at campaign opening."
+      }
     },
     {
       "id": "churruca",
@@ -337,18 +343,30 @@
       "deathDate": "1805-10-21",
       "specialty": "naval",
       "portrait": "ES_HISTORICAL_01/08.webp",
-      "reviewStatus": "pending_external_verification"
+      "reviewStatus": "pending_external_verification",
+      "proposedEntryDate": "1802-01-01",
+      "proposedCombatBonus": 0.1,
+      "historicalReview": {
+        "status": "provisional",
+        "finding": "Distinguished naval captain; gameplay eligibility allowance, not flag rank."
+      }
     },
     {
       "id": "castanos",
       "profile": "es_historical_01_09",
       "name": "Francisco Javier Castaños",
       "nation": "ES",
-      "proposedEntryYear": 1802,
+      "proposedEntryYear": 1795,
       "deathDate": "1852-09-24",
       "specialty": "infantry",
       "portrait": "ES_HISTORICAL_01/09.webp",
-      "reviewStatus": "pending_external_verification"
+      "reviewStatus": "pending_external_verification",
+      "proposedEntryDate": "1795-02-09",
+      "proposedCombatBonus": 0.12,
+      "historicalReview": {
+        "status": "provisional",
+        "finding": "Proposed field marshal promotion date; source verification required before release."
+      }
     }
   ]
 }

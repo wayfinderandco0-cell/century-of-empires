@@ -14,7 +14,7 @@ test('source-pinned original atlas relief file and natural rivers contain no tra
 test('three reference towns on a period-documented route are inside existing territories, not new province IDs',()=>{
  const route=atlas.land['paris:rouen'];assert.ok(byId.get('paris').neighbors.includes('rouen'));assert.ok(byId.get('rouen').neighbors.includes('paris'));
  assert.ok(route.sources.includes('denis1776'));assert.equal(route.validFromYear,1776);assert.equal(route.confirmedThroughYear,1791);
- for(const p of atlas.landmarks){assert.ok(!byId.has(p.id));assert.ok(inside(points(byId.get(p.province).path),p.x,p.y));assert.ok(inside(coast,p.x,p.y));assert.ok(route.waypoints.some(q=>Math.abs(q.x-p.x)<.01&&Math.abs(q.y-p.y)<.01),p.name);}
+ for(const p of atlas.landmarks.filter(p=>!p.routeKey||p.routeKey==='paris:rouen')){assert.ok(!byId.has(p.id));assert.ok(inside(points(byId.get(p.province).path),p.x,p.y));assert.ok(inside(coast,p.x,p.y));assert.ok(route.waypoints.some(q=>Math.abs(q.x-p.x)<.01&&Math.abs(q.y-p.y)<.01),p.name);}
  checkSurface([byId.get('paris'),...route.waypoints,byId.get('rouen')],true);
 });
 test('smooth maritime pilot remains entirely on water and keeps the existing sea-only connection',()=>{

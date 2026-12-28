@@ -1,0 +1,78 @@
+name: Neutral land border and deliberate war authorization QA
+on:
+  push:
+    branches: [dot/neutral-land-war-consent-v1]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  actual:
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+        orientation: [portrait, landscape]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          timeout 120 npm install --no-save --package-lock=false playwright || timeout 120 npm install --no-save --package-lock=false playwright
+          timeout 180 npx playwright install --with-deps ${{ matrix.engine }} || timeout 180 npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Reproduce exact live silent neutral Austrian war
+        if: matrix.engine == 'webkit' && matrix.orientation == 'portrait'
+        env:
+          WAR_BASELINE: '1'
+          WAR_QA_OUT: ${{ runner.temp }}/war/before
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/war-before" 13edcbcd9b3c22894f716050bff1490acb4a55eb
+          ln -s "$PWD/node_modules" "$RUNNER_TEMP/war-before/multiplayer-alpha/node_modules"
+          cp scripts/neutral-land-war-consent-browser-qa.cjs "$RUNNER_TEMP/war-before/multiplayer-alpha/scripts/"
+          cd "$RUNNER_TEMP/war-before/multiplayer-alpha"
+          node scripts/neutral-land-war-consent-browser-qa.cjs
+      - name: Actual lawful reroute, modal, authority, group and revoked passage
+        env:
+          WAR_ENGINE: ${{ matrix.engine }}
+          WAR_ORIENTATION: ${{ matrix.orientation }}
+          WAR_QA_OUT: ${{ runner.temp }}/war/after
+        run: node scripts/neutral-land-war-consent-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: war-${{ matrix.engine }}-${{ matrix.orientation }}
+          path: ${{ runner.temp }}/war
+  compatibility:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          timeout 120 npm install --no-save --package-lock=false playwright || timeout 120 npm install --no-save --package-lock=false playwright
+          timeout 240 npx playwright install --with-deps chromium webkit || timeout 240 npx playwright install --with-deps chromium webkit
+      - name: Existing actual land permissions and redirects
+        env:
+          ROUTE_PERMISSION_QA_OUT: ${{ runner.temp }}/compat/permission
+        run: node scripts/land-route-permissions-browser-qa.cjs
+      - name: Existing command drafts and formations
+        env:
+          DRAFT_QA_OUT: ${{ runner.temp }}/compat/drafts
+        run: node scripts/command-draft-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: war-compatibility
+          path: ${{ runner.temp }}/compat

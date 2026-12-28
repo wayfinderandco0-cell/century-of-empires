@@ -423,7 +423,14 @@
         "portrait attribution"
       ],
       "rating_policy": "Only relevant attributes rated after evidence review; numeric ratings are gameplay judgments."
-    }
+    },
+    "nation": "AT",
+    "birth": "1773-05-15",
+    "death": "1859-06-11",
+    "officeEntry": "1809-10-01",
+    "officeEligible": false,
+    "officeReviewStatus": "pending_external_verification",
+    "officeEntryPrecision": "provisional gameplay date"
   },
   {
     "id": "es_historical_01_01",
@@ -1241,7 +1248,14 @@
         "portrait attribution"
       ],
       "rating_policy": "Only relevant attributes rated after evidence review; numeric ratings are gameplay judgments."
-    }
+    },
+    "nation": "FR",
+    "birth": "1754-02-02",
+    "death": "1838-05-17",
+    "officeEntry": "1797-07-01",
+    "officeEligible": false,
+    "officeReviewStatus": "pending_external_verification",
+    "officeEntryPrecision": "provisional gameplay date"
   },
   {
     "id": "gb_historical_01_01",
@@ -3252,7 +3266,14 @@
       },
       "conditions": "Requires chancellor appointment.",
       "status": "source_supported_anchor_pending_balance_and_activation"
-    }
+    },
+    "nation": "PR",
+    "birth": "1750-05-31",
+    "death": "1822-11-26",
+    "officeEntry": "1810-06-01",
+    "officeEligible": false,
+    "officeReviewStatus": "pending_external_verification",
+    "officeEntryPrecision": "provisional gameplay date"
   },
   {
     "id": "pr_historical_01_09",
@@ -3744,7 +3765,14 @@
       },
       "conditions": "Requires education ministry appointment; research mechanic pending.",
       "status": "source_supported_anchor_pending_balance_and_activation"
-    }
+    },
+    "nation": "PR",
+    "birth": "1770-10-07",
+    "death": "1840-05-14",
+    "officeEntry": "1817-01-01",
+    "officeEligible": false,
+    "officeReviewStatus": "pending_external_verification",
+    "officeEntryPrecision": "provisional gameplay date"
   },
   {
     "id": "pr_historical_02_09",

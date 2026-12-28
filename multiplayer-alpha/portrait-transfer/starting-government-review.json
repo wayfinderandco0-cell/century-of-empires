@@ -58,6 +58,58 @@
       "officeEligible": false,
       "ratings": null,
       "lifespanStatus": "pending"
+    },
+    {
+      "id": "pr_hertzberg",
+      "nation": "PR",
+      "name": "Ewald Friedrich von Hertzberg",
+      "career": "Prussian cabinet minister before 1780; peace of Teschen negotiations 1779",
+      "source": "https://assets.cambridge.org/97805217/92691/index/9780521792691_index.pdf",
+      "offices": [
+        "foreign_affairs"
+      ],
+      "portraitStatus": "missing",
+      "officeEligible": false,
+      "ratings": null,
+      "proposedAttributes": {
+        "diplomacy": 86
+      },
+      "lifespanStatus": "pending"
+    },
+    {
+      "id": "ru_panin",
+      "nation": "RU",
+      "name": "Nikita Ivanovich Panin",
+      "career": "Foreign affairs minister active in 1780; retired from government 1781",
+      "source": "https://fluorine.seh.ox.ac.uk/browse/",
+      "offices": [
+        "foreign_affairs"
+      ],
+      "portraitStatus": "missing",
+      "officeEligible": false,
+      "ratings": null,
+      "proposedAttributes": {
+        "diplomacy": 88
+      },
+      "lifespanStatus": "pending"
+    },
+    {
+      "id": "es_floridablanca",
+      "nation": "ES",
+      "name": "José Moñino, Count of Floridablanca",
+      "career": "Foreign minister 1777–1792",
+      "source": "https://academic.oup.com/fpa/article-pdf/17/2/oraa024/36114925/oraa024.pdf",
+      "offices": [
+        "foreign_affairs"
+      ],
+      "portraitStatus": "missing",
+      "officeEligible": false,
+      "ratings": null,
+      "proposedAttributes": {
+        "diplomacy": 88,
+        "administration": 80
+      },
+      "lifespanStatus": "pending"
     }
   ]
 }

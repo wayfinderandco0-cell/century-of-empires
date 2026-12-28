@@ -1225,7 +1225,16 @@
       "diplomatic_influence": 20,
       "peace_negotiation": 10
     },
-    "historical_evidence": [],
+    "historical_evidence": [
+      {
+        "source": "https://www.napoleon.org/en/history-of-the-two-empires/biographies/talleyrand-perigord-charles-maurice-de/",
+        "summary": "Lifespan, foreign ministry from 15 July 1797, treaty negotiations and Congress of Vienna."
+      },
+      {
+        "source": "https://onlinelibrary.wiley.com/doi/abs/10.1002/9781118885154.dipl0536",
+        "summary": "Diplomatic intelligence and political intrigue; loyalty rating is a gameplay interpretation of regime loyalty, not national loyalty."
+      }
+    ],
     "portrait_paths": [
       "FR_HISTORICAL_01/09.webp"
     ],
@@ -1257,15 +1266,20 @@
     "nation": "FR",
     "birth": "1754-02-02",
     "death": "1838-05-17",
-    "officeEntry": "1797-07-16",
+    "officeEntry": "1797-07-15",
     "officeEligible": false,
-    "officeReviewStatus": "career_date_supported_pending_remaining_review",
-    "officeEntryPrecision": "source_supported",
+    "officeReviewStatus": "career_and_lifespan_supported_pending_portrait_review",
+    "officeEntryPrecision": "Foundation Napoleon appointment date",
     "allowedOffices": [
       "foreign_affairs"
     ],
     "officeCareerSource": "https://www.napoleon.org/en/history-of-the-two-empires/biographies/talleyrand-perigord-charles-maurice-de/",
-    "officeCareerNote": "Foundation Napoleon gives July 15; Archontology gives July 16; conservative later date selected."
+    "officeCareerNote": "Foundation Napoleon gives July 15; Archontology gives July 16; conservative later date selected.",
+    "proposedAttributes": {
+      "diplomacy": 96,
+      "charisma": 85,
+      "loyalty": 35
+    }
   },
   {
     "id": "gb_historical_01_01",

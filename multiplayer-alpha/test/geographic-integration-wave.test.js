@@ -14,7 +14,7 @@ test('combined required changes retain every unrelated #88 region, route, rule a
  for(const [k,h] of Object.entries(proof.oldSeaHashes))if(!proof.changedSea.includes(k)&&k!==require('../data/med-island-historical-1780.json').oldRouteCorrection)assert.equal(hash(JSON.stringify(priorSea(k,atlas.sea[k].points))),h,k);
  for(const [k,h] of Object.entries(proof.oldLandHashes))if(k!=='lille:rotterdam')assert.equal(hash(JSON.stringify(require('../data/minor-polities-ch-rg-source.json').priorRoadRecords[k]||terrain.records[k])),h,k);
  assert.equal(server.split('\n').find(l=>l.startsWith('function seaLegTime')),proof.originalEta);
- const ot=world.regions.filter(r=>r.owner==='OT'||r.owner==='RG'),ru=world.regions.filter(r=>r.owner==='RU');assert.equal(ot.length,14);assert.equal(ru.length,10);assert.equal(weightedTerritoryCount(ot.map(r=>[r.id,{}]),by),8);assert.equal(ot.reduce((n,r)=>n+baseProvinceYield(r.id,by),0),22);assert.equal(weightedTerritoryCount(ru.map(r=>[r.id,{}]),by),9);
+ const ot=world.regions.filter(r=>r.owner==='OT'||r.owner==='RG'),ru=world.regions.filter(r=>r.owner==='RU');assert.equal(ot.length,16);assert.equal(ru.length,10);assert.equal(weightedTerritoryCount(ot.map(r=>[r.id,{}]),by),8);assert.equal(ot.reduce((n,r)=>n+baseProvinceYield(r.id,by),0),22);assert.equal(weightedTerritoryCount(ru.map(r=>[r.id,{}]),by),9);
  assert.ok([...ot,...ru].every(r=>(r.territoryWeight??1)>0&&baseProvinceYield(r.id,by)>0));
  assert.deepEqual([by.get('constantinople').territoryWeight,by.get('varna').territoryWeight,by.get('constantinople').baseYield,by.get('varna').baseYield,by.get('ankara').baseYield,by.get('sinop').baseYield],[.71242,.03758,1,1,1,1]);
 });

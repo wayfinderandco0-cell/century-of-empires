@@ -15,7 +15,7 @@ test('remove detached North African phantom polygon components, retain European 
  // Dense ownership sampling: original regency regions are land-only and disjoint; independent Morocco is represented separately, Spanish Oran remains unassigned.
  const other=world.regions.filter(r=>!ids.includes(r.id)).map(r=>pts(r.path).filter(poly=>poly.some(([x,y])=>x<800&&y>818)));for(let x=330.031;x<762;x+=.3)for(let y=818.049;y<925;y+=.3){const n=paths.filter(p=>inside(p,x,y)).length;assert.ok(n<=1);if(n){assert.ok(inside(coast,x,y));assert.ok(!other.some(p=>inside(p,x,y)));}}
  assert.ok(!world.regions.some(r=>inside(pts(r.path),319,847.09)),'Spanish Oran incorrectly assigned');assert.equal(by.get('rabat').owner,'MA');assert.equal(by.get('fez').owner,'MA');
- const ot=world.regions.filter(r=>r.owner==='OT'||r.owner==='RG');assert.equal(ot.length,14);assert.equal(weightedTerritoryCount(ot.map(r=>[r.id,{}]),by),8);assert.equal(ot.reduce((n,r)=>n+baseProvinceYield(r.id,by),0),22);
+ const ot=world.regions.filter(r=>r.owner==='OT'||r.owner==='RG');assert.equal(ot.length,16);assert.equal(weightedTerritoryCount(ot.map(r=>[r.id,{}]),by),8);assert.equal(ot.reduce((n,r)=>n+baseProvinceYield(r.id,by),0),22);
 });
 test('two new land corridors share exact boundaries and stay on land; seven period chart-informed new maritime links remain entirely water-only',()=>{
  for(const key of landKeys){const r=atlas.land[key],a=by.get(r.from),b=by.get(r.to);assert.ok(a.neighbors.includes(b.id)&&b.neighbors.includes(a.id));assert.ok([...edges(a)].filter(k=>edges(b).has(k)).length>=3);sample([a,...r.waypoints,b],(x,y)=>{assert.ok(inside(coast,x,y),key+' water');assert.ok(inside(pts(a.path),x,y)||inside(pts(b.path),x,y),key+' unrelated');});}

@@ -49318,8 +49318,8 @@
       "pixelWidth": 680,
       "pixelHeight": 130,
       "source": "naturalEarth2",
-      "assetSha256": "bc722f0276c2df2a85a0ac207083b1873e48c00c416d8ba05362c4b2d9419e58",
-      "note": "Inverse projected source crop, reduced saturation 0.72 and blended with 18% parchment, generalized physical land cover/relief, not surveyed 1780 vegetation."
+      "assetSha256": "004c4b52426807abd0c8c946c34c659a957c2ecf9a1e1c70ecf4767bc4e0478e",
+      "note": "Exact inverse-projected Natural Earth source crop, neutral gray-olive tonal grading to match the adjacent atlas terrain while preserving source relief detail: channel multiplier 0.78, RGB offsets [2,6,2], smooth 12-map-unit seam shoulder subtracting up to [2,2,0]. No faction pigment or simulated weather; generalized relief, not surveyed 1780 vegetation. Input crop SHA256 bc722f0276c2df2a85a0ac207083b1873e48c00c416d8ba05362c4b2d9419e58."
     }
   }
 }

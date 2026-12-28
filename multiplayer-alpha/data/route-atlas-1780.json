@@ -6182,6 +6182,61 @@
       "title": "Moroccan tourism office, historical river port of Rabat",
       "year": 1780,
       "url": "https://www.visitmorocco.com/sites/default/files/atoms/files/Rabat%20ENG.pdf"
+    },
+    "bellinCorsica1764": {
+      "title": "Jacques Nicolas Bellin, Carte de l'Isle de Corse (1764)",
+      "year": 1764,
+      "url": "https://www.davidrumsey.com/luna/servlet/detail/RUMSEY~8~1~233451~5509869%3ACarte-de-l-Isle-de-Corse",
+      "note": "Period source context, not georeferenced exact coastline or voyage."
+    },
+    "bellinBonifacio1764": {
+      "title": "Bellin, Bouches de Boniface (1764)",
+      "year": 1764,
+      "url": "https://www.davidrumsey.com/luna/servlet/detail/RUMSEY~8~1~233459~5509875%3ACarte-des-Bouches-de-Boniface-entre",
+      "note": "Period strait geography between Corsica and Sardinia."
+    },
+    "rouxCagliari1764": {
+      "title": "Joseph Roux, Baye de Cagliari (1764)",
+      "year": 1764,
+      "url": "https://www.davidrumsey.com/luna/servlet/detail/RUMSEY~8~1~284329~90056835%3APl--39--Cagliari%2C-Sardinia%2C-Italy-",
+      "note": "Period historic Cagliari Bay port context."
+    },
+    "corsicaFrance1768": {
+      "title": "French Ministry of Culture, 1768 Corsica cession",
+      "year": 1768,
+      "url": "https://www.culture.gouv.fr/content/download/173018/file/Dossier%20de%20presse%20NAPOLEON.pdf?inLanguage=fre-FR&version=1#page=12",
+      "note": "Historical sovereignty context; French conquest completed 1769."
+    },
+    "cagliariPalace1769": {
+      "title": "SardegnaCultura, Cagliari Royal Palace and 1769 viceroy facade",
+      "year": 1769,
+      "url": "https://www.sardegnacultura.it/en/articles/cagliari-palazzo-regio",
+      "note": "Historical Savoy-era administrative seat."
+    },
+    "corkHarbour1780": {
+      "title": "Cork Harbour chart, Royal Museums Greenwich GREN2C/4",
+      "year": 1780,
+      "url": "https://www.rmg.co.uk/collections/objects/rmgc-object-541882",
+      "note": "Period chart context for Cork Harbour and offshore entrance; not exact surveyed route."
+    },
+    "scale1776": {
+      "title": "Bernard Scale, Hibernian Atlas (1776)",
+      "year": 1776,
+      "url": "https://askaboutireland.ie/reading-room/digital-book-collection/digital-books-by-subject/geography-of-ireland/scale-hibernian-atlas/",
+      "note": "Historical context for provinces and county boundaries."
+    },
+    "taylorSkinner1777": {
+      "title": "Taylor and Skinner, Maps of the Roads of Ireland surveyed 1777, route Dublin–Cork via Kilkenny and Kilworth",
+      "year": 1777,
+      "url": "https://www.askaboutireland.ie/reading-room/digital-book-collection/digital-books-by-subject/geography-of-ireland/taylor-skinner-maps-of-th/index.xml",
+      "routeIndex": "https://www.swilson.info/tandsdets.php?pg=116&rt=145",
+      "note": "Period route anchors; modern geographic seat coordinates, inferred schematic path between historical waypoints, not exact road survey."
+    },
+    "corkTrade1778": {
+      "title": "Arthur Young, A Tour in Ireland 1776–78 (University College Cork CELT)",
+      "year": 1778,
+      "url": "https://celt.ucc.ie/published/E780001-001/text028.html",
+      "note": "Period Cork port provisioning/trade context; route paths are gameplay abstraction."
     }
   },
   "landmarks": [
@@ -11148,447 +11203,451 @@
         "med1764"
       ],
       "confidence": "Period chart-informed existing strategic lane; computed schematic coast geometry, not a documented or georeferenced historical track.",
-      "notes": "Smoothed water-only navigation between historical offshore port approaches on the simplified game coastline. Exact existing legal lane and center-distance gameplay ETA retained; no modern canal or route added.",
+      "notes": "Smoothed water-only navigation between historical offshore port approaches on the simplified game coastline. Exact existing legal lane and center-distance gameplay ETA retained; no modern canal or route added. Recomputed after exact source physical Sardinia coast correction; previous path crossed new true coast, same historical strategic connection and center-distance ETA.",
       "points": [
         {
           "x": 467.5,
           "y": 712.5
         },
         {
-          "x": 469.372,
-          "y": 713.202
+          "x": 469.363,
+          "y": 713.186
         },
         {
-          "x": 471.244,
-          "y": 713.904
+          "x": 471.226,
+          "y": 713.873
         },
         {
-          "x": 473.116,
-          "y": 714.606
+          "x": 473.089,
+          "y": 714.559
         },
         {
-          "x": 474.988,
-          "y": 715.308
+          "x": 474.952,
+          "y": 715.246
         },
         {
-          "x": 476.86,
-          "y": 716.01
+          "x": 476.816,
+          "y": 715.932
         },
         {
-          "x": 478.732,
-          "y": 716.712
+          "x": 478.679,
+          "y": 716.618
         },
         {
-          "x": 480.604,
-          "y": 717.414
+          "x": 480.542,
+          "y": 717.305
         },
         {
-          "x": 482.476,
-          "y": 718.116
+          "x": 482.405,
+          "y": 717.991
         },
         {
-          "x": 484.348,
-          "y": 718.818
+          "x": 484.268,
+          "y": 718.678
         },
         {
-          "x": 486.219,
-          "y": 719.52
+          "x": 486.131,
+          "y": 719.364
         },
         {
-          "x": 488.091,
-          "y": 720.222
+          "x": 487.994,
+          "y": 720.051
         },
         {
-          "x": 489.963,
-          "y": 720.924
+          "x": 489.857,
+          "y": 720.737
         },
         {
-          "x": 491.835,
-          "y": 721.626
+          "x": 491.721,
+          "y": 721.423
         },
         {
-          "x": 493.707,
-          "y": 722.328
+          "x": 493.584,
+          "y": 722.11
         },
         {
-          "x": 495.579,
-          "y": 723.03
+          "x": 495.447,
+          "y": 722.796
         },
         {
-          "x": 497.451,
-          "y": 723.732
+          "x": 497.31,
+          "y": 723.483
         },
         {
-          "x": 499.323,
-          "y": 724.434
+          "x": 499.173,
+          "y": 724.169
         },
         {
-          "x": 501.195,
-          "y": 725.136
+          "x": 501.036,
+          "y": 724.855
         },
         {
-          "x": 503.067,
-          "y": 725.838
+          "x": 502.899,
+          "y": 725.542
         },
         {
-          "x": 504.939,
-          "y": 726.54
+          "x": 504.762,
+          "y": 726.228
         },
         {
-          "x": 506.811,
-          "y": 727.242
+          "x": 506.626,
+          "y": 726.915
         },
         {
-          "x": 508.683,
-          "y": 727.944
+          "x": 508.489,
+          "y": 727.601
         },
         {
-          "x": 510.555,
-          "y": 728.646
+          "x": 510.352,
+          "y": 728.288
         },
         {
-          "x": 512.427,
-          "y": 729.348
+          "x": 512.215,
+          "y": 728.974
         },
         {
-          "x": 514.299,
-          "y": 730.049
+          "x": 514.078,
+          "y": 729.66
         },
         {
-          "x": 516.171,
-          "y": 730.751
+          "x": 515.941,
+          "y": 730.347
         },
         {
-          "x": 518.043,
-          "y": 731.453
+          "x": 517.804,
+          "y": 731.033
         },
         {
-          "x": 519.914,
-          "y": 732.155
+          "x": 519.667,
+          "y": 731.72
         },
         {
-          "x": 521.786,
-          "y": 732.857
+          "x": 521.531,
+          "y": 732.406
         },
         {
-          "x": 523.658,
-          "y": 733.559
+          "x": 523.394,
+          "y": 733.092
         },
         {
-          "x": 525.53,
-          "y": 734.261
+          "x": 525.257,
+          "y": 733.779
         },
         {
-          "x": 527.402,
-          "y": 734.963
+          "x": 527.12,
+          "y": 734.465
         },
         {
-          "x": 529.274,
-          "y": 735.665
+          "x": 528.983,
+          "y": 735.152
         },
         {
-          "x": 531.146,
-          "y": 736.367
+          "x": 530.846,
+          "y": 735.838
         },
         {
-          "x": 533.018,
-          "y": 737.069
+          "x": 532.709,
+          "y": 736.524
         },
         {
-          "x": 534.89,
-          "y": 737.771
+          "x": 534.572,
+          "y": 737.211
         },
         {
-          "x": 536.762,
-          "y": 738.473
+          "x": 536.436,
+          "y": 737.897
         },
         {
-          "x": 538.634,
-          "y": 739.175
+          "x": 538.299,
+          "y": 738.584
         },
         {
-          "x": 540.506,
-          "y": 739.877
+          "x": 540.162,
+          "y": 739.27
         },
         {
-          "x": 542.378,
-          "y": 740.579
+          "x": 542.025,
+          "y": 739.957
         },
         {
-          "x": 544.25,
-          "y": 741.281
+          "x": 543.888,
+          "y": 740.643
         },
         {
-          "x": 546.122,
-          "y": 741.983
+          "x": 545.751,
+          "y": 741.329
         },
         {
-          "x": 547.994,
-          "y": 742.685
+          "x": 547.614,
+          "y": 742.016
         },
         {
-          "x": 549.866,
-          "y": 743.387
+          "x": 549.477,
+          "y": 742.702
         },
         {
-          "x": 551.738,
-          "y": 744.089
+          "x": 551.341,
+          "y": 743.389
         },
         {
-          "x": 553.61,
-          "y": 744.791
+          "x": 553.204,
+          "y": 744.075
         },
         {
-          "x": 555.481,
-          "y": 745.493
+          "x": 555.067,
+          "y": 744.761
         },
         {
-          "x": 557.353,
-          "y": 746.195
+          "x": 556.93,
+          "y": 745.448
         },
         {
-          "x": 559.225,
-          "y": 746.897
+          "x": 558.795,
+          "y": 746.129
         },
         {
-          "x": 561.097,
-          "y": 747.599
+          "x": 560.673,
+          "y": 746.774
         },
         {
-          "x": 562.969,
-          "y": 748.301
+          "x": 562.564,
+          "y": 747.379
         },
         {
-          "x": 564.841,
-          "y": 749.003
+          "x": 564.468,
+          "y": 747.943
         },
         {
-          "x": 566.713,
-          "y": 749.705
+          "x": 566.383,
+          "y": 748.466
         },
         {
-          "x": 568.585,
-          "y": 750.407
+          "x": 568.308,
+          "y": 748.952
         },
         {
-          "x": 570.457,
-          "y": 751.109
+          "x": 570.234,
+          "y": 749.434
         },
         {
-          "x": 572.329,
-          "y": 751.811
+          "x": 572.161,
+          "y": 749.915
         },
         {
-          "x": 574.201,
-          "y": 752.513
+          "x": 574.087,
+          "y": 750.397
         },
         {
-          "x": 576.073,
-          "y": 753.215
+          "x": 576.013,
+          "y": 750.878
         },
         {
-          "x": 577.945,
-          "y": 753.917
+          "x": 577.939,
+          "y": 751.363
         },
         {
-          "x": 579.817,
-          "y": 754.619
+          "x": 579.846,
+          "y": 751.913
         },
         {
-          "x": 581.683,
-          "y": 755.337
+          "x": 581.719,
+          "y": 752.572
         },
         {
-          "x": 583.535,
-          "y": 756.089
+          "x": 583.55,
+          "y": 753.339
         },
         {
-          "x": 585.373,
-          "y": 756.874
+          "x": 585.332,
+          "y": 754.213
         },
         {
-          "x": 587.194,
-          "y": 757.699
+          "x": 587.064,
+          "y": 755.185
         },
         {
-          "x": 589.001,
-          "y": 758.556
+          "x": 588.775,
+          "y": 756.191
         },
         {
-          "x": 590.79,
-          "y": 759.448
+          "x": 590.487,
+          "y": 757.198
         },
         {
-          "x": 592.561,
-          "y": 760.376
+          "x": 592.198,
+          "y": 758.205
         },
         {
-          "x": 594.315,
-          "y": 761.335
+          "x": 593.909,
+          "y": 759.211
         },
         {
-          "x": 596.058,
-          "y": 762.314
+          "x": 595.621,
+          "y": 760.218
         },
         {
-          "x": 597.8,
-          "y": 763.294
+          "x": 597.332,
+          "y": 761.225
         },
         {
-          "x": 599.543,
-          "y": 764.274
+          "x": 599.044,
+          "y": 762.232
         },
         {
-          "x": 601.285,
-          "y": 765.254
+          "x": 600.755,
+          "y": 763.238
         },
         {
-          "x": 603.028,
-          "y": 766.234
+          "x": 602.466,
+          "y": 764.245
         },
         {
-          "x": 604.77,
-          "y": 767.215
+          "x": 604.178,
+          "y": 765.252
         },
         {
-          "x": 606.513,
-          "y": 768.195
+          "x": 605.889,
+          "y": 766.258
         },
         {
-          "x": 608.255,
-          "y": 769.175
+          "x": 607.601,
+          "y": 767.265
         },
         {
-          "x": 609.998,
-          "y": 770.155
+          "x": 609.312,
+          "y": 768.272
         },
         {
-          "x": 611.74,
-          "y": 771.135
+          "x": 611.023,
+          "y": 769.279
         },
         {
-          "x": 613.483,
-          "y": 772.115
+          "x": 612.735,
+          "y": 770.285
         },
         {
-          "x": 615.225,
-          "y": 773.096
+          "x": 614.446,
+          "y": 771.292
         },
         {
-          "x": 616.968,
-          "y": 774.076
+          "x": 616.158,
+          "y": 772.299
         },
         {
-          "x": 618.71,
-          "y": 775.056
+          "x": 617.869,
+          "y": 773.305
         },
         {
-          "x": 620.453,
-          "y": 776.036
+          "x": 619.581,
+          "y": 774.312
         },
         {
-          "x": 622.195,
-          "y": 777.016
+          "x": 621.292,
+          "y": 775.319
         },
         {
-          "x": 623.938,
-          "y": 777.996
+          "x": 623.003,
+          "y": 776.325
         },
         {
-          "x": 625.68,
-          "y": 778.976
+          "x": 624.715,
+          "y": 777.332
         },
         {
-          "x": 627.423,
-          "y": 779.957
+          "x": 626.426,
+          "y": 778.339
         },
         {
-          "x": 629.165,
-          "y": 780.937
+          "x": 628.138,
+          "y": 779.346
         },
         {
-          "x": 630.908,
-          "y": 781.917
+          "x": 629.849,
+          "y": 780.352
         },
         {
-          "x": 632.65,
-          "y": 782.897
+          "x": 631.56,
+          "y": 781.359
         },
         {
-          "x": 634.393,
-          "y": 783.877
+          "x": 633.272,
+          "y": 782.366
         },
         {
-          "x": 636.135,
-          "y": 784.857
+          "x": 634.983,
+          "y": 783.372
         },
         {
-          "x": 637.878,
-          "y": 785.837
+          "x": 636.695,
+          "y": 784.379
         },
         {
-          "x": 639.62,
-          "y": 786.818
+          "x": 638.406,
+          "y": 785.386
         },
         {
-          "x": 641.363,
-          "y": 787.798
+          "x": 640.117,
+          "y": 786.393
         },
         {
-          "x": 643.105,
-          "y": 788.778
+          "x": 641.829,
+          "y": 787.399
         },
         {
-          "x": 644.848,
-          "y": 789.758
+          "x": 643.54,
+          "y": 788.406
         },
         {
-          "x": 646.59,
-          "y": 790.738
+          "x": 645.252,
+          "y": 789.413
         },
         {
-          "x": 648.333,
-          "y": 791.718
+          "x": 646.963,
+          "y": 790.419
         },
         {
-          "x": 650.075,
-          "y": 792.699
+          "x": 648.674,
+          "y": 791.426
         },
         {
-          "x": 651.818,
-          "y": 793.679
+          "x": 650.386,
+          "y": 792.433
         },
         {
-          "x": 653.56,
-          "y": 794.659
+          "x": 652.097,
+          "y": 793.44
         },
         {
-          "x": 655.303,
-          "y": 795.639
+          "x": 653.809,
+          "y": 794.446
         },
         {
-          "x": 657.045,
-          "y": 796.619
+          "x": 655.52,
+          "y": 795.453
         },
         {
-          "x": 658.788,
-          "y": 797.599
+          "x": 657.232,
+          "y": 796.46
         },
         {
-          "x": 660.53,
-          "y": 798.579
+          "x": 658.943,
+          "y": 797.466
         },
         {
-          "x": 662.273,
-          "y": 799.56
+          "x": 660.654,
+          "y": 798.473
         },
         {
-          "x": 664.015,
-          "y": 800.54
+          "x": 662.366,
+          "y": 799.48
         },
         {
-          "x": 665.758,
-          "y": 801.52
+          "x": 664.077,
+          "y": 800.487
+        },
+        {
+          "x": 665.789,
+          "y": 801.493
         },
         {
           "x": 667.5,
@@ -11605,7 +11664,8 @@
           "y": 802.5
         }
       ],
-      "availabilityNote": "Existing strategic connection, no additional port or legal topology introduced."
+      "availabilityNote": "Existing strategic connection, no additional port or legal topology introduced.",
+      "sampleStep": 2
     },
     "naples:palermo": {
       "from": "naples",
@@ -47386,6 +47446,1952 @@
       "sampleStep": 1,
       "arcLengthProgress": true,
       "availabilityNote": "Historical ports extant in 1780."
+    },
+    "ajaccio:marseille": {
+      "from": "ajaccio",
+      "to": "marseille",
+      "validFromYear": 1780,
+      "referenceYear": 1780,
+      "sourceYears": [
+        1764
+      ],
+      "sources": [
+        "bellinCorsica1764",
+        "bellinBonifacio1764"
+      ],
+      "confidence": "Period chart-informed strategic lane; computed schematic coast geometry, not a documented or georeferenced historical track.",
+      "notes": "Natural source-water strategic maritime connection between historical port approaches. Existing center-distance ETA rule retained; no modern canal or exact voyage claim.",
+      "points": [
+        {
+          "x": 547.5,
+          "y": 737.5
+        },
+        {
+          "x": 545.595,
+          "y": 736.905
+        },
+        {
+          "x": 543.69,
+          "y": 736.31
+        },
+        {
+          "x": 541.786,
+          "y": 735.714
+        },
+        {
+          "x": 539.881,
+          "y": 735.119
+        },
+        {
+          "x": 537.976,
+          "y": 734.524
+        },
+        {
+          "x": 536.071,
+          "y": 733.929
+        },
+        {
+          "x": 534.167,
+          "y": 733.333
+        },
+        {
+          "x": 532.262,
+          "y": 732.738
+        },
+        {
+          "x": 530.357,
+          "y": 732.143
+        },
+        {
+          "x": 528.452,
+          "y": 731.548
+        },
+        {
+          "x": 526.548,
+          "y": 730.952
+        },
+        {
+          "x": 524.643,
+          "y": 730.357
+        },
+        {
+          "x": 522.738,
+          "y": 729.762
+        },
+        {
+          "x": 520.833,
+          "y": 729.167
+        },
+        {
+          "x": 518.929,
+          "y": 728.571
+        },
+        {
+          "x": 517.024,
+          "y": 727.976
+        },
+        {
+          "x": 515.119,
+          "y": 727.381
+        },
+        {
+          "x": 513.214,
+          "y": 726.786
+        },
+        {
+          "x": 511.31,
+          "y": 726.19
+        },
+        {
+          "x": 509.405,
+          "y": 725.595
+        },
+        {
+          "x": 507.5,
+          "y": 725
+        },
+        {
+          "x": 505.595,
+          "y": 724.405
+        },
+        {
+          "x": 503.69,
+          "y": 723.81
+        },
+        {
+          "x": 501.786,
+          "y": 723.214
+        },
+        {
+          "x": 499.881,
+          "y": 722.619
+        },
+        {
+          "x": 497.976,
+          "y": 722.024
+        },
+        {
+          "x": 496.071,
+          "y": 721.429
+        },
+        {
+          "x": 494.167,
+          "y": 720.833
+        },
+        {
+          "x": 492.262,
+          "y": 720.238
+        },
+        {
+          "x": 490.357,
+          "y": 719.643
+        },
+        {
+          "x": 488.452,
+          "y": 719.048
+        },
+        {
+          "x": 486.548,
+          "y": 718.452
+        },
+        {
+          "x": 484.643,
+          "y": 717.857
+        },
+        {
+          "x": 482.738,
+          "y": 717.262
+        },
+        {
+          "x": 480.833,
+          "y": 716.667
+        },
+        {
+          "x": 478.929,
+          "y": 716.071
+        },
+        {
+          "x": 477.024,
+          "y": 715.476
+        },
+        {
+          "x": 475.119,
+          "y": 714.881
+        },
+        {
+          "x": 473.214,
+          "y": 714.286
+        },
+        {
+          "x": 471.31,
+          "y": 713.69
+        },
+        {
+          "x": 469.405,
+          "y": 713.095
+        },
+        {
+          "x": 467.5,
+          "y": 712.5
+        }
+      ],
+      "referenceControlPoints": [
+        {
+          "x": 547.5,
+          "y": 737.5
+        },
+        {
+          "x": 467.5,
+          "y": 712.5
+        }
+      ],
+      "availabilityNote": "New strategic historical island port connection.",
+      "sampleStep": 2
+    },
+    "ajaccio:naples": {
+      "from": "ajaccio",
+      "to": "naples",
+      "validFromYear": 1780,
+      "referenceYear": 1780,
+      "sourceYears": [
+        1764
+      ],
+      "sources": [
+        "bellinCorsica1764",
+        "bellinBonifacio1764"
+      ],
+      "confidence": "Period chart-informed strategic lane; computed schematic coast geometry, not a documented or georeferenced historical track.",
+      "notes": "Natural source-water strategic maritime connection between historical port approaches. Existing center-distance ETA rule retained; no modern canal or exact voyage claim.",
+      "points": [
+        {
+          "x": 547.5,
+          "y": 737.5
+        },
+        {
+          "x": 548.389,
+          "y": 739.278
+        },
+        {
+          "x": 549.278,
+          "y": 741.055
+        },
+        {
+          "x": 550.166,
+          "y": 742.833
+        },
+        {
+          "x": 551.055,
+          "y": 744.61
+        },
+        {
+          "x": 552.106,
+          "y": 746.288
+        },
+        {
+          "x": 553.735,
+          "y": 747.393
+        },
+        {
+          "x": 555.682,
+          "y": 747.745
+        },
+        {
+          "x": 557.663,
+          "y": 747.897
+        },
+        {
+          "x": 559.645,
+          "y": 748.05
+        },
+        {
+          "x": 561.626,
+          "y": 748.202
+        },
+        {
+          "x": 563.608,
+          "y": 748.354
+        },
+        {
+          "x": 565.589,
+          "y": 748.507
+        },
+        {
+          "x": 567.571,
+          "y": 748.659
+        },
+        {
+          "x": 569.552,
+          "y": 748.812
+        },
+        {
+          "x": 571.534,
+          "y": 748.964
+        },
+        {
+          "x": 573.515,
+          "y": 749.117
+        },
+        {
+          "x": 575.497,
+          "y": 749.269
+        },
+        {
+          "x": 577.479,
+          "y": 749.421
+        },
+        {
+          "x": 579.46,
+          "y": 749.574
+        },
+        {
+          "x": 581.442,
+          "y": 749.726
+        },
+        {
+          "x": 583.423,
+          "y": 749.879
+        },
+        {
+          "x": 585.405,
+          "y": 750.031
+        },
+        {
+          "x": 587.386,
+          "y": 750.184
+        },
+        {
+          "x": 589.368,
+          "y": 750.336
+        },
+        {
+          "x": 591.349,
+          "y": 750.488
+        },
+        {
+          "x": 593.331,
+          "y": 750.641
+        },
+        {
+          "x": 595.312,
+          "y": 750.793
+        },
+        {
+          "x": 597.294,
+          "y": 750.946
+        },
+        {
+          "x": 599.275,
+          "y": 751.098
+        },
+        {
+          "x": 601.257,
+          "y": 751.251
+        },
+        {
+          "x": 603.239,
+          "y": 751.403
+        },
+        {
+          "x": 605.22,
+          "y": 751.555
+        },
+        {
+          "x": 607.202,
+          "y": 751.708
+        },
+        {
+          "x": 609.183,
+          "y": 751.86
+        },
+        {
+          "x": 611.165,
+          "y": 752.013
+        },
+        {
+          "x": 613.146,
+          "y": 752.165
+        },
+        {
+          "x": 615.128,
+          "y": 752.318
+        },
+        {
+          "x": 617.109,
+          "y": 752.47
+        },
+        {
+          "x": 619.091,
+          "y": 752.622
+        },
+        {
+          "x": 621.072,
+          "y": 752.775
+        },
+        {
+          "x": 623.054,
+          "y": 752.927
+        },
+        {
+          "x": 625.035,
+          "y": 753.08
+        },
+        {
+          "x": 627.017,
+          "y": 753.232
+        },
+        {
+          "x": 628.999,
+          "y": 753.385
+        },
+        {
+          "x": 630.98,
+          "y": 753.537
+        },
+        {
+          "x": 632.962,
+          "y": 753.689
+        },
+        {
+          "x": 634.943,
+          "y": 753.842
+        },
+        {
+          "x": 636.925,
+          "y": 753.994
+        },
+        {
+          "x": 638.906,
+          "y": 754.147
+        },
+        {
+          "x": 640.888,
+          "y": 754.299
+        },
+        {
+          "x": 642.869,
+          "y": 754.451
+        },
+        {
+          "x": 644.851,
+          "y": 754.604
+        },
+        {
+          "x": 646.832,
+          "y": 754.756
+        },
+        {
+          "x": 648.814,
+          "y": 754.909
+        },
+        {
+          "x": 650.795,
+          "y": 755.061
+        },
+        {
+          "x": 652.777,
+          "y": 755.214
+        },
+        {
+          "x": 654.758,
+          "y": 755.366
+        },
+        {
+          "x": 656.74,
+          "y": 755.518
+        },
+        {
+          "x": 658.722,
+          "y": 755.671
+        },
+        {
+          "x": 660.703,
+          "y": 755.823
+        },
+        {
+          "x": 662.685,
+          "y": 755.976
+        },
+        {
+          "x": 664.666,
+          "y": 756.128
+        },
+        {
+          "x": 666.648,
+          "y": 756.281
+        },
+        {
+          "x": 668.629,
+          "y": 756.433
+        },
+        {
+          "x": 670.611,
+          "y": 756.585
+        },
+        {
+          "x": 672.592,
+          "y": 756.738
+        },
+        {
+          "x": 674.574,
+          "y": 756.89
+        },
+        {
+          "x": 676.555,
+          "y": 757.043
+        },
+        {
+          "x": 678.537,
+          "y": 757.195
+        },
+        {
+          "x": 680.518,
+          "y": 757.348
+        },
+        {
+          "x": 682.5,
+          "y": 757.5
+        }
+      ],
+      "referenceControlPoints": [
+        {
+          "x": 547.5,
+          "y": 737.5
+        },
+        {
+          "x": 682.5,
+          "y": 757.5
+        }
+      ],
+      "availabilityNote": "New strategic historical island port connection.",
+      "sampleStep": 2
+    },
+    "ajaccio:cagliari": {
+      "from": "ajaccio",
+      "to": "cagliari",
+      "validFromYear": 1780,
+      "referenceYear": 1780,
+      "sourceYears": [
+        1764
+      ],
+      "sources": [
+        "bellinCorsica1764",
+        "bellinBonifacio1764",
+        "rouxCagliari1764"
+      ],
+      "confidence": "Period chart-informed strategic lane; computed schematic coast geometry, not a documented or georeferenced historical track.",
+      "notes": "Natural source-water strategic maritime connection between historical port approaches. Existing center-distance ETA rule retained; no modern canal or exact voyage claim.",
+      "points": [
+        {
+          "x": 547.5,
+          "y": 737.5
+        },
+        {
+          "x": 546.48,
+          "y": 739.2
+        },
+        {
+          "x": 545.459,
+          "y": 740.901
+        },
+        {
+          "x": 544.439,
+          "y": 742.601
+        },
+        {
+          "x": 543.419,
+          "y": 744.302
+        },
+        {
+          "x": 542.399,
+          "y": 746.002
+        },
+        {
+          "x": 541.378,
+          "y": 747.703
+        },
+        {
+          "x": 540.358,
+          "y": 749.403
+        },
+        {
+          "x": 539.338,
+          "y": 751.104
+        },
+        {
+          "x": 538.318,
+          "y": 752.804
+        },
+        {
+          "x": 537.297,
+          "y": 754.505
+        },
+        {
+          "x": 536.277,
+          "y": 756.205
+        },
+        {
+          "x": 535.332,
+          "y": 757.947
+        },
+        {
+          "x": 534.583,
+          "y": 759.782
+        },
+        {
+          "x": 534.103,
+          "y": 761.704
+        },
+        {
+          "x": 533.891,
+          "y": 763.673
+        },
+        {
+          "x": 533.95,
+          "y": 765.653
+        },
+        {
+          "x": 534.287,
+          "y": 767.605
+        },
+        {
+          "x": 534.837,
+          "y": 769.51
+        },
+        {
+          "x": 535.464,
+          "y": 771.391
+        },
+        {
+          "x": 536.091,
+          "y": 773.272
+        },
+        {
+          "x": 536.718,
+          "y": 775.153
+        },
+        {
+          "x": 537.345,
+          "y": 777.035
+        },
+        {
+          "x": 537.972,
+          "y": 778.916
+        },
+        {
+          "x": 538.599,
+          "y": 780.797
+        },
+        {
+          "x": 539.226,
+          "y": 782.679
+        },
+        {
+          "x": 539.853,
+          "y": 784.56
+        },
+        {
+          "x": 540.48,
+          "y": 786.441
+        },
+        {
+          "x": 541.124,
+          "y": 788.317
+        },
+        {
+          "x": 542.04,
+          "y": 790.069
+        },
+        {
+          "x": 543.454,
+          "y": 791.443
+        },
+        {
+          "x": 545.255,
+          "y": 792.245
+        },
+        {
+          "x": 547.216,
+          "y": 792.496
+        },
+        {
+          "x": 549.199,
+          "y": 792.5
+        },
+        {
+          "x": 551.182,
+          "y": 792.5
+        },
+        {
+          "x": 553.165,
+          "y": 792.5
+        },
+        {
+          "x": 555.148,
+          "y": 792.5
+        },
+        {
+          "x": 557.131,
+          "y": 792.5
+        },
+        {
+          "x": 559.114,
+          "y": 792.5
+        },
+        {
+          "x": 561.097,
+          "y": 792.5
+        },
+        {
+          "x": 562.492,
+          "y": 791.466
+        },
+        {
+          "x": 562.5,
+          "y": 789.483
+        },
+        {
+          "x": 562.5,
+          "y": 787.5
+        }
+      ],
+      "referenceControlPoints": [
+        {
+          "x": 547.5,
+          "y": 737.5
+        },
+        {
+          "x": 562.5,
+          "y": 787.5
+        }
+      ],
+      "availabilityNote": "New strategic historical island port connection.",
+      "sampleStep": 2
+    },
+    "cagliari:palermo": {
+      "from": "cagliari",
+      "to": "palermo",
+      "validFromYear": 1780,
+      "referenceYear": 1780,
+      "sourceYears": [
+        1764
+      ],
+      "sources": [
+        "rouxCagliari1764",
+        "bellinBonifacio1764"
+      ],
+      "confidence": "Period chart-informed strategic lane; computed schematic coast geometry, not a documented or georeferenced historical track.",
+      "notes": "Natural source-water strategic maritime connection between historical port approaches. Existing center-distance ETA rule retained; no modern canal or exact voyage claim.",
+      "points": [
+        {
+          "x": 562.5,
+          "y": 787.5
+        },
+        {
+          "x": 564.444,
+          "y": 787.778
+        },
+        {
+          "x": 566.389,
+          "y": 788.056
+        },
+        {
+          "x": 568.333,
+          "y": 788.333
+        },
+        {
+          "x": 570.278,
+          "y": 788.611
+        },
+        {
+          "x": 572.222,
+          "y": 788.889
+        },
+        {
+          "x": 574.167,
+          "y": 789.167
+        },
+        {
+          "x": 576.111,
+          "y": 789.444
+        },
+        {
+          "x": 578.056,
+          "y": 789.722
+        },
+        {
+          "x": 580,
+          "y": 790
+        },
+        {
+          "x": 581.944,
+          "y": 790.278
+        },
+        {
+          "x": 583.889,
+          "y": 790.556
+        },
+        {
+          "x": 585.833,
+          "y": 790.833
+        },
+        {
+          "x": 587.778,
+          "y": 791.111
+        },
+        {
+          "x": 589.722,
+          "y": 791.389
+        },
+        {
+          "x": 591.667,
+          "y": 791.667
+        },
+        {
+          "x": 593.611,
+          "y": 791.944
+        },
+        {
+          "x": 595.556,
+          "y": 792.222
+        },
+        {
+          "x": 597.5,
+          "y": 792.5
+        },
+        {
+          "x": 599.444,
+          "y": 792.778
+        },
+        {
+          "x": 601.389,
+          "y": 793.056
+        },
+        {
+          "x": 603.333,
+          "y": 793.333
+        },
+        {
+          "x": 605.278,
+          "y": 793.611
+        },
+        {
+          "x": 607.222,
+          "y": 793.889
+        },
+        {
+          "x": 609.167,
+          "y": 794.167
+        },
+        {
+          "x": 611.111,
+          "y": 794.444
+        },
+        {
+          "x": 613.056,
+          "y": 794.722
+        },
+        {
+          "x": 615,
+          "y": 795
+        },
+        {
+          "x": 616.944,
+          "y": 795.278
+        },
+        {
+          "x": 618.889,
+          "y": 795.556
+        },
+        {
+          "x": 620.833,
+          "y": 795.833
+        },
+        {
+          "x": 622.778,
+          "y": 796.111
+        },
+        {
+          "x": 624.722,
+          "y": 796.389
+        },
+        {
+          "x": 626.667,
+          "y": 796.667
+        },
+        {
+          "x": 628.611,
+          "y": 796.944
+        },
+        {
+          "x": 630.556,
+          "y": 797.222
+        },
+        {
+          "x": 632.5,
+          "y": 797.5
+        },
+        {
+          "x": 634.444,
+          "y": 797.778
+        },
+        {
+          "x": 636.389,
+          "y": 798.056
+        },
+        {
+          "x": 638.333,
+          "y": 798.333
+        },
+        {
+          "x": 640.278,
+          "y": 798.611
+        },
+        {
+          "x": 642.222,
+          "y": 798.889
+        },
+        {
+          "x": 644.167,
+          "y": 799.167
+        },
+        {
+          "x": 646.111,
+          "y": 799.444
+        },
+        {
+          "x": 648.056,
+          "y": 799.722
+        },
+        {
+          "x": 650,
+          "y": 800
+        },
+        {
+          "x": 651.944,
+          "y": 800.278
+        },
+        {
+          "x": 653.889,
+          "y": 800.556
+        },
+        {
+          "x": 655.833,
+          "y": 800.833
+        },
+        {
+          "x": 657.778,
+          "y": 801.111
+        },
+        {
+          "x": 659.722,
+          "y": 801.389
+        },
+        {
+          "x": 661.667,
+          "y": 801.667
+        },
+        {
+          "x": 663.611,
+          "y": 801.944
+        },
+        {
+          "x": 665.556,
+          "y": 802.222
+        },
+        {
+          "x": 667.5,
+          "y": 802.5
+        }
+      ],
+      "referenceControlPoints": [
+        {
+          "x": 562.5,
+          "y": 787.5
+        },
+        {
+          "x": 667.5,
+          "y": 802.5
+        }
+      ],
+      "availabilityNote": "New strategic historical island port connection.",
+      "sampleStep": 2
+    },
+    "cagliari:tunis": {
+      "from": "cagliari",
+      "to": "tunis",
+      "validFromYear": 1780,
+      "referenceYear": 1780,
+      "sourceYears": [
+        1764
+      ],
+      "sources": [
+        "rouxCagliari1764",
+        "bellinBonifacio1764"
+      ],
+      "confidence": "Period chart-informed strategic lane; computed schematic coast geometry, not a documented or georeferenced historical track.",
+      "notes": "Natural source-water strategic maritime connection between historical port approaches. Existing center-distance ETA rule retained; no modern canal or exact voyage claim.",
+      "points": [
+        {
+          "x": 562.5,
+          "y": 787.5
+        },
+        {
+          "x": 563.777,
+          "y": 788.989
+        },
+        {
+          "x": 565.053,
+          "y": 790.479
+        },
+        {
+          "x": 566.33,
+          "y": 791.968
+        },
+        {
+          "x": 567.606,
+          "y": 793.457
+        },
+        {
+          "x": 568.883,
+          "y": 794.946
+        },
+        {
+          "x": 570.159,
+          "y": 796.436
+        },
+        {
+          "x": 571.436,
+          "y": 797.925
+        },
+        {
+          "x": 572.712,
+          "y": 799.414
+        },
+        {
+          "x": 573.989,
+          "y": 800.903
+        },
+        {
+          "x": 575.265,
+          "y": 802.393
+        },
+        {
+          "x": 576.542,
+          "y": 803.882
+        },
+        {
+          "x": 577.818,
+          "y": 805.371
+        },
+        {
+          "x": 579.095,
+          "y": 806.861
+        },
+        {
+          "x": 580.371,
+          "y": 808.35
+        },
+        {
+          "x": 581.648,
+          "y": 809.839
+        },
+        {
+          "x": 582.924,
+          "y": 811.328
+        },
+        {
+          "x": 584.201,
+          "y": 812.818
+        },
+        {
+          "x": 585.477,
+          "y": 814.307
+        },
+        {
+          "x": 586.754,
+          "y": 815.796
+        },
+        {
+          "x": 588.03,
+          "y": 817.285
+        },
+        {
+          "x": 589.307,
+          "y": 818.775
+        },
+        {
+          "x": 590.583,
+          "y": 820.264
+        },
+        {
+          "x": 591.855,
+          "y": 821.757
+        },
+        {
+          "x": 592.496,
+          "y": 823.577
+        },
+        {
+          "x": 592.5,
+          "y": 825.539
+        },
+        {
+          "x": 593,
+          "y": 826
+        }
+      ],
+      "referenceControlPoints": [
+        {
+          "x": 562.5,
+          "y": 787.5
+        },
+        {
+          "x": 593,
+          "y": 826
+        }
+      ],
+      "availabilityNote": "New strategic historical island port connection.",
+      "sampleStep": 2
+    },
+    "cork:plymouth": {
+      "from": "cork",
+      "to": "plymouth",
+      "validFromYear": 1780,
+      "referenceYear": 1780,
+      "sourceYears": [
+        1778,
+        1780
+      ],
+      "sources": [
+        "corkHarbour1780",
+        "corkTrade1778"
+      ],
+      "confidence": "Period chart-informed strategic lane; computed schematic coast geometry, not a documented or georeferenced historical track.",
+      "notes": "Water-only path between approximate historical offshore approaches; existing center-distance gameplay ETA rule retained.",
+      "points": [
+        {
+          "x": 132.5,
+          "y": 537.5
+        },
+        {
+          "x": 134.189,
+          "y": 538.539
+        },
+        {
+          "x": 135.878,
+          "y": 539.578
+        },
+        {
+          "x": 137.566,
+          "y": 540.618
+        },
+        {
+          "x": 139.255,
+          "y": 541.657
+        },
+        {
+          "x": 140.944,
+          "y": 542.696
+        },
+        {
+          "x": 142.633,
+          "y": 543.735
+        },
+        {
+          "x": 144.321,
+          "y": 544.775
+        },
+        {
+          "x": 146.01,
+          "y": 545.814
+        },
+        {
+          "x": 147.699,
+          "y": 546.853
+        },
+        {
+          "x": 149.388,
+          "y": 547.892
+        },
+        {
+          "x": 151.076,
+          "y": 548.932
+        },
+        {
+          "x": 152.765,
+          "y": 549.971
+        },
+        {
+          "x": 154.454,
+          "y": 551.01
+        },
+        {
+          "x": 156.143,
+          "y": 552.049
+        },
+        {
+          "x": 157.832,
+          "y": 553.089
+        },
+        {
+          "x": 159.52,
+          "y": 554.128
+        },
+        {
+          "x": 161.209,
+          "y": 555.167
+        },
+        {
+          "x": 162.898,
+          "y": 556.206
+        },
+        {
+          "x": 164.587,
+          "y": 557.246
+        },
+        {
+          "x": 166.275,
+          "y": 558.285
+        },
+        {
+          "x": 167.964,
+          "y": 559.324
+        },
+        {
+          "x": 169.653,
+          "y": 560.363
+        },
+        {
+          "x": 171.342,
+          "y": 561.403
+        },
+        {
+          "x": 173.03,
+          "y": 562.442
+        },
+        {
+          "x": 174.719,
+          "y": 563.481
+        },
+        {
+          "x": 176.408,
+          "y": 564.52
+        },
+        {
+          "x": 178.097,
+          "y": 565.56
+        },
+        {
+          "x": 179.786,
+          "y": 566.599
+        },
+        {
+          "x": 181.474,
+          "y": 567.638
+        },
+        {
+          "x": 183.163,
+          "y": 568.677
+        },
+        {
+          "x": 184.852,
+          "y": 569.717
+        },
+        {
+          "x": 186.541,
+          "y": 570.756
+        },
+        {
+          "x": 188.229,
+          "y": 571.795
+        },
+        {
+          "x": 189.918,
+          "y": 572.834
+        },
+        {
+          "x": 191.623,
+          "y": 573.846
+        },
+        {
+          "x": 193.393,
+          "y": 574.737
+        },
+        {
+          "x": 195.239,
+          "y": 575.461
+        },
+        {
+          "x": 197.139,
+          "y": 576.025
+        },
+        {
+          "x": 199.087,
+          "y": 576.387
+        },
+        {
+          "x": 201.06,
+          "y": 576.581
+        },
+        {
+          "x": 203.042,
+          "y": 576.58
+        },
+        {
+          "x": 205.017,
+          "y": 576.414
+        },
+        {
+          "x": 206.981,
+          "y": 576.146
+        },
+        {
+          "x": 208.944,
+          "y": 575.865
+        },
+        {
+          "x": 210.907,
+          "y": 575.585
+        },
+        {
+          "x": 212.87,
+          "y": 575.304
+        },
+        {
+          "x": 214.833,
+          "y": 575.024
+        },
+        {
+          "x": 216.796,
+          "y": 574.743
+        },
+        {
+          "x": 218.759,
+          "y": 574.463
+        },
+        {
+          "x": 220.722,
+          "y": 574.183
+        },
+        {
+          "x": 222.685,
+          "y": 573.902
+        },
+        {
+          "x": 224.648,
+          "y": 573.622
+        },
+        {
+          "x": 226.611,
+          "y": 573.341
+        },
+        {
+          "x": 228.574,
+          "y": 573.061
+        },
+        {
+          "x": 230.537,
+          "y": 572.78
+        },
+        {
+          "x": 232.5,
+          "y": 572.5
+        }
+      ],
+      "referenceControlPoints": [
+        {
+          "x": 132.5,
+          "y": 537.5
+        },
+        {
+          "x": 232.5,
+          "y": 572.5
+        }
+      ],
+      "availabilityNote": "New strategic connection to historic Cork port, same Crown abstraction.",
+      "sampleStep": 2
+    },
+    "cork:lisbon": {
+      "from": "cork",
+      "to": "lisbon",
+      "validFromYear": 1780,
+      "referenceYear": 1780,
+      "sourceYears": [
+        1778,
+        1780
+      ],
+      "sources": [
+        "corkHarbour1780",
+        "corkTrade1778"
+      ],
+      "confidence": "Period chart-informed strategic lane; computed schematic coast geometry, not a documented or georeferenced historical track.",
+      "notes": "Water-only path between approximate historical offshore approaches; existing center-distance gameplay ETA rule retained.",
+      "points": [
+        {
+          "x": 132.5,
+          "y": 537.5
+        },
+        {
+          "x": 132.157,
+          "y": 539.46
+        },
+        {
+          "x": 131.814,
+          "y": 541.419
+        },
+        {
+          "x": 131.471,
+          "y": 543.379
+        },
+        {
+          "x": 131.128,
+          "y": 545.338
+        },
+        {
+          "x": 130.785,
+          "y": 547.298
+        },
+        {
+          "x": 130.442,
+          "y": 549.258
+        },
+        {
+          "x": 130.099,
+          "y": 551.217
+        },
+        {
+          "x": 129.757,
+          "y": 553.177
+        },
+        {
+          "x": 129.414,
+          "y": 555.136
+        },
+        {
+          "x": 129.071,
+          "y": 557.096
+        },
+        {
+          "x": 128.728,
+          "y": 559.056
+        },
+        {
+          "x": 128.385,
+          "y": 561.015
+        },
+        {
+          "x": 128.042,
+          "y": 562.975
+        },
+        {
+          "x": 127.699,
+          "y": 564.934
+        },
+        {
+          "x": 127.356,
+          "y": 566.894
+        },
+        {
+          "x": 127.013,
+          "y": 568.854
+        },
+        {
+          "x": 126.67,
+          "y": 570.813
+        },
+        {
+          "x": 126.327,
+          "y": 572.773
+        },
+        {
+          "x": 125.984,
+          "y": 574.732
+        },
+        {
+          "x": 125.641,
+          "y": 576.692
+        },
+        {
+          "x": 125.298,
+          "y": 578.652
+        },
+        {
+          "x": 124.956,
+          "y": 580.611
+        },
+        {
+          "x": 124.613,
+          "y": 582.571
+        },
+        {
+          "x": 124.27,
+          "y": 584.53
+        },
+        {
+          "x": 123.927,
+          "y": 586.49
+        },
+        {
+          "x": 123.584,
+          "y": 588.45
+        },
+        {
+          "x": 123.241,
+          "y": 590.409
+        },
+        {
+          "x": 122.898,
+          "y": 592.369
+        },
+        {
+          "x": 122.555,
+          "y": 594.328
+        },
+        {
+          "x": 122.212,
+          "y": 596.288
+        },
+        {
+          "x": 121.869,
+          "y": 598.248
+        },
+        {
+          "x": 121.526,
+          "y": 600.207
+        },
+        {
+          "x": 121.183,
+          "y": 602.167
+        },
+        {
+          "x": 120.84,
+          "y": 604.126
+        },
+        {
+          "x": 120.497,
+          "y": 606.086
+        },
+        {
+          "x": 120.155,
+          "y": 608.046
+        },
+        {
+          "x": 119.812,
+          "y": 610.005
+        },
+        {
+          "x": 119.469,
+          "y": 611.965
+        },
+        {
+          "x": 119.126,
+          "y": 613.925
+        },
+        {
+          "x": 118.783,
+          "y": 615.884
+        },
+        {
+          "x": 118.44,
+          "y": 617.844
+        },
+        {
+          "x": 118.097,
+          "y": 619.803
+        },
+        {
+          "x": 117.754,
+          "y": 621.763
+        },
+        {
+          "x": 117.411,
+          "y": 623.723
+        },
+        {
+          "x": 117.068,
+          "y": 625.682
+        },
+        {
+          "x": 116.725,
+          "y": 627.642
+        },
+        {
+          "x": 116.382,
+          "y": 629.601
+        },
+        {
+          "x": 116.039,
+          "y": 631.561
+        },
+        {
+          "x": 115.696,
+          "y": 633.521
+        },
+        {
+          "x": 115.353,
+          "y": 635.48
+        },
+        {
+          "x": 115.011,
+          "y": 637.44
+        },
+        {
+          "x": 114.668,
+          "y": 639.399
+        },
+        {
+          "x": 114.325,
+          "y": 641.359
+        },
+        {
+          "x": 113.982,
+          "y": 643.319
+        },
+        {
+          "x": 113.639,
+          "y": 645.278
+        },
+        {
+          "x": 113.296,
+          "y": 647.238
+        },
+        {
+          "x": 112.953,
+          "y": 649.197
+        },
+        {
+          "x": 112.61,
+          "y": 651.157
+        },
+        {
+          "x": 112.267,
+          "y": 653.117
+        },
+        {
+          "x": 111.924,
+          "y": 655.076
+        },
+        {
+          "x": 111.581,
+          "y": 657.036
+        },
+        {
+          "x": 111.238,
+          "y": 658.995
+        },
+        {
+          "x": 110.895,
+          "y": 660.955
+        },
+        {
+          "x": 110.552,
+          "y": 662.915
+        },
+        {
+          "x": 110.21,
+          "y": 664.874
+        },
+        {
+          "x": 109.867,
+          "y": 666.834
+        },
+        {
+          "x": 109.524,
+          "y": 668.793
+        },
+        {
+          "x": 109.181,
+          "y": 670.753
+        },
+        {
+          "x": 108.838,
+          "y": 672.713
+        },
+        {
+          "x": 108.495,
+          "y": 674.672
+        },
+        {
+          "x": 108.152,
+          "y": 676.632
+        },
+        {
+          "x": 107.809,
+          "y": 678.591
+        },
+        {
+          "x": 107.466,
+          "y": 680.551
+        },
+        {
+          "x": 107.123,
+          "y": 682.511
+        },
+        {
+          "x": 106.78,
+          "y": 684.47
+        },
+        {
+          "x": 106.437,
+          "y": 686.43
+        },
+        {
+          "x": 106.094,
+          "y": 688.389
+        },
+        {
+          "x": 105.751,
+          "y": 690.349
+        },
+        {
+          "x": 105.408,
+          "y": 692.309
+        },
+        {
+          "x": 105.066,
+          "y": 694.268
+        },
+        {
+          "x": 104.723,
+          "y": 696.228
+        },
+        {
+          "x": 104.38,
+          "y": 698.187
+        },
+        {
+          "x": 104.037,
+          "y": 700.147
+        },
+        {
+          "x": 103.694,
+          "y": 702.107
+        },
+        {
+          "x": 103.351,
+          "y": 704.066
+        },
+        {
+          "x": 103.008,
+          "y": 706.026
+        },
+        {
+          "x": 102.665,
+          "y": 707.985
+        },
+        {
+          "x": 102.322,
+          "y": 709.945
+        },
+        {
+          "x": 101.979,
+          "y": 711.905
+        },
+        {
+          "x": 101.636,
+          "y": 713.864
+        },
+        {
+          "x": 101.293,
+          "y": 715.824
+        },
+        {
+          "x": 100.95,
+          "y": 717.783
+        },
+        {
+          "x": 100.607,
+          "y": 719.743
+        },
+        {
+          "x": 100.265,
+          "y": 721.703
+        },
+        {
+          "x": 99.922,
+          "y": 723.662
+        },
+        {
+          "x": 99.579,
+          "y": 725.622
+        },
+        {
+          "x": 99.236,
+          "y": 727.581
+        },
+        {
+          "x": 98.893,
+          "y": 729.541
+        },
+        {
+          "x": 98.572,
+          "y": 731.504
+        },
+        {
+          "x": 98.29,
+          "y": 733.474
+        },
+        {
+          "x": 98.05,
+          "y": 735.448
+        },
+        {
+          "x": 97.856,
+          "y": 737.428
+        },
+        {
+          "x": 97.703,
+          "y": 739.412
+        },
+        {
+          "x": 97.593,
+          "y": 741.398
+        },
+        {
+          "x": 97.527,
+          "y": 743.386
+        },
+        {
+          "x": 97.501,
+          "y": 745.375
+        },
+        {
+          "x": 97.5,
+          "y": 747.365
+        },
+        {
+          "x": 97.5,
+          "y": 749.354
+        },
+        {
+          "x": 97.5,
+          "y": 751.343
+        },
+        {
+          "x": 97.5,
+          "y": 753.333
+        },
+        {
+          "x": 97.5,
+          "y": 755.322
+        },
+        {
+          "x": 97.5,
+          "y": 757.312
+        },
+        {
+          "x": 97.5,
+          "y": 759.301
+        },
+        {
+          "x": 97.5,
+          "y": 761.29
+        },
+        {
+          "x": 97.5,
+          "y": 763.28
+        },
+        {
+          "x": 97.5,
+          "y": 765.269
+        },
+        {
+          "x": 97.5,
+          "y": 767.259
+        },
+        {
+          "x": 97.5,
+          "y": 769.248
+        },
+        {
+          "x": 97.5,
+          "y": 771.237
+        },
+        {
+          "x": 97.5,
+          "y": 773.227
+        },
+        {
+          "x": 97.5,
+          "y": 775.216
+        },
+        {
+          "x": 97.5,
+          "y": 777.205
+        },
+        {
+          "x": 97.5,
+          "y": 779.195
+        },
+        {
+          "x": 97.5,
+          "y": 781.184
+        },
+        {
+          "x": 97.5,
+          "y": 783.174
+        },
+        {
+          "x": 97.5,
+          "y": 785.163
+        },
+        {
+          "x": 97.5,
+          "y": 787.152
+        },
+        {
+          "x": 97.5,
+          "y": 789.142
+        },
+        {
+          "x": 97.5,
+          "y": 791.131
+        },
+        {
+          "x": 97.5,
+          "y": 793.121
+        },
+        {
+          "x": 97.5,
+          "y": 795.11
+        },
+        {
+          "x": 97.5,
+          "y": 797.099
+        },
+        {
+          "x": 97.5,
+          "y": 799.089
+        },
+        {
+          "x": 97.5,
+          "y": 801.078
+        },
+        {
+          "x": 98.521,
+          "y": 802.491
+        },
+        {
+          "x": 100.511,
+          "y": 802.5
+        },
+        {
+          "x": 102.5,
+          "y": 802.5
+        }
+      ],
+      "referenceControlPoints": [
+        {
+          "x": 132.5,
+          "y": 537.5
+        },
+        {
+          "x": 102.5,
+          "y": 802.5
+        }
+      ],
+      "availabilityNote": "New strategic connection to historic Cork port, same Crown abstraction.",
+      "sampleStep": 2
     }
   },
   "portApproaches": {
@@ -47829,9 +49835,42 @@
         "bellinMalta1764"
       ],
       "note": "Schematic offshore approach to historic port, no exact berth/harbor route claim."
+    },
+    "ajaccio": {
+      "x": 547.5,
+      "y": 737.5,
+      "validFromYear": 1780,
+      "referenceYear": 1780,
+      "sources": [
+        "bellinCorsica1764",
+        "bellinBonifacio1764"
+      ],
+      "note": "Strategic open-water approach outside Ajaccio Bay, not exact berth. Historic bay source and actual water clearance."
+    },
+    "cagliari": {
+      "x": 562.5,
+      "y": 787.5,
+      "validFromYear": 1780,
+      "referenceYear": 1780,
+      "sources": [
+        "rouxCagliari1764",
+        "bellinBonifacio1764"
+      ],
+      "note": "Strategic offshore approach in historical Cagliari Bay, not exact berth."
+    },
+    "cork": {
+      "x": 132.5,
+      "y": 537.5,
+      "referenceYear": 1780,
+      "validFromYear": 1780,
+      "sources": [
+        "corkHarbour1780",
+        "corkTrade1778"
+      ],
+      "note": "Strategic offshore approach southeast of Cork Harbour mouth near Roches Point, avoiding invented inner river berth."
     }
   },
-  "notes": " Additional 14 strategic maritime lanes and two source-backed road corridors use coast-safe smoothed gameplay geometry; period evidence is not a claim of exact historical voyage/road track. Second reviewed batch adds 19 existing Atlantic, North Sea, Baltic, Gulf of Finland and Aegean/Med lanes. Existing topology and travel timing unchanged. Bounded residual corridor review adds six period-supported water-only records; remaining seven fallback lanes documented for coastline and harbor refinement. North African pilot: seven period-port, water-validated strategic connections. Distinct autonomous regencies under nominal Ottoman suzerainty (faction abstraction); no Moroccan or Oran ownership asserted. RCE Dutch stable exterior water from 1500 and 1850 source intersection; true Zuiderzee–Marsdiep approach, no 1876 canal. Historical port additions in Black Sea/Azov are route-local abstractions. Sicily 1779 chart context and local north coastline derived from pinned 1:10m physical vector; city/port location unchanged. AI-only Morocco and Malta pilot: source-true Malta physical island group from Natural Earth 10m land, contemporaneous ports and six water-safe strategic lanes.",
+  "notes": " Additional 14 strategic maritime lanes and two source-backed road corridors use coast-safe smoothed gameplay geometry; period evidence is not a claim of exact historical voyage/road track. Second reviewed batch adds 19 existing Atlantic, North Sea, Baltic, Gulf of Finland and Aegean/Med lanes. Existing topology and travel timing unchanged. Bounded residual corridor review adds six period-supported water-only records; remaining seven fallback lanes documented for coastline and harbor refinement. North African pilot: seven period-port, water-validated strategic connections. Distinct autonomous regencies under nominal Ottoman suzerainty (faction abstraction); no Moroccan or Oran ownership asserted. RCE Dutch stable exterior water from 1500 and 1850 source intersection; true Zuiderzee–Marsdiep approach, no 1876 canal. Historical port additions in Black Sea/Azov are route-local abstractions. Sicily 1779 chart context and local north coastline derived from pinned 1:10m physical vector; city/port location unchanged. AI-only Morocco and Malta pilot: source-true Malta physical island group from Natural Earth 10m land, contemporaneous ports and six water-safe strategic lanes. Source-derived Corsica and Sardinia main-island shoreline, period Bellin/Roux context, five new water-only strategic lanes and rerouted existing Marseille–Palermo around actual Sardinia coast. Historical ownership explicit 1780 context; no exact voyage survey claim. Cork historic provisioning port, two period-supported maritime lanes and source-anchored Dublin road.",
   "routeGeneration": {
     "method": "5-map-unit water grid A-star, land-safe greedy simplification, quadratic corner rounding, equal-arc resampling and sub-map-unit land validation; final subunit water validation tightened to 0.05 map units; 17 local 1:10m physical shoreline arcs, exact existing Naples/Valencia offshore targets. Two period-informed manual Loire routes validated independently.",
     "selectedLanes": [
@@ -48082,6 +50121,30 @@
       [
         "varna",
         "taganrog"
+      ],
+      [
+        "ajaccio",
+        "marseille"
+      ],
+      [
+        "ajaccio",
+        "naples"
+      ],
+      [
+        "ajaccio",
+        "cagliari"
+      ],
+      [
+        "cagliari",
+        "palermo"
+      ],
+      [
+        "cork",
+        "plymouth"
+      ],
+      [
+        "cork",
+        "lisbon"
       ]
     ],
     "approachTargets": {
@@ -48930,6 +50993,18 @@
       "taganrog": {
         "x": 1297.5,
         "y": 637.5
+      },
+      "ajaccio": {
+        "x": 547.5,
+        "y": 737.5
+      },
+      "cagliari": {
+        "x": 562.5,
+        "y": 787.5
+      },
+      "cork": {
+        "x": 132.5,
+        "y": 537.5
       }
     },
     "deferred": {
@@ -48956,7 +51031,8 @@
       "algiers:rabat",
       "palermo:valletta",
       "tunis:valletta",
-      "tripoli:valletta"
+      "tripoli:valletta",
+      "cagliari:tunis"
     ],
     "gatewayNotes": {
       "amsterdam": "Offshore target x442.5,517.5 held for open-sea A-star. Dense source-derived local gateway points begin in Zuiderzee east of Amsterdam and travel north to Marsdiep natural inlet before North Sea. Variable sampling uses arc-length movement only on flagged Amsterdam lanes; ETA unchanged. No North Sea Canal."

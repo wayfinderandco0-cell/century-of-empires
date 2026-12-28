@@ -1,0 +1,152 @@
+name: Historical Sardinia, Corsica and Cork, AI polity and mobile conquest
+on:
+  push:
+    branches: [dot/sardinia-corsica-cork]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  minor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Install browsers
+        timeout-minutes: 8
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps webkit chromium
+      - name: Actual v8 sovereignty/occupation migration, secure old Italy session and AI-only Sardinia
+        env:
+          SA_MIGRATION_QA_OUT: ${{ runner.temp }}/island-qa/migration
+        run: node scripts/sardinia-migration-browser-qa.cjs
+      - name: Real MA, MT, SA AI treaties, secure lobby denial, actual prior conquests, report privacy
+        env:
+          MINOR_QA_OUT: ${{ runner.temp }}/island-qa/minor
+        run: node scripts/ai-minor-polities-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: island-minor-polity-compatibility
+          path: ${{ runner.temp }}/island-qa
+  islands:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Install browsers
+        timeout-minutes: 8
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps webkit chromium
+      - name: Actual island voyages, corrected Marseille–Palermo around Sardinia
+        run: |
+          for group in corsica east strait sicily tunis corrected; do MED_ISLAND_VOYAGE_GROUP="$group" MED_ISLAND_VOYAGE_QA_OUT="$RUNNER_TEMP/island-qa/voyage-$group" node scripts/med-island-voyage-browser-qa.cjs; done
+      - name: Actual Cagliari/Turin capture, sovereign surrender and annexation, Corsican landing and restart
+        run: |
+          for group in cagliari ajaccio; do MED_ISLAND_CAPTURE_GROUP="$group" MED_ISLAND_CAPTURE_QA_OUT="$RUNNER_TEMP/island-qa/capture-$group" node scripts/med-island-capture-browser-qa.cjs; done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sardinia-corsica-mobile-evidence
+          path: ${{ runner.temp }}/island-qa
+  cork:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Install browsers
+        timeout-minutes: 8
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps webkit chromium
+      - name: Cork actual road capture, fog, production and old Dublin ownership migration
+        env:
+          CORK_CAPTURE_QA_OUT: ${{ runner.temp }}/island-qa/cork-capture
+        run: node scripts/cork-historical-capture-browser-qa.cjs
+      - name: Actual Cork voyages to Plymouth and Lisbon
+        run: |
+          for group in plymouth lisbon; do CORK_VOYAGE_GROUP="$group" CORK_VOYAGE_QA_OUT="$RUNNER_TEMP/island-qa/cork-$group" node scripts/cork-historical-voyage-browser-qa.cjs; done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cork-mobile-evidence
+          path: ${{ runner.temp }}/island-qa
+  compatibility:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Install browsers
+        timeout-minutes: 8
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps webkit chromium
+      - name: Full 107-region mobile view and all minor cells
+        env:
+          CAMERA_QA_OUT: ${{ runner.temp }}/island-qa/camera
+        run: node scripts/full-world-camera-browser-qa.cjs
+      - name: All 107 actual seat labels, major selection
+        env:
+          LABEL_QA_OUT: ${{ runner.temp }}/island-qa/labels
+        run: node scripts/province-label-completeness-browser-qa.cjs
+      - name: Prior secure reconnect and human claim proof
+        env:
+          RECONNECT_QA_OUT: ${{ runner.temp }}/island-qa/reconnect
+        run: node scripts/campaign-reconnect-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: island-world-label-session-compatibility
+          path: ${{ runner.temp }}/island-qa
+  heritage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Install browsers
+        timeout-minutes: 8
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps webkit chromium
+      - name: All major flags, 15 standings/14 diplomacy, 11 source assets, no oval labels
+        env:
+          HERALDRY_QA_OUT: ${{ runner.temp }}/island-qa/flags
+        run: node scripts/heraldry-browser-qa.cjs
+      - name: Existing national report and secure private chat
+        env:
+          BRIEFING_QA_OUT: ${{ runner.temp }}/island-qa/status
+          BRIEFING_ENGINE: webkit
+          BRIEFING_ORIENTATION: portrait
+        run: node scripts/national-status-chat-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: island-heritage-and-report
+          path: ${{ runner.temp }}/island-qa

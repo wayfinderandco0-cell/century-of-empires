@@ -1,7 +1,7 @@
 name: Live command draft mobile browser QA
 on:
   push:
-    branches: ['dot/game-usability-drafts', 'dot/next-release-command-drafts']
+    branches: ['dot/game-usability-drafts', 'dot/next-release-command-drafts', 'dot/map-cartography-integrated']
     paths:
       - 'multiplayer-alpha/**'
       - '.github/workflows/qa-command-drafts.yml'
@@ -29,22 +29,22 @@ jobs:
           DRAFT_QA_OUT: ${{ runner.temp }}/command-draft-qa
         run: node scripts/command-draft-browser-qa.cjs
       - name: Verify combined portrait inventory
-        if: github.ref_name == 'dot/next-release-command-drafts'
+        if: github.ref_name == 'dot/next-release-command-drafts' || github.ref_name == 'dot/map-cartography-integrated'
         run: |
           node scripts/portrait-coverage-report.cjs
           git diff --exit-code -- portrait-transfer/PORTRAIT-COVERAGE-REPORT.md
       - name: Combined character batch 01 mobile QA
-        if: github.ref_name == 'dot/next-release-command-drafts'
+        if: github.ref_name == 'dot/next-release-command-drafts' || github.ref_name == 'dot/map-cartography-integrated'
         env:
           SAVED_CHARACTER_QA_OUT: ${{ runner.temp }}/command-draft-qa/character01
         run: node scripts/saved-character-browser-qa.cjs
       - name: Combined character batch 02 mobile QA
-        if: github.ref_name == 'dot/next-release-command-drafts'
+        if: github.ref_name == 'dot/next-release-command-drafts' || github.ref_name == 'dot/map-cartography-integrated'
         env:
           SAVED_CHARACTER_QA_OUT: ${{ runner.temp }}/command-draft-qa/character02
         run: node scripts/saved-character-batch02-browser-qa.cjs
       - name: Combined Field Guide mobile QA
-        if: github.ref_name == 'dot/next-release-command-drafts'
+        if: github.ref_name == 'dot/next-release-command-drafts' || github.ref_name == 'dot/map-cartography-integrated'
         env:
           GUIDE_QA_OUT: ${{ runner.temp }}/command-draft-qa/field-guide
         run: node scripts/field-guide-browser-qa.cjs

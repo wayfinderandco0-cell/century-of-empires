@@ -1,7 +1,7 @@
 name: Eastern island camera arrow and 110-seat compatibility recovery
 on:
   push:
-    branches: [dot/mediterranean-east-islands-compat]
+    branches: [dot/mediterranean-east-islands-compat2]
   workflow_dispatch:
 permissions:
   contents: read
@@ -21,14 +21,17 @@ jobs:
         run: |
           npm install --no-save --package-lock=false playwright
           npx playwright install --with-deps webkit chromium
-      - name: Full world camera and all 110 actual named seat labels
+      - name: Full world camera with all new island bounds and synchronized route arrow directions
         env:
           CAMERA_QA_OUT: ${{ runner.temp }}/east-island-qa/camera
+        run: node scripts/full-world-camera-browser-qa.cjs
+      - name: All 110 actual seat labels and prior selected seat touch
+        if: always()
+        env:
           LABEL_QA_OUT: ${{ runner.temp }}/east-island-qa/labels
-        run: |
-          node scripts/full-world-camera-browser-qa.cjs
-          node scripts/province-label-completeness-browser-qa.cjs
+        run: node scripts/province-label-completeness-browser-qa.cjs
       - name: Existing secure reconnect and human claim proof
+        if: always()
         env:
           RECONNECT_QA_OUT: ${{ runner.temp }}/east-island-qa/reconnect
         run: node scripts/campaign-reconnect-browser-qa.cjs

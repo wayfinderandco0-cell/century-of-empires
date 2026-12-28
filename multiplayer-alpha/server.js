@@ -104,6 +104,14 @@ const COMMANDER_ENTRY_DATES={castanos:'1795-02-09',ushakov:'1790-04-01',schwarze
 function commanderEligible(id,year){return dateLabel()>=(COMMANDER_ENTRY_DATES[id]||year+'-01-01')&&!commanderExit(id);}
 function commanderExit(id){const exit=COMMANDER_EXIT[id]||(game.commanders?.[id]?.retireYear?{date:game.commanders[id].retireYear+'-01-01',status:'retired'}:null);return exit&&dateLabel()>=exit.date?exit:null;}
 const ROYAL_CANDIDATES=[
+["gb_augusta_sophia","GB","Princess Augusta Sophia","1768-11-08","1840-09-22",null,"F","Daughter of George III and Queen Charlotte; Hanoverian princess. Historical dates provisional."],
+["pr_augustus","PR","Prince Augustus of Prussia","1779-09-19","1843-07-19",null,"M","Son of Prince Augustus Ferdinand of Prussia; Hohenzollern prince. Historical dates provisional."],
+["at_maria_clementina","AT","Maria Clementina of Austria","1777-04-24","1801-11-15","1797-06-25","F","Daughter of Leopold II; Habsburg archduchess. Historical dates provisional."],
+["at_marie_louise","AT","Marie Louise of Austria","1791-12-12","1847-12-17","1810-03-11","F","Daughter of Francis II; Habsburg archduchess. Historical dates provisional."],
+["at_john","AT","Archduke John of Austria","1782-01-20","1859-05-11","1829-02-18","M","Son of Leopold II; Habsburg archduke. Historical dates provisional."],
+["ru_catherine","RU","Catherine Pavlovna","1788-05-21","1819-01-09","1809-08-03","F","Daughter of Paul I; Romanov grand duchess. Historical dates provisional."],
+["ru_maria","RU","Maria Pavlovna","1786-02-16","1859-06-23","1804-08-03","F","Daughter of Paul I; Romanov grand duchess. Historical dates provisional."],
+
 ["pl_poniatowski","PL","Prince Józef Poniatowski","1763-05-07","1813-10-19",null,"M","Nephew of King Stanisław August; Polish military officer and future marshal of France. Historically unmarried."],
 ["pt_benedita","PT","Infanta Maria Benedita","1746-07-25","1829-08-18",null,"F","Portuguese infanta and widow of José, Prince of Brazil, from 1788; alternate-history remarriage candidate.","1788-09-11"],
 ["ot_esma_young","OT","Esma Sultan (daughter of Abdülhamid I)","1778-07-17","1848-06-04",null,"F","Ottoman princess, widowed in 1803 after her marriage to Küçük Hüseyin Pasha; alternate-history remarriage candidate.","1803-12-08"],

@@ -1,0 +1,100 @@
+/* Real browser QA using an isolated temporary campaign, never a production seat. */
+const {chromium,webkit}=require('playwright');
+const {spawn}=require('node:child_process');
+const fs=require('node:fs'),os=require('node:os'),path=require('node:path'),assert=require('node:assert/strict');
+const root=path.join(__dirname,'..'),dir=fs.mkdtempSync(path.join(os.tmpdir(),'coe-browser-'));
+const out=process.env.PORTRAIT_QA_OUT||path.join(dir,'screenshots');fs.mkdirSync(out,{recursive:true});
+const port=18789,base='http://127.0.0.1:'+port;
+const server=spawn(process.execPath,['server.js'],{cwd:root,env:{...process.env,PORT:String(port),DAY_SEC:'86400',SAVE_FILE:path.join(dir,'campaign.json'),UPSTASH_REDIS_REST_URL:'',UPSTASH_REDIS_REST_TOKEN:''},stdio:'inherit'});
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const nationNames={GB:'Great Britain',FR:'France',PR:'Prussia',AT:'Austria',RU:'Russia',ES:'Spain',OT:'Ottomans',SW:'Sweden',PL:'Poland',NL:'Netherlands',PT:'Portugal',IT:'Italian States'};
+const manifest=require('../portrait-transfer/index.json');
+const atlasNames=[...new Set(Object.values(manifest).map(p=>p.atlas))];
+const results=[];
+async function inspect(p,scope,nation,category){
+ const frames=p.locator(scope+' .characterPortrait');
+ const pending=p.locator(scope+' .characterPortraitPending');
+ const rows=await frames.evaluateAll(async es=>Promise.all(es.filter(e=>e.getClientRects().length).map(async e=>{
+  const i=e.querySelector('img');await i.decode();const r=e.getBoundingClientRect(),pic=i.getBoundingClientRect(),style=getComputedStyle(e);
+  return {id:e.dataset.characterId,atlas:e.dataset.portraitAtlas,cell:+e.dataset.portraitCell,natural:[i.naturalWidth,i.naturalHeight],frame:[r.width,r.height],offset:[pic.left-r.left,pic.top-r.top],pic:[pic.width,pic.height],overflow:style.overflow};
+ })));
+ for(const r of rows){assert.deepEqual(r.natural,[384,480],r.id);assert.ok(r.frame[0]>0&&r.frame[1]>0,r.id);assert.equal(r.overflow,'hidden');assert.ok(Math.abs(r.offset[0]+r.frame[0]*((r.cell-1)%3))<1,r.id);assert.ok(Math.abs(r.offset[1]+r.frame[1]*Math.floor((r.cell-1)/3))<1,r.id);assert.ok(manifest[r.atlas+'/'+String(r.cell).padStart(2,'0')],r.id);}
+ const missing=await pending.evaluateAll(es=>es.filter(e=>e.getClientRects().length).map(e=>e.dataset.characterId));
+ results.push({nation,category,rendered:rows.map(r=>r.id),missing});
+ return rows;
+}
+async function run(){
+ for(let i=0;i<50;i++){try{if((await fetch(base+'/health')).ok)break}catch{}await sleep(200);}
+ for(const name of atlasNames){const u=base+'/assets/portraits/'+name;const res=await fetch(u);assert.equal(res.status,200);assert.equal(res.headers.get('content-type'),'image/webp');const head=await fetch(u,{method:'HEAD'});assert.equal(head.status,200);assert.equal(head.headers.get('content-length'),res.headers.get('content-length'));assert.equal((await fetch(u,{headers:{'if-none-match':res.headers.get('etag')}})).status,304);assert.equal(Buffer.from(await res.arrayBuffer()).subarray(8,12).toString(),'WEBP');}
+ assert.equal((await fetch(base+'/assets/portraits/not-allowlisted.webp')).status,404);
+ for(const [engine,kind] of [[chromium,'chromium'],[webkit,'webkit']]){
+  const browser=await engine.launch({headless:true});
+  for(const [tag,name] of Object.entries(nationNames)){
+   // Use a freshly isolated browser context for every nation, with a real local server join.
+   const ctx=await browser.newContext({viewport:{width:390,height:844},deviceScaleFactor:2,isMobile:true,hasTouch:true});
+   const p=await ctx.newPage();const errors=[];p.on('pageerror',e=>errors.push(e.message));
+   const join=await fetch(base+'/api/join',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({nation:tag,name:'Portrait QA '+tag})});
+   // Second engine uses the same isolated seat token; never log it.
+   let token;
+   if(join.ok){token=(await join.json()).token;tokens[tag]=token;}else token=tokens[tag];
+   assert.ok(token,tag);
+   await ctx.addInitScript(t=>localStorage.setItem('coe_alpha_token',t),token);
+   await p.goto(base,{waitUntil:'domcontentloaded'});await p.waitForFunction(()=>typeof state!=='undefined'&&state?.player?.nation);
+   await p.locator('#navLeaders').click();
+   await p.locator('#commanderManager').waitFor({state:'visible'});
+   const commanders=await inspect(p,'#commanderManager',tag,kind+' commanders');
+   assert.ok(commanders.length>=1,tag+' starting portrait missing');
+   await p.locator('#commanderManager section').first().screenshot({path:path.join(out,kind+'-'+tag+'-commander.png')});
+   await p.getByRole('button',{name:'Government appointments'}).click();
+   await p.locator('#governmentManager').waitFor({state:'visible'});
+   await inspect(p,'#governmentManager',tag,kind+' government');
+   await p.getByRole('button',{name:'Back to commanders'}).click();
+   await p.locator('#commanderManager').getByRole('button',{name:'Close',exact:true}).click();
+   // No character portrait may be an image in the strategic SVG.
+   assert.equal(await p.locator('#atlas image[href*="/assets/portraits/"]').count(),0);
+   const leader=await p.evaluate(()=>state.commanders.find(c=>c.nation===state.player.nation&&c.status==='assigned'));
+   assert.ok(leader,tag+' missing starting assigned leader');
+   await p.evaluate(()=>centerNation());
+   const star=p.locator('[data-commander-hit][data-commander-ids*="'+leader.id+'"]').first();
+   assert.ok(await star.count(),tag+' missing assigned map star');
+   await star.click({force:true});
+   await p.locator('#commanderIntel').waitFor({state:'visible'});
+   await inspect(p,'#commanderIntel',tag,kind+' assigned intel');
+   await p.locator('#commanderIntel .panel').screenshot({path:path.join(out,kind+'-'+tag+'-intel.png')});
+   await p.locator('#commanderIntel').getByRole('button',{name:'Close',exact:true}).click();
+   if(tag==='GB'){
+    const order=async body=>{const r=await fetch(base+'/api/order',{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+token},body:JSON.stringify(body)});assert.ok(r.ok,await r.text());};
+    await order({action:'commander_detach',commander:leader.id});
+    await p.evaluate(()=>refresh());
+    await p.waitForFunction(id=>state.commanders.some(c=>c.id===id&&c.status==='available'),leader.id);
+    const independent=p.locator('[data-independent-commander="'+leader.id+'"]');
+    await independent.click({force:true});
+    await p.locator('#commanderIntel').waitFor({state:'visible'});
+    await inspect(p,'#commanderIntel',tag,kind+' independent intel');
+    await p.locator('#commanderIntel .panel').screenshot({path:path.join(out,kind+'-independent.png')});
+    await p.locator('#commanderIntel').getByRole('button',{name:'Close',exact:true}).click();
+    await order({action:'commander_assign',commander:leader.id,army:leader.army});
+    await p.evaluate(()=>refresh());
+   }
+   // The diplomacy controls are built by the live renderer; open a foreign nation and its leadership details.
+   await p.locator('#navDiplomacy').click();
+   const other=tag==='GB'?'FR':'GB';
+   await p.locator('#diplomacyList details[data-nation="'+other+'"] > summary').click();
+   const leadership=p.locator('#diplomacyList details[data-nation="'+other+'"] details').filter({hasText:'Historical leadership · 1780'}).first();
+   await leadership.locator('summary').first().click();
+   await inspect(p,'#diplomacyDialog',tag,kind+' diplomacy');
+   // Render actual eligible marriage candidate cards via same live card renderer (no proposal submitted).
+   const royals=await p.evaluate(()=>state.royalCandidates.filter(c=>c[1]===state.player.nation));
+   await p.evaluate(candidates=>{const host=document.createElement('div');host.id='portraitQaRoyalCards';host.className='modal';const panel=document.createElement('div');panel.className='panel';host.append(panel);document.body.append(host);for(const c of candidates)appendRoyalCard(panel,c);},royals);
+   await inspect(p,'#portraitQaRoyalCards',tag,kind+' eligible marriage cards');
+   if(royals.length)await p.locator('#portraitQaRoyalCards section').first().screenshot({path:path.join(out,kind+'-'+tag+'-marriage.png')});
+   assert.equal(errors.length,0,errors.join('\n'));
+   await ctx.close();
+  }
+  await browser.close();
+ }
+ fs.writeFileSync(path.join(out,'results.json'),JSON.stringify(results,null,2));
+ console.log(JSON.stringify(results));
+}
+const tokens={};
+run().catch(e=>{console.error(e);process.exitCode=1;}).finally(()=>server.kill('SIGTERM'));

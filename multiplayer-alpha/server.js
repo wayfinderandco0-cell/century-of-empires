@@ -10,6 +10,8 @@ const {combinedModifier,attributeModifier,normalizeAttributes}=require('./charac
 const {currentOfficeModifier,appointOffice,eligibleForOffice,OFFICES}=require('./character-offices.cjs');
 const characterProfiles=require('./portrait-transfer/character-profiles.json');
 const commanderReview=require('./portrait-transfer/commander-review.json');
+const portraitIndex=require('./portrait-transfer/index.json');
+const portraitAtlasNames=new Set(Object.values(portraitIndex).map(p=>p.atlas));
 const characterProfilesById=new Map(characterProfiles.map(p=>[p.id,p]));
 const commanderProfilesById=new Map(commanderReview.candidates.map(c=>[c.id,characterProfilesById.get(c.profile)]));
 const {URL}=require('node:url');
@@ -1111,8 +1113,16 @@ const server=http.createServer(async(req,res)=>{
  if(req.method==='GET'&&/^\/assets\/naval\/(transport|frigate|line)\.webp$/.test(p)){
   try{const data=fs.readFileSync(path.join(__dirname,'public',p.slice(1)));res.writeHead(200,{'content-type':'image/webp','cache-control':'no-cache','x-content-type-options':'nosniff'});res.end(data)}catch(e){respond(res,404,{error:'Naval asset unavailable'})}return;
  }
- if(req.method==='GET'&&/^\/assets\/portraits\/(?:AT_HISTORICAL_01|ES_HISTORICAL_01|FR_HISTORICAL_01|GB_HISTORICAL_01|GB_HISTORICAL_02|OT_HISTORICAL_01|PR_HISTORICAL_01|PR_HISTORICAL_02|RU_HISTORICAL_01)\.webp$/.test(p)){
-  try{const name=path.basename(p).replace(/\.webp$/,'.b64');const data=Buffer.from(fs.readFileSync(path.join(__dirname,'portrait-transfer',name),'utf8').trim(),'base64');res.writeHead(200,{'content-type':'image/webp','cache-control':'public, max-age=3600','x-content-type-options':'nosniff'});res.end(data)}catch(e){respond(res,404,{error:'Portrait asset unavailable'})}return;
+ if(['GET','HEAD'].includes(req.method)&&p.startsWith('/assets/portraits/')){
+  const atlas=p.slice('/assets/portraits/'.length);
+  if(!portraitAtlasNames.has(atlas)){respond(res,404,{error:'Portrait asset unavailable'});return;}
+  try{
+   const data=Buffer.from(fs.readFileSync(path.join(__dirname,'portrait-transfer',atlas.replace(/\.webp$/,'.b64')),'utf8').trim(),'base64');
+   const etag='"'+crypto.createHash('sha256').update(data).digest('hex')+'"';
+   const headers={'content-type':'image/webp','content-length':data.length,'cache-control':'no-cache','etag':etag,'x-content-type-options':'nosniff'};
+   if(req.headers['if-none-match']===etag){res.writeHead(304,{'etag':etag,'cache-control':'no-cache'});res.end();return;}
+   res.writeHead(200,headers);res.end(req.method==='HEAD'?undefined:data);
+  }catch(e){respond(res,404,{error:'Portrait asset unavailable'})}return;
  }
  if(req.method==='GET'&&['/assets/land/land-units-atlas.webp','/assets/land/land-units-atlas.json'].includes(p)){
   try{const data=fs.readFileSync(path.join(__dirname,'public',p.slice(1)));res.writeHead(200,{'content-type':p.endsWith('.webp')?'image/webp':'application/json; charset=utf-8','cache-control':'no-cache','x-content-type-options':'nosniff'});res.end(data)}catch(e){respond(res,404,{error:'Land atlas unavailable'})}return;

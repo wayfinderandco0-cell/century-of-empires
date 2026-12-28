@@ -6,7 +6,7 @@ const ui=fs.readFileSync(require('node:path').join(__dirname,'../public/index.ht
 const candidates=require('../portrait-transfer/commander-review.json').candidates;
 const index=require('../portrait-transfer/index.json');
 const declarations=ui.split('\n').filter(l=>l.startsWith('const localHistoricalPortraits=')||l.startsWith('function localHistoricalPortrait(')).join('\n');
-function element(){return {style:{},children:[],setAttribute(k,v){this[k]=v},append(v){this.children.push(v)}}}
+function element(){return {style:{},dataset:{},children:[],setAttribute(k,v){this[k]=v},append(v){this.children.push(v)}}}
 test('each commander renders the intended local atlas cell',()=>{
 const ctx={document:{createElement:element}};
 vm.createContext(ctx);vm.runInContext(declarations,ctx);

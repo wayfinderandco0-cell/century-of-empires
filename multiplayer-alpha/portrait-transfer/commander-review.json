@@ -62,6 +62,171 @@
       "deathDate": "1805-10-05",
       "specialty": "infantry",
       "portrait": "GB_HISTORICAL_02/05.webp"
+    },
+    {
+      "id": "lafayette",
+      "profile": "fr_historical_01_06",
+      "name": "Gilbert du Motier, Marquis de Lafayette",
+      "nation": "FR",
+      "proposedEntryYear": 1780,
+      "deathDate": "1834-05-20",
+      "specialty": "offense",
+      "portrait": "FR_HISTORICAL_01/06.webp",
+      "reviewStatus": "pending_external_verification"
+    },
+    {
+      "id": "davout",
+      "profile": "fr_historical_01_07",
+      "name": "Louis-Nicolas Davout",
+      "nation": "FR",
+      "proposedEntryYear": 1793,
+      "deathDate": "1823-06-01",
+      "specialty": "infantry",
+      "portrait": "FR_HISTORICAL_01/07.webp",
+      "reviewStatus": "pending_external_verification"
+    },
+    {
+      "id": "ney",
+      "profile": "fr_historical_01_08",
+      "name": "Michel Ney",
+      "nation": "FR",
+      "proposedEntryYear": 1796,
+      "deathDate": "1815-12-07",
+      "specialty": "cavalry",
+      "portrait": "FR_HISTORICAL_01/08.webp",
+      "reviewStatus": "pending_external_verification"
+    },
+    {
+      "id": "scharnhorst",
+      "profile": "pr_historical_01_04",
+      "name": "Gerhard von Scharnhorst",
+      "nation": "PR",
+      "proposedEntryYear": 1807,
+      "deathDate": "1813-06-28",
+      "specialty": "artillery",
+      "portrait": "PR_HISTORICAL_01/04.webp",
+      "reviewStatus": "pending_external_verification"
+    },
+    {
+      "id": "gneisenau",
+      "profile": "pr_historical_01_05",
+      "name": "August Neidhardt von Gneisenau",
+      "nation": "PR",
+      "proposedEntryYear": 1807,
+      "deathDate": "1831-08-23",
+      "specialty": "defense",
+      "portrait": "PR_HISTORICAL_01/05.webp",
+      "reviewStatus": "pending_external_verification"
+    },
+    {
+      "id": "yorck",
+      "profile": "pr_historical_01_07",
+      "name": "Ludwig Yorck von Wartenburg",
+      "nation": "PR",
+      "proposedEntryYear": 1809,
+      "deathDate": "1830-10-04",
+      "specialty": "infantry",
+      "portrait": "PR_HISTORICAL_01/07.webp",
+      "reviewStatus": "pending_external_verification"
+    },
+    {
+      "id": "schwarzenberg",
+      "profile": "at_historical_01_07",
+      "name": "Karl Philipp, Prince of Schwarzenberg",
+      "nation": "AT",
+      "proposedEntryYear": 1794,
+      "deathDate": "1820-10-15",
+      "specialty": "cavalry",
+      "portrait": "AT_HISTORICAL_01/07.webp",
+      "reviewStatus": "pending_external_verification"
+    },
+    {
+      "id": "mack",
+      "profile": "at_historical_01_08",
+      "name": "Karl Mack von Leiberich",
+      "nation": "AT",
+      "proposedEntryYear": 1789,
+      "deathDate": "1828-12-22",
+      "specialty": "defense",
+      "portrait": "AT_HISTORICAL_01/08.webp",
+      "reviewStatus": "pending_external_verification"
+    },
+    {
+      "id": "potemkin",
+      "profile": "ru_historical_01_06",
+      "name": "Grigory Potemkin",
+      "nation": "RU",
+      "proposedEntryYear": 1780,
+      "deathDate": "1791-10-16",
+      "specialty": "offense",
+      "portrait": "RU_HISTORICAL_01/06.webp",
+      "reviewStatus": "pending_external_verification"
+    },
+    {
+      "id": "bagration",
+      "profile": "ru_historical_01_07",
+      "name": "Pyotr Bagration",
+      "nation": "RU",
+      "proposedEntryYear": 1799,
+      "deathDate": "1812-09-24",
+      "specialty": "infantry",
+      "portrait": "RU_HISTORICAL_01/07.webp",
+      "reviewStatus": "pending_external_verification"
+    },
+    {
+      "id": "barclay",
+      "profile": "ru_historical_01_08",
+      "name": "Michael Andreas Barclay de Tolly",
+      "nation": "RU",
+      "proposedEntryYear": 1799,
+      "deathDate": "1818-05-26",
+      "specialty": "defense",
+      "portrait": "RU_HISTORICAL_01/08.webp",
+      "reviewStatus": "pending_external_verification"
+    },
+    {
+      "id": "ushakov",
+      "profile": "ru_historical_01_09",
+      "name": "Fyodor Ushakov",
+      "nation": "RU",
+      "proposedEntryYear": 1789,
+      "deathDate": "1817-10-14",
+      "specialty": "naval",
+      "portrait": "RU_HISTORICAL_01/09.webp",
+      "reviewStatus": "pending_external_verification"
+    },
+    {
+      "id": "cordova",
+      "profile": "es_historical_01_07",
+      "name": "Luis de Córdova y Córdova",
+      "nation": "ES",
+      "proposedEntryYear": 1780,
+      "deathDate": "1796-07-29",
+      "specialty": "naval",
+      "portrait": "ES_HISTORICAL_01/07.webp",
+      "reviewStatus": "pending_external_verification"
+    },
+    {
+      "id": "churruca",
+      "profile": "es_historical_01_08",
+      "name": "Cosme Damián de Churruca",
+      "nation": "ES",
+      "proposedEntryYear": 1802,
+      "deathDate": "1805-10-21",
+      "specialty": "naval",
+      "portrait": "ES_HISTORICAL_01/08.webp",
+      "reviewStatus": "pending_external_verification"
+    },
+    {
+      "id": "castanos",
+      "profile": "es_historical_01_09",
+      "name": "Francisco Javier Castaños",
+      "nation": "ES",
+      "proposedEntryYear": 1802,
+      "deathDate": "1852-09-24",
+      "specialty": "infantry",
+      "portrait": "ES_HISTORICAL_01/09.webp",
+      "reviewStatus": "pending_external_verification"
     }
   ]
 }

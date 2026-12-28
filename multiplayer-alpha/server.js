@@ -1076,6 +1076,9 @@ const server=http.createServer(async(req,res)=>{
  if(req.method==='GET'&&/^\/assets\/naval\/(transport|frigate|line)\.webp$/.test(p)){
   try{const data=fs.readFileSync(path.join(__dirname,'public',p.slice(1)));res.writeHead(200,{'content-type':'image/webp','cache-control':'no-cache','x-content-type-options':'nosniff'});res.end(data)}catch(e){respond(res,404,{error:'Naval asset unavailable'})}return;
  }
+ if(req.method==='GET'&&['/assets/land/land-units-atlas.webp','/assets/land/land-units-atlas.json'].includes(p)){
+  try{const data=fs.readFileSync(path.join(__dirname,'public',p.slice(1)));res.writeHead(200,{'content-type':p.endsWith('.webp')?'image/webp':'application/json; charset=utf-8','cache-control':'no-cache','x-content-type-options':'nosniff'});res.end(data)}catch(e){respond(res,404,{error:'Land atlas unavailable'})}return;
+ }
  if(req.method==='GET'&&['/','/index.html'].includes(p)){
   const file=fs.readFileSync(path.join(__dirname,'public','index.html'));res.writeHead(200,{'content-type':'text/html; charset=utf-8','cache-control':'no-store'});res.end(file);return;
  }

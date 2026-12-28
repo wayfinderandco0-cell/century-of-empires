@@ -1,0 +1,47 @@
+name: Integrated Dutch sample alignment and atlas fixture recovery
+on:
+  push:
+    branches: [dot/geographic-dutch-blacksea-fixture-recovery]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  recovery:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        task: [west, atlas]
+    name: ${{ matrix.task }}
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browsers
+        timeout-minutes: 8
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium webkit
+      - name: Re-observe actual west voyages with synchronized moving state
+        if: matrix.task == 'west'
+        env:
+          DUTCH_GATEWAY_GROUP: west
+          DUTCH_GATEWAY_QA_OUT: ${{ runner.temp }}/sample-recovery
+        run: node scripts/dutch-historical-voyage-browser-qa.cjs
+      - name: Actual atlas shelf union and routes on 101 regions
+        if: matrix.task == 'atlas'
+        env:
+          ATLAS_QA_OUT: ${{ runner.temp }}/atlas-recovery
+        run: node scripts/atlas-v5-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fixture-recovery-${{ matrix.task }}
+          path: |
+            ${{ runner.temp }}/sample-recovery
+            ${{ runner.temp }}/atlas-recovery

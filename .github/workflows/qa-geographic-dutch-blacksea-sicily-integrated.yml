@@ -1,0 +1,86 @@
+name: Integrated historical Dutch Black Sea and Sicily geography
+on:
+  push:
+    branches: [dot/geographic-integrated-dutch-blacksea-sicily]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  geography:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        include:
+          - name: dutch-west
+            tasks: 'dutch-historical-voyage-browser-qa.cjs:west'
+          - name: dutch-east
+            tasks: 'dutch-historical-voyage-browser-qa.cjs:east'
+          - name: dutch-restart
+            tasks: 'dutch-historical-voyage-browser-qa.cjs:restart'
+          - name: dutch-captures
+            tasks: 'dutch-historical-capture-browser-qa.cjs:west dutch-historical-capture-browser-qa.cjs:east'
+          - name: dutch-visual-camera
+            tasks: 'dutch-historical-voyage-browser-qa.cjs:visual full-world-camera-browser-qa.cjs:camera'
+          - name: black-sea-capture
+            tasks: 'black-sea-port-capture-browser-qa.cjs:capture'
+          - name: black-sea-west
+            tasks: 'black-sea-port-voyage-browser-qa.cjs:bosporus black-sea-port-voyage-browser-qa.cjs:central'
+          - name: black-sea-east
+            tasks: 'black-sea-port-voyage-browser-qa.cjs:azov black-sea-port-voyage-browser-qa.cjs:long'
+          - name: palermo-lisbon
+            tasks: 'black-sea-port-voyage-browser-qa.cjs:palermo-tunis black-sea-port-voyage-browser-qa.cjs:palermo-tripoli black-sea-port-voyage-browser-qa.cjs:lisbon'
+          - name: africa-oka
+            tasks: 'north-africa-capture-browser-qa.cjs:capture north-africa-voyage-browser-qa.cjs:voyage oka-inland-seam-browser-qa.cjs:oka'
+          - name: all-labels
+            tasks: 'province-label-completeness-browser-qa.cjs:labels'
+          - name: roads-atlas
+            tasks: 'terrain-land-route-browser-qa.cjs:terrain atlas-v5-browser-qa.cjs:atlas'
+          - name: period-routes
+            tasks: 'period-route-expansion-browser-qa.cjs:period'
+    name: ${{ matrix.name }}
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browsers
+        timeout-minutes: 8
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium webkit
+      - name: Actual game browser QA
+        env:
+          TASKS: ${{ matrix.tasks }}
+          OUTPUT: ${{ runner.temp }}/geo-wave/${{ matrix.name }}
+        run: |
+          set -euo pipefail
+          for task in $TASKS; do
+            script="${task%:*}"
+            group="${task#*:}"
+            export DUTCH_CAPTURE_GROUP="$group" DUTCH_GATEWAY_GROUP="$group" BLACK_SEA_VOYAGE_GROUP="$group"
+            folder="$OUTPUT/${script%.cjs}-$group"
+            export DUTCH_COAST_CAPTURE_QA_OUT="$folder"
+            export DUTCH_GATEWAY_QA_OUT="$folder"
+            export BLACK_SEA_CAPTURE_QA_OUT="$folder"
+            export BLACK_SEA_VOYAGE_QA_OUT="$folder"
+            export AFRICA_QA_OUT="$folder"
+            export AFRICA_NAVAL_QA_OUT="$folder"
+            export OKA_QA_OUT="$folder"
+            export ROUTE_EXPANSION_QA_OUT="$folder"
+            export CAMERA_QA_OUT="$folder"
+            export LABEL_QA_OUT="$folder"
+            export TERRAIN_ROUTE_QA_OUT="$folder"
+            export ATLAS_QA_OUT="$folder"
+            node "scripts/$script"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: geo-wave-${{ matrix.name }}
+          path: ${{ runner.temp }}/geo-wave

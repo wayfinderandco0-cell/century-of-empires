@@ -1,0 +1,38 @@
+name: Integrated Dutch visual and northern camera installer recovery
+on:
+  push:
+    branches: [dot/geographic-dutch-visual-camera-recovery]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  visual-camera:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browsers
+        timeout-minutes: 12
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium webkit
+      - name: Actual historical Dutch close/wide visuals
+        env:
+          DUTCH_GATEWAY_GROUP: visual
+          DUTCH_GATEWAY_QA_OUT: ${{ runner.temp }}/geo-visual-recovery/dutch
+        run: node scripts/dutch-historical-voyage-browser-qa.cjs
+      - name: Full northern map, zoom, marker movement and selection
+        env:
+          CAMERA_QA_OUT: ${{ runner.temp }}/geo-visual-recovery/camera
+        run: node scripts/full-world-camera-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: geo-visual-camera-recovery-evidence
+          path: ${{ runner.temp }}/geo-visual-recovery

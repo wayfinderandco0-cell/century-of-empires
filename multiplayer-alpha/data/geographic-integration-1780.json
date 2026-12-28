@@ -1,0 +1,816 @@
+{
+  "base": "b34ddfbfa06d4832fd7f74827451a9aa92c60fc4",
+  "regionHashes": {
+    "london": "354cc245",
+    "edinburgh": "4ecd3b34",
+    "bristol": "4e1fc007",
+    "manchester": "4c2d92e2",
+    "norwich": "97d06503",
+    "plymouth": "97d28728",
+    "glasgow": "acab94c2",
+    "dublin": "45df1ec9",
+    "paris": "390ef44f",
+    "lyon": "99451661",
+    "marseille": "86aee145",
+    "bordeaux": "72ab5c99",
+    "toulouse": "c8446ce4",
+    "nantes": "aaba2da1",
+    "lille": "f115325e",
+    "strasbourg": "e97e91c5",
+    "dijon": "9c00914c",
+    "rouen": "ef5ae8ef",
+    "berlin": "7a5f68e1",
+    "potsdam": "d6894c9a",
+    "koenigsberg": "31af765e",
+    "breslau": "6cb59abf",
+    "stettin": "47ff08b0",
+    "magdeburg": "82957acc",
+    "frankfurt_oder": "9644ae71",
+    "halle": "6ed8bac9",
+    "munster": "e2b20ee3",
+    "vienna": "0b115f7a",
+    "prague": "c16bf93e",
+    "budapest": "fa63f6eb",
+    "graz": "b6cba62d",
+    "innsbruck": "47766c11",
+    "salzburg": "07951e9a",
+    "brno": "5c5b8e8a",
+    "ljubljana": "fbcd9b98",
+    "zagreb": "60f2f71b",
+    "st_petersburg": "79cee60b",
+    "moscow": "f77189b8",
+    "smolensk": "5851d7f5",
+    "novgorod": "909f11f5",
+    "pskov": "affe42ae",
+    "tver": "27a228ef",
+    "kaluga": "32cf0eeb",
+    "tula": "bf16fa68",
+    "ryazan": "8567794a",
+    "madrid": "b40f75d2",
+    "seville": "380a6b71",
+    "valencia": "6ba10b86",
+    "barcelona": "3899928d",
+    "zaragoza": "cdab7ace",
+    "bilbao": "9254f35d",
+    "granada": "b3465697",
+    "constantinople": "92d17521",
+    "ankara": "97f6e93d",
+    "izmir": "87cf9fbe",
+    "salonika": "cab21252",
+    "sofia": "187460f4",
+    "bucharest": "61e9f7d0",
+    "belgrade": "d659274b",
+    "sarajevo": "cdf61a15",
+    "stockholm": "76041cf2",
+    "gothenburg": "291d6dc6",
+    "oslo": "01ce1cf6",
+    "copenhagen": "c4ec337d",
+    "helsinki": "778f4aaf",
+    "warsaw": "9885c071",
+    "krakow": "2c278602",
+    "vilnius": "a2873333",
+    "lublin": "58ba1040",
+    "amsterdam": "93dd589d",
+    "rotterdam": "fe16d5f1",
+    "lisbon": "c4dcdd2b",
+    "porto": "0d019839",
+    "rome": "4b1171ed",
+    "naples": "31b232c5",
+    "turin": "07359fab",
+    "milan": "3dfbdd8d",
+    "venice": "e909bfe1",
+    "florence": "9ef913f1",
+    "palermo": "b53bd0cc",
+    "oxford": "05a70a3f",
+    "orleans": "ec95d84a",
+    "toledo": "e63fc4f1",
+    "coimbra": "737d5a91",
+    "utrecht": "54902bd7",
+    "pilsen": "0432ff50",
+    "leeuwarden": "203abdf2",
+    "nijmegen": "b356cf78",
+    "breda": "9ca5439b",
+    "evora": "4b51c028",
+    "viseu": "7df6c1a2",
+    "braganca": "168bbe07",
+    "grodno": "6adf85f4",
+    "kielce": "bcc4f669",
+    "falun": "7f1f87ca",
+    "algiers": "7688625a",
+    "tunis": "3d17e65e",
+    "tripoli": "5c62fcf3"
+  },
+  "changedRegions": [
+    "lille",
+    "munster",
+    "tula",
+    "constantinople",
+    "ankara",
+    "bucharest",
+    "amsterdam",
+    "rotterdam",
+    "palermo",
+    "utrecht",
+    "leeuwarden",
+    "nijmegen"
+  ],
+  "changedSea": [
+    "amsterdam:london",
+    "lisbon:seville",
+    "amsterdam:gothenburg",
+    "amsterdam:bordeaux",
+    "amsterdam:lisbon",
+    "amsterdam:koenigsberg"
+  ],
+  "oldSeaHashes": {
+    "nantes:plymouth": "4615ead1",
+    "london:plymouth": "79a15150",
+    "plymouth:rouen": "8b23a142",
+    "london:rouen": "9533bdbe",
+    "amsterdam:london": "94716d25",
+    "dublin:plymouth": "55fb6044",
+    "copenhagen:stockholm": "74601b15",
+    "stettin:stockholm": "1f689828",
+    "copenhagen:gothenburg": "6b20859e",
+    "helsinki:stockholm": "7bfb7c32",
+    "marseille:naples": "12997ea8",
+    "marseille:palermo": "cd323bfd",
+    "naples:palermo": "fdc525d4",
+    "barcelona:marseille": "324b2157",
+    "lisbon:seville": "2be3c8f9",
+    "lisbon:plymouth": "0bb9391d",
+    "bordeaux:plymouth": "1a01c292",
+    "bilbao:bordeaux": "e7e8fd63",
+    "bilbao:porto": "53b56a79",
+    "lisbon:porto": "8c70cbaa",
+    "copenhagen:oslo": "259644cb",
+    "copenhagen:stettin": "2c6410fd",
+    "copenhagen:koenigsberg": "f7bc4766",
+    "koenigsberg:stettin": "0cb515c7",
+    "helsinki:koenigsberg": "73f31008",
+    "helsinki:st_petersburg": "8c2ecd16",
+    "st_petersburg:stockholm": "baa3f8c8",
+    "constantinople:izmir": "e23d6243",
+    "constantinople:salonika": "770f8109",
+    "izmir:salonika": "b86d5e92",
+    "constantinople:naples": "ab91f9a7",
+    "izmir:palermo": "41f616dd",
+    "barcelona:valencia": "639143c2",
+    "edinburgh:oslo": "5af4b83e",
+    "london:norwich": "b2158488",
+    "edinburgh:norwich": "820f423b",
+    "dublin:glasgow": "e35c69e9",
+    "london:rotterdam": "98ccd4bf",
+    "gothenburg:oslo": "14b67101",
+    "naples:salonika": "0449b0a8",
+    "edinburgh:gothenburg": "7d2a3b48",
+    "amsterdam:gothenburg": "cc4e79ae",
+    "koenigsberg:stockholm": "f702520b",
+    "helsinki:stettin": "2daf166c",
+    "amsterdam:bordeaux": "cd64255f",
+    "amsterdam:lisbon": "c22ba8e0",
+    "amsterdam:koenigsberg": "955efb4c",
+    "glasgow:plymouth": "29d9b192",
+    "dublin:lisbon": "093d1819",
+    "rotterdam:rouen": "dffb5a19",
+    "plymouth:porto": "3a9c7170",
+    "edinburgh:rotterdam": "2d3c244e",
+    "palermo:salonika": "06b52e4c",
+    "koenigsberg:st_petersburg": "51c48546",
+    "gothenburg:stockholm": "769ba3de",
+    "palermo:valencia": "440c2674",
+    "marseille:valencia": "966ff549",
+    "izmir:naples": "107cbb22",
+    "salonika:venice": "f793b425",
+    "bordeaux:nantes": "adf86f51",
+    "algiers:barcelona": "285d9f9e",
+    "algiers:marseille": "b0bc9a98",
+    "algiers:tunis": "2e84a912",
+    "palermo:tunis": "5ac234a6",
+    "tripoli:tunis": "658c5e9d",
+    "palermo:tripoli": "cf31336e",
+    "izmir:tripoli": "2d5ff848"
+  },
+  "oldLandHashes": {
+    "london:norwich": "4f97d718",
+    "edinburgh:manchester": "9a679cd7",
+    "edinburgh:glasgow": "332c38c4",
+    "bristol:manchester": "8601629c",
+    "bristol:plymouth": "28f2cf37",
+    "bristol:oxford": "7ec10a51",
+    "manchester:norwich": "1fc14c4e",
+    "lyon:marseille": "add82c2b",
+    "lyon:toulouse": "573684f6",
+    "lyon:turin": "7eac9536",
+    "marseille:toulouse": "6238a2e1",
+    "marseille:turin": "39410bca",
+    "bordeaux:toulouse": "fa297090",
+    "bordeaux:nantes": "0a7d093e",
+    "bordeaux:rouen": "cfa4859d",
+    "bordeaux:zaragoza": "f59a2f6b",
+    "bordeaux:orleans": "18ae9dba",
+    "toulouse:zaragoza": "b9bb47c3",
+    "nantes:rouen": "3e0b3892",
+    "lille:paris": "6461a2c6",
+    "lille:rouen": "056ac575",
+    "lille:rotterdam": "e80e0417",
+    "strasbourg:turin": "922a74f8",
+    "dijon:paris": "7a277d3a",
+    "dijon:lyon": "8b8b80b1",
+    "dijon:lille": "291aca5e",
+    "dijon:strasbourg": "654fbb3d",
+    "dijon:turin": "65b721d4",
+    "berlin:potsdam": "a700fbe9",
+    "berlin:stettin": "68813cea",
+    "berlin:frankfurt_oder": "9284ae01",
+    "koenigsberg:stettin": "05cc6f3a",
+    "koenigsberg:warsaw": "f8b2bb35",
+    "breslau:koenigsberg": "fd725ae3",
+    "breslau:stettin": "91fa42a8",
+    "breslau:frankfurt_oder": "4edebbb6",
+    "breslau:prague": "aedbe696",
+    "breslau:brno": "387997ea",
+    "breslau:warsaw": "7ba2aaf7",
+    "breslau:krakow": "f6380e21",
+    "magdeburg:potsdam": "e2e9cb81",
+    "magdeburg:munster": "e86a0f29",
+    "frankfurt_oder:stettin": "41373f8f",
+    "frankfurt_oder:prague": "37bc4321",
+    "halle:strasbourg": "69ca5e12",
+    "halle:potsdam": "fb1bc4ba",
+    "halle:magdeburg": "1899f2e4",
+    "halle:innsbruck": "d298b135",
+    "halle:salzburg": "25946e82",
+    "halle:pilsen": "37819cfa",
+    "munster:strasbourg": "b74c462d",
+    "munster:nijmegen": "67c09de6",
+    "vienna:zagreb": "fc89c2d1",
+    "budapest:vienna": "dd27c6ff",
+    "budapest:zagreb": "acf0668d",
+    "budapest:sarajevo": "2e3e56a5",
+    "budapest:krakow": "39ddbd63",
+    "graz:vienna": "fa735ed1",
+    "graz:prague": "a37983fe",
+    "graz:salzburg": "f0a4e5c6",
+    "graz:ljubljana": "ed87445e",
+    "graz:zagreb": "4c2b47bd",
+    "innsbruck:strasbourg": "61cbf36c",
+    "innsbruck:salzburg": "98605833",
+    "innsbruck:milan": "c4835a0d",
+    "innsbruck:venice": "7eee0547",
+    "salzburg:venice": "855f3a5f",
+    "brno:vienna": "a3c04540",
+    "brno:prague": "16ac9f62",
+    "brno:budapest": "4323ceaf",
+    "brno:krakow": "9bfa5d5e",
+    "ljubljana:salzburg": "94fb6b46",
+    "ljubljana:zagreb": "b8d50e2e",
+    "ljubljana:venice": "33c9251a",
+    "moscow:tver": "12169992",
+    "moscow:tula": "043ab08c",
+    "moscow:ryazan": "27731a4f",
+    "smolensk:tver": "ea620b47",
+    "novgorod:st_petersburg": "069582ad",
+    "novgorod:smolensk": "7763d8f4",
+    "novgorod:pskov": "8f89fb8b",
+    "novgorod:tver": "58310e18",
+    "pskov:st_petersburg": "fc35e04c",
+    "pskov:smolensk": "afabd1db",
+    "pskov:vilnius": "1ef4dfef",
+    "kaluga:moscow": "8fe929ec",
+    "kaluga:smolensk": "9b32307a",
+    "kaluga:tver": "c4c788c3",
+    "kaluga:tula": "234b08d4",
+    "ryazan:tula": "afaeeea6",
+    "madrid:toledo": "8e86d908",
+    "madrid:valencia": "5b4f91bb",
+    "madrid:zaragoza": "8f634133",
+    "seville:toledo": "573c03c7",
+    "seville:viseu": "e0a0a507",
+    "valencia:zaragoza": "84275a8a",
+    "barcelona:marseille": "bcd17cd4",
+    "barcelona:toulouse": "8ebe0611",
+    "barcelona:valencia": "1b33208a",
+    "barcelona:zaragoza": "97549d41",
+    "bilbao:bordeaux": "035e6187",
+    "bilbao:madrid": "48d07ec7",
+    "bilbao:zaragoza": "66e17503",
+    "granada:seville": "5959b9fb",
+    "granada:valencia": "28e24daf",
+    "granada:toledo": "ed00636b",
+    "ankara:izmir": "4e1f1701",
+    "salonika:sofia": "51b5d010",
+    "salonika:sarajevo": "25cd36d6",
+    "bucharest:smolensk": "1ce750dd",
+    "bucharest:sofia": "4858a9bc",
+    "bucharest:lublin": "e8a5ae07",
+    "belgrade:budapest": "38b5d86a",
+    "belgrade:salonika": "0c6aeba7",
+    "belgrade:sofia": "13d0aa29",
+    "belgrade:bucharest": "5909a613",
+    "belgrade:sarajevo": "8c90b5e9",
+    "belgrade:lublin": "82f265e5",
+    "sarajevo:zagreb": "d273549d",
+    "gothenburg:oslo": "0fd348e5",
+    "helsinki:st_petersburg": "0a748545",
+    "lublin:warsaw": "a15f9149",
+    "amsterdam:rotterdam": "eb1e049c",
+    "amsterdam:utrecht": "5cb0689d",
+    "rotterdam:utrecht": "67d1047c",
+    "porto:viseu": "7fc4ca2d",
+    "rome:venice": "b7ae910c",
+    "naples:rome": "ca3710ba",
+    "milan:strasbourg": "e243170e",
+    "milan:turin": "5a301bc4",
+    "florence:innsbruck": "0e7134d2",
+    "florence:rome": "69eba562",
+    "florence:milan": "3dfdf15a",
+    "florence:venice": "7836eba5",
+    "orleans:toulouse": "4d5bfab0",
+    "orleans:rouen": "c9733d30",
+    "coimbra:lisbon": "ea569a1e",
+    "coimbra:porto": "09d34bff",
+    "coimbra:evora": "11b4b080",
+    "coimbra:viseu": "f14ff75b",
+    "pilsen:prague": "d6846a45",
+    "pilsen:potsdam": "448eaf22",
+    "pilsen:salzburg": "3ac83f9d",
+    "nijmegen:utrecht": "2249de24",
+    "breda:dijon": "79c51176",
+    "breda:rotterdam": "85016526",
+    "breda:utrecht": "7bc12735",
+    "evora:seville": "0561b5ea",
+    "evora:lisbon": "f31c0cca",
+    "braganca:porto": "47f4d829",
+    "braganca:viseu": "14c0638c",
+    "grodno:koenigsberg": "c7c73f22",
+    "grodno:vilnius": "75d62353",
+    "grodno:lublin": "3ef23735",
+    "kielce:warsaw": "133b955b",
+    "kielce:krakow": "feb12119",
+    "falun:gothenburg": "30e0c04f",
+    "falun:oslo": "32fc3c27"
+  },
+  "oldBlackParents": {
+    "tula": {
+      "id": "tula",
+      "name": "Tula",
+      "owner": "RU",
+      "lat": 54.19,
+      "lon": 37.62,
+      "x": 1267.44,
+      "y": 480.48,
+      "path": "M1248.65,642.82 L1262.61,637.28 L1282.40,635.65 L1304.66,632.37 L1305.31,636.82 L1268.77,645.08 L1282.64,653.04 L1279.77,655.35 L1333.95,677.18 L1291.01,461.66 L1290.99,465.15 L1289.94,465.12 L1287.86,464.68 L1281.50,464.18 L1280.99,464.28 L1280.63,464.50 L1280.30,464.78 L1279.89,465.01 L1278.92,465.21 L1275.64,465.17 L1273.00,465.01 L1272.66,465.06 L1272.07,465.28 L1271.80,465.33 L1271.13,465.32 L1270.82,465.37 L1270.53,465.50 L1268.92,465.08 L1268.06,464.99 L1265.72,465.03 L1264.95,464.90 L1263.71,464.34 L1259.88,464.29 L1259.50,464.33 L1259.22,464.44 L1258.47,465.01 L1258.29,465.26 L1258.00,465.48 L1257.74,465.73 L1253.82,461.66 L1216.17,629.74 L1248.65,642.82Z",
+      "terrain": "forest",
+      "resource": "timber",
+      "neighbors": [
+        "moscow",
+        "kaluga",
+        "ryazan",
+        "ankara"
+      ]
+    },
+    "constantinople": {
+      "id": "constantinople",
+      "name": "Constantinople",
+      "owner": "OT",
+      "lat": 41.01,
+      "lon": 28.98,
+      "x": 1053.22,
+      "y": 753.2,
+      "path": "M1054.17,680.38 L1057.23,681.12 L1069.25,676.91 L1068.68,671.85 L1087.87,657.20 L1097.08,646.16 L1120.05,643.68 L1121.76,651.18 L1124.18,651.50 L1130.55,620.23 L1112.76,615.51 L1054.17,680.38Z M996.92,743.76 L1011.03,757.57 L1019.48,753.39 L1048.92,752.38 L1053.43,747.87 L1031.79,741.90 L1028.84,734.76 L1020.84,724.08 L1029.89,710.55 L1042.76,702.64 L1047.03,688.29 L996.92,743.76Z M1087.34,832.21 L1103.77,751.61 L1059.67,749.34 L1049.26,763.25 L1017.47,763.86 L1087.34,832.21Z",
+      "terrain": "plains",
+      "resource": "food",
+      "neighbors": [
+        "smolensk",
+        "ankara",
+        "izmir",
+        "bucharest"
+      ],
+      "baseYield": 1,
+      "territoryWeight": 0.75
+    },
+    "ankara": {
+      "id": "ankara",
+      "name": "Ankara",
+      "owner": "OT",
+      "lat": 39.93,
+      "lon": 32.87,
+      "x": 1149.67,
+      "y": 772.86,
+      "path": "M1333.95,677.18 L1279.77,655.35 L1262.06,669.66 L1244.02,672.80 L1265.43,684.30 L1293.72,691.62 L1325.33,707.85 L1334.41,713.67 L1348.15,715.85 L1362.48,722.81 L1368.67,735.59 L1364.98,743.52 L1335.70,753.13 L1314.36,751.50 L1285.48,754.33 L1249.91,747.22 L1206.64,734.15 L1165.62,734.54 L1136.73,739.80 L1106.92,751.78 L1103.77,751.61 L1087.34,832.21 L1088.31,837.29 L1093.92,830.27 L1120.65,830.85 L1140.72,840.08 L1178.35,838.15 L1195.40,828.23 L1216.14,832.21 L1231.26,830.74 L1221.87,837.20 L1230.99,844.97 L1224.92,851.98 L1227.23,864.92 L1214.43,877.31 L1205.60,890.84 L1201.37,895.19 L1196.35,907.57 L1189.79,915.19 L1191.48,916.11 L1184.27,921.45 L1173.64,925.00 L1500.00,925.00 L1500.00,770.57 L1333.95,677.18Z M1216.17,629.74 L1172.23,617.46 L1130.55,620.23 L1124.18,651.50 L1160.30,656.24 L1167.48,660.80 L1143.74,667.39 L1139.36,671.17 L1166.45,676.92 L1160.99,686.09 L1174.77,690.04 L1208.43,678.78 L1235.57,675.39 L1240.41,668.36 L1215.12,669.55 L1202.99,664.78 L1201.55,652.39 L1222.90,644.90 L1246.11,643.83 L1248.65,642.82 L1216.17,629.74Z M1104.97,925.00 L1126.22,925.00 L1120.36,918.04 L1103.27,916.06 L1104.97,925.00Z M1132.87,920.79 L1128.29,925.00 L1160.96,925.00 L1152.74,924.61 L1132.87,920.79Z M1140.26,863.96 L1152.39,866.15 L1177.81,859.30 L1175.23,854.77 L1191.98,847.53 L1169.44,852.61 L1151.58,852.38 L1148.00,856.47 L1134.46,857.18 L1140.26,863.96Z",
+      "terrain": "plains",
+      "resource": "food",
+      "neighbors": [
+        "smolensk",
+        "kaluga",
+        "tula",
+        "ryazan",
+        "constantinople",
+        "izmir"
+      ]
+    }
+  },
+  "oldPalermo": {
+    "id": "palermo",
+    "name": "Palermo",
+    "owner": "IT",
+    "lat": 38.12,
+    "lon": 13.36,
+    "x": 665.95,
+    "y": 805.13,
+    "path": "M724.29,802.30 L723.67,803.46 L723.57,808.84 L733.91,807.49 L734.38,806.94 L724.29,802.30Z  M710.58,816.97 L719.51,803.17 L675.40,806.62 L646.39,805.01 L642.92,814.02 L677.52,822.88 L690.13,824.75 L709.09,831.27 L714.29,822.36 L710.58,816.97Z",
+    "terrain": "plains",
+    "resource": "food",
+    "neighbors": [
+      "marseille",
+      "barcelona",
+      "naples"
+    ]
+  },
+  "sicily": {
+    "referenceYear": 1780,
+    "coastSource": "Natural Earth 1:10m land polygons v5.1.1; physical context, not period chart surveying",
+    "download": "https://naturalearth.s3.amazonaws.com/10m_physical/ne_10m_land.zip",
+    "sha256": "e547d749445eaa0964aba76738090ec88f5e63c4585122170f98c67a7ea922dc",
+    "license": "Public domain https://www.naturalearthdata.com/about/terms-of-use/",
+    "periodChart": {
+      "title": "Giovanni Battista Ghigi, Nuova ed esatta carta corografica della Sicilia (1779)",
+      "url": "https://gallica.bnf.fr/accueil/fr/html/la-carte-chorographique-nouvelle-et-exacte-de-la-sicile-en-1779?mode=desktop",
+      "note": "Contemporaneous map with Palermo city inset; no claim exact 1779 engineering shoreline."
+    },
+    "region": "palermo",
+    "oldPath": "675.40,806.62 L646.39,805.01",
+    "newPath": "675.40,806.62 L675.05,807.57 L674.51,807.58 L674.57,807.51 L674.58,807.50 L674.68,807.45 L674.33,807.35 L673.17,807.22 L672.46,806.97 L671.59,806.55 L670.85,806.37 L670.60,806.25 L670.44,806.05 L670.40,805.88 L670.45,805.58 L669.76,805.29 L666.73,805.42 L666.37,804.92 L666.29,804.76 L666.25,804.19 L666.11,804.07 L665.17,803.71 L665.11,803.63 L665.09,803.51 L665.05,803.40 L664.92,803.35 L664.72,803.37 L664.39,803.46 L663.90,803.53 L663.63,803.62 L663.34,803.67 L662.96,803.59 L662.74,803.99 L662.17,804.14 L661.48,804.13 L660.92,804.07 L660.07,803.87 L659.82,803.84 L659.53,803.89 L659.25,804.01 L659.11,804.16 L659.25,804.31 L658.39,804.74 L658.44,804.90 L658.67,805.07 L658.72,805.23 L658.76,805.45 L658.80,805.55 L658.76,805.63 L658.55,805.77 L657.71,806.14 L655.65,806.66 L654.58,806.74 L653.80,806.49 L653.78,806.33 L653.48,806.20 L652.79,806.01 L652.53,805.86 L651.84,805.17 L651.23,804.37 L651.10,804.05 L650.82,804.03 L650.53,804.05 L650.38,803.84 L650.09,804.15 L650.19,804.59 L650.22,805.02 L649.71,805.29 L649.39,805.26 L649.00,805.20 L648.66,805.19 L648.52,805.35 L648.39,805.63 L648.07,805.84 L647.32,806.14 L646.53,805.97 L646.39,805.01",
+    "sourceVertices": 75,
+    "connectorEndpoints": 2,
+    "oldArea": 1208.5241,
+    "newArea": 1219.7014,
+    "settlement": [
+      665.95,
+      805.13
+    ],
+    "offshore": [
+      667.5,
+      802.5
+    ],
+    "notes": "Local northern shore only, full island replacement would intersect two existing lanes. No city, port, ownership, resources, route graph, ETA or other arcs changed."
+  },
+  "lisbonSevilleOldPoints": [
+    {
+      "x": 102.5,
+      "y": 802.5
+    },
+    {
+      "x": 102.871,
+      "y": 803.428
+    },
+    {
+      "x": 103.242,
+      "y": 804.356
+    },
+    {
+      "x": 103.614,
+      "y": 805.284
+    },
+    {
+      "x": 103.985,
+      "y": 806.212
+    },
+    {
+      "x": 104.356,
+      "y": 807.14
+    },
+    {
+      "x": 104.727,
+      "y": 808.068
+    },
+    {
+      "x": 105.098,
+      "y": 808.996
+    },
+    {
+      "x": 105.47,
+      "y": 809.924
+    },
+    {
+      "x": 105.841,
+      "y": 810.852
+    },
+    {
+      "x": 106.212,
+      "y": 811.78
+    },
+    {
+      "x": 106.583,
+      "y": 812.708
+    },
+    {
+      "x": 106.954,
+      "y": 813.636
+    },
+    {
+      "x": 107.325,
+      "y": 814.564
+    },
+    {
+      "x": 107.697,
+      "y": 815.492
+    },
+    {
+      "x": 108.068,
+      "y": 816.42
+    },
+    {
+      "x": 108.439,
+      "y": 817.348
+    },
+    {
+      "x": 108.81,
+      "y": 818.276
+    },
+    {
+      "x": 109.181,
+      "y": 819.204
+    },
+    {
+      "x": 109.553,
+      "y": 820.131
+    },
+    {
+      "x": 109.924,
+      "y": 821.059
+    },
+    {
+      "x": 110.295,
+      "y": 821.987
+    },
+    {
+      "x": 110.666,
+      "y": 822.915
+    },
+    {
+      "x": 111.052,
+      "y": 823.837
+    },
+    {
+      "x": 111.514,
+      "y": 824.722
+    },
+    {
+      "x": 112.103,
+      "y": 825.527
+    },
+    {
+      "x": 112.817,
+      "y": 826.225
+    },
+    {
+      "x": 113.648,
+      "y": 826.774
+    },
+    {
+      "x": 114.565,
+      "y": 827.168
+    },
+    {
+      "x": 115.537,
+      "y": 827.396
+    },
+    {
+      "x": 116.531,
+      "y": 827.488
+    },
+    {
+      "x": 117.53,
+      "y": 827.5
+    },
+    {
+      "x": 118.529,
+      "y": 827.5
+    },
+    {
+      "x": 119.529,
+      "y": 827.5
+    },
+    {
+      "x": 120.528,
+      "y": 827.5
+    },
+    {
+      "x": 121.528,
+      "y": 827.5
+    },
+    {
+      "x": 122.527,
+      "y": 827.5
+    },
+    {
+      "x": 123.527,
+      "y": 827.5
+    },
+    {
+      "x": 124.526,
+      "y": 827.5
+    },
+    {
+      "x": 125.526,
+      "y": 827.5
+    },
+    {
+      "x": 126.525,
+      "y": 827.5
+    },
+    {
+      "x": 127.524,
+      "y": 827.5
+    },
+    {
+      "x": 128.524,
+      "y": 827.5
+    },
+    {
+      "x": 129.523,
+      "y": 827.5
+    },
+    {
+      "x": 130.523,
+      "y": 827.5
+    },
+    {
+      "x": 131.522,
+      "y": 827.5
+    },
+    {
+      "x": 132.522,
+      "y": 827.5
+    },
+    {
+      "x": 133.521,
+      "y": 827.5
+    },
+    {
+      "x": 134.521,
+      "y": 827.5
+    },
+    {
+      "x": 135.52,
+      "y": 827.5
+    },
+    {
+      "x": 136.52,
+      "y": 827.5
+    },
+    {
+      "x": 137.519,
+      "y": 827.5
+    },
+    {
+      "x": 138.518,
+      "y": 827.5
+    },
+    {
+      "x": 139.518,
+      "y": 827.5
+    },
+    {
+      "x": 140.517,
+      "y": 827.5
+    },
+    {
+      "x": 141.517,
+      "y": 827.5
+    },
+    {
+      "x": 142.516,
+      "y": 827.5
+    },
+    {
+      "x": 143.516,
+      "y": 827.5
+    },
+    {
+      "x": 144.515,
+      "y": 827.5
+    },
+    {
+      "x": 145.515,
+      "y": 827.5
+    },
+    {
+      "x": 146.514,
+      "y": 827.5
+    },
+    {
+      "x": 147.514,
+      "y": 827.5
+    },
+    {
+      "x": 148.513,
+      "y": 827.5
+    },
+    {
+      "x": 149.512,
+      "y": 827.5
+    },
+    {
+      "x": 150.512,
+      "y": 827.5
+    },
+    {
+      "x": 151.511,
+      "y": 827.5
+    },
+    {
+      "x": 152.511,
+      "y": 827.5
+    },
+    {
+      "x": 153.51,
+      "y": 827.5
+    },
+    {
+      "x": 154.51,
+      "y": 827.5
+    },
+    {
+      "x": 155.509,
+      "y": 827.5
+    },
+    {
+      "x": 156.509,
+      "y": 827.5
+    },
+    {
+      "x": 157.508,
+      "y": 827.5
+    },
+    {
+      "x": 158.508,
+      "y": 827.5
+    },
+    {
+      "x": 159.507,
+      "y": 827.5
+    },
+    {
+      "x": 160.507,
+      "y": 827.5
+    },
+    {
+      "x": 161.506,
+      "y": 827.5
+    },
+    {
+      "x": 162.505,
+      "y": 827.5
+    },
+    {
+      "x": 163.505,
+      "y": 827.5
+    },
+    {
+      "x": 164.504,
+      "y": 827.5
+    },
+    {
+      "x": 165.504,
+      "y": 827.5
+    },
+    {
+      "x": 166.503,
+      "y": 827.5
+    },
+    {
+      "x": 167.503,
+      "y": 827.5
+    },
+    {
+      "x": 168.502,
+      "y": 827.5
+    },
+    {
+      "x": 169.502,
+      "y": 827.5
+    },
+    {
+      "x": 170.501,
+      "y": 827.5
+    },
+    {
+      "x": 171.501,
+      "y": 827.5
+    },
+    {
+      "x": 172.5,
+      "y": 827.5
+    }
+  ],
+  "originalEta": "function seaLegTime(from,to,speed=1){return Math.max(1000,30000*REALTIME_SCALE*seaDistance(from,to)/120/speed);}",
+  "newSeats": [
+    "varna",
+    "sinop",
+    "taganrog"
+  ],
+  "economyNote": "Combined autonomous regency and Black Sea splits: Varna .037580 and Constantinople .712420 conserve former post-regency .75 weight, each base 1. Ankara now base1 and Sinop base1, local +1 offset against original Ankara 3. Overall Ottoman weight 8 and food 22 unchanged, all weights/yields positive."
+}

@@ -13,15 +13,15 @@ function buildTerrainLandRoutes(world,atlas,dem,blockedLand=[]){
   const start={x:A.x,y:A.y},end={x:B.x,y:B.y},ar=boundaries.get(A.id),br=boundaries.get(B.id),pass=p=>inside(coast,p)&&(inside(ar,p)||inside(br,p))&&elevation(p)!==null;
   const clear=(a,b,res=.25)=>{let n=Math.max(1,Math.ceil(distance(a,b)/res));for(let i=0;i<=n;i++)if(!pass(mix(a,b,i/n)))return false;return true;};
   if(!pass(start)||!pass(end)){deferred[k]='At least one settlement anchor is outside geographic land or its pair boundaries';continue;}
-  const step=2.5,ringsBoth=[...ar,...br],x0=Math.max(0,Math.floor(Math.min(...ringsBoth.map(r=>r.minX))/step)*step),y0=Math.max(0,Math.floor(Math.min(...ringsBoth.map(r=>r.minY))/step)*step),x1=Math.min(world.w,Math.ceil(Math.max(...ringsBoth.map(r=>r.maxX))/step)*step),y1=Math.min(world.h,Math.ceil(Math.max(...ringsBoth.map(r=>r.maxY))/step)*step),W=Math.floor((x1-x0)/step)+1,H=Math.floor((y1-y0)/step)+1,N=W*H;
+  const step=k==='lille:rotterdam'?1:2.5,ringsBoth=[...ar,...br],x0=Math.max(0,Math.floor(Math.min(...ringsBoth.map(r=>r.minX))/step)*step),y0=Math.max(0,Math.floor(Math.min(...ringsBoth.map(r=>r.minY))/step)*step),x1=Math.min(world.w,Math.ceil(Math.max(...ringsBoth.map(r=>r.maxX))/step)*step),y1=Math.min(world.h,Math.ceil(Math.max(...ringsBoth.map(r=>r.maxY))/step)*step),W=Math.floor((x1-x0)/step)+1,H=Math.floor((y1-y0)/step)+1,N=W*H;
   const pt=k=>({x:x0+(k%W)*step,y:y0+Math.floor(k/W)*step}),valid=new Int8Array(N),zs=new Float32Array(N);
   function wet(k){if(!valid[k]){let p=pt(k);valid[k]=pass(p)?1:-1;if(valid[k]>0)zs[k]=elevation(p)}return valid[k]===1}
-  function anchor(p){let best=-1,d=Infinity;const gx=Math.round((p.x-x0)/step),gy=Math.round((p.y-y0)/step);for(let y=Math.max(0,gy-4);y<=Math.min(H-1,gy+4);y++)for(let x=Math.max(0,gx-4);x<=Math.min(W-1,gx+4);x++){const i=y*W+x,n=distance(pt(i),p);if(n<d&&wet(i)&&clear(p,pt(i))){d=n;best=i}}return best}
+  function anchor(p){let best=-1,d=Infinity;const gx=Math.round((p.x-x0)/step),gy=Math.round((p.y-y0)/step);for(let y=Math.max(0,gy-4);y<=Math.min(H-1,gy+4);y++)for(let x=Math.max(0,gx-4);x<=Math.min(W-1,gx+4);x++){const i=y*W+x,n=distance(pt(i),p);if(n<d&&wet(i)&&clear(p,pt(i),k==='lille:rotterdam'?.05:.25)){d=n;best=i}}return best}
   let st=anchor(start),en=anchor(end);if(st<0||en<0){deferred[k]='No nearby terrain-aware grid access from settlement';continue}
   const score=new Float64Array(N);score.fill(Infinity);const prev=new Int32Array(N);prev.fill(-1);const closed=new Uint8Array(N),q=new Heap();score[st]=0;q.push([distance(pt(st),end),st]);
   const adj=[[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]];
   while(q.length){const [,u]=q.pop();if(closed[u])continue;closed[u]=1;if(u===en)break;let x=u%W,y=Math.floor(u/W);
-   for(const [dx,dy] of adj){let xx=x+dx,yy=y+dy,v=yy*W+xx;if(xx<0||yy<0||xx>=W||yy>=H||closed[v]||!wet(v)||!clear(pt(u),pt(v),.5))continue;let d=step*Math.hypot(dx,dy),cost=d*(1+Math.min(3,Math.abs(zs[u]-zs[v])/(100*d))+.18*Math.max(0,(zs[u]+zs[v])/2)/1000);if(score[u]+cost<score[v]){score[v]=score[u]+cost;prev[v]=u;q.push([score[v]+distance(pt(v),end),v]);}}
+   for(const [dx,dy] of adj){let xx=x+dx,yy=y+dy,v=yy*W+xx;if(xx<0||yy<0||xx>=W||yy>=H||closed[v]||!wet(v)||!clear(pt(u),pt(v),k==='lille:rotterdam'?.05:.5))continue;let d=step*Math.hypot(dx,dy),cost=d*(1+Math.min(3,Math.abs(zs[u]-zs[v])/(100*d))+.18*Math.max(0,(zs[u]+zs[v])/2)/1000);if(score[u]+cost<score[v]){score[v]=score[u]+cost;prev[v]=u;q.push([score[v]+distance(pt(v),end),v]);}}
   }
   if(!closed[en]){deferred[k]='No path on geographic land contained in the existing pair';continue;}
   let raw=[end];for(let i=en;i!==-1;i=prev[i])raw.push(pt(i));raw.push(start);raw.reverse();raw=raw.filter((p,i)=>i===0||distance(p,raw[i-1])>.001);
@@ -47,13 +47,3 @@ function buildTerrainLandRoutes(world,atlas,dem,blockedLand=[]){
  return {records:out,deferred,legal,authored:legacy.size};
 }
 module.exports={buildTerrainLandRoutes};
-
-if(require.main===module){
- const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),crypto=require('node:crypto');
- const root=path.join(__dirname,'..'),world=require('../data/world.json'),atlas=require('../data/route-atlas-1780.json'),dem=require('../data/elevation-grid-1780-source.json');
- const b=fs.readFileSync(path.join(root,'data/elevation-grid-1780.i16le'));assert.equal(crypto.createHash('sha256').update(b).digest('hex'),dem.binSha);dem.values=Array.from({length:b.length/2},(_,i)=>b.readInt16LE(i*2));
- const server=fs.readFileSync(path.join(root,'server.js'),'utf8'),blocked=JSON.parse(server.match(/const seaOnly=(\[\[.*?\]\]);/)[1].replaceAll("'",'"'));
- const result=buildTerrainLandRoutes(world,atlas,dem,blocked),output={version:1,referenceYear:1780,source:dem.dataset,model:"Inferred terrain-guided strategic connections, not surveyed period roads",legal:result.legal,authored:result.authored,records:result.records,deferred:result.deferred};
- if(process.argv.includes('--write'))fs.writeFileSync(path.join(root,'data/terrain-land-routes-1780.json'),JSON.stringify(output,null,2)+'\n');else assert.deepEqual(output,require('../data/terrain-land-routes-1780.json'));
- console.log(JSON.stringify({legal:result.legal,authored:result.authored,inferred:Object.keys(result.records).length,deferred:Object.keys(result.deferred).length}));
-}

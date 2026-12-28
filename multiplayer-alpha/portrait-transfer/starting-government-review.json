@@ -114,14 +114,21 @@
     {
       "id": "ot_seyyid_mehmed",
       "nation": "OT",
-      "name": "Seyyid Mehmed Pasha",
+      "name": "Silahdar Seyyid Mehmed Pasha",
       "offices": [
         "administration"
       ],
       "portraitStatus": "missing",
       "officeEligible": false,
       "ratings": null,
-      "lifespanStatus": "pending"
+      "lifespanStatus": "pending",
+      "birthYearRange": [
+        1735,
+        1736
+      ],
+      "deathYear": 1781,
+      "career": "Grand vizier 1779–1781",
+      "source": "https://assets.cambridge.org/97811071/97978/frontmatter/9781107197978_frontmatter.pdf#page=21"
     },
     {
       "id": "sw_scheffer",

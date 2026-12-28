@@ -1,0 +1,37 @@
+name: Exact Denmark performance route permission and real redirect recovery
+on:
+  push:
+    branches: [dot/denmark-perf-orders-recovery]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  orders:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Install browsers
+        timeout-minutes: 12
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps webkit chromium
+      - name: Real route permissions, actual redirect with moving first leg, exact ETA
+        env:
+          ROUTE_PERMISSION_QA_OUT: ${{ runner.temp }}/dk-perf-orders/permissions
+        run: node scripts/land-route-permissions-browser-qa.cjs
+      - name: Original command draft, formation controls and live clock
+        if: always()
+        env:
+          DRAFT_QA_OUT: ${{ runner.temp }}/dk-perf-orders/drafts
+        run: node scripts/command-draft-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: exact-dk-perf-orders-recovery
+          path: ${{ runner.temp }}/dk-perf-orders

@@ -1,0 +1,116 @@
+name: Exact combined Denmark–Norway and mobile performance
+on:
+  push:
+    branches: [dot/denmark-performance-combined]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  profile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [webkit, chromium]
+        orientation: [portrait, landscape]
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Install browsers
+        timeout-minutes: 12
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Actual mobile performance with paired WebKit baseline and strict real order
+        env:
+          MOBILE_PERF_ENGINE: ${{ matrix.engine }}
+          MOBILE_PERF_ORIENTATION: ${{ matrix.orientation }}
+        run: |
+          if [[ "$MOBILE_PERF_ENGINE" == webkit ]]; then
+            cp public/index.html "$RUNNER_TEMP/perf-candidate.html"
+            trap 'cp "$RUNNER_TEMP/perf-candidate.html" public/index.html' EXIT
+            git show 50c0fe2bb8ef28b8f90cfc0d4dd03c74ef0026bb:multiplayer-alpha/public/index.html > public/index.html
+            set +e
+            MOBILE_PERF_BASELINE=1 MOBILE_PERF_OUT="$RUNNER_TEMP/mobile-perf/baseline" node scripts/mobile-gameplay-performance-qa.cjs
+            baseline_status=$?
+            set -e
+            echo "Baseline status $baseline_status (missed inputs recorded separately)"
+            cp "$RUNNER_TEMP/perf-candidate.html" public/index.html
+          fi
+          MOBILE_PERF_OUT="$RUNNER_TEMP/mobile-perf/candidate" node scripts/mobile-gameplay-performance-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: integrated-perf-${{ matrix.engine }}-${{ matrix.orientation }}
+          path: ${{ runner.temp }}/mobile-perf
+  compatibility:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [map, labels, orders, interface, flags, session, danish]
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Install browsers
+        timeout-minutes: 12
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps webkit chromium
+      - name: Actual regression suite
+        env:
+          SUITE: ${{ matrix.suite }}
+        run: |
+          case "$SUITE" in
+          map)
+            CAMERA_QA_OUT="$RUNNER_TEMP/perf-regression/camera" node scripts/full-world-camera-browser-qa.cjs
+            for p in mahon candia; do PORT_MARKER_TARGET="$p" PORT_MARKER_QA_OUT="$RUNNER_TEMP/perf-regression/$p" node scripts/port-stationary-marker-browser-qa.cjs; done
+            ;;
+          labels)
+            LABEL_QA_OUT="$RUNNER_TEMP/perf-regression/labels" node scripts/province-label-completeness-browser-qa.cjs
+            ;;
+          orders)
+            ROUTE_PERMISSION_QA_OUT="$RUNNER_TEMP/perf-regression/permissions" node scripts/land-route-permissions-browser-qa.cjs
+            DRAFT_QA_OUT="$RUNNER_TEMP/perf-regression/drafts" node scripts/command-draft-browser-qa.cjs
+            ;;
+          interface)
+            SAVOY_DYNASTY_QA_OUT="$RUNNER_TEMP/perf-regression/savoy" node scripts/savoy-dynasty-browser-qa.cjs
+            DIPLOMACY_QA_OUT="$RUNNER_TEMP/perf-regression/diplomacy" node scripts/diplomacy-decisions-browser-qa.cjs
+            MARKET_QA_OUT="$RUNNER_TEMP/perf-regression/market" node scripts/market-exchange-browser-qa.cjs
+            PRODUCTION_QA_OUT="$RUNNER_TEMP/perf-regression/production" node scripts/province-production-browser-qa.cjs
+            ;;
+          flags)
+            MARKER_QA_OUT="$RUNNER_TEMP/perf-regression/markers" node scripts/formation-marker-browser-qa.cjs
+            HERALDRY_QA_OUT="$RUNNER_TEMP/perf-regression/flags" node scripts/heraldry-browser-qa.cjs
+            for g in mahon-south cyprus; do EAST_ISLAND_VOYAGE_GROUP="$g" EAST_ISLAND_VOYAGE_QA_OUT="$RUNNER_TEMP/perf-regression/$g" node scripts/med-island-eastern-voyage-browser-qa.cjs; done
+            ;;
+          session)
+            BRIEFING_QA_OUT="$RUNNER_TEMP/perf-regression/briefing" BRIEFING_ENGINE=webkit BRIEFING_ORIENTATION=portrait node scripts/national-status-chat-browser-qa.cjs
+            DK_MAJOR_QA_OUT="$RUNNER_TEMP/perf-regression/dk" node scripts/dk-major-browser-qa.cjs
+            BOOT_QA_OUT="$RUNNER_TEMP/perf-regression/boot" node scripts/campaign-boot-browser-qa.cjs
+            RECONNECT_QA_OUT="$RUNNER_TEMP/perf-regression/reconnect" node scripts/campaign-reconnect-browser-qa.cjs
+            ;;
+          danish)
+            DK_VOYAGE_GROUP=iceland DK_VOYAGE_QA_OUT="$RUNNER_TEMP/perf-regression/north-atlantic" node scripts/dk-atlantic-voyage-browser-qa.cjs
+            DK_VOYAGE_GROUP=oresund DK_VOYAGE_QA_OUT="$RUNNER_TEMP/perf-regression/oresund" node scripts/dk-atlantic-voyage-browser-qa.cjs
+            DK_CAPTURE_GROUP=hafnarfjordur DK_CAPTURE_QA_OUT="$RUNNER_TEMP/perf-regression/iceland-capture" node scripts/dk-atlantic-capture-browser-qa.cjs
+            DK_ROAD_GROUP=norway DK_ROAD_QA_OUT="$RUNNER_TEMP/perf-regression/norway-road" node scripts/dk-mainland-road-browser-qa.cjs
+            ;;
+          esac
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: integrated-perf-regression-${{ matrix.suite }}
+          path: ${{ runner.temp }}/perf-regression

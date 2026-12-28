@@ -1,0 +1,37 @@
+name: Exact Denmark 122-region moving selection and complete named labels
+on:
+  push:
+    branches: [dot/denmark-camera-recovery]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  camera-and-labels:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Install browsers
+        timeout-minutes: 12
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps webkit chromium
+      - name: Full 122-region overview and actual moving army focus
+        env:
+          CAMERA_QA_OUT: ${{ runner.temp }}/dk-recovery/camera
+        run: node scripts/full-world-camera-browser-qa.cjs
+      - name: All 122 named seats and actual selected touch, independent of camera exit
+        if: always()
+        env:
+          LABEL_QA_OUT: ${{ runner.temp }}/dk-recovery/labels
+        run: node scripts/province-label-completeness-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: exact-dk-camera-label-recovery
+          path: ${{ runner.temp }}/dk-recovery

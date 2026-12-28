@@ -31,9 +31,9 @@ async function scan(token,phase){
  for(const row of await rows.all()){const summary=row.locator('summary').first();await summary.tap();assert.ok(await row.getAttribute('open')!==null);await summary.tap();}
  const rank=list.locator('details.dipNation').filter({has:page.getByText('World rankings',{exact:true})});await rank.locator('summary').first().tap();
  const sorts=['production','troops','territorialGain','provinces'];const readings=[];
- for(const key of sorts){await rank.locator('select').selectOption(key);const text=await rank.textContent();const count=(text.match(/\bundefined\b/g)||[]).length;
-  if(before&&phase==='saved'){assert.equal(count,eliminated.length,'baseline literal undefined for eliminated polities: '+key);}
-  else{assert.equal(count,0,text);for(const r of snapshot.rankings){const name=snapshot.nations[r.nation]||snapshot.polityNames[r.nation];assert.ok(text.includes(name),'rankings omitted '+name+' '+key);}if(phase==='saved'){for(const t of eliminated)assert.ok(text.includes(snapshot.polityNames[t]+(snapshot.aiOnlyNations[t]?' · AI-only':'')+' · Eliminated'),'eliminated status: '+t);}}
+ for(const key of sorts){await rank.locator('select').selectOption(key);const text=await rank.textContent();const names=await rank.locator('span').allTextContents();assert.equal(names.length,snapshot.rankings.length);const count=names.filter(name=>/undefined/.test(name)).length;
+  if(before&&phase==='saved'){assert.equal(count,eliminated.length,'baseline literal undefined for eliminated polities: '+key+' '+JSON.stringify(names));}
+  else{assert.equal(count,0,JSON.stringify(names));for(const r of snapshot.rankings){const name=snapshot.nations[r.nation]||snapshot.polityNames[r.nation];assert.ok(text.includes(name),'rankings omitted '+name+' '+key);}if(phase==='saved'){for(const t of eliminated)assert.ok(text.includes(snapshot.polityNames[t]+(snapshot.aiOnlyNations[t]?' · AI-only':'')+' · Eliminated'),'eliminated status: '+t);}}
   assert.ok(!/\bNaN\b/.test(text));readings.push({sort:key,undefined:count});
  }
  await page.screenshot({path:path.join(out,kind+'-'+phase+'-diplomacy.png')});await page.locator('#closeDiplomacy').tap();await page.locator('#navMore').tap();await page.getByRole('button',{name:'World rankings',exact:true}).tap();const separate=await page.locator('#rankingsList').textContent();assert.ok(!/\bundefined\b/.test(separate));for(const r of snapshot.rankings)assert.ok(separate.includes(snapshot.polityNames[r.nation]));

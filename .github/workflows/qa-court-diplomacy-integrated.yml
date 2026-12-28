@@ -25,6 +25,10 @@ jobs:
         run: |
           npm install --no-save --package-lock=false playwright
           npx playwright install --with-deps chromium webkit
+      - name: Four additional territories, actual mobile selection, capture and saved restart
+        env:
+          WAVE03_QA_OUT: ${{ runner.temp }}/court-diplomacy-integrated-qa/wave03
+        run: node scripts/territory-wave03-browser-qa.cjs
       - name: Strategic territory capture, fog, production and saved restart QA
         env:
           TERRITORY_QA_OUT: ${{ runner.temp }}/court-diplomacy-integrated-qa/territory-pilot

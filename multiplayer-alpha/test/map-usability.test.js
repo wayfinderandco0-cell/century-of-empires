@@ -1,9 +1,9 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const html=fs.readFileSync(path.join(__dirname,'../public/index.html'),'utf8');
-const names=['mapScreenPixels','mapMarkerScale','mapUnitScale','settlementMarkerScale','markerScaleFor','zoomTo','zoomFromAnchor','pan'];
+const names=['mapScreenPixels','mapMarkerScale','mapUnitScale','broadArmyStackView','settlementMarkerScale','markerScaleFor','zoomTo','zoomFromAnchor','pan'];
 const declarations=html.split('\n').filter(line=>names.some(name=>line.startsWith('function '+name+'('))).join('\n');
-function setup(){let scale=.25;const attrs={};const c={svg:{clientWidth:390,clientHeight:650,getScreenCTM(){return {a:scale,b:0}},setAttribute(k,v){attrs[k]=v}},cam:{x:0,y:0,w:1500,h:925},updateMapScale(){}};vm.createContext(c);vm.runInContext('let mapZoomAnchor=null;\n'+declarations,c);return {c,attrs,scale(s){scale=s}};}
+function setup(){let scale=.25;const attrs={};const c={svg:{clientWidth:390,clientHeight:650,getScreenCTM(){return {a:scale,b:0}},setAttribute(k,v){attrs[k]=v}},cam:{x:0,y:0,w:1500,h:925},world:null,state:null,render(){},updateMapScale(){}};vm.createContext(c);vm.runInContext('let mapZoomAnchor=null;\n'+declarations,c);return {c,attrs,scale(s){scale=s}};}
 test('armies and fleets grow in screen pixels as the map zooms; fixed UI stays compact',()=>{
  const {c,scale}=setup();let last=0;const widths=[];
  for(const px of [.18,.26,.5,1,2,4,8,12]){
@@ -52,4 +52,9 @@ test('button zoom keeps intended nation center after a broad portrait camera cla
  assert.equal(c.cam.w,35);assert.ok(Math.abs(c.cam.x+c.cam.w/2-x)<1e-8);assert.ok(Math.abs(c.cam.y+c.cam.h/2-y)<1e-8);
  c.pan(20,-30);c.zoomFromAnchor(1.38);
  assert.ok(Math.abs(c.cam.x+c.cam.w/2-(x+20))<1e-8);assert.ok(Math.abs(c.cam.y+c.cam.h/2-(y-30))<1e-8);
+});
+
+test('crossing the formation-detail zoom threshold rebuilds display once, without changing camera mechanics',()=>{
+ const {c}=setup();let rebuilt=0;c.world={};c.state={};c.render=()=>rebuilt++;
+ c.zoomTo(390,600,600);assert.equal(rebuilt,0);c.zoomTo(390,600,100);assert.equal(rebuilt,1);c.zoomTo(390,600,70);assert.equal(rebuilt,1);c.zoomTo(390,600,600);assert.equal(rebuilt,2);
 });

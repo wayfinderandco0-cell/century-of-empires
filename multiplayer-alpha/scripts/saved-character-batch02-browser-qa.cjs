@@ -50,7 +50,7 @@ async function run(){
       await p.locator('#navDiplomacy').click();
       for(const tag of ['ES','RU']){
         const row=p.locator('#diplomacyList details[data-nation="'+tag+'"]');await row.locator(':scope > summary').click();
-        const c=batch.leaders.find(c=>c.nation===tag&&scenario.leaders.includes(c.id));const panel=row.locator('.reviewedHistoricalLeadership');
+        const target=batch.leaders.find(c=>c.nation===tag);const c=target&&scenario.leaders.includes(target.id)?target:null;const panel=row.locator('.reviewedHistoricalLeadership[data-leader-id="'+target.id+'"]');
         if(!c)assert.equal(await panel.count(),0,scenario.date+' '+tag);else{
           await panel.locator(':scope > summary').click();const frame=panel.locator('.characterPortrait[data-character-id="'+c.id+'"]');
           results.push({date:scenario.date,type,id:c.id,...await verifyPortrait(frame,c)});

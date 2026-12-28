@@ -16,7 +16,7 @@ async function session(engine,token,id,label){
  const page=await context.newPage();page.setDefaultTimeout(15000);const errors=[];page.on('pageerror',err=>errors.push(err.message));
  await page.goto(base,{waitUntil:'domcontentloaded'});await page.locator('#lobby').waitFor({state:'hidden'});
  const cell=world.regions.find(r=>r.id===id),node=page.locator('#territories [data-province="'+id+'"]'),owned=page.locator('#territories [data-province="'+'edinburgh'+'"]');
- await node.waitFor({state:'attached'});assert.equal(await page.locator('#territories [data-province]').count(),95);
+ await node.waitFor({state:'attached'});assert.equal(await page.locator('#territories [data-province]').count(),98);
  await page.locator('#zoomHome').click();
  await page.evaluate(({x,y})=>{const svg=document.querySelector('#atlas');for(let i=0;i<15&&svg.viewBox.baseVal.width>100;i++){const p=new DOMPoint(x,y).matrixTransform(svg.getScreenCTM());svg.dispatchEvent(new WheelEvent('wheel',{deltaY:-120,clientX:p.x,clientY:p.y,bubbles:true,cancelable:true}));}},cell);await page.waitForTimeout(250);
  assert.ok(await page.locator('.seaLabel').evaluateAll(nodes=>nodes.every(n=>getComputedStyle(n).display==='none')),'sea labels must not obscure close territory selection');

@@ -1,0 +1,132 @@
+name: Historical Black Sea and Azov ports actual mobile QA
+on:
+  push:
+    branches: [dot/black-sea-port-wave]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browsers
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium webkit
+      - name: Actual three historical port touch selection, conquest, land route and saved reload
+        env:
+          BLACK_SEA_CAPTURE_QA_OUT: ${{ runner.temp }}/black-sea-port-wave/capture
+        run: node scripts/black-sea-port-capture-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: black-sea-port-wave-capture
+          path: ${{ runner.temp }}/black-sea-port-wave
+  voyage-bosporus:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browsers
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium webkit
+      - name: Actual historical gateway sail, water progress, arrival and interaction
+        env:
+          BLACK_SEA_VOYAGE_GROUP: bosporus
+          BLACK_SEA_VOYAGE_QA_OUT: ${{ runner.temp }}/black-sea-port-wave/voyage-bosporus
+        run: node scripts/black-sea-port-voyage-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: black-sea-port-wave-voyage-bosporus
+          path: ${{ runner.temp }}/black-sea-port-wave
+  voyage-central:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browsers
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium webkit
+      - name: Actual historical gateway sail, water progress, arrival and interaction
+        env:
+          BLACK_SEA_VOYAGE_GROUP: central
+          BLACK_SEA_VOYAGE_QA_OUT: ${{ runner.temp }}/black-sea-port-wave/voyage-central
+        run: node scripts/black-sea-port-voyage-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: black-sea-port-wave-voyage-central
+          path: ${{ runner.temp }}/black-sea-port-wave
+  voyage-azov:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browsers
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium webkit
+      - name: Actual historical gateway sail, water progress, arrival and interaction
+        env:
+          BLACK_SEA_VOYAGE_GROUP: azov
+          BLACK_SEA_VOYAGE_QA_OUT: ${{ runner.temp }}/black-sea-port-wave/voyage-azov
+        run: node scripts/black-sea-port-voyage-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: black-sea-port-wave-voyage-azov
+          path: ${{ runner.temp }}/black-sea-port-wave
+  voyage-long:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browsers
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium webkit
+      - name: Actual historical gateway sail, water progress, arrival and interaction
+        env:
+          BLACK_SEA_VOYAGE_GROUP: long
+          BLACK_SEA_VOYAGE_QA_OUT: ${{ runner.temp }}/black-sea-port-wave/voyage-long
+        run: node scripts/black-sea-port-voyage-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: black-sea-port-wave-voyage-long
+          path: ${{ runner.temp }}/black-sea-port-wave

@@ -7,7 +7,7 @@ const area=poly=>Math.abs(poly.reduce((sum,p,i)=>{const q=poly[(i+1)%poly.length
 const key=p=>p.map(x=>x.toFixed(2)).join(',');const edges=r=>new Set(pts(r.path).flatMap(poly=>poly.map((p,i)=>[key(p),key(poly[(i+1)%poly.length])].sort().join('|')).filter(s=>s.split('|')[0]!==s.split('|')[1])));
 function contains(polys,x,y){let z=false;for(const poly of polys)for(let i=0,j=poly.length-1;i<poly.length;j=i++)if((poly[i][1]>y)!==(poly[j][1]>y)&&x<(poly[j][0]-poly[i][0])*(y-poly[i][1])/(poly[j][1]-poly[i][1])+poly[i][0])z=!z;return z;}
 test('six distinct Dutch territories with conserved exterior, tax weight and documented minimal food floor',()=>{
- assert.equal(world.mapRevision,5);assert.equal(world.regions.length,95);assert.equal(new Set(world.regions.map(r=>r.id)).size,95);
+ assert.equal(world.mapRevision,6);assert.equal(world.regions.length,98);assert.equal(new Set(world.regions.map(r=>r.id)).size,98);
  const dutch=world.regions.filter(r=>r.owner==='NL');
  assert.equal(dutch.length,6);assert.equal(weightedTerritoryCount(dutch.map(r=>[r.id,{}]),byId),2);assert.equal(dutch.reduce((n,r)=>n+baseProvinceYield(r.id,byId),0),6);
  for(const [a,b] of pairs){
@@ -28,7 +28,7 @@ test('Dutch roads share strategic borders and avoid water, unapproved direct Zui
  assert.deepEqual(byId.get('leeuwarden').neighbors,['nijmegen']);assert.ok(world.splitRouteWaypoints['leeuwarden:nijmegen'].length);
 });
 test('v3 migration preserves occupation and recursively substitutes old routes',()=>{
- const provinces=Object.fromEntries(world.regions.filter(r=>!['leeuwarden','nijmegen','breda','evora','viseu','braganca','grodno','kielce','falun'].includes(r.id)).map(r=>[r.id,{owner:r.owner,controller:r.owner,industry:2,fort:1,morale:87,unrest:3}]));
+ const provinces=Object.fromEntries(world.regions.filter(r=>!['leeuwarden','nijmegen','breda','evora','viseu','braganca','grodno','kielce','falun','varna','sinop','taganrog'].includes(r.id)).map(r=>[r.id,{owner:r.owner,controller:r.owner,industry:2,fort:1,morale:87,unrest:3}]));
  provinces.amsterdam.controller='FR';const state={mapRevision:3,provinces,armies:{a:{id:'a',location:'amsterdam',status:'marching',route:['munster']},r:{id:'r',location:'rotterdam',status:'marching',route:['strasbourg']}},commanders:{},treasury:{FR:90}};
- const r=migrateTerritoryState(state,world);assert.deepEqual(r.changed,['leeuwarden','nijmegen','breda','evora','viseu','braganca','grodno','kielce','falun']);assert.deepEqual(state.provinces.leeuwarden,{owner:'NL',controller:'FR',industry:0,fort:0,morale:87,unrest:3});assert.equal(state.provinces.amsterdam.industry,2);assert.equal(state.treasury.FR,90);assert.deepEqual(state.armies.a.route,['utrecht','nijmegen','munster']);assert.deepEqual(state.armies.r.route,['breda','strasbourg']);assert.equal(state.mapRevision,5);assert.equal(migrateTerritoryState(state,world).modified,false);
+ const r=migrateTerritoryState(state,world);assert.deepEqual(r.changed,['leeuwarden','nijmegen','breda','evora','viseu','braganca','grodno','kielce','falun','varna','sinop','taganrog']);assert.deepEqual(state.provinces.leeuwarden,{owner:'NL',controller:'FR',industry:0,fort:0,morale:87,unrest:3});assert.equal(state.provinces.amsterdam.industry,2);assert.equal(state.treasury.FR,90);assert.deepEqual(state.armies.a.route,['utrecht','nijmegen','munster']);assert.deepEqual(state.armies.r.route,['breda','strasbourg']);assert.equal(state.mapRevision,6);assert.equal(migrateTerritoryState(state,world).modified,false);
 });

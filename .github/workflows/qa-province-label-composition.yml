@@ -1,0 +1,62 @@
+name: Mandatory province labels and formation composition
+on:
+  push:
+    branches: [dot/province-labels-formation-composition-v2]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browsers
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium webkit
+      - name: Baseline exact 95-territory viewport and formation art
+        env:
+          LABEL_BASELINE: '1'
+          LABEL_QA_OUT: ${{ runner.temp }}/label-evidence/before/labels
+          MARKER_BASELINE: '1'
+          MARKER_QA_OUT: ${{ runner.temp }}/label-evidence/before/markers
+        run: |
+          git show 580f9e1199c6db6f0659fbbdee29bb7a05e8eb0d:multiplayer-alpha/public/index.html > public/index.html
+          node scripts/province-label-completeness-browser-qa.cjs
+          node scripts/formation-marker-browser-qa.cjs
+      - name: Every actual territory label, Utrecht and Breda selected on mobile
+        env:
+          LABEL_QA_OUT: ${{ runner.temp }}/label-evidence/after/labels
+        run: |
+          git restore public/index.html
+          node scripts/province-label-completeness-browser-qa.cjs
+      - name: Composed flag and count, separate commander touch and movement
+        env:
+          MARKER_QA_OUT: ${{ runner.temp }}/label-evidence/after/markers
+        run: node scripts/formation-marker-browser-qa.cjs
+      - name: Existing stacked marker touch targets and retained draft controls
+        env:
+          DRAFT_QA_OUT: ${{ runner.temp }}/label-evidence/drafts
+        run: node scripts/command-draft-browser-qa.cjs
+      - name: Existing route permissions and actual redirects
+        env:
+          ROUTE_PERMISSION_QA_OUT: ${{ runner.temp }}/label-evidence/permissions
+        run: node scripts/land-route-permissions-browser-qa.cjs
+      - name: Period road labels and actual voyages
+        env:
+          ROUTE_EXPANSION_QA_OUT: ${{ runner.temp }}/label-evidence/roads
+        run: node scripts/period-route-expansion-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: territory-seat-and-formation-before-after
+          path: ${{ runner.temp }}/label-evidence

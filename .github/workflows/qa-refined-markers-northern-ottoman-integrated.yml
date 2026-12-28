@@ -127,7 +127,6 @@ jobs:
           git diff --exit-code -- portrait-transfer/PORTRAIT-COVERAGE-REPORT.md
       - name: Install browsers
         timeout-minutes: 12
-        timeout-minutes: 8
         run: |
           npm install --no-save --package-lock=false playwright
           npx playwright install --with-deps chromium webkit

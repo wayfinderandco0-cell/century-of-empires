@@ -1,0 +1,86 @@
+{
+  "status": "pending_external_verification",
+  "candidates": [
+    {
+      "id": "gb_augusta_sophia",
+      "nation": "GB",
+      "name": "Princess Augusta Sophia",
+      "birth": "1768-11-08",
+      "death": "1840-09-22",
+      "sex": "F",
+      "portrait": "GB_HISTORICAL_02/02.webp",
+      "marriage": null
+    },
+    {
+      "id": "pr_augustus",
+      "nation": "PR",
+      "name": "Prince Augustus of Prussia",
+      "birth": "1779-09-19",
+      "death": "1843-07-19",
+      "sex": "M",
+      "portrait": "PR_HISTORICAL_02/09.webp",
+      "marriage": null
+    },
+    {
+      "id": "at_maria_clementina",
+      "nation": "AT",
+      "name": "Maria Clementina of Austria",
+      "birth": "1777-04-24",
+      "death": "1801-11-15",
+      "sex": "F",
+      "portrait": "AT_HISTORICAL_01/01.webp",
+      "marriage": "1797-06-25"
+    },
+    {
+      "id": "at_marie_louise",
+      "nation": "AT",
+      "name": "Marie Louise of Austria",
+      "birth": "1791-12-12",
+      "death": "1847-12-17",
+      "sex": "F",
+      "portrait": "AT_HISTORICAL_01/02.webp",
+      "marriage": "1810-03-11"
+    },
+    {
+      "id": "at_john",
+      "nation": "AT",
+      "name": "Archduke John of Austria",
+      "birth": "1782-01-20",
+      "death": "1859-05-11",
+      "sex": "M",
+      "portrait": "AT_HISTORICAL_01/06.webp",
+      "marriage": "1829-02-18"
+    },
+    {
+      "id": "ru_catherine",
+      "nation": "RU",
+      "name": "Catherine Pavlovna",
+      "birth": "1788-05-21",
+      "death": "1819-01-09",
+      "sex": "F",
+      "portrait": "RU_HISTORICAL_01/02.webp",
+      "marriage": "1809-08-03"
+    },
+    {
+      "id": "ru_maria",
+      "nation": "RU",
+      "name": "Maria Pavlovna",
+      "birth": "1786-02-16",
+      "death": "1859-06-23",
+      "sex": "F",
+      "portrait": "RU_HISTORICAL_01/03.webp",
+      "marriage": "1804-08-03"
+    },
+    {
+      "id": "es_maria_isabel",
+      "nation": "ES",
+      "name": "Maria Isabel of Spain",
+      "birth": "1789-07-06",
+      "death": "1848-09-13",
+      "sex": "F",
+      "portrait": "ES_HISTORICAL_01/02.webp",
+      "marriage": "1802-07-06",
+      "note": "Historical marriage before game minimum age; do not activate as unmarried candidate."
+    }
+  ]
+}

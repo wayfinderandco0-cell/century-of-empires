@@ -1,0 +1,39 @@
+name: Actual expanded map military LOD baseline
+on:
+  push:
+    branches: [dot/zoom-military-lod-and-nautical-waymarks]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  baseline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        orientation: [portrait, landscape]
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Install WebKit
+        timeout-minutes: 12
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps webkit
+      - name: Reproduce actual mobile map fit and military clutter
+        env:
+          LOD_ENGINE: webkit
+          LOD_ORIENTATION: ${{ matrix.orientation }}
+          LOD_BASELINE: '1'
+          LOD_QA_OUT: ${{ runner.temp }}/lod-baseline
+        run: node scripts/zoom-military-lod-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lod-baseline-${{ matrix.orientation }}
+          path: ${{ runner.temp }}/lod-baseline

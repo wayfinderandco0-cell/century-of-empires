@@ -1,0 +1,49 @@
+name: Paired WebKit performance with verified actual Oxford touch
+on:
+  push:
+    branches: [dot/mobile-perf-webkit-target-proof]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  profile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [webkit]
+        orientation: [portrait, landscape]
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Install browsers
+        timeout-minutes: 12
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Paired baseline and optimized gameplay profile on same runner
+        env:
+          MOBILE_PERF_ENGINE: ${{ matrix.engine }}
+          MOBILE_PERF_ORIENTATION: ${{ matrix.orientation }}
+        run: |
+          cp public/index.html "$RUNNER_TEMP/perf-candidate.html"
+          trap 'cp "$RUNNER_TEMP/perf-candidate.html" public/index.html' EXIT
+          git show 9eed3efd08789651528dfaa045c70da04ba0226f:multiplayer-alpha/public/index.html > public/index.html
+          set +e
+          MOBILE_PERF_BASELINE=1 MOBILE_PERF_OUT="$RUNNER_TEMP/mobile-perf/baseline" node scripts/mobile-gameplay-performance-qa.cjs
+          baseline_status=$?
+          set -e
+          echo "Baseline status $baseline_status (missed inputs are recorded, not converted into candidate passes)"
+          cp "$RUNNER_TEMP/perf-candidate.html" public/index.html
+          MOBILE_PERF_OUT="$RUNNER_TEMP/mobile-perf/candidate" node scripts/mobile-gameplay-performance-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mobile-perf-${{ matrix.engine }}-${{ matrix.orientation }}
+          path: ${{ runner.temp }}/mobile-perf

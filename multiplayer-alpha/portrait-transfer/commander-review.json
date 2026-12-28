@@ -1,0 +1,27 @@
+{
+  "status": "pending_review",
+  "policy": "Senior command eligibility is distinct from initial military service; no automatic campaign activation.",
+  "candidates": [
+    {
+      "id": "wellesley",
+      "profile": "gb_historical_02_04",
+      "name": "Arthur Wellesley",
+      "nation": "GB",
+      "proposedEntryYear": 1802,
+      "deathDate": "1852-09-14",
+      "specialty": "defense",
+      "portrait": "GB_HISTORICAL_02/04.webp",
+      "source": "https://www.nam.ac.uk/explore/duke-wellington"
+    },
+    {
+      "id": "moore",
+      "profile": "gb_historical_02_06",
+      "name": "John Moore",
+      "nation": "GB",
+      "proposedEntryYear": 1798,
+      "deathDate": "1809-01-16",
+      "specialty": "infantry",
+      "portrait": "GB_HISTORICAL_02/06.webp"
+    }
+  ]
+}

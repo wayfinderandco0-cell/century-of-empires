@@ -1,0 +1,33 @@
+const test=require('node:test');
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),vm=require('node:vm');
+const html=fs.readFileSync(path.join(__dirname,'../public/index.html'),'utf8');
+const mergeSource=html.slice(html.indexOf('function hasCompatibleMergePair('),html.indexOf('function updateDetail()'));
+const merge=vm.runInNewContext(mergeSource+';hasCompatibleMergePair');
+const base={id:'FR_1',nation:'FR',location:'paris',status:'stationed',unitType:'infantry',unitLevel:1,troops:30};
+const other=changes=>({...base,id:'FR_2',troops:20,...changes});
+test('merge eligibility mirrors stationary, controlled, compatible server constraints without mutating units',()=>{
+ const valid=[base,other()];
+ assert.equal(merge(valid,'FR','FR'),true);
+ assert.equal(merge([base,other({unitLevel:2})],'FR','FR'),false);
+ assert.equal(merge([base,other({unitType:'artillery'})],'FR','FR'),false);
+ assert.equal(merge([base,other({troops:71})],'FR','FR'),false);
+ assert.equal(merge([{...base,commander:'a'},other({commander:'b'})],'FR','FR'),false);
+ assert.equal(merge([base,other({location:'rouen'})],'FR','FR'),false);
+ assert.equal(merge([base,other({status:'marching'})],'FR','FR'),false);
+ assert.equal(merge([base,other({nation:'GB'})],'FR','FR'),false);
+ assert.equal(merge(valid,'FR','GB'),false);
+ assert.equal(merge([base,other({unitType:'artillery'}),{...other(),id:'FR_3'}],'FR','FR'),true);
+ assert.deepEqual(valid,[base,other()]);
+});
+test('command panel retains explicitly scoped UI drafts, not gameplay commands',()=>{
+ const draft=html.slice(html.indexOf('let deckDraftContext=null'),html.indexOf('function hasCompatibleMergePair('));
+ assert.match(draft,/context|deckContextKey/i);
+ assert.match(draft,/data-deck-draft/);
+ assert.match(draft,/!control.disabled/);
+ assert.match(draft,/o\.value===prior\.value&&!o\.disabled/);
+ assert.match(draft,/snapshot\.scrollTop/);
+ assert.doesNotMatch(draft,/\b(?:issue|fetch)\s*\(|\/api\//);
+ for(const label of ['additional-formations','additional:','merge-on-arrival','redirect-march','redirect-destination','army-commanders','local-formations','infrastructure-condition','buildings-upgrades','market-quantity:'])assert.ok(html.includes(label),label);
+ assert.match(html,/same\?captureDeckDrafts\(actions,deck\):null/);
+ assert.match(html,/finally\{if\(saved\)restoreDeckDrafts\(actions,deck,saved\)/);
+});

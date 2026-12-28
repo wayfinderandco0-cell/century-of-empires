@@ -1,0 +1,69 @@
+name: National briefing and unread chat mobile QA
+on:
+  push:
+    branches: [dot/national-status-unread-chat-v1]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  actual:
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+        orientation: [portrait, landscape]
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Actual report, battles, private and coalition chat
+        env:
+          BRIEFING_ENGINE: ${{ matrix.engine }}
+          BRIEFING_ORIENTATION: ${{ matrix.orientation }}
+          BRIEFING_QA_OUT: ${{ runner.temp }}/briefing
+        run: node scripts/national-status-chat-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: briefing-${{ matrix.engine }}-${{ matrix.orientation }}
+          path: ${{ runner.temp }}/briefing
+  compatibility:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium webkit
+      - name: Secure session reconnect and interrupted join
+        env:
+          RECONNECT_QA_OUT: ${{ runner.temp }}/compat/reconnect
+        run: node scripts/campaign-reconnect-browser-qa.cjs
+      - name: Command drafts and stacked selection
+        env:
+          DRAFT_QA_OUT: ${{ runner.temp }}/compat/drafts
+        run: node scripts/command-draft-browser-qa.cjs
+      - name: Existing market exchange
+        env:
+          MARKET_QA_OUT: ${{ runner.temp }}/compat/market
+        run: node scripts/market-exchange-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: briefing-gameplay-compat
+          path: ${{ runner.temp }}/compat

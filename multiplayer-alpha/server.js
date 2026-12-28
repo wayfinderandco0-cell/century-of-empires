@@ -6,7 +6,11 @@ const fs=require('node:fs');
 const path=require('node:path');
 const crypto=require('node:crypto');
 const {provinceArmyAssignments}=require('./army-consolidation.cjs');
-const {combinedModifier}=require('./character-attributes.cjs');
+const {combinedModifier,attributeModifier,normalizeAttributes}=require('./character-attributes.cjs');
+const characterProfiles=require('./portrait-transfer/character-profiles.json');
+const commanderReview=require('./portrait-transfer/commander-review.json');
+const characterProfilesById=new Map(characterProfiles.map(p=>[p.id,p]));
+const commanderProfilesById=new Map(commanderReview.candidates.map(c=>[c.id,characterProfilesById.get(c.profile)]));
 const {URL}=require('node:url');
 const PORT=Number(process.env.PORT||8787);
 const DAY_SEC=Number(process.env.DAY_SEC||45);
@@ -51,7 +55,9 @@ function commanderCombatMultiplier(commander,unitType,context){
  const specialty=commander.specialty;
  const matches=specialty===unitType||specialty===context;
  const ratings=COMMANDER_PROFICIENCIES[commander.id];
- return 1+combinedModifier([COMMANDER_GENERAL_BONUS,ratings?Number(ratings[unitType]||0)+(context!==unitType?Number(ratings[context]||0):0):(matches?Number(commander.bonus||0):0)]);
+ const profile=commanderProfilesById.get(commander.id);
+ const attributes=normalizeAttributes(profile?.attribute_rating_status==='approved'?profile.attributes:{});
+ return 1+combinedModifier([COMMANDER_GENERAL_BONUS,ratings?Number(ratings[unitType]||0)+(context!==unitType?Number(ratings[context]||0):0):(matches?Number(commander.bonus||0):0),attributeModifier(attributes[unitType==='naval'?'naval':'military']),attributeModifier(attributes.tactics,.05)]);
 }
 function transferMergedCommander(from,to){
  if(!from.commander)return;

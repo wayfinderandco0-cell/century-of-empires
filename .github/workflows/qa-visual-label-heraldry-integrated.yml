@@ -1,7 +1,7 @@
 name: Integrated historical heraldry, territory labels and mobile campaign QA
 on:
   push:
-    branches: [dot/visual-label-heraldry-integrated]
+    branches: [dot/visual-label-heraldry-integrated, dot/geographic-integrated-africa-north-oka]
   workflow_dispatch:
 permissions:
   contents: read
@@ -24,6 +24,7 @@ jobs:
           node scripts/portrait-coverage-report.cjs
           git diff --exit-code -- portrait-transfer/PORTRAIT-COVERAGE-REPORT.md
       - name: Install browsers
+        timeout-minutes: 8
         run: |
           npm install --no-save --package-lock=false playwright
           npx playwright install --with-deps chromium webkit
@@ -31,7 +32,7 @@ jobs:
         env:
           CAMERA_QA_OUT: ${{ runner.temp }}/visual-label-heraldry-qa/full-world-camera
         run: node scripts/full-world-camera-browser-qa.cjs
-      - name: All 95 actual territory seats and Dutch selected labels
+      - name: All actual territory seats and Dutch selected labels
         env:
           LABEL_QA_OUT: ${{ runner.temp }}/visual-label-heraldry-qa/territory-labels
         run: node scripts/province-label-completeness-browser-qa.cjs
@@ -78,6 +79,7 @@ jobs:
           node scripts/portrait-coverage-report.cjs
           git diff --exit-code -- portrait-transfer/PORTRAIT-COVERAGE-REPORT.md
       - name: Install browsers
+        timeout-minutes: 8
         run: |
           npm install --no-save --package-lock=false playwright
           npx playwright install --with-deps chromium webkit
@@ -140,6 +142,7 @@ jobs:
           node scripts/portrait-coverage-report.cjs
           git diff --exit-code -- portrait-transfer/PORTRAIT-COVERAGE-REPORT.md
       - name: Install browsers
+        timeout-minutes: 8
         run: |
           npm install --no-save --package-lock=false playwright
           npx playwright install --with-deps chromium webkit
@@ -200,6 +203,7 @@ jobs:
         with:
           node-version: '22'
       - name: Install browsers
+        timeout-minutes: 8
         run: |
           npm install --no-save --package-lock=false playwright
           npx playwright install --with-deps chromium webkit

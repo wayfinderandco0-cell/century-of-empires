@@ -4,7 +4,10 @@
 function migrateTerritoryState(state,world){
  const changed=[],restartedArmies=[],restartedCommanders=[];
  for(const region of world.regions){
-  if(!region.splitFrom||state.provinces[region.id])continue;
+  if(state.provinces[region.id])continue;
+  // Truly new geographic regions were never independently represented in an old save.
+  if(region.initialRegion){state.provinces[region.id]={owner:region.owner,controller:region.owner,industry:0,fort:0,unrest:2,morale:100};changed.push(region.id);continue;}
+  if(!region.splitFrom)continue;
   const parent=state.provinces[region.splitFrom];
   if(!parent)throw Error('Missing parent territory '+region.splitFrom);
   state.provinces[region.id]={owner:parent.owner,controller:parent.controller,industry:0,fort:0,unrest:parent.unrest??2,morale:parent.morale??100};

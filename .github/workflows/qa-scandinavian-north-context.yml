@@ -1,0 +1,55 @@
+name: Northern Scandinavia physical context mobile verification
+on:
+  push:
+    branches: [dot/scandinavian-north-context]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browsers
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium webkit
+      - name: Baseline real mobile maximum zoom
+        env:
+          CAMERA_BASELINE: '1'
+          CAMERA_QA_OUT: ${{ runner.temp }}/camera-evidence/before
+        run: |
+          git show d1102a8abc9c0b117268a767679de64ac111412e:multiplayer-alpha/public/index.html > public/index.html
+          node scripts/full-world-camera-browser-qa.cjs
+      - name: Actual map-only view and traveling land/naval formation cues
+        env:
+          CAMERA_QA_OUT: ${{ runner.temp }}/camera-evidence/after
+        run: |
+          git restore public/index.html
+          node scripts/full-world-camera-browser-qa.cjs
+      - name: Existing real mobile route permissions and redirects
+        env:
+          ROUTE_PERMISSION_QA_OUT: ${{ runner.temp }}/camera-evidence/permissions
+        run: node scripts/land-route-permissions-browser-qa.cjs
+      - name: Existing mobile stacked selection and draft controls
+        env:
+          DRAFT_QA_OUT: ${{ runner.temp }}/camera-evidence/drafts
+        run: node scripts/command-draft-browser-qa.cjs
+      - name: Existing real six-province capture, including Swedish Falun
+        env:
+          WAVE05_QA_OUT: ${{ runner.temp }}/camera-evidence/captures
+        run: node scripts/territory-wave05-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: north-context-mobile-before-after
+          path: ${{ runner.temp }}/camera-evidence

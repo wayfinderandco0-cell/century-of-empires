@@ -1,0 +1,178 @@
+{
+  "version": 1,
+  "referenceYear": 1780,
+  "regionIds": [
+    "moscow",
+    "tula"
+  ],
+  "geographicFeature": "Oka",
+  "license": "Public domain; Natural Earth",
+  "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-rivers-lake-centerlines/",
+  "zip": "https://naturalearth.s3.amazonaws.com/10m_physical/ne_10m_rivers_lake_centerlines.zip",
+  "sourceVersion": "5.0.0",
+  "zipSha256": "ded71b01870855ccfe19b51f2ec14c9bb48fae23c0e9f3c11974d426433b5c38",
+  "featureId": "1159120925",
+  "projection": {
+    "xScale": 24.79352226720648,
+    "xOffset": 334.7152226720648,
+    "yScale": -793.4130605061828,
+    "yOffset": 1376.8951281067657,
+    "fitMaxError": [
+      0.013,
+      0.01
+    ]
+  },
+  "roundedProjectedNearestSubpath": [
+    [
+      1257.74,
+      465.73
+    ],
+    [
+      1257.74,
+      465.73
+    ],
+    [
+      1258,
+      465.48
+    ],
+    [
+      1258.29,
+      465.26
+    ],
+    [
+      1258.47,
+      465.01
+    ],
+    [
+      1259.22,
+      464.44
+    ],
+    [
+      1259.5,
+      464.33
+    ],
+    [
+      1259.88,
+      464.29
+    ],
+    [
+      1263.71,
+      464.34
+    ],
+    [
+      1264.95,
+      464.9
+    ],
+    [
+      1265.72,
+      465.03
+    ],
+    [
+      1268.06,
+      464.99
+    ],
+    [
+      1268.92,
+      465.08
+    ],
+    [
+      1270.53,
+      465.5
+    ],
+    [
+      1270.82,
+      465.37
+    ],
+    [
+      1271.13,
+      465.32
+    ],
+    [
+      1271.8,
+      465.33
+    ],
+    [
+      1272.07,
+      465.28
+    ],
+    [
+      1272.66,
+      465.06
+    ],
+    [
+      1273,
+      465.01
+    ],
+    [
+      1275.64,
+      465.17
+    ],
+    [
+      1278.92,
+      465.21
+    ],
+    [
+      1279.89,
+      465.01
+    ],
+    [
+      1280.3,
+      464.78
+    ],
+    [
+      1280.63,
+      464.5
+    ],
+    [
+      1280.99,
+      464.28
+    ],
+    [
+      1281.5,
+      464.18
+    ],
+    [
+      1287.86,
+      464.68
+    ],
+    [
+      1289.94,
+      465.12
+    ],
+    [
+      1290.99,
+      465.15
+    ],
+    [
+      1291.94,
+      464.86
+    ],
+    [
+      1292.3,
+      464.52
+    ],
+    [
+      1292.67,
+      464.08
+    ],
+    [
+      1292.89,
+      463.89
+    ]
+  ],
+  "selectedIndices": [
+    1,
+    29
+  ],
+  "fixedTripoints": [
+    [
+      1253.82,
+      461.66
+    ],
+    [
+      1291.01,
+      461.66
+    ]
+  ],
+  "caveat": "Natural Earth physical river proxy, not a surveyed 1780 cadastral centerline. First duplicate and last four source vertices omitted because the western first nearest point duplicates the actual vertex and the east end extends beyond the fixed pair into Ryazan. Connector endpoints remain fixed to preserve adjacent territories."
+}

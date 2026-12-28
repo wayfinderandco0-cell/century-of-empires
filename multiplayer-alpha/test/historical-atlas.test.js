@@ -9,7 +9,7 @@ test('source-pinned original atlas relief file and natural rivers contain no tra
  const b=fs.readFileSync(path.join(root,'public',atlas.terrain.path.slice(1)));assert.equal(crypto.createHash('sha256').update(b).digest('hex'),atlas.terrain.assetSha256);assert.equal(b.subarray(8,12).toString(),'WEBP');
  assert.equal(atlas.terrain.width,3000);assert.equal(atlas.terrain.height,1850);assert.equal(Object.keys(atlas.hydrography.rivers).length,23);
  for(const [name,parts] of Object.entries(atlas.hydrography.rivers)){assert.doesNotMatch(name,/canal|reservoir/i);assert.ok(parts.length>0);for(const part of parts)assert.ok(part.length>=2);}
- assert.equal(world.regions.length,95);assert.equal(atlas.sources.denis1776.year,1776);
+ assert.equal(world.regions.length,98);assert.equal(atlas.sources.denis1776.year,1776);
 });
 test('three reference towns on a period-documented route are inside existing territories, not new province IDs',()=>{
  const route=atlas.land['paris:rouen'];assert.ok(byId.get('paris').neighbors.includes('rouen'));assert.ok(byId.get('rouen').neighbors.includes('paris'));

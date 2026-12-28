@@ -1,0 +1,32 @@
+name: Savoy exact live-base Swiss and Ragusa voyage recovery
+on:
+  push:
+    branches: [dot/savoy-dynasty-live-replay]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  swiss-ragusa:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Install browsers
+        timeout-minutes: 12
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps webkit chromium
+      - name: Actual Swiss lawful passage and conquest, Ragusa real water movement landing and annexation
+        env:
+          CH_RG_QA_OUT: ${{ runner.temp }}/savoy-ragusa-recovery
+        run: node scripts/ch-rg-minor-polities-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: exact-savoy-ragusa-mobile-recovery
+          path: ${{ runner.temp }}/savoy-ragusa-recovery

@@ -113,7 +113,14 @@
       "deathDate": "1834-05-20",
       "specialty": "offense",
       "portrait": "FR_HISTORICAL_01/06.webp",
-      "reviewStatus": "pending_external_verification"
+      "reviewStatus": "pending_external_verification",
+      "proposedEntryDate": "1780-01-01",
+      "proposedCombatBonus": 0.12,
+      "historicalReview": {
+        "status": "career_verified",
+        "source": "https://www.battlefields.org/learn/biographies/marquis-de-lafayette",
+        "finding": "Continental Army major general 1777; French recruitment is alternate history."
+      }
     },
     {
       "id": "davout",
@@ -124,7 +131,14 @@
       "deathDate": "1823-06-01",
       "specialty": "infantry",
       "portrait": "FR_HISTORICAL_01/07.webp",
-      "reviewStatus": "pending_external_verification"
+      "reviewStatus": "pending_external_verification",
+      "proposedEntryDate": "1793-07-25",
+      "proposedCombatBonus": 0.15,
+      "historicalReview": {
+        "status": "career_verified",
+        "source": "https://www.napoleon.org/en/history-of-the-two-empires/biographies/davout-louis-nicolas/",
+        "finding": "Brigadier July 1793; exact date corroborated by Napoleon Series; historical retirement in August and reinstatement 1794 not forced."
+      }
     },
     {
       "id": "ney",
@@ -135,7 +149,14 @@
       "deathDate": "1815-12-07",
       "specialty": "cavalry",
       "portrait": "FR_HISTORICAL_01/08.webp",
-      "reviewStatus": "pending_external_verification"
+      "reviewStatus": "pending_external_verification",
+      "proposedEntryDate": "1796-08-01",
+      "proposedCombatBonus": 0.12,
+      "historicalReview": {
+        "status": "career_verified",
+        "source": "https://www.napoleon-series.org/research/frenchgenerals/c_frenchgenerals26.html",
+        "finding": "Brigadier 1 August 1796; died 7 December 1815."
+      }
     },
     {
       "id": "scharnhorst",

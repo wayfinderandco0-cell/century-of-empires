@@ -1,0 +1,42 @@
+name: Actual fleet clock-only draft and repair cooldown
+on:
+  push:
+    branches: [dot/lod-fleet-repair-clock-proof]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  fleet:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - engine: webkit
+            orientation: portrait
+          - engine: chromium
+            orientation: landscape
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Install browser
+        timeout-minutes: 12
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Actual unchanged fleet controls, cooldown availability and resource cost
+        env:
+          FLEET_CLOCK_ENGINE: ${{ matrix.engine }}
+          FLEET_CLOCK_ORIENTATION: ${{ matrix.orientation }}
+          FLEET_CLOCK_QA_OUT: ${{ runner.temp }}/fleet-clock
+        run: node scripts/fleet-repair-clock-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fleet-clock-${{ matrix.engine }}-${{ matrix.orientation }}
+          path: ${{ runner.temp }}/fleet-clock

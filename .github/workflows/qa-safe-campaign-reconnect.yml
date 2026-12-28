@@ -1,0 +1,81 @@
+name: Secure campaign reconnect and interrupted-join proof
+on:
+  push:
+    branches: [dot/safe-campaign-reconnect-v1]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reconnect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browsers
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium webkit
+      - name: Reproduce orphaned claimed lobby in exact before version
+        env:
+          RECONNECT_BASELINE: '1'
+          RECONNECT_QA_OUT: ${{ runner.temp }}/reconnect-evidence/before
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/reconnect-exact-baseline" c965ce25222fa05bdaf366e133037e1fa8206630
+          ln -s "$PWD/node_modules" "$RUNNER_TEMP/reconnect-exact-baseline/multiplayer-alpha/node_modules"
+          cp scripts/campaign-reconnect-browser-qa.cjs "$RUNNER_TEMP/reconnect-exact-baseline/multiplayer-alpha/scripts/"
+          cd "$RUNNER_TEMP/reconnect-exact-baseline/multiplayer-alpha"
+          node scripts/campaign-reconnect-browser-qa.cjs
+      - name: Actual mobile join races, interrupted response, retries and explicit quit
+        env:
+          RECONNECT_QA_OUT: ${{ runner.temp }}/reconnect-evidence/after
+        run: |
+          node scripts/campaign-reconnect-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: campaign-reconnect-mobile-evidence
+          path: ${{ runner.temp }}/reconnect-evidence
+  compatibility:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browsers
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium webkit
+      - name: Existing authenticated mobile command drafts and stacked selection
+        env:
+          DRAFT_QA_OUT: ${{ runner.temp }}/reconnect-compat/drafts
+        run: node scripts/command-draft-browser-qa.cjs
+      - name: Existing land permission and real redirect orders
+        env:
+          ROUTE_PERMISSION_QA_OUT: ${{ runner.temp }}/reconnect-compat/permissions
+        run: node scripts/land-route-permissions-browser-qa.cjs
+      - name: Existing actual commander touch and movement
+        env:
+          MARKER_QA_OUT: ${{ runner.temp }}/reconnect-compat/markers
+        run: node scripts/formation-marker-browser-qa.cjs
+      - name: Existing market exchange mobile QA
+        env:
+          MARKET_QA_OUT: ${{ runner.temp }}/reconnect-compat/market
+        run: node scripts/market-exchange-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: campaign-reconnect-gameplay-compatibility
+          path: ${{ runner.temp }}/reconnect-compat

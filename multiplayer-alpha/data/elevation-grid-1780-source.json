@@ -1,0 +1,123 @@
+{
+  "source": "https://www.ngdc.noaa.gov/thredds/dodsC/global/ETOPO2022/60s/60s_surface_elev_netcdf/ETOPO_2022_v1_60s_N90W180_surface.nc.ascii",
+  "checks": [
+    {
+      "subset": [
+        0,
+        0,
+        60,
+        90
+      ],
+      "sha256": "e58775599f1b1ab342e7ad3c5f721f4025cbe61b6024966e61982652eb9f2b48"
+    },
+    {
+      "subset": [
+        0,
+        90,
+        60,
+        180
+      ],
+      "sha256": "e9f881f1f7e2acc4d2f4d534a4006aa8118ef183904b44d60c5eb3bbc178c366"
+    },
+    {
+      "subset": [
+        0,
+        180,
+        60,
+        270
+      ],
+      "sha256": "c521f940a558a85519a2295d8292f7b7eaff7bef04ebbd3d93bde805e27bd7a7"
+    },
+    {
+      "subset": [
+        0,
+        270,
+        60,
+        271
+      ],
+      "sha256": "d953204c5370a2596de4ccd2ccfa1f11007b30d780c3e25928a72863dc724719"
+    },
+    {
+      "subset": [
+        60,
+        0,
+        120,
+        90
+      ],
+      "sha256": "181888513cd08973d4605b33fae56edc715ee0ebbcc938a9b1216261fad663a2"
+    },
+    {
+      "subset": [
+        60,
+        90,
+        120,
+        180
+      ],
+      "sha256": "62d535a59ccf6323f6bed032ff9077813e0ebbed7276787c7c6265260a3a8dd2"
+    },
+    {
+      "subset": [
+        60,
+        180,
+        120,
+        270
+      ],
+      "sha256": "936e205c533586153cea1e8fdb6798b2192f4399d4cf19b4eb9e1ef9f591778c"
+    },
+    {
+      "subset": [
+        60,
+        270,
+        120,
+        271
+      ],
+      "sha256": "35f8085f43a0a42a50c407755b966bf2a1cdd38b2a9dbff90dbecb7d7f6c2b6c"
+    },
+    {
+      "subset": [
+        120,
+        0,
+        161,
+        90
+      ],
+      "sha256": "19b2aa2912d712e091996d197565bdd652efdfc8c3965a0b64437355bffdd03d"
+    },
+    {
+      "subset": [
+        120,
+        90,
+        161,
+        180
+      ],
+      "sha256": "49f6a67a0f23b7709795293b901852e6b785e18458f10f4cf4466fe873697406"
+    },
+    {
+      "subset": [
+        120,
+        180,
+        161,
+        270
+      ],
+      "sha256": "9ad7186582a802792e1791d0e8f97413c91bfaa694601115d932f5e4d470d711"
+    },
+    {
+      "subset": [
+        120,
+        270,
+        161,
+        271
+      ],
+      "sha256": "d116cde7aba271c4c07163f1d166ff3c9a73bdebdc20f0ffe51ea3c9696c296f"
+    }
+  ],
+  "gridW": 271,
+  "gridH": 161,
+  "lon0": -14.99166666666667,
+  "lat0": 30.00833333333333,
+  "step": 0.25,
+  "unitM": 25,
+  "binSha": "bc77a5db663d547db20059e6422d2f7385119aaca1663d7f1a482788869acd8b",
+  "dataset": "NOAA NCEI ETOPO 2022 60 arcsecond surface-elevation model, sampled every 15 cells to 0.25 degree, quantized to 25m",
+  "license": "CC0-1.0",
+  "doi": "https://doi.org/10.25921/fd45-gt74"
+}

@@ -23,9 +23,10 @@ const DATA=path.resolve(process.env.SAVE_FILE||path.join(__dirname,'data','campa
 const WORLD=JSON.parse(fs.readFileSync(path.join(__dirname,'data','world.json'),'utf8'));
 const ROUTE_ATLAS=require('./data/route-atlas-1780.json');
 const {migrateTerritoryState,weightedTerritoryCount,baseProvinceYield}=require('./territory-expansion');
+ROUTE_ATLAS.terrainLand=require('./data/terrain-land-routes-1780.json').records;
 WORLD.routeAtlas=ROUTE_ATLAS;
 // Epoch-specific atlas entries are data, not automatic historical ownership transfers.
-function atlasRouteRecord(kind,key,year){const r=ROUTE_ATLAS[kind]?.[key];return r&&(!r.validFromYear||year>=r.validFromYear)&&(!r.validToYear||year<=r.validToYear)?r:null;}
+function atlasRouteRecord(kind,key,year){const r=ROUTE_ATLAS[kind]?.[key]||(kind==='land'?ROUTE_ATLAS.terrainLand?.[key]:null);return r&&(!r.validFromYear||year>=r.validFromYear)&&(!r.validToYear||year<=r.validToYear)?r:null;}
 function atlasCampaignYear(){return Number(dateLabel().slice(0,4));}
 // Remove abstract sea crossings from the shared land graph.
 const seaOnly=[['bristol','dublin'],['manchester','dublin'],['plymouth','dublin'],['bristol','nantes'],['plymouth','nantes'],['marseille','palermo'],['barcelona','palermo'],['naples','palermo'],['sarajevo','naples'],['berlin','copenhagen'],['potsdam','copenhagen'],['stettin','copenhagen'],['magdeburg','copenhagen'],['munster','copenhagen'],['munster','gothenburg'],['stettin','stockholm'],['stockholm','copenhagen'],['gothenburg','copenhagen'],['koenigsberg','helsinki'],['smolensk','ankara'],['kaluga','ankara'],['tula','ankara'],['ryazan','ankara'],['izmir','salonika'],['izmir','sofia'],['izmir','bucharest']];

@@ -1,0 +1,43 @@
+name: Strategic territory wave 03 browser QA
+on:
+  push:
+    branches: ['dot/territory-wave03-prototype']
+    paths:
+      - 'multiplayer-alpha/**'
+      - '.github/workflows/qa-territory-wave03.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browsers
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium webkit
+      - name: Four new territories, actual touch and capture/save QA
+        env:
+          WAVE03_QA_OUT: ${{ runner.temp }}/wave03-qa/wave03
+        run: node scripts/territory-wave03-browser-qa.cjs
+      - name: Original Oxford and Orléans capture and migrations
+        env:
+          TERRITORY_QA_OUT: ${{ runner.temp }}/wave03-qa/prior-pilot
+        run: node scripts/territory-pilot-browser-qa.cjs
+      - name: Existing historical atlas, land and maritime geography
+        env:
+          ATLAS_QA_OUT: ${{ runner.temp }}/wave03-qa/atlas
+        run: node scripts/historical-atlas-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: territory-wave03-evidence
+          path: ${{ runner.temp }}/wave03-qa

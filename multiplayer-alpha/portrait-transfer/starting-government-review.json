@@ -179,7 +179,12 @@
       ],
       "deathYear": 1781,
       "career": "Grand vizier 1779–1781",
-      "source": "https://assets.cambridge.org/97811071/97978/frontmatter/9781107197978_frontmatter.pdf#page=21"
+      "source": "https://assets.cambridge.org/97811071/97978/frontmatter/9781107197978_frontmatter.pdf#page=21",
+      "proposedAttributes": {
+        "administration": 70
+      },
+      "ratingReviewStatus": "provisional",
+      "identityReview": "conflicting birth year and identity; do not activate"
     },
     {
       "id": "sw_scheffer",
@@ -196,7 +201,11 @@
       "death": "1799-03-04",
       "officeEntry": "1772-08-22",
       "source": "https://readruneberg.org/nf/scheffer-2",
-      "career": "Chancellery president 1772–1783"
+      "career": "Chancellery president 1772–1783",
+      "proposedAttributes": {
+        "diplomacy": 82
+      },
+      "ratingReviewStatus": "provisional"
     },
     {
       "id": "pl_chreptowicz",
@@ -210,7 +219,11 @@
       "ratings": null,
       "lifespanStatus": "pending",
       "source": "https://www.pogon.lt/index.php/biblioteka/41-ostatni-kanclerz-litewski.html",
-      "career": "Lithuanian vice-chancellor from June 1773; education reform"
+      "career": "Lithuanian vice-chancellor from June 1773; education reform",
+      "proposedAttributes": {
+        "administration": 84
+      },
+      "ratingReviewStatus": "provisional"
     },
     {
       "id": "nl_bleiswijk",
@@ -222,7 +235,15 @@
       "portraitStatus": "missing",
       "officeEligible": false,
       "ratings": null,
-      "lifespanStatus": "pending"
+      "lifespanStatus": "source_supported",
+      "proposedAttributes": {
+        "administration": 76
+      },
+      "ratingReviewStatus": "provisional",
+      "birth": "1724-08-03",
+      "death": "1790-10-29",
+      "officeEntry": "1772-12-01",
+      "source": "https://www.nationaalarchief.nl/onderzoeken/archief/3.01.25/beschrijving/context?page=14"
     },
     {
       "id": "pt_melo_castro",
@@ -234,7 +255,11 @@
       "portraitStatus": "missing",
       "officeEligible": false,
       "ratings": null,
-      "lifespanStatus": "pending"
+      "lifespanStatus": "pending",
+      "proposedAttributes": {
+        "administration": 80
+      },
+      "ratingReviewStatus": "provisional"
     },
     {
       "id": "it_gianni",
@@ -247,7 +272,11 @@
       "officeEligible": false,
       "ratings": null,
       "lifespanStatus": "pending",
-      "factionReview": "Tuscan official; confirm Italian faction mapping"
+      "factionReview": "Tuscan official; confirm Italian faction mapping",
+      "proposedAttributes": {
+        "economics": 83
+      },
+      "ratingReviewStatus": "provisional"
     }
   ]
 }

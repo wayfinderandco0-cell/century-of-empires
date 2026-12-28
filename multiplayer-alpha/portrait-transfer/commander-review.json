@@ -13,10 +13,10 @@
       "portrait": "GB_HISTORICAL_02/04.webp",
       "source": "https://www.nam.ac.uk/explore/duke-wellington",
       "historicalReview": {
+        "status": "career_verified",
         "source": "https://www.nam.ac.uk/explore/duke-wellington",
-        "finding": "Major-general 1802; defensive reputation; lifespan 1769–1852.",
-        "status": "partially_verified",
-        "exactDatesAndBalance": "pending"
+        "lifespanSource": "https://www.gov.uk/government/history/past-prime-ministers/arthur-wellesley-1st-duke-of-wellington",
+        "finding": "Major-general 1802; death 1852-09-14; defensive specialty supported."
       },
       "proposedCombatBonus": 0.15
     },

@@ -8,7 +8,7 @@ const coast=points(world.landPath),pair=(a,b)=>[a,b].sort().join(':');
 const samples=(pts,fn)=>{for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i],n=Math.max(1,Math.ceil(Math.hypot(b.x-a.x,b.y-a.y)*20));for(let j=0;j<=n;j++){const f=j/n;fn(a.x+(b.x-a.x)*f,a.y+(b.y-a.y)*f);}}};
 test('58 period-chart-informed sea routes retain legal topology and are uniformly resampled entirely on water',()=>{
  const raw=server.match(/const SEA_LANES=(\[\[.*?\]\])\.filter/)[1],lanes=JSON.parse(raw.replaceAll("'",'"'));
- assert.equal(lanes.length,66);assert.equal(Object.keys(atlas.sea).length,60);assert.equal(atlas.routeGeneration.selectedLanes.length,58);
+ assert.equal(lanes.length,73);assert.equal(Object.keys(atlas.sea).length,67);assert.equal(atlas.routeGeneration.selectedLanes.length,58);
  const existing=new Set(lanes.map(([a,b])=>pair(a,b)));
  for(const [a,b] of atlas.routeGeneration.selectedLanes){
   const key=pair(a,b),r=atlas.sea[key];assert.ok(existing.has(key));assert.ok(r);assert.equal(r.validFromYear,1780);assert.equal(r.from+':'+r.to,key);
@@ -24,7 +24,7 @@ test('58 period-chart-informed sea routes retain legal topology and are uniforml
  assert.ok(server.includes('const historical=atlasRouteRecord(\'sea\',pair,atlasCampaignYear())'));assert.ok(html.includes("const historical=activeAtlasRecord('sea',pair)"));
 });
 test('both period documented land corridors follow legal neighboring polygons and visible named towns',()=>{
- const pairs=['london:oxford','orleans:paris'];assert.equal(Object.keys(atlas.land).length,3);assert.equal(atlas.landmarks.length,10);
+ const pairs=['london:oxford','orleans:paris'];assert.equal(Object.keys(atlas.land).length,5);assert.equal(atlas.landmarks.length,10);
  for(const key of pairs){const r=atlas.land[key],a=byId.get(r.from),b=byId.get(r.to);assert.ok(a.neighbors.includes(b.id));assert.ok(b.neighbors.includes(a.id));assert.ok(r.validFromYear<=1780);assert.ok(r.sources.every(id=>atlas.sources[id]));
   samples([a,...r.waypoints,b],(x,y)=>{assert.ok(inside(coast,x,y),'land corridor water '+key);assert.ok(inside(points(a.path),x,y)||inside(points(b.path),x,y),'land corridor crosses unrelated cell '+key);});
   const landmarks=atlas.landmarks.filter(p=>p.routeKey===key);assert.ok(landmarks.length>=3);

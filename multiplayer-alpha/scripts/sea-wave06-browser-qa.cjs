@@ -44,7 +44,7 @@ async function visual(token,engine,viewport,label){
  await p.screenshot({path:path.join(out,label+'-continent.png')});
  for(const [id,x,y] of [['dublin',170,498],['palermo',682,815],['barcelona',350,760],['edinburgh',270,428]]){
   await p.locator('#zoomHome').tap();await zoomAt(p,x,y,160);
-  if(!process.env.BASELINE_ONLY){const arcs=require('../data/coast-wave-1780.json').arcs.filter(a=>a.id===id);const actual=await p.evaluate(id=>({r:document.querySelector('#territories [data-province="'+id+'"]').getAttribute('d'),l:document.querySelector('#ground').getAttribute('d')}),id);assert.ok(arcs.every(a=>actual.r.includes(a.new)&&actual.l.includes(a.new)),'coast geometry missing '+id);}
+  if(!process.env.BASELINE_ONLY){const removedAfrica=new Set([3,5,7,8,15,16]),arcs=require('../data/coast-wave-1780.json').arcs.map((a,i)=>({...a,i})).filter(a=>a.id===id);const actual=await p.evaluate(id=>({r:document.querySelector('#territories [data-province="'+id+'"]').getAttribute('d'),l:document.querySelector('#ground').getAttribute('d')}),id);assert.ok(arcs.every(a=>actual.l.includes(a.new)&&(removedAfrica.has(a.i)?!actual.r.includes(a.new):actual.r.includes(a.new))),'coast geometry or explicit regency fragment correction missing '+id);}
   await p.screenshot({path:path.join(out,label+'-'+id+'-region.png')});
   await zoomAt(p,x,y,80);await p.screenshot({path:path.join(out,label+'-'+id+'-close.png')});
  }
@@ -52,9 +52,9 @@ async function visual(token,engine,viewport,label){
 }
 async function run(){
  await until(async()=>{try{return (await fetch(base+'/health')).ok}catch{return false}},20000);
- const group=process.env.SEA_WAVE06_GROUP||'atlantic',api=await req('/api/world');assert.equal(api.regions.length,95);assert.equal(api.routeAtlas.version,5);assert.equal(Object.keys(api.routeAtlas.land).length,3);
+ const group=process.env.SEA_WAVE06_GROUP||'atlantic',api=await req('/api/world');assert.equal(api.regions.length,process.env.BASELINE_ONLY?95:98);assert.equal(api.routeAtlas.version,5);assert.equal(Object.keys(api.routeAtlas.land).length,process.env.BASELINE_ONLY?3:5);
  if(group==='visual'){let gb=await join('GB');await visual(gb,webkit,{width:390,height:844},'mobile');await visual(gb,chromium,{width:844,height:390},'landscape');return;}
- assert.equal(Object.keys(api.routeAtlas.sea).length,60);
+ assert.equal(Object.keys(api.routeAtlas.sea).length,67);
  const groups={
  atlantic:[['GB','glasgow','plymouth'],['GB','dublin','lisbon'],['PT','porto','plymouth'],['FR','bordeaux','amsterdam']],
  northsea:[['PT','lisbon','amsterdam'],['FR','rouen','rotterdam'],['GB','edinburgh','rotterdam'],['FR','nantes','bordeaux']],

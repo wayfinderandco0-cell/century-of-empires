@@ -1,0 +1,110 @@
+name: Open formation labels and historical flag frames
+on:
+  push:
+    branches: [dot/open-formation-labels-v3]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  marker:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browsers
+        timeout-minutes: 12
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium webkit
+      - name: Baseline oval marker screenshots
+        env:
+          MARKER_BASELINE: '1'
+          MARKER_QA_OUT: ${{ runner.temp }}/open-labels/before
+        run: |
+          git show 081edcddd02cda1a3ad0e494e9c1af5555778b48:multiplayer-alpha/public/index.html > public/index.html
+          node scripts/formation-marker-browser-qa.cjs
+      - name: Actual independent flag, count, commander taps and movement
+        env:
+          MARKER_QA_OUT: ${{ runner.temp }}/open-labels/after
+        run: |
+          git restore public/index.html
+          node scripts/formation-marker-browser-qa.cjs
+      - name: Real stacked marker selection and command drafts
+        env:
+          DRAFT_QA_OUT: ${{ runner.temp }}/open-labels/stacked
+        run: node scripts/command-draft-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: open-marker-before-after
+          path: ${{ runner.temp }}/open-labels
+  heraldry:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browsers
+        timeout-minutes: 12
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium webkit
+      - name: All historical flags and Poland full-field frame
+        env:
+          HERALDRY_QA_OUT: ${{ runner.temp }}/open-heraldry
+        run: node scripts/heraldry-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: open-marker-heraldry
+          path: ${{ runner.temp }}/open-heraldry
+  geography:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browsers
+        timeout-minutes: 12
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium webkit
+      - name: All province names and Dutch selected labels
+        env:
+          LABEL_QA_OUT: ${{ runner.temp }}/open-geo/labels
+        run: node scripts/province-label-completeness-browser-qa.cjs
+      - name: Actual route permissions and redirects
+        env:
+          ROUTE_PERMISSION_QA_OUT: ${{ runner.temp }}/open-geo/permissions
+        run: node scripts/land-route-permissions-browser-qa.cjs
+      - name: Actual period routes and voyages
+        env:
+          ROUTE_EXPANSION_QA_OUT: ${{ runner.temp }}/open-geo/routes
+        run: node scripts/period-route-expansion-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: open-marker-geography
+          path: ${{ runner.temp }}/open-geo

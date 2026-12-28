@@ -35,11 +35,15 @@ test('compact settlement marks and distinct non-gold friendly routes preserve ma
  assert.ok(!html.includes("legal?'#f1d078'"));
  assert.ok(!html.includes("friendly(destination)?'#ffe19a'"));
  assert.ok(!html.includes("const color=friendly?'#e9ce79'"));
- assert.ok(html.includes("stroke:friendly(destination)?'#83d3b2':'#f29b78'"));
+ assert.ok(html.includes("stroke:plan.hostile?'#f29b78':'#83d3b2'"));
+ assert.ok(html.includes("'data-route-preview':plan.hostile?'attack':'move'"));
+ assert.ok(html.includes("'data-route-access':legal?'move':hostile?'attack':'blocked'"));
  assert.ok(html.includes("const color=friendly?'#83d3b2':ally?'#65b9ef':'#e34c4c'"));
  assert.ok(html.includes("appendMapCommanderArtwork(g,l.id,x,y)"));
  assert.ok(!html.includes("class:'march preview'"));
- assert.ok(html.includes('color:#83cab5">━</span> Available road'));
+ assert.ok(html.includes('color:#83cab5">━</span> Permitted move'));
+ assert.ok(html.includes('color:#f29b78">┄</span> Attack possible'));
+ assert.ok(html.includes('color:#8b8176">┄</span> Blocked nearby road'));
  assert.ok(html.includes("anchor.setAttribute('data-unit-anchor','true')"));
  assert.ok(html.includes("armySites?.has(t.dataset.cityId)?30/pixels:0"));
 });

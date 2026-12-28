@@ -40,7 +40,7 @@ async function run(){
    const lead=nation+'_1';await order(token,{action:'split_army',army:lead,amount:4});await order(token,{action:'split_army',army:lead,amount:4});
    const ctx=await browser.newContext({viewport,isMobile:true,hasTouch:true,deviceScaleFactor:2});
    const p=await ctx.newPage();activePage=p;p.setDefaultTimeout(15000);const errors=[],orders=[];p.on('pageerror',e=>errors.push(e.message));p.on('request',r=>{if(r.url().endsWith('/api/order'))orders.push(r.method());});
-   await ctx.addInitScript(t=>localStorage.setItem('coe_alpha_token',t),token);await p.goto(base,{waitUntil:'domcontentloaded'});await p.locator('#lobby').waitFor({state:'hidden'});await p.locator('#zoomHome').tap();
+   await ctx.addInitScript(t=>localStorage.setItem('coe_alpha_token',t),token);await p.goto(base,{waitUntil:'domcontentloaded'});await p.locator('#lobby').waitFor({state:'hidden'});await p.locator('#zoomHome').tap();for(let i=0;i<4&&await p.locator('#atlas.mapOnlyOverview').count();i++)await p.locator('#zoomIn').tap();assert.equal(await p.locator('#atlas.mapOnlyOverview').count(),0,'regional military detail must be reached before selecting a unit');
    await tapArmy(p,lead);await p.locator('#commandDeck').waitFor({state:'visible'});
    // Broad map presents one display stack with a real, accessible per-formation picker.
    const fixtureState=await (await fetch(base+'/api/state',{headers:{authorization:'Bearer '+token}})).json();

@@ -1,0 +1,50 @@
+name: Exact integrated northern terrain browser recovery
+on:
+  push:
+    branches: [dot/north-tone-integrated-recovery]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  north:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browsers
+        timeout-minutes: 15
+        run: |
+          npm install --no-save --package-lock=false playwright pngjs
+          npx playwright install --with-deps chromium webkit
+      - name: Verify unchanged simulation source and exact northern metadata only
+        run: |
+          git diff --exit-code fe955e59 -- server.js data/world.json data/terrain-land-routes-1780.json
+          git show fe955e59:multiplayer-alpha/data/route-atlas-1780.json > "$RUNNER_TEMP/before-atlas.json"
+          node -e 'const fs=require("fs"),assert=require("node:assert/strict"),a=JSON.parse(fs.readFileSync(process.argv[1])),b=require("./data/route-atlas-1780.json");delete a.northernContext.relief.assetSha256;delete b.northernContext.relief.assetSha256;delete a.northernContext.relief.note;delete b.northernContext.relief.note;assert.deepEqual(a,b)' "$RUNNER_TEMP/before-atlas.json"
+      - name: Actual mobile before northern terrain screenshots
+        env:
+          NORTH_BLEND_BASELINE: '1'
+          NORTH_BLEND_OUT: ${{ runner.temp }}/north-tone/before
+        run: |
+          git show fe955e59:multiplayer-alpha/public/assets/map/north-scandinavia-context.webp > public/assets/map/north-scandinavia-context.webp
+          node scripts/northern-terrain-blend-browser-qa.cjs
+      - name: Actual mobile revised northern terrain and paired pixels
+        env:
+          NORTH_BLEND_OUT: ${{ runner.temp }}/north-tone/after
+          NORTH_BLEND_BEFORE: ${{ runner.temp }}/north-tone/before/results.json
+        run: |
+          git restore public/assets/map/north-scandinavia-context.webp
+          node scripts/northern-terrain-blend-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: combined-north-visual
+          path: ${{ runner.temp }}/north-tone

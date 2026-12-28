@@ -565,5 +565,698 @@
     "y": 320,
     "width": 128,
     "height": 160
+  },
+  "CM_HISTORICAL_01/01": {
+    "atlas": "CM_HISTORICAL_01.webp",
+    "x": 0,
+    "y": 0,
+    "width": 128,
+    "height": 160
+  },
+  "CM_HISTORICAL_01/02": {
+    "atlas": "CM_HISTORICAL_01.webp",
+    "x": 128,
+    "y": 0,
+    "width": 128,
+    "height": 160
+  },
+  "CM_HISTORICAL_01/03": {
+    "atlas": "CM_HISTORICAL_01.webp",
+    "x": 256,
+    "y": 0,
+    "width": 128,
+    "height": 160
+  },
+  "CM_HISTORICAL_01/04": {
+    "atlas": "CM_HISTORICAL_01.webp",
+    "x": 0,
+    "y": 160,
+    "width": 128,
+    "height": 160
+  },
+  "CM_HISTORICAL_01/05": {
+    "atlas": "CM_HISTORICAL_01.webp",
+    "x": 128,
+    "y": 160,
+    "width": 128,
+    "height": 160
+  },
+  "CM_HISTORICAL_01/06": {
+    "atlas": "CM_HISTORICAL_01.webp",
+    "x": 256,
+    "y": 160,
+    "width": 128,
+    "height": 160
+  },
+  "CM_HISTORICAL_01/07": {
+    "atlas": "CM_HISTORICAL_01.webp",
+    "x": 0,
+    "y": 320,
+    "width": 128,
+    "height": 160
+  },
+  "CM_HISTORICAL_01/08": {
+    "atlas": "CM_HISTORICAL_01.webp",
+    "x": 128,
+    "y": 320,
+    "width": 128,
+    "height": 160
+  },
+  "CM_HISTORICAL_01/09": {
+    "atlas": "CM_HISTORICAL_01.webp",
+    "x": 256,
+    "y": 320,
+    "width": 128,
+    "height": 160
+  },
+  "CM_HISTORICAL_03/01": {
+    "atlas": "CM_HISTORICAL_03.webp",
+    "x": 0,
+    "y": 0,
+    "width": 128,
+    "height": 160
+  },
+  "CM_HISTORICAL_03/02": {
+    "atlas": "CM_HISTORICAL_03.webp",
+    "x": 128,
+    "y": 0,
+    "width": 128,
+    "height": 160
+  },
+  "CM_HISTORICAL_03/03": {
+    "atlas": "CM_HISTORICAL_03.webp",
+    "x": 256,
+    "y": 0,
+    "width": 128,
+    "height": 160
+  },
+  "CM_HISTORICAL_03/04": {
+    "atlas": "CM_HISTORICAL_03.webp",
+    "x": 0,
+    "y": 160,
+    "width": 128,
+    "height": 160
+  },
+  "CM_HISTORICAL_03/05": {
+    "atlas": "CM_HISTORICAL_03.webp",
+    "x": 128,
+    "y": 160,
+    "width": 128,
+    "height": 160
+  },
+  "CM_HISTORICAL_03/06": {
+    "atlas": "CM_HISTORICAL_03.webp",
+    "x": 256,
+    "y": 160,
+    "width": 128,
+    "height": 160
+  },
+  "CM_HISTORICAL_03/07": {
+    "atlas": "CM_HISTORICAL_03.webp",
+    "x": 0,
+    "y": 320,
+    "width": 128,
+    "height": 160
+  },
+  "CM_HISTORICAL_03/08": {
+    "atlas": "CM_HISTORICAL_03.webp",
+    "x": 128,
+    "y": 320,
+    "width": 128,
+    "height": 160
+  },
+  "CM_HISTORICAL_03/09": {
+    "atlas": "CM_HISTORICAL_03.webp",
+    "x": 256,
+    "y": 320,
+    "width": 128,
+    "height": 160
+  },
+  "RY_HISTORICAL_01/01": {
+    "atlas": "RY_HISTORICAL_01.webp",
+    "x": 0,
+    "y": 0,
+    "width": 128,
+    "height": 160
+  },
+  "RY_HISTORICAL_01/02": {
+    "atlas": "RY_HISTORICAL_01.webp",
+    "x": 128,
+    "y": 0,
+    "width": 128,
+    "height": 160
+  },
+  "RY_HISTORICAL_01/03": {
+    "atlas": "RY_HISTORICAL_01.webp",
+    "x": 256,
+    "y": 0,
+    "width": 128,
+    "height": 160
+  },
+  "RY_HISTORICAL_01/04": {
+    "atlas": "RY_HISTORICAL_01.webp",
+    "x": 0,
+    "y": 160,
+    "width": 128,
+    "height": 160
+  },
+  "RY_HISTORICAL_01/05": {
+    "atlas": "RY_HISTORICAL_01.webp",
+    "x": 128,
+    "y": 160,
+    "width": 128,
+    "height": 160
+  },
+  "RY_HISTORICAL_01/06": {
+    "atlas": "RY_HISTORICAL_01.webp",
+    "x": 256,
+    "y": 160,
+    "width": 128,
+    "height": 160
+  },
+  "RY_HISTORICAL_01/07": {
+    "atlas": "RY_HISTORICAL_01.webp",
+    "x": 0,
+    "y": 320,
+    "width": 128,
+    "height": 160
+  },
+  "RY_HISTORICAL_01/08": {
+    "atlas": "RY_HISTORICAL_01.webp",
+    "x": 128,
+    "y": 320,
+    "width": 128,
+    "height": 160
+  },
+  "RY_HISTORICAL_01/09": {
+    "atlas": "RY_HISTORICAL_01.webp",
+    "x": 256,
+    "y": 320,
+    "width": 128,
+    "height": 160
+  },
+  "RY_HISTORICAL_02/01": {
+    "atlas": "RY_HISTORICAL_02.webp",
+    "x": 0,
+    "y": 0,
+    "width": 128,
+    "height": 160
+  },
+  "RY_HISTORICAL_02/02": {
+    "atlas": "RY_HISTORICAL_02.webp",
+    "x": 128,
+    "y": 0,
+    "width": 128,
+    "height": 160
+  },
+  "RY_HISTORICAL_02/03": {
+    "atlas": "RY_HISTORICAL_02.webp",
+    "x": 256,
+    "y": 0,
+    "width": 128,
+    "height": 160
+  },
+  "RY_HISTORICAL_02/04": {
+    "atlas": "RY_HISTORICAL_02.webp",
+    "x": 0,
+    "y": 160,
+    "width": 128,
+    "height": 160
+  },
+  "RY_HISTORICAL_02/05": {
+    "atlas": "RY_HISTORICAL_02.webp",
+    "x": 128,
+    "y": 160,
+    "width": 128,
+    "height": 160
+  },
+  "RY_HISTORICAL_02/06": {
+    "atlas": "RY_HISTORICAL_02.webp",
+    "x": 256,
+    "y": 160,
+    "width": 128,
+    "height": 160
+  },
+  "RY_HISTORICAL_02/07": {
+    "atlas": "RY_HISTORICAL_02.webp",
+    "x": 0,
+    "y": 320,
+    "width": 128,
+    "height": 160
+  },
+  "RY_HISTORICAL_02/08": {
+    "atlas": "RY_HISTORICAL_02.webp",
+    "x": 128,
+    "y": 320,
+    "width": 128,
+    "height": 160
+  },
+  "RY_HISTORICAL_02/09": {
+    "atlas": "RY_HISTORICAL_02.webp",
+    "x": 256,
+    "y": 320,
+    "width": 128,
+    "height": 160
+  },
+  "CM_HISTORICAL_02/01": {
+    "atlas": "CM_HISTORICAL_02.webp",
+    "x": 0,
+    "y": 0,
+    "width": 128,
+    "height": 160
+  },
+  "CM_HISTORICAL_02/02": {
+    "atlas": "CM_HISTORICAL_02.webp",
+    "x": 128,
+    "y": 0,
+    "width": 128,
+    "height": 160
+  },
+  "CM_HISTORICAL_02/03": {
+    "atlas": "CM_HISTORICAL_02.webp",
+    "x": 256,
+    "y": 0,
+    "width": 128,
+    "height": 160
+  },
+  "CM_HISTORICAL_02/04": {
+    "atlas": "CM_HISTORICAL_02.webp",
+    "x": 0,
+    "y": 160,
+    "width": 128,
+    "height": 160
+  },
+  "CM_HISTORICAL_02/05": {
+    "atlas": "CM_HISTORICAL_02.webp",
+    "x": 128,
+    "y": 160,
+    "width": 128,
+    "height": 160
+  },
+  "CM_HISTORICAL_02/06": {
+    "atlas": "CM_HISTORICAL_02.webp",
+    "x": 256,
+    "y": 160,
+    "width": 128,
+    "height": 160
+  },
+  "CM_HISTORICAL_02/07": {
+    "atlas": "CM_HISTORICAL_02.webp",
+    "x": 0,
+    "y": 320,
+    "width": 128,
+    "height": 160
+  },
+  "CM_HISTORICAL_02/08": {
+    "atlas": "CM_HISTORICAL_02.webp",
+    "x": 128,
+    "y": 320,
+    "width": 128,
+    "height": 160
+  },
+  "CM_HISTORICAL_02/09": {
+    "atlas": "CM_HISTORICAL_02.webp",
+    "x": 256,
+    "y": 320,
+    "width": 128,
+    "height": 160
+  },
+  "RY_HISTORICAL_03/01": {
+    "atlas": "RY_HISTORICAL_03.webp",
+    "x": 0,
+    "y": 0,
+    "width": 128,
+    "height": 160
+  },
+  "RY_HISTORICAL_03/02": {
+    "atlas": "RY_HISTORICAL_03.webp",
+    "x": 128,
+    "y": 0,
+    "width": 128,
+    "height": 160
+  },
+  "RY_HISTORICAL_03/03": {
+    "atlas": "RY_HISTORICAL_03.webp",
+    "x": 256,
+    "y": 0,
+    "width": 128,
+    "height": 160
+  },
+  "RY_HISTORICAL_03/04": {
+    "atlas": "RY_HISTORICAL_03.webp",
+    "x": 0,
+    "y": 160,
+    "width": 128,
+    "height": 160
+  },
+  "RY_HISTORICAL_03/05": {
+    "atlas": "RY_HISTORICAL_03.webp",
+    "x": 128,
+    "y": 160,
+    "width": 128,
+    "height": 160
+  },
+  "RY_HISTORICAL_03/06": {
+    "atlas": "RY_HISTORICAL_03.webp",
+    "x": 256,
+    "y": 160,
+    "width": 128,
+    "height": 160
+  },
+  "RY_HISTORICAL_03/07": {
+    "atlas": "RY_HISTORICAL_03.webp",
+    "x": 0,
+    "y": 320,
+    "width": 128,
+    "height": 160
+  },
+  "RY_HISTORICAL_03/08": {
+    "atlas": "RY_HISTORICAL_03.webp",
+    "x": 128,
+    "y": 320,
+    "width": 128,
+    "height": 160
+  },
+  "RY_HISTORICAL_03/09": {
+    "atlas": "RY_HISTORICAL_03.webp",
+    "x": 256,
+    "y": 320,
+    "width": 128,
+    "height": 160
+  },
+  "GOV_HISTORICAL_01/01": {
+    "atlas": "GOV_HISTORICAL_01.webp",
+    "x": 0,
+    "y": 0,
+    "width": 128,
+    "height": 160
+  },
+  "GOV_HISTORICAL_01/02": {
+    "atlas": "GOV_HISTORICAL_01.webp",
+    "x": 128,
+    "y": 0,
+    "width": 128,
+    "height": 160
+  },
+  "GOV_HISTORICAL_01/03": {
+    "atlas": "GOV_HISTORICAL_01.webp",
+    "x": 256,
+    "y": 0,
+    "width": 128,
+    "height": 160
+  },
+  "GOV_HISTORICAL_01/04": {
+    "atlas": "GOV_HISTORICAL_01.webp",
+    "x": 0,
+    "y": 160,
+    "width": 128,
+    "height": 160
+  },
+  "GOV_HISTORICAL_01/05": {
+    "atlas": "GOV_HISTORICAL_01.webp",
+    "x": 128,
+    "y": 160,
+    "width": 128,
+    "height": 160
+  },
+  "GOV_HISTORICAL_01/06": {
+    "atlas": "GOV_HISTORICAL_01.webp",
+    "x": 256,
+    "y": 160,
+    "width": 128,
+    "height": 160
+  },
+  "GOV_HISTORICAL_01/07": {
+    "atlas": "GOV_HISTORICAL_01.webp",
+    "x": 0,
+    "y": 320,
+    "width": 128,
+    "height": 160
+  },
+  "GOV_HISTORICAL_01/08": {
+    "atlas": "GOV_HISTORICAL_01.webp",
+    "x": 128,
+    "y": 320,
+    "width": 128,
+    "height": 160
+  },
+  "GOV_HISTORICAL_01/09": {
+    "atlas": "GOV_HISTORICAL_01.webp",
+    "x": 256,
+    "y": 320,
+    "width": 128,
+    "height": 160
+  },
+  "GOV_HISTORICAL_02/01": {
+    "atlas": "GOV_HISTORICAL_02.webp",
+    "x": 0,
+    "y": 0,
+    "width": 128,
+    "height": 160
+  },
+  "GOV_HISTORICAL_02/02": {
+    "atlas": "GOV_HISTORICAL_02.webp",
+    "x": 128,
+    "y": 0,
+    "width": 128,
+    "height": 160
+  },
+  "GOV_HISTORICAL_02/03": {
+    "atlas": "GOV_HISTORICAL_02.webp",
+    "x": 256,
+    "y": 0,
+    "width": 128,
+    "height": 160
+  },
+  "GOV_HISTORICAL_02/04": {
+    "atlas": "GOV_HISTORICAL_02.webp",
+    "x": 0,
+    "y": 160,
+    "width": 128,
+    "height": 160
+  },
+  "GOV_HISTORICAL_02/05": {
+    "atlas": "GOV_HISTORICAL_02.webp",
+    "x": 128,
+    "y": 160,
+    "width": 128,
+    "height": 160
+  },
+  "GOV_HISTORICAL_02/06": {
+    "atlas": "GOV_HISTORICAL_02.webp",
+    "x": 256,
+    "y": 160,
+    "width": 128,
+    "height": 160
+  },
+  "GOV_HISTORICAL_02/07": {
+    "atlas": "GOV_HISTORICAL_02.webp",
+    "x": 0,
+    "y": 320,
+    "width": 128,
+    "height": 160
+  },
+  "GOV_HISTORICAL_02/08": {
+    "atlas": "GOV_HISTORICAL_02.webp",
+    "x": 128,
+    "y": 320,
+    "width": 128,
+    "height": 160
+  },
+  "GOV_HISTORICAL_02/09": {
+    "atlas": "GOV_HISTORICAL_02.webp",
+    "x": 256,
+    "y": 320,
+    "width": 128,
+    "height": 160
+  },
+  "RY_HISTORICAL_05/01": {
+    "atlas": "RY_HISTORICAL_05.webp",
+    "x": 0,
+    "y": 0,
+    "width": 128,
+    "height": 160
+  },
+  "RY_HISTORICAL_05/02": {
+    "atlas": "RY_HISTORICAL_05.webp",
+    "x": 128,
+    "y": 0,
+    "width": 128,
+    "height": 160
+  },
+  "RY_HISTORICAL_05/03": {
+    "atlas": "RY_HISTORICAL_05.webp",
+    "x": 256,
+    "y": 0,
+    "width": 128,
+    "height": 160
+  },
+  "RY_HISTORICAL_05/04": {
+    "atlas": "RY_HISTORICAL_05.webp",
+    "x": 0,
+    "y": 160,
+    "width": 128,
+    "height": 160
+  },
+  "RY_HISTORICAL_05/05": {
+    "atlas": "RY_HISTORICAL_05.webp",
+    "x": 128,
+    "y": 160,
+    "width": 128,
+    "height": 160
+  },
+  "RY_HISTORICAL_05/06": {
+    "atlas": "RY_HISTORICAL_05.webp",
+    "x": 256,
+    "y": 160,
+    "width": 128,
+    "height": 160
+  },
+  "RY_HISTORICAL_05/07": {
+    "atlas": "RY_HISTORICAL_05.webp",
+    "x": 0,
+    "y": 320,
+    "width": 128,
+    "height": 160
+  },
+  "RY_HISTORICAL_05/08": {
+    "atlas": "RY_HISTORICAL_05.webp",
+    "x": 128,
+    "y": 320,
+    "width": 128,
+    "height": 160
+  },
+  "RY_HISTORICAL_05/09": {
+    "atlas": "RY_HISTORICAL_05.webp",
+    "x": 256,
+    "y": 320,
+    "width": 128,
+    "height": 160
+  },
+  "RY_HISTORICAL_06/01": {
+    "atlas": "RY_HISTORICAL_06.webp",
+    "x": 0,
+    "y": 0,
+    "width": 128,
+    "height": 160
+  },
+  "RY_HISTORICAL_06/02": {
+    "atlas": "RY_HISTORICAL_06.webp",
+    "x": 128,
+    "y": 0,
+    "width": 128,
+    "height": 160
+  },
+  "RY_HISTORICAL_06/03": {
+    "atlas": "RY_HISTORICAL_06.webp",
+    "x": 256,
+    "y": 0,
+    "width": 128,
+    "height": 160
+  },
+  "RY_HISTORICAL_06/04": {
+    "atlas": "RY_HISTORICAL_06.webp",
+    "x": 0,
+    "y": 160,
+    "width": 128,
+    "height": 160
+  },
+  "RY_HISTORICAL_06/05": {
+    "atlas": "RY_HISTORICAL_06.webp",
+    "x": 128,
+    "y": 160,
+    "width": 128,
+    "height": 160
+  },
+  "RY_HISTORICAL_06/06": {
+    "atlas": "RY_HISTORICAL_06.webp",
+    "x": 256,
+    "y": 160,
+    "width": 128,
+    "height": 160
+  },
+  "RY_HISTORICAL_06/07": {
+    "atlas": "RY_HISTORICAL_06.webp",
+    "x": 0,
+    "y": 320,
+    "width": 128,
+    "height": 160
+  },
+  "RY_HISTORICAL_06/08": {
+    "atlas": "RY_HISTORICAL_06.webp",
+    "x": 128,
+    "y": 320,
+    "width": 128,
+    "height": 160
+  },
+  "RY_HISTORICAL_06/09": {
+    "atlas": "RY_HISTORICAL_06.webp",
+    "x": 256,
+    "y": 320,
+    "width": 128,
+    "height": 160
+  },
+  "RY_HISTORICAL_04/01": {
+    "atlas": "RY_HISTORICAL_04.webp",
+    "x": 0,
+    "y": 0,
+    "width": 128,
+    "height": 160
+  },
+  "RY_HISTORICAL_04/02": {
+    "atlas": "RY_HISTORICAL_04.webp",
+    "x": 128,
+    "y": 0,
+    "width": 128,
+    "height": 160
+  },
+  "RY_HISTORICAL_04/03": {
+    "atlas": "RY_HISTORICAL_04.webp",
+    "x": 256,
+    "y": 0,
+    "width": 128,
+    "height": 160
+  },
+  "RY_HISTORICAL_04/04": {
+    "atlas": "RY_HISTORICAL_04.webp",
+    "x": 0,
+    "y": 160,
+    "width": 128,
+    "height": 160
+  },
+  "RY_HISTORICAL_04/05": {
+    "atlas": "RY_HISTORICAL_04.webp",
+    "x": 128,
+    "y": 160,
+    "width": 128,
+    "height": 160
+  },
+  "RY_HISTORICAL_04/06": {
+    "atlas": "RY_HISTORICAL_04.webp",
+    "x": 256,
+    "y": 160,
+    "width": 128,
+    "height": 160
+  },
+  "RY_HISTORICAL_04/07": {
+    "atlas": "RY_HISTORICAL_04.webp",
+    "x": 0,
+    "y": 320,
+    "width": 128,
+    "height": 160
+  },
+  "RY_HISTORICAL_04/08": {
+    "atlas": "RY_HISTORICAL_04.webp",
+    "x": 128,
+    "y": 320,
+    "width": 128,
+    "height": 160
+  },
+  "RY_HISTORICAL_04/09": {
+    "atlas": "RY_HISTORICAL_04.webp",
+    "x": 256,
+    "y": 320,
+    "width": 128,
+    "height": 160
   }
 }

@@ -14,8 +14,8 @@
     "regions": 122,
     "legalSea": 124,
     "mappedSea": 124,
-    "selectedSea": 73,
-    "manualSea": 51,
+    "selectedSea": 72,
+    "manualSea": 52,
     "legalLand": 215,
     "mappedLand": 206,
     "landInferred": 170,
@@ -535,7 +535,7 @@
       "barcelona:marseille": "3216f358bbf303d2817ed511a11f43560e1e45991ede8cfe89d39aa4d2580533",
       "lisbon:seville": "e3cbd2ecc7703e853bbcb26b1142c69926ba48a2629c7222b7c18c7427f7df9c",
       "lisbon:plymouth": "1126abb9eff541d7c5ce58454c84e540324a3383bfbf2c35959070c41ccd775a",
-      "bordeaux:plymouth": "2b5fb1fa6f7c52f28b6266cc242170d1c47f291ba2f42c7da0d5dd80e3886af4",
+      "bordeaux:plymouth": "05c4087ae3d52353126563e24f83d5b0ab7de36aad09bb1892ad3a8526a91b36",
       "bilbao:bordeaux": "f061e29186b5bc7b0bfa5c8c21fb8e228614aaf7b44fcd160fea563742fb488e",
       "bilbao:porto": "bc8f6516a17e6a9c6cc07c66252e09e98ef7ae6c2824d4ea96f58839991ae3af",
       "lisbon:porto": "291c3d07d19e2001a0c16d11827888d910b13f011554f0bdd9cabf2290717c85",
@@ -641,8 +641,8 @@
       "barcelona:lisbon": "f6aead5c946d32d097bf3c3a26dd43893a30bbd370d6ce745506f259bffe759c",
       "seville:valencia": "b4f031f0d96cac51f8bb5e9fd6ad4f8f870477f3960687432e3daee389b652fc",
       "naples:venice": "b04587f8661bbf1a0566d3a7a87fed231b9f12abcc2d750b7d84dcb6a6cbc32e",
-      "bristol:dublin": "287a7d6344f8dfb3f991bbbbb08081600cc1acb2ab17932c9f8fac5be61fdf30",
-      "bristol:plymouth": "4ca1a66d825e7990a897b21751574576585f9964628041bd9ebac01d1377bda0"
+      "bristol:dublin": "8fdaadd99e8046edcf48eaadf0e7b4b190b3e8c87792cd98a38f967bd9513ef6",
+      "bristol:plymouth": "e581650909271e67e90737185036814f5c0ad8e8e2f7d43cc1904e136d75bb96"
     }
   },
   "graph": {
@@ -656,8 +656,8 @@
     ],
     "bristolDegree": 2,
     "centerDistance": 45.04569790779137,
-    "pathLength": 154.636,
-    "denseSamples": 4021
+    "pathLength": 154.664,
+    "denseSamples": 4024
   },
   "bristolAlternative": {
     "plan": {
@@ -666,7 +666,7 @@
         "to": "plymouth",
         "startPrefix": {
           "key": "bristol:dublin",
-          "last": 66
+          "last": 67
         },
         "endPrefix": null,
         "entryPoint": null,
@@ -925,8 +925,8 @@
       "from": "bristol",
       "to": "plymouth",
       "trims": {},
-      "length": 154.636,
-      "samples": 4021
+      "length": 154.664,
+      "samples": 4024
     },
     "sources": [
       "bristolChannelMackenzie1775",
@@ -937,10 +937,56 @@
     "notes": "Historical natural King Road–Bristol Channel–Celtic Sea approach around Cornwall; true geographic detour source path length154.636, center distance45.046; existing ETA center-distance unchanged, no modern canal or false berth."
   },
   "dense": {
-    "total": 663989,
-    "oldTotal": 663632,
+    "total": 663997,
+    "oldTotal": 663638,
     "hits": [],
+    "strictIntersections": [],
     "newRouteExact": true
   },
-  "constraints": "Only approved continental UK phantom fragments corrected to France, no additional national transfers. All 122 region IDs and all non-path metadata including owners, anchors, resources, weights, yields, legal land adjacency preserve exact baseline. Original 107 legal sea pairs preserved; 17 added (13 Atlantic + 3 regional + Bristol–Plymouth), four old legal fallback routes mapped, only two old mapped France records changed. All 56 ports degree>=2 and no graph bridges; actual Constantinople geographic strait remains articulation. No server rule/timing, current-state or economy change."
+  "constraints": "Only approved continental UK phantom fragments corrected to France, no additional national transfers. All 122 region IDs and all non-path metadata including owners, anchors, resources, weights, yields, legal land adjacency preserve exact baseline. Original 107 legal sea pairs preserved; 17 added (13 Atlantic + 3 regional + Bristol–Plymouth), four old legal fallback routes mapped, only two old mapped France records changed. All 56 ports degree>=2 and no graph bridges; actual Constantinople geographic strait remains articulation. No server rule/timing, current-state or economy change.",
+  "strictCornerRepairs": {
+    "routes": [
+      "bordeaux:plymouth",
+      "bristol:dublin",
+      "bristol:plymouth"
+    ],
+    "bordeaux": {
+      "route": "bordeaux:plymouth",
+      "sourceVertex": {
+        "x": 217.488008,
+        "y": 616.387972
+      },
+      "via": {
+        "x": 217.45,
+        "y": 616.5
+      },
+      "priorSegment": [
+        {
+          "x": 218.276,
+          "y": 617.528
+        },
+        {
+          "x": 217.166,
+          "y": 615.881
+        }
+      ],
+      "method": "Exact proper-segment closed-ring shoreline audit detects sub-sample crossing. Independently pinned route includes minimal actual water-side clearance; unchanged original endpoints and ETA."
+    },
+    "bristol": {
+      "from": {
+        "x": 255.7653,
+        "y": 544.4411
+      },
+      "to": {
+        "x": 255.6987,
+        "y": 544.4541
+      },
+      "via": {
+        "x": 255.742,
+        "y": 544.48
+      },
+      "reference": "Source coastline vertex 255.752718,544.447561: exact closed-ring intersection detected between dense sample points; keep explicit safe side clearance."
+    },
+    "validation": "All 124 exact final path segments tested against every closed coastline edge on both geography versions, zero proper intersections and zero dense land samples; three corrected records only."
+  }
 }

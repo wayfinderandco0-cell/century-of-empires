@@ -25,10 +25,17 @@ async function voyage(f,engine,viewport){
  assert.ok(lanePair);const lane=p.locator('[data-atlas-sea-key="'+k+'"]');await lane.waitFor({state:'attached'});assert.deepEqual(parse(await lane.getAttribute('points')),orientedSea(r,lanePair[0]));
  assert.equal(r.points.length,proof.validation.per[k].points);assert.ok(r.points.length>=13);assert.equal(r.arcLengthProgress,true);assert.equal(r.validFromYear,1780); const initial=p.locator('[data-fleet="'+f.fleet.id+'"]');await initial.waitFor({state:'attached'});
  const stationary=await initial.evaluate(g=>{const x=+g.dataset.mapX,y=+g.dataset.mapY;return {x,y,water:!document.querySelector('#ground').isPointInFill(new DOMPoint(x,y))};});assert.ok(stationary.water,'stationary fleet center on land');
- const approach=atlas.portApproaches[f.origin];assert.ok(Math.hypot(stationary.x-approach.x,stationary.y-approach.y)<75,'stationary fleet too far from geographic approach');
+ const approach=atlas.portApproaches[f.origin];assert.ok(Math.hypot(stationary.x-approach.x,stationary.y-approach.y)<75,'stationary fleet too far from geographic approach '+JSON.stringify({origin:f.origin,stationary,approach}));if(f.origin==='hafnarfjordur')assert.ok(stationary.x<0,'stationary Iceland fleet must remain in the negative-west island waters');
 
- await zoomAt(p,(r.points[0].x+r.points.at(-1).x)/2,(r.points[0].y+r.points.at(-1).y)/2,220);
- const beforeOrder=Date.now();await order(f.token,{action:'sail',fleet:f.fleet.id,destination:f.destination});const afterOrder=Date.now();
+ await p.locator('#zoomHome').tap();for(let i=0;i<8;i++){if(await p.evaluate(()=>document.querySelector('#atlas').viewBox.baseVal.width>=1804))break;await p.locator('#zoomOut').tap();}await p.waitForFunction(()=>document.querySelector('#atlas').viewBox.baseVal.width>=1804);await zoomAt(p,(r.points[0].x+r.points.at(-1).x)/2,(r.points[0].y+r.points.at(-1).y)/2,220);
+ let beforeOrder,afterOrder;
+ if(f.origin==='hafnarfjordur'){
+  // Exercise the actual negative-west stationary fleet touch target and its sailing controls.
+  await p.locator('#zoomHome').tap();for(let i=0;i<8;i++){if(await p.evaluate(()=>document.querySelector('#atlas').viewBox.baseVal.width>=1804))break;await p.locator('#zoomOut').tap();}await p.waitForFunction(()=>document.querySelector('#atlas').viewBox.baseVal.width>=1804);
+  await zoomAt(p,stationary.x,stationary.y,90);await p.waitForTimeout(200);
+  const hit=await p.waitForFunction(id=>{const g=document.querySelector('[data-fleet="'+id+'"]'),n=g?.querySelector('rect[fill="transparent"]');if(!g||!n)return false;const b=n.getBoundingClientRect();for(const y of [.5,.4,.6,.3,.7])for(const x of [.5,.3,.7,.2,.8]){const px=b.left+b.width*x,py=b.top+b.height*y;if(document.elementFromPoint(px,py)?.closest('[data-fleet="'+id+'"]')===g)return{x:px,y:py};}return false;},f.fleet.id,{timeout:15000}).then(h=>h.jsonValue());await p.touchscreen.tap(hit.x,hit.y);
+  const select=p.getByRole('combobox',{name:'Destination port'}),send=p.getByRole('button',{name:'Set sail',exact:true});await select.waitFor({state:'visible'});await select.selectOption(f.destination);assert.ok(await send.isEnabled());await p.screenshot({path:path.join(out,'selected-iceland-stationary-fleet.png')});const replied=p.waitForResponse(r=>r.url().endsWith('/api/order')&&r.request().method()==='POST');beforeOrder=Date.now();await send.tap();assert.ok((await replied).ok());afterOrder=Date.now();
+ }else{beforeOrder=Date.now();await order(f.token,{action:'sail',fleet:f.fleet.id,destination:f.destination});afterOrder=Date.now();}
  const moving=await state(f.token),unit=moving.fleets[f.fleet.id];
  assert.deepEqual(unit.route,[f.destination],'new strategic sea lane must select direct route');
  const a=byId.get(f.origin),b=byId.get(f.destination),expectedMs=Math.max(1000,moving.navalTiming.baseMs*Math.max(30,Math.hypot(a.x-b.x,a.y-b.y))/120/(unit.convoySpeed||moving.navalTiming.speeds.transport));

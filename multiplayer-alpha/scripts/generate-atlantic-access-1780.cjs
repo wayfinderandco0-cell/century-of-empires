@@ -21,6 +21,7 @@ function rawPlan(atlas,p){
 function buildAtlanticRoutes(world,atlas,plans,secondaryWorld=null){
  const mask=makeWaterMask(world.landPath),other=secondaryWorld?makeWaterMask(secondaryWorld.landPath):()=>true;
  const wet=(x,y)=>mask(x,y)&&other(x,y),clear=(a,b,step=.04)=>{const n=Math.max(1,Math.ceil(dist(a,b)/step));for(let i=0;i<=n;i++){const p=mix(a,b,i/n);if(!wet(p.x,p.y))return false;}return true;};
+ const strict1=strictCrossMask(world.landPath),strict2=secondaryWorld?strictCrossMask(secondaryWorld.landPath):()=>[];
  const result={};
  for(const [key,plan] of Object.entries(plans)){
   const raw=rawPlan(atlas,plan);
@@ -40,10 +41,13 @@ function buildAtlanticRoutes(world,atlas,plans,secondaryWorld=null){
   for(let i=1;i<rounded.length;i++){const a=rounded[i-1],b=rounded[i],n=Math.max(1,Math.ceil(dist(a,b)/2.4));for(let j=1;j<=n;j++){let q=roundPoint(mix(a,b,j/n));if(dist(points.at(-1),q)>.00001)points.push(q);}}
   // Actual endpoints must be bit-for-bit existing approach coordinates.
   points[0]=point(atlas.portApproaches[plan.from]);points[points.length-1]=point(atlas.portApproaches[plan.to]);
+  for(const detour of plan.localWaterDetours||[]){const i=points.findIndex((q,j)=>j+1<points.length&&q.x===detour.from.x&&q.y===detour.from.y&&points[j+1].x===detour.to.x&&points[j+1].y===detour.to.y);if(i<0)throw Error(key+' pinned local water detour anchor missing');points.splice(i+1,0,point(detour.via));}
+  for(let i=1;i<points.length;i++)if(strict1(points[i-1],points[i]).length||strict2(points[i-1],points[i]).length)throw Error(key+' strict shoreline crossing '+i);
   let samples=0;for(let i=1;i<points.length;i++){const n=Math.max(1,Math.ceil(dist(points[i-1],points[i])/.04));for(let j=0;j<=n;j++){const q=mix(points[i-1],points[i],j/n);samples++;if(!wet(q.x,q.y))throw Error(key+' final dense land crossing');}}
   const length=points.slice(1).reduce((s,q,i)=>s+dist(points[i],q),0);
   result[key]={from:plan.from,to:plan.to,points,trims,length:+length.toFixed(3),samples};
  }
  return result;
 }
-module.exports={makeWaterMask,rawPlan,buildAtlanticRoutes};
+function strictCrossMask(land){let bins=new Map();for(let [ri,r] of land.split("M").filter(Boolean).map(s=>[...s.matchAll(/(-?[\d.]+),(-?[\d.]+)/g)].map(m=>({x:+m[1],y:+m[2]}))).entries())for(let j=0;j<r.length;j++){let a=r[j],b=r[(j+1)%r.length];if(a.x===b.x&&a.y===b.y)continue;for(let k=Math.floor(Math.min(a.y,b.y)/5);k<=Math.floor(Math.max(a.y,b.y)/5);k++){if(!bins.has(k))bins.set(k,[]);bins.get(k).push({a,b,ri,j})}}const cross=(a,b,c)=>(b.x-a.x)*(c.y-a.y)-(b.y-a.y)*(c.x-a.x);return (a,b)=>{let found=[],seen=new Set();for(let k=Math.floor(Math.min(a.y,b.y)/5);k<=Math.floor(Math.max(a.y,b.y)/5);k++)for(let e of bins.get(k)||[]){let id=e.ri+":"+e.j;if(seen.has(id))continue;seen.add(id);if(Math.max(a.x,b.x)<Math.min(e.a.x,e.b.x)||Math.min(a.x,b.x)>Math.max(e.a.x,e.b.x))continue;let v=cross(a,b,e.a),w=cross(a,b,e.b),x=cross(e.a,e.b,a),y=cross(e.a,e.b,b);if(v*w<0&&x*y<0)found.push(e);}return found;}}
+module.exports={makeWaterMask,rawPlan,buildAtlanticRoutes,strictCrossMask};

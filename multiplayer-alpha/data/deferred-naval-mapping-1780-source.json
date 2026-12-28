@@ -154,7 +154,24 @@
       "dublinPrefix": {
         "key": "dublin:plymouth",
         "last": 20
-      }
+      },
+      "localWaterDetours": [
+        {
+          "from": {
+            "x": 255.7653,
+            "y": 544.4411
+          },
+          "to": {
+            "x": 255.6987,
+            "y": 544.4541
+          },
+          "via": {
+            "x": 255.742,
+            "y": 544.48
+          },
+          "reference": "Source coastline vertex 255.752718,544.447561: exact closed-ring intersection detected between dense sample points; keep explicit safe side clearance."
+        }
+      ]
     },
     "limitations": "Generalized source physical coastline, historically corroborated natural channel; existing port is strategic outer King Road, not exact Avon berth. No new ownership, no new port ID, no resource changes; French phantom regions handled separately in already approved Western France correction. Both British home cells remain same owners/anchors."
   },
@@ -2848,6 +2865,23 @@
         "bristolPhysicalLand10m",
         "channel1770",
         "dublin1800"
+      ],
+      "localWaterDetours": [
+        {
+          "from": {
+            "x": 255.7653,
+            "y": 544.4411
+          },
+          "to": {
+            "x": 255.6987,
+            "y": 544.4541
+          },
+          "via": {
+            "x": 255.742,
+            "y": 544.48
+          },
+          "reference": "Source coastline vertex 255.752718,544.447561: exact closed-ring intersection detected between dense sample points; keep explicit safe side clearance."
+        }
       ]
     }
   },
@@ -3001,17 +3035,18 @@
         "length": 341.568
       },
       "bristol:dublin": {
-        "samples": 3106,
-        "points": 87,
-        "length": 119.251
+        "samples": 3109,
+        "points": 88,
+        "length": 119.279
       }
     },
-    "allLiveSamples": 659611,
+    "allLiveSamples": 659614,
     "allLiveHits": 0,
-    "allWestCombinedSamples": 659968,
+    "allWestCombinedSamples": 659973,
     "allWestCombinedHits": 0,
     "selectedGeneratorReproduced": 74,
-    "selectedNoDrift": true
+    "selectedNoDrift": true,
+    "strictProperIntersections": 0
   },
   "westernFrance": {
     "sourceCommit": "25622aee60cad7372405e263bca2e48119cf33f0",
@@ -4907,7 +4942,7 @@
           "channel1770"
         ],
         "confidence": "Period chart-informed existing strategic lane; computed schematic coast geometry, not a documented or georeferenced historical track.",
-        "notes": "Smoothed water-only navigation through historical offshore approaches on the simplified game coastline. Existing legal lane and center-distance gameplay ETA retained; no modern canal added. | Source coastline pilot: only affected western France route geometry regenerated; prior approach endpoints and naval ETA rules unchanged.",
+        "notes": "Smoothed water-only navigation through historical offshore approaches on the simplified game coastline. Existing legal lane and center-distance gameplay ETA retained; no modern canal added. | Source coastline pilot: only affected western France route geometry regenerated; prior approach endpoints and naval ETA rules unchanged. Local Brittany coast corner clearance independently pin-validated after exact proper-segment shoreline audit.",
         "referenceControlPoints": [
           {
             "x": 302.5,
@@ -5132,6 +5167,10 @@
           {
             "x": 218.276,
             "y": 617.528
+          },
+          {
+            "x": 217.45,
+            "y": 616.5
           },
           {
             "x": 217.166,

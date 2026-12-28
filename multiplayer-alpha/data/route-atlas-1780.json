@@ -13255,7 +13255,7 @@
         "channel1770"
       ],
       "confidence": "Period chart-informed existing strategic lane; computed schematic coast geometry, not a documented or georeferenced historical track.",
-      "notes": "Smoothed water-only navigation through historical offshore approaches on the simplified game coastline. Existing legal lane and center-distance gameplay ETA retained; no modern canal added. | Source coastline pilot: only affected western France route geometry regenerated; prior approach endpoints and naval ETA rules unchanged.",
+      "notes": "Smoothed water-only navigation through historical offshore approaches on the simplified game coastline. Existing legal lane and center-distance gameplay ETA retained; no modern canal added. | Source coastline pilot: only affected western France route geometry regenerated; prior approach endpoints and naval ETA rules unchanged. Local Brittany coast corner clearance independently pin-validated after exact proper-segment shoreline audit.",
       "referenceControlPoints": [
         {
           "x": 302.5,
@@ -13480,6 +13480,10 @@
         {
           "x": 218.276,
           "y": 617.528
+        },
+        {
+          "x": 217.45,
+          "y": 616.5
         },
         {
           "x": 217.166,
@@ -76177,10 +76181,10 @@
         1780
       ],
       "confidence": "Existing legal maritime lane now physically mapped on verified water corridor; inferred strategic geometry, not surveyed itinerary.",
-      "notes": "Natural source Bristol Channel/Severn/King Road offshore approach and established Irish Sea route; no artificial harbor. Existing legal route and center-distance ETA unchanged.",
+      "notes": "Natural source Bristol Channel/Severn/King Road offshore approach and established Irish Sea route; no artificial harbor. Existing legal route and center-distance ETA unchanged. Local King Road channel corner clearance added after exact proper-segment shoreline audit.",
       "arcLengthProgress": true,
       "sampleStep": 2.4,
-      "length": 119.251,
+      "length": 119.279,
       "points": [
         {
           "x": 267,
@@ -76213,6 +76217,10 @@
         {
           "x": 255.7653,
           "y": 544.4411
+        },
+        {
+          "x": 255.742,
+          "y": 544.48
         },
         {
           "x": 255.6987,
@@ -76550,10 +76558,10 @@
         "bristolPhysicalLand10m"
       ],
       "confidence": "Period-informed strategic navigation around Cornwall through actual historic channel; not a surveyed voyage.",
-      "notes": "Existing verified outer King Road and Plymouth port approach; traverses natural Bristol Channel, Irish Sea/Celtic Sea around Cornwall, no artificial harbor or modern canal. Existing center-distance ETA rule unchanged despite true geographic detour.",
+      "notes": "Existing verified outer King Road and Plymouth port approach; traverses natural Bristol Channel, Irish Sea/Celtic Sea around Cornwall, no artificial harbor or modern canal. Existing center-distance ETA rule unchanged despite true geographic detour. Shared source Bristol channel approach uses exact corrected corner clearance.",
       "arcLengthProgress": true,
       "sampleStep": 2.4,
-      "length": 154.636,
+      "length": 154.664,
       "points": [
         {
           "x": 267,
@@ -76586,6 +76594,10 @@
         {
           "x": 255.7653,
           "y": 544.4411
+        },
+        {
+          "x": 255.742,
+          "y": 544.48
         },
         {
           "x": 255.6987,
@@ -77598,7 +77610,7 @@
   },
   "notes": " Additional 14 strategic maritime lanes and two source-backed road corridors use coast-safe smoothed gameplay geometry; period evidence is not a claim of exact historical voyage/road track. Second reviewed batch adds 19 existing Atlantic, North Sea, Baltic, Gulf of Finland and Aegean/Med lanes. Existing topology and travel timing unchanged. Bounded residual corridor review adds six period-supported water-only records; remaining seven fallback lanes documented for coastline and harbor refinement. North African pilot: seven period-port, water-validated strategic connections. Distinct autonomous regencies under nominal Ottoman suzerainty (faction abstraction); no Moroccan or Oran ownership asserted. RCE Dutch stable exterior water from 1500 and 1850 source intersection; true Zuiderzee–Marsdiep approach, no 1876 canal. Historical port additions in Black Sea/Azov are route-local abstractions. Sicily 1779 chart context and local north coastline derived from pinned 1:10m physical vector; city/port location unchanged. AI-only Morocco and Malta pilot: source-true Malta physical island group from Natural Earth 10m land, contemporaneous ports and six water-safe strategic lanes. Source-derived Corsica and Sardinia main-island shoreline, period Bellin/Roux context, five new water-only strategic lanes and rerouted existing Marseille–Palermo around actual Sardinia coast. Historical ownership explicit 1780 context; no exact voyage survey claim. Cork historic provisioning port, two period-supported maritime lanes and source-anchored Dublin road. | Swiss/Ragusa bounded historical polities: exact source-core cuts preserve existing physical land mask, old city anchors, aggregate production weights; no direct road through CH. Ragusa–Venice manually validated water-only strategic corridor. | Source-backed Denmark–Norway/Sweden strategic subdivisions and North Atlantic island physical coastline, nine period-context water-only new maritime corridors, unchanged existing coordinates and rules; north remains geographic context. Regional Iceland/Faroe relief uses pinned existing Natural Earth II physical raster. | 1780 source-informed Atlantic and Nordic strategic navigation accessibility expanded by 13 independent water-safe links; no port, land or travel-time rule changes. Iceland trade monopoly context preserved; navigability is not a claim of routine foreign commerce. | Three targeted maritime bottleneck repairs: Åbo–Helsinki, Naples–Ragusa, Constantinople–Sinop; no change to existing routes, actual Bosporus geography remains. | All four prior unmapped legal sea lanes now source-water mapped. Bristol Channel restored from generalized physical coastline and corroborated historical charts, actual outer King Road approach. No new legal links, ownership, IDs, resource or ETA changes. | Approved western France coastline and British continental phantom fragment correction, actual Paris–Orléans source seam; only two prior sea paths regenerated, no other mapped geometry changes. | Bristol–Plymouth historic coastal alternative validated on restored natural Bristol Channel; all existing ports now have at least two legal outward routes.",
   "routeGeneration": {
-    "method": "5-map-unit water grid A-star, land-safe greedy simplification, quadratic corner rounding, equal-arc resampling and sub-map-unit land validation; final subunit water validation tightened to 0.05 map units; 17 local 1:10m physical shoreline arcs, exact existing Naples/Valencia offshore targets. Two period-informed manual Loire routes validated independently. Thirteen northern Atlantic/Nordic manual corridors use geographic control points and existing offshore approaches, rounded and densely validated against exact live and separately approved Western France coast. Three additional manually validated Baltic, Adriatic and Black Sea corridor alternatives, existing approaches unchanged. Four formerly deferred legal sea routes mapped using actual source water, same approach locations except new historic outer Bristol King Road approach. Western France coast: two affected paths regenerated; old Amsterdam–Lisbon remains water-safe and manually pinned exact. One additional source-validated Bristol–Plymouth coastal route after true channel restoration.",
+    "method": "5-map-unit water grid A-star, land-safe greedy simplification, quadratic corner rounding, equal-arc resampling and sub-map-unit land validation; final subunit water validation tightened to 0.05 map units; 17 local 1:10m physical shoreline arcs, exact existing Naples/Valencia offshore targets. Two period-informed manual Loire routes validated independently. Thirteen northern Atlantic/Nordic manual corridors use geographic control points and existing offshore approaches, rounded and densely validated against exact live and separately approved Western France coast. Three additional manually validated Baltic, Adriatic and Black Sea corridor alternatives, existing approaches unchanged. Four formerly deferred legal sea routes mapped using actual source water, same approach locations except new historic outer Bristol King Road approach. Western France coast: two affected paths regenerated; old Amsterdam–Lisbon remains water-safe and manually pinned exact. One additional source-validated Bristol–Plymouth coastal route after true channel restoration. Bordeaux–Plymouth regenerated source geometry independently pinned with one explicit water-side local clearance after exact proper-intersection audit.",
     "selectedLanes": [
       [
         "london",
@@ -77658,10 +77670,6 @@
       ],
       [
         "lisbon",
-        "plymouth"
-      ],
-      [
-        "bordeaux",
         "plymouth"
       ],
       [
@@ -78822,7 +78830,8 @@
       "naples:venice",
       "bristol:dublin",
       "amsterdam:lisbon",
-      "bristol:plymouth"
+      "bristol:plymouth",
+      "bordeaux:plymouth"
     ],
     "gatewayNotes": {
       "amsterdam": "Offshore target x442.5,517.5 held for open-sea A-star. Dense source-derived local gateway points begin in Zuiderzee east of Amsterdam and travel north to Marsdiep natural inlet before North Sea. Variable sampling uses arc-length movement only on flagged Amsterdam lanes; ETA unchanged. No North Sea Canal."

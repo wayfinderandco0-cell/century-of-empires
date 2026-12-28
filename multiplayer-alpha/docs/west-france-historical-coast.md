@@ -11,3 +11,5 @@ This is an isolated source comparison based on the verified Denmark–Norway 122
 
 ## Integration gates
 Reapply only exact source path/metadata deltas onto stable post-performance/DK baseline; do not overwrite unrelated later source changes. Run source/deterministic route regression, fresh 13-major lobby (or exact then current), previous flags/portraits, boot/reconnect/privacy, actual iPhone in portrait and landscape: overview source coastline, real touch on former Brittany/Cotentin fragments selects Nantes/Rouen, movement and conquest updates both main and detached parts' color, fog and restart, actual Bordeaux–Plymouth and Amsterdam–Bordeaux voyages with unchanged ETA and water-only moving markers, existing negative-x Iceland camera and paths. No live campaign testing or direct deployment.
+
+Strict closed-ring shoreline audit: Bordeaux–Plymouth had one sub-sample corner intersection at Brittany source vertex217.488008,616.387972. Explicit water-side point217.45,616.50 resolves it, endpoints and ETA unchanged. Route independently pinned manual rather than retaining prior generated path. No other West route changes.

@@ -8,7 +8,7 @@ const coast=points(world.landPath),pair=(a,b)=>[a,b].sort().join(':');
 const samples=(pts,fn)=>{for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i],n=Math.max(1,Math.ceil(Math.hypot(b.x-a.x,b.y-a.y)*20));for(let j=0;j<=n;j++){const f=j/n;fn(a.x+(b.x-a.x)*f,a.y+(b.y-a.y)*f);}}};
 test('62 generated sea routes retain legal topology and water-only geometry, ordinary resampling or historical gateway',()=>{
  const raw=server.match(/const SEA_LANES=(\[\[.*?\]\])\.filter/)[1],lanes=JSON.parse(raw.replaceAll("'",'"'));
- assert.equal(lanes.length,124);assert.equal(Object.keys(atlas.sea).length,124);assert.equal(atlas.routeGeneration.selectedLanes.length,73);
+ assert.equal(lanes.length,124);assert.equal(Object.keys(atlas.sea).length,124);assert.equal(atlas.routeGeneration.selectedLanes.length,72);
  const existing=new Set(lanes.map(([a,b])=>pair(a,b)));
  for(const [a,b] of atlas.routeGeneration.selectedLanes){
   const key=pair(a,b),r=atlas.sea[key];assert.ok(existing.has(key));assert.ok(r);assert.equal(r.validFromYear,1780);assert.equal(r.from+':'+r.to,key);
@@ -20,7 +20,7 @@ test('62 generated sea routes retain legal topology and water-only geometry, ord
  }
  assert.ok(atlas.portApproaches.london.x>byId.get('london').x+25,'Thames approach must be east, not south coast');assert.ok(Math.abs(atlas.portApproaches.london.y-byId.get('london').y)<10);
  assert.ok(atlas.portApproaches.rouen.x<byId.get('rouen').x-20,'Seine mouth west of Rouen');assert.ok(atlas.portApproaches.dublin.x>byId.get('dublin').x,'Dublin Bay east');assert.ok(atlas.portApproaches.lisbon.x<byId.get('lisbon').x,'Tagus sea approach west');
- assert.ok(!atlas.sea['bristol:dublin'],'defer incomplete schematic Bristol Channel rather than false coast approach');
+ assert.ok(atlas.sea['bristol:dublin']&&atlas.portApproaches.bristol,'historical source Bristol Channel now supports a real mapped route');assert.ok(!atlas.routeGeneration.deferred['bristol:dublin']);assert.ok(atlas.routeGeneration.manualValidated.includes('bristol:dublin'));
  assert.ok(server.includes('const historical=atlasRouteRecord(\'sea\',pair,atlasCampaignYear())'));assert.ok(html.includes("const historical=activeAtlasRecord('sea',pair)"));
 });
 test('both period documented land corridors follow legal neighboring polygons and visible named towns',()=>{
@@ -33,5 +33,5 @@ test('both period documented land corridors follow legal neighboring polygons an
  assert.ok(html.includes("data-atlas-label-max"));assert.ok(html.includes("activeAtlasRecord('portApproaches',p.id)"));
 });
 test('offline water geometry reproduces committed shared points without external dependencies',()=>{
- const r=buildSeaGeometry(world,atlas.routeGeneration.selectedLanes,atlas.routeGeneration.approachTargets);assert.equal(r.out.filter(x=>x.ok).length,73);for(const [k,v] of Object.entries(r.records))assert.deepEqual(v.points,atlas.sea[k].points,k);
+ const r=buildSeaGeometry(world,atlas.routeGeneration.selectedLanes,atlas.routeGeneration.approachTargets);assert.equal(r.out.filter(x=>x.ok).length,72);for(const [k,v] of Object.entries(r.records))assert.deepEqual(v.points,atlas.sea[k].points,k);
 });

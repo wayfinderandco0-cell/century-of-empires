@@ -23,7 +23,7 @@ async function zoomAt(page,x,y,target=220){await page.evaluate(({x,y,target})=>{
 async function voyage(f,engine,viewport){
  const c=await open(engine,f.token,viewport),p=c.page,k=pair(f.origin,f.destination),r=atlas.sea[k],s=await state(f.token),lanePair=s.seaLanes.find(([a,b])=>pair(a,b)===k);
  assert.ok(lanePair);const lane=p.locator('[data-atlas-sea-key="'+k+'"]');await lane.waitFor({state:'attached'});assert.deepEqual(parse(await lane.getAttribute('points')),orientedSea(r,lanePair[0]));
- const exact=regional.validation[k]?.points||deferred.validation.newRoutes[k]?.points||(k==='bristol:plymouth'?105:null);assert.equal(r.points.length,exact);assert.ok(r.points.length>=13);assert.equal(r.arcLengthProgress,true);assert.equal(r.validFromYear,1780); const initial=p.locator('[data-fleet="'+f.fleet.id+'"]');await initial.waitFor({state:'attached'});
+ const exact=regional.validation[k]?.points||deferred.validation.newRoutes[k]?.points||(k==='bristol:plymouth'?106:null);assert.equal(r.points.length,exact);assert.ok(r.points.length>=13);assert.equal(r.arcLengthProgress,true);assert.equal(r.validFromYear,1780); const initial=p.locator('[data-fleet="'+f.fleet.id+'"]');await initial.waitFor({state:'attached'});
  const stationary=await initial.evaluate(g=>{const x=+g.dataset.mapX,y=+g.dataset.mapY;return {x,y,water:!document.querySelector('#ground').isPointInFill(new DOMPoint(x,y))};});assert.ok(stationary.water,'stationary fleet center on land');
  const approach=atlas.portApproaches[f.origin];assert.ok(Math.hypot(stationary.x-approach.x,stationary.y-approach.y)<75,'stationary fleet too far from geographic approach');
 

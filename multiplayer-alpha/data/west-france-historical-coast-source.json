@@ -4531,7 +4531,7 @@
           "channel1770"
         ],
         "confidence": "Period chart-informed existing strategic lane; computed schematic coast geometry, not a documented or georeferenced historical track.",
-        "notes": "Smoothed water-only navigation through historical offshore approaches on the simplified game coastline. Existing legal lane and center-distance gameplay ETA retained; no modern canal added. | Source coastline pilot: only affected western France route geometry regenerated; prior approach endpoints and naval ETA rules unchanged.",
+        "notes": "Smoothed water-only navigation through historical offshore approaches on the simplified game coastline. Existing legal lane and center-distance gameplay ETA retained; no modern canal added. | Source coastline pilot: only affected western France route geometry regenerated; prior approach endpoints and naval ETA rules unchanged. Local Brittany coast corner clearance independently pin-validated after exact proper-segment shoreline audit.",
         "referenceControlPoints": [
           {
             "x": 302.5,
@@ -4756,6 +4756,10 @@
           {
             "x": 218.276,
             "y": 617.528
+          },
+          {
+            "x": 217.45,
+            "y": 616.5
           },
           {
             "x": 217.166,
@@ -8271,10 +8275,32 @@
           true
         ]
       ],
-      "seaSamples": 483972,
+      "seaSamples": 483974,
       "seaHits": [],
       "landSamples": 1446,
       "landHits": 0
+    },
+    "strictCornerClearance": {
+      "route": "bordeaux:plymouth",
+      "sourceVertex": {
+        "x": 217.488008,
+        "y": 616.387972
+      },
+      "via": {
+        "x": 217.45,
+        "y": 616.5
+      },
+      "priorSegment": [
+        {
+          "x": 218.276,
+          "y": 617.528
+        },
+        {
+          "x": 217.166,
+          "y": 615.881
+        }
+      ],
+      "method": "Exact proper-segment closed-ring shoreline audit detects sub-sample crossing. Independently pinned route includes minimal actual water-side clearance; unchanged original endpoints and ETA."
     }
   }
 }

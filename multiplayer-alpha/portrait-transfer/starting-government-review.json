@@ -41,7 +41,20 @@
       "portraitStatus": "missing",
       "officeEligible": false,
       "ratings": null,
-      "lifespanStatus": "pending"
+      "lifespanStatus": "birth_disputed_BnF_preferred",
+      "birth": "1719-12-28",
+      "death": "1787-02-13",
+      "officeEntry": "1774-12-31",
+      "officeEntryPrecision": "conservative year-end gate",
+      "proposedAttributes": {
+        "diplomacy": 94,
+        "charisma": 78
+      },
+      "evidence": [
+        "https://catalogue.bnf.fr/ark:/12148/cb121606909",
+        "https://franklinpapers.org/bio?ssn=001-45-0006"
+      ],
+      "reviewNote": "BnF gives 1719, Franklin Papers and older Britannica give 1717; provisional BnF date."
     },
     {
       "id": "fr_necker",
@@ -74,14 +87,28 @@
       "nation": "AT",
       "name": "Wenzel Anton von Kaunitz",
       "offices": [
-        "foreign_affairs"
+        "foreign_affairs",
+        "administration"
       ],
       "career": "State chancellor from May 1753",
       "source": "https://doi.org/10.1017/CBO9780511523489.003",
       "portraitStatus": "missing",
       "officeEligible": false,
       "ratings": null,
-      "lifespanStatus": "pending"
+      "lifespanStatus": "source_supported",
+      "birth": "1711-02-02",
+      "death": "1794-06-27",
+      "officeEntry": "1753-12-31",
+      "officeEntryPrecision": "conservative year-end gate",
+      "proposedAttributes": {
+        "diplomacy": 95,
+        "charisma": 60,
+        "administration": 90
+      },
+      "evidence": [
+        "https://www.bundeskanzleramt.gv.at/en/federal-chancellery/visit-us/history/the-kaunitz-era.html?lang=en",
+        "https://www.aeiou.at/aeiou.encyclop.k/k255839.htm"
+      ]
     },
     {
       "id": "pr_hertzberg",

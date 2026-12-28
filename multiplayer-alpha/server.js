@@ -89,12 +89,14 @@ const COMMANDER_DEATH_YEARS={"rodney":1792,"nelson":1805,"rochambeau":1807,"bona
 HISTORICAL_COMMANDERS.GB.push(...[["wellesley","Arthur Wellesley",1802,"defense",0.15],["moore","John Moore",1798,"infantry",0.12],["howe","Richard Howe",1780,"naval",0.12],["jervis","John Jervis",1787,"naval",0.12],["collingwood","Cuthbert Collingwood",1799,"naval",0.12],["cornwallis","Charles Cornwallis",1780,"infantry",0.1]]);
 HISTORICAL_COMMANDERS.FR.push(...[["lafayette","Marquis de Lafayette",1780,"offense",0.12],["davout","Louis-Nicolas Davout",1793,"infantry",0.15],["ney","Michel Ney",1796,"cavalry",0.12]]);
 HISTORICAL_COMMANDERS.PR.push(...[["scharnhorst","Gerhard von Scharnhorst",1807,"artillery",0.12],["gneisenau","August Neidhardt von Gneisenau",1813,"defense",0.12],["yorck","Ludwig Yorck von Wartenburg",1807,"infantry",0.12]]);
+HISTORICAL_COMMANDERS.AT.push(...[["schwarzenberg","Karl Philipp, Prince of Schwarzenberg",1796,"cavalry",0.12],["mack","Karl Mack von Leiberich",1794,"defense",0.08]]);
 const COMMANDER_EXIT=Object.fromEntries(Object.entries(COMMANDER_DEATH_YEARS).map(([id,year])=>[id,{date:year+'-12-31',status:'deceased'}]));
 Object.assign(COMMANDER_EXIT,{"wellesley":{"date":"1852-09-14","status":"deceased"},"moore":{"date":"1809-01-16","status":"deceased"},"howe":{"date":"1799-08-05","status":"deceased"},"jervis":{"date":"1823-03-13","status":"deceased"},"collingwood":{"date":"1810-03-07","status":"deceased"},"cornwallis":{"date":"1805-10-05","status":"deceased"}});
 Object.assign(COMMANDER_EXIT,{lafayette:{date:"1834-05-20",status:"deceased"},davout:{date:"1823-06-01",status:"deceased"},ney:{date:"1815-12-07",status:"deceased"}});
 Object.assign(COMMANDER_EXIT,{"scharnhorst":{"date":"1813-06-28","status":"deceased"},"gneisenau":{"date":"1831-08-23","status":"deceased"},"yorck":{"date":"1830-10-04","status":"deceased"}});
+Object.assign(COMMANDER_EXIT,{"schwarzenberg":{"date":"1820-10-15","status":"deceased"},"mack":{"date":"1828-10-22","status":"deceased"}});
 COMMANDER_EXIT.frederick={date:'1786-08-17',status:'deceased'};
-const COMMANDER_ENTRY_DATES={scharnhorst:'1807-07-17',yorck:'1807-10-01',davout:'1793-08-01',ney:'1796-09-01',jervis:'1787-09-24',collingwood:'1799-02-14'};
+const COMMANDER_ENTRY_DATES={schwarzenberg:'1796-09-06',mack:'1794-02-24',scharnhorst:'1807-07-17',yorck:'1807-10-01',davout:'1793-08-01',ney:'1796-09-01',jervis:'1787-09-24',collingwood:'1799-02-14'};
 function commanderEligible(id,year){return dateLabel()>=(COMMANDER_ENTRY_DATES[id]||year+'-01-01')&&!commanderExit(id);}
 function commanderExit(id){const exit=COMMANDER_EXIT[id]||(game.commanders?.[id]?.retireYear?{date:game.commanders[id].retireYear+'-01-01',status:'retired'}:null);return exit&&dateLabel()>=exit.date?exit:null;}
 const ROYAL_CANDIDATES=[

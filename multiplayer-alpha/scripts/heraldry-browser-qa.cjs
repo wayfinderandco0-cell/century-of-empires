@@ -2,15 +2,16 @@ const {chromium,webkit}=require('playwright');
 const fs=require('node:fs'),path=require('node:path'),os=require('node:os'),assert=require('node:assert/strict'),{spawn,execFileSync}=require('node:child_process');
 const root=path.join(__dirname,'..'),dir=fs.mkdtempSync(path.join(os.tmpdir(),'sourced-heraldry-qa-')),out=process.env.HERALDRY_QA_OUT||path.join(dir,'screenshots');fs.mkdirSync(out,{recursive:true});
 const base='http://127.0.0.1:18795',server=spawn(process.execPath,['server.js'],{cwd:root,env:{...process.env,PORT:'18795',DAY_SEC:'86400',SAVE_FILE:path.join(dir,'campaign.json'),UPSTASH_REDIS_REST_URL:'',UPSTASH_REDIS_REST_TOKEN:''},stdio:'inherit'});
-const changed=['PR','PL','RU','AT','IT','ES','PT','OT'],accepted=['GB','FR','SW','NL'],ids=[...changed,...accepted],minors=['MA','MT','SA','CH','RG'],allIds=[...ids,...minors],results=[];
+const changed=['PR','PL','RU','AT','IT','ES','PT','OT','DK'],accepted=['GB','FR','SW','NL'],ids=[...changed,...accepted],minors=['MA','MT','SA','CH','RG'],allIds=[...ids,...minors],results=[];
 const legacy=JSON.parse(execFileSync('git',['show','d571685c68d45b88ab5b5602fe72045cef393934:multiplayer-alpha/public/index.html'],{cwd:root,encoding:'utf8',maxBuffer:4e6}).split('\n').find(l=>l.startsWith('const campaignFlags=')).slice('const campaignFlags='.length,-1));
 const current=JSON.parse(fs.readFileSync(path.join(root,'public/index.html'),'utf8').split('\n').find(l=>l.startsWith('const campaignFlags=')).slice('const campaignFlags='.length,-1));
 assert.deepEqual(Object.keys(current).sort(),accepted.sort());for(const id of accepted)assert.equal(current[id],legacy[id],id+' accepted/period simple art changed');
+assert.equal(require('node:crypto').createHash('sha256').update(fs.readFileSync(path.join(root,'public/assets/flags/DK.webp'))).digest('hex'),'8cc6c171533917b75501bf58efcd2c3ec3d680fd83fdc7c1b936b9a4a953240e');
 const expected=Object.fromEntries(allIds.map(id=>[id,[...changed,...minors].includes(id)?'/assets/flags/'+id+'.webp':'data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 28">'+current[id]+'</svg>')]));
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const ottomanSha='d1b8d574fdec0f888e8ca6b14a038c98409e041db1a0e0adc9ed74e6bde93e35';
 const exactPrevious='c965ce25222fa05bdaf366e133037e1fa8206630';
-for(const tag of changed.filter(t=>t!=='OT'))assert.deepEqual(fs.readFileSync(path.join(root,'public',expected[tag].slice(1))),execFileSync('git',['show',exactPrevious+':multiplayer-alpha/public'+expected[tag]],{cwd:root,maxBuffer:2e6}),tag+' source image changed unexpectedly');
+for(const tag of changed.filter(t=>t!=='OT'&&t!=='DK'))assert.deepEqual(fs.readFileSync(path.join(root,'public',expected[tag].slice(1))),execFileSync('git',['show',exactPrevious+':multiplayer-alpha/public'+expected[tag]],{cwd:root,maxBuffer:2e6}),tag+' source image changed unexpectedly');
 assert.equal(require('node:crypto').createHash('sha256').update(fs.readFileSync(path.join(root,'public/assets/flags/OT.webp'))).digest('hex'),ottomanSha);
 async function checkOttomanFullBleed(page){
  const metrics=await page.evaluate(async()=>{
@@ -32,7 +33,7 @@ const tokens={};
 for(const [engine,kind] of [[chromium,'chromium'],[webkit,'webkit']]){const browser=await engine.launch({headless:true});try{for(const [orientation,viewport] of [['portrait',{width:390,height:844}],['landscape',{width:844,height:390}]]){
 const ctx=await browser.newContext({viewport,isMobile:true,hasTouch:true,deviceScaleFactor:2});const page=await ctx.newPage();await page.goto(base,{waitUntil:'domcontentloaded'});await page.locator('#nations img').first().waitFor();
 const ottomanEdges=await checkOttomanFullBleed(page);
-const gallery=await checkImages(page,'#nations img',ids);assert.equal(Object.keys(gallery).length,12);
+const gallery=await checkImages(page,'#nations img',ids);assert.equal(Object.keys(gallery).length,13);
 const distances={};for(const a of ['PR','PL','RU','AT','IT'])for(const b of ['PR','PL','RU','AT','IT'])if(a<b){let d=0;for(let i=0;i<gallery[a].length;i++)if(i%4!==3)d+=Math.abs(gallery[a][i]-gallery[b][i]);const v=d/(14*10*3);assert.ok(v>25,a+' and '+b+' too similar '+v);distances[a+'-'+b]=v.toFixed(1);}
 assert.ok(await page.locator('a[href="/assets/flags/credits.html"]').isVisible());await page.screenshot({path:path.join(out,kind+'-'+orientation+'-lobby.png')});
 await page.goto(base+'/assets/flags/credits.html');await page.locator('article img').first().waitFor();await page.evaluate(async()=>Promise.all(Array.from(document.images).map(x=>x.decode())));await page.screenshot({path:path.join(out,kind+'-'+orientation+'-credits.png'),fullPage:true});await ctx.close();
@@ -44,7 +45,7 @@ if(id==='PR'){await p.locator('#navDiplomacy').tap();await p.locator('.dipNation
  // Closing via actual button, then opening standings from the normal command menu.
  const close=p.locator('#closeDiplomacy');if(await close.isVisible())await close.tap();await p.locator('#navMore').tap();await p.getByRole('button',{name:'World rankings'}).tap();await p.locator('#rankingsDialog [data-standings-flag]').first().waitFor();await checkImages(p,'#rankingsDialog [data-standings-flag]',allIds);await p.screenshot({path:path.join(out,kind+'-'+orientation+'-standings.png')});}
 await context.close();}
-results.push({kind,orientation,all12Lobby:true,all12ActualArmyFlags:true,standings17:true,diplomacy16:true,sourceAssets:13,contrast:distances,ottomanEdges});}
+results.push({kind,orientation,all13Lobby:true,all13ActualArmyFlags:true,standings18:true,diplomacy17:true,sourceAssets:14,contrast:distances,ottomanEdges});}
 }finally{await browser.close()}}
 }
 main().then(()=>{fs.writeFileSync(path.join(out,'results.json'),JSON.stringify(results,null,2));console.log(results)}).catch(e=>{console.error(e);process.exitCode=1}).finally(()=>server.kill('SIGTERM'));

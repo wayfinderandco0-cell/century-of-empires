@@ -1,0 +1,32 @@
+name: Saved character batch 02 browser QA
+on:
+  push:
+    branches: [dot/saved-character-batch02-audit]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browsers
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium webkit
+      - name: Exercise actual temporary campaign dates in mobile Chromium and WebKit
+        env:
+          SAVED_CHARACTER_QA_OUT: ${{ runner.temp }}/saved-character-batch02-qa
+        run: node scripts/saved-character-batch02-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: saved-character-batch02-browser-evidence
+          path: ${{ runner.temp }}/saved-character-batch02-qa

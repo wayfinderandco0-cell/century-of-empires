@@ -20,10 +20,11 @@ async function run(){
    await ctx.addInitScript(t=>localStorage.setItem('coe_alpha_token',t),token);await p.goto(base,{waitUntil:'domcontentloaded'});await p.locator('#lobby').waitFor({state:'hidden'});await p.locator('#navMarket').tap();
    const row=p.locator('.marketRow').filter({has:p.locator('[data-deck-draft="market-quantity:food"]')});const amount=row.locator('input'),buy=row.getByRole('button',{name:/^Buy/}),sell=row.getByRole('button',{name:/^Sell/}),reason=row.locator('.marketLimit');
    assert.equal(await p.locator('.marketRow').count(),3);assert.match(await p.locator('.marketForecast').textContent(),/Daily treasury:.*Daily resources:/);
+   await p.screenshot({path:path.join(out,kind+'-'+orientation+'-opening.png')});
    const quote=(await getState()).market.food;assert.match(await row.locator('.marketQuote').textContent(),new RegExp('Per unit: Buy '+quote.buy+'◈ / Sell '+quote.sell+'◈'));
    // Real viewport layout: no market overflow, both controls at least 44px tall, all horizontal bounds within row.
    const size=await row.evaluate(el=>({w:el.clientWidth,scroll:el.scrollWidth,buttons:[...el.querySelectorAll('button')].map(b=>({w:b.getBoundingClientRect().width,h:b.getBoundingClientRect().height})),quote:el.querySelector('.marketQuote').getBoundingClientRect().width}));assert.ok(size.scroll<=size.w+2,JSON.stringify(size));assert.ok(size.buttons.every(b=>b.h>=43&&b.w>=40),JSON.stringify(size));
-   await amount.fill('0');assert.ok(await buy.isDisabled()&&await sell.isDisabled());assert.match(await reason.textContent(),/whole quantity/);
+   await amount.fill('0');assert.ok(await buy.isDisabled()&&await sell.isDisabled());assert.match(await reason.textContent(),/whole quantity/);await p.screenshot({path:path.join(out,kind+'-'+orientation+'-disabled.png')});
    await amount.fill('100000');assert.ok(await buy.isDisabled());assert.match(await reason.textContent(),/Buy: Only|Buy: Not enough|Buy: Stockpile/);
    await row.getByRole('button',{name:'50',exact:true}).tap();assert.equal(await amount.inputValue(),'50');
    await row.getByRole('button',{name:'Max sell',exact:true}).tap();assert.equal(Number(await amount.inputValue()),Math.floor((await getState()).resources[nation].food));

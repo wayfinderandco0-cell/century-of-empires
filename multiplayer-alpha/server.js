@@ -1134,7 +1134,7 @@ const server=http.createServer(async(req,res)=>{
    res.writeHead(200,headers);res.end(req.method==='HEAD'?undefined:data);
   }catch(e){respond(res,404,{error:'Portrait asset unavailable'})}return;
  }
- if(['GET','HEAD'].includes(req.method)&&['/assets/map/atlas-relief-1780.webp','/assets/map/scotland-relief-pilot.webp'].includes(p)){
+ if(['GET','HEAD'].includes(req.method)&&['/assets/map/atlas-relief-1780.webp','/assets/map/scotland-relief-pilot.webp','/assets/map/north-scandinavia-context.webp'].includes(p)){
   try{const data=fs.readFileSync(path.join(__dirname,'public',p.slice(1)));const etag='\"'+crypto.createHash('sha256').update(data).digest('hex')+'\"';if(req.headers['if-none-match']===etag){res.writeHead(304,{'etag':etag,'cache-control':'public,max-age=3600'});res.end();return;}res.writeHead(200,{'content-type':'image/webp','content-length':data.length,'cache-control':'public,max-age=3600','etag':etag,'x-content-type-options':'nosniff'});res.end(req.method==='HEAD'?undefined:data);}catch(e){respond(res,404,{error:'Map relief unavailable'})}return;
  }
  if(req.method==='GET'&&['/assets/land/land-units-atlas.webp','/assets/land/land-units-atlas.json'].includes(p)){

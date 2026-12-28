@@ -1,0 +1,47 @@
+name: Formation marker visual and mobile QA
+on:
+  push:
+    branches: [dot/troop-marker-polish-v1]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browsers
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium webkit
+      - name: Baseline marker visuals from verified production
+        env:
+          MARKER_BASELINE: '1'
+          MARKER_QA_OUT: ${{ runner.temp }}/marker-evidence/before
+        run: |
+          git show d571685c68d45b88ab5b5602fe72045cef393934:multiplayer-alpha/public/index.html > public/index.html
+          node scripts/formation-marker-browser-qa.cjs
+      - name: Candidate visuals and actual commander and movement checks
+        env:
+          MARKER_QA_OUT: ${{ runner.temp }}/marker-evidence/after
+        run: |
+          git restore public/index.html
+          node scripts/formation-marker-browser-qa.cjs
+      - name: Stacked army touch targets and draft controls
+        env:
+          DRAFT_QA_OUT: ${{ runner.temp }}/marker-evidence/command-drafts
+        run: node scripts/command-draft-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: formation-marker-mobile-before-after
+          path: ${{ runner.temp }}/marker-evidence

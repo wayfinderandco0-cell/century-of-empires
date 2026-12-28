@@ -1,0 +1,40 @@
+name: Actual mobile gameplay performance baseline
+on:
+  push:
+    branches: [dot/mobile-gameplay-performance]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  profile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [webkit, chromium]
+        orientation: [portrait, landscape]
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Install browsers
+        timeout-minutes: 12
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Actual gameplay profile
+        env:
+          MOBILE_PERF_ENGINE: ${{ matrix.engine }}
+          MOBILE_PERF_ORIENTATION: ${{ matrix.orientation }}
+          MOBILE_PERF_OUT: ${{ runner.temp }}/mobile-perf
+        run: node scripts/mobile-gameplay-performance-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mobile-perf-${{ matrix.engine }}-${{ matrix.orientation }}
+          path: ${{ runner.temp }}/mobile-perf

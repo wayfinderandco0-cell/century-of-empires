@@ -1,0 +1,38 @@
+name: Stationary port marker overlap reproduction
+on:
+  push:
+    branches: [dot/port-stationary-marker-spacing]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [mahon, candia]
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Install browsers
+        timeout-minutes: 12
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps webkit chromium
+      - name: Actual baseline port marker visuals and hit bounds
+        env:
+          PORT_MARKER_TARGET: ${{ matrix.target }}
+          PORT_MARKER_QA_OUT: ${{ runner.temp }}/port-marker-qa
+        run: node scripts/port-stationary-marker-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: port-marker-${{ matrix.target }}
+          path: ${{ runner.temp }}/port-marker-qa

@@ -430,7 +430,10 @@
     "officeEntry": "1809-10-01",
     "officeEligible": false,
     "officeReviewStatus": "pending_external_verification",
-    "officeEntryPrecision": "provisional gameplay date"
+    "officeEntryPrecision": "provisional gameplay date",
+    "allowedOffices": [
+      "foreign_affairs"
+    ]
   },
   {
     "id": "es_historical_01_01",
@@ -1255,7 +1258,10 @@
     "officeEntry": "1797-07-01",
     "officeEligible": false,
     "officeReviewStatus": "pending_external_verification",
-    "officeEntryPrecision": "provisional gameplay date"
+    "officeEntryPrecision": "provisional gameplay date",
+    "allowedOffices": [
+      "foreign_affairs"
+    ]
   },
   {
     "id": "gb_historical_01_01",
@@ -3273,7 +3279,11 @@
     "officeEntry": "1810-06-01",
     "officeEligible": false,
     "officeReviewStatus": "pending_external_verification",
-    "officeEntryPrecision": "provisional gameplay date"
+    "officeEntryPrecision": "provisional gameplay date",
+    "allowedOffices": [
+      "administration",
+      "treasury"
+    ]
   },
   {
     "id": "pr_historical_01_09",
@@ -3772,7 +3782,10 @@
     "officeEntry": "1817-01-01",
     "officeEligible": false,
     "officeReviewStatus": "pending_external_verification",
-    "officeEntryPrecision": "provisional gameplay date"
+    "officeEntryPrecision": "provisional gameplay date",
+    "allowedOffices": [
+      "administration"
+    ]
   },
   {
     "id": "pr_historical_02_09",

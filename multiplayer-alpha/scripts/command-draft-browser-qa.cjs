@@ -32,7 +32,7 @@ async function run(){
  for(const [engine,kind] of [[chromium,'chromium'],[webkit,'webkit']]){
   const browser=await engine.launch({headless:true});activeBrowser=browser;
   for(const [orientation,viewport] of [['portrait',{width:390,height:844}],['landscape',{width:844,height:390}]]){
-   const [nation,capital,dest]=[['FR','paris','lyon'],['GB','london','manchester'],['PR','berlin','stettin'],['AT','vienna','budapest']][fixtureIdx++];
+   const [nation,capital,dest,staleDest]=[['FR','paris','lyon','rouen'],['GB','london','manchester','norwich'],['PR','berlin','stettin','magdeburg'],['AT','vienna','budapest','graz']][fixtureIdx++];
    const join=await fetch(base+'/api/join',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({nation,name:'Isolated draft QA '+nation})});assert.ok(join.ok);const {token}=await join.json();
    const lead=nation+'_1';await order(token,{action:'split_army',army:lead,amount:4});await order(token,{action:'split_army',army:lead,amount:4});
    const ctx=await browser.newContext({viewport,isMobile:true,hasTouch:true,deviceScaleFactor:2});
@@ -78,8 +78,11 @@ async function run(){
    assert.equal(await panel.getAttribute('open'),'');assert.match(await panel.locator('p[aria-live="polite"]').textContent(),/^2 formations/);
    const after=await p.locator('#commandDeck').evaluate(e=>e.scrollTop);assert.ok(Math.abs(before-after)<=3,'command deck scroll jumped '+JSON.stringify({before,after}));
    await p.screenshot({path:path.join(out,kind+'-'+orientation+'-restored.png')});
-   // Simulate one selected formation becoming ineligible from a different authorized local client.
-   await order(token,{action:'march',army:chosenKey.slice('additional:'.length),destination:dest});
+   // Move one selected formation away via another authorized local client. Use a separate
+   // friendly destination so its arriving map marker cannot intercept the subsequent true
+   // touch on the original destination when verifying cancellation (notably in WebKit).
+   assert.notEqual(staleDest,dest);assert.equal(world.regions.find(r=>r.id===staleDest).owner,nation);
+   await order(token,{action:'march',army:chosenKey.slice('additional:'.length),destination:staleDest});
    await p.waitForFunction(k=>!document.querySelector('input[data-deck-draft="'+k+'"]'),chosenKey);
    assert.equal(await panel.locator('input[data-deck-draft^="additional:"]').count(),1);
    assert.match(await panel.locator('p[aria-live="polite"]').textContent(),/^1 formations/);

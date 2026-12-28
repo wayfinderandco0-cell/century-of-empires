@@ -11,7 +11,13 @@
       "deathDate": "1852-09-14",
       "specialty": "defense",
       "portrait": "GB_HISTORICAL_02/04.webp",
-      "source": "https://www.nam.ac.uk/explore/duke-wellington"
+      "source": "https://www.nam.ac.uk/explore/duke-wellington",
+      "historicalReview": {
+        "source": "https://www.nam.ac.uk/explore/duke-wellington",
+        "finding": "Major-general 1802; defensive reputation; lifespan 1769–1852.",
+        "status": "partially_verified",
+        "exactDatesAndBalance": "pending"
+      }
     },
     {
       "id": "moore",
@@ -21,7 +27,13 @@
       "proposedEntryYear": 1798,
       "deathDate": "1809-01-16",
       "specialty": "infantry",
-      "portrait": "GB_HISTORICAL_02/06.webp"
+      "portrait": "GB_HISTORICAL_02/06.webp",
+      "historicalReview": {
+        "source": "https://www.nam.ac.uk/explore/john-moore",
+        "finding": "Major-general by 1798 Irish campaign; light infantry reform; killed January 16 1809.",
+        "status": "partially_verified",
+        "exactDatesAndBalance": "pending"
+      }
     },
     {
       "id": "howe",
@@ -31,7 +43,13 @@
       "proposedEntryYear": 1780,
       "deathDate": "1799-08-05",
       "specialty": "naval",
-      "portrait": "GB_HISTORICAL_02/07.webp"
+      "portrait": "GB_HISTORICAL_02/07.webp",
+      "historicalReview": {
+        "source": "https://www.rmg.co.uk/collections/objects/rmgc-object-14263",
+        "finding": "Channel Fleet command 1794; lifespan 1726–1799; earlier senior rank requires separate source.",
+        "status": "partially_verified",
+        "exactDatesAndBalance": "pending"
+      }
     },
     {
       "id": "jervis",
@@ -41,7 +59,13 @@
       "proposedEntryYear": 1787,
       "deathDate": "1823-03-13",
       "specialty": "naval",
-      "portrait": "GB_HISTORICAL_02/08.webp"
+      "portrait": "GB_HISTORICAL_02/08.webp",
+      "historicalReview": {
+        "source": "https://www.rmg.co.uk/collections/objects/rmgc-object-14473",
+        "finding": "Rear-admiral 1787; lifespan 1735–1823.",
+        "status": "partially_verified",
+        "exactDatesAndBalance": "pending"
+      }
     },
     {
       "id": "collingwood",
@@ -51,7 +75,13 @@
       "proposedEntryYear": 1799,
       "deathDate": "1810-03-07",
       "specialty": "naval",
-      "portrait": "GB_HISTORICAL_02/09.webp"
+      "portrait": "GB_HISTORICAL_02/09.webp",
+      "historicalReview": {
+        "source": "https://www.rmg.co.uk/collections/objects/rmgc-object-14099",
+        "finding": "Rear-admiral and later Mediterranean commander; lifespan 1748–1810; exact promotion year requires separate source.",
+        "status": "partially_verified",
+        "exactDatesAndBalance": "pending"
+      }
     },
     {
       "id": "cornwallis",
@@ -61,7 +91,13 @@
       "proposedEntryYear": 1780,
       "deathDate": "1805-10-05",
       "specialty": "infantry",
-      "portrait": "GB_HISTORICAL_02/05.webp"
+      "portrait": "GB_HISTORICAL_02/05.webp",
+      "historicalReview": {
+        "source": "https://collection.nam.ac.uk/detail.php?acc=1973-07-93-1",
+        "finding": "Lieutenant-general 1778; died 1805.",
+        "status": "partially_verified",
+        "exactDatesAndBalance": "pending"
+      }
     },
     {
       "id": "lafayette",

@@ -51,6 +51,12 @@ jobs:
           BOOT_ORIENTATION: ${{ matrix.orientation }}
           BOOT_QA_OUT: ${{ runner.temp }}/entry/faults
         run: node scripts/campaign-boot-browser-qa.cjs
+      - name: Exact 122 territory label coverage and selected seats
+        env:
+          LABEL_ENGINE: ${{ matrix.engine }}
+          LABEL_ORIENTATION: ${{ matrix.orientation }}
+          LABEL_QA_OUT: ${{ runner.temp }}/entry/labels
+        run: node scripts/province-label-completeness-browser-qa.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -60,7 +66,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        suite: [reconnect, report, gameplay]
+        suite: [reconnect, report-webkit, report-chromium, gameplay]
     runs-on: ubuntu-latest
     timeout-minutes: 25
     defaults:
@@ -72,22 +78,26 @@ jobs:
         with:
           node-version: '22'
       - run: |
-          npm install --no-save --package-lock=false playwright
-          npx playwright install --with-deps chromium webkit
+          timeout 120 npm install --no-save --package-lock=false playwright || timeout 120 npm install --no-save --package-lock=false playwright
+          case '${{ matrix.suite }}' in
+            report-webkit) timeout 180 npx playwright install --with-deps webkit || timeout 180 npx playwright install --with-deps webkit ;;
+            report-chromium) timeout 180 npx playwright install --with-deps chromium || timeout 180 npx playwright install --with-deps chromium ;;
+            *) timeout 240 npx playwright install --with-deps chromium webkit || timeout 240 npx playwright install --with-deps chromium webkit ;;
+          esac
       - name: Existing secure reconnect race and interrupted response
         if: matrix.suite == 'reconnect'
         env:
           RECONNECT_QA_OUT: ${{ runner.temp }}/compat/reconnect
         run: node scripts/campaign-reconnect-browser-qa.cjs
       - name: Actual report and scoped chat WebKit portrait
-        if: matrix.suite == 'report'
+        if: matrix.suite == 'report-webkit'
         env:
           BRIEFING_ENGINE: webkit
           BRIEFING_ORIENTATION: portrait
           BRIEFING_QA_OUT: ${{ runner.temp }}/compat/report-webkit
         run: node scripts/national-status-chat-browser-qa.cjs
       - name: Actual report and scoped chat Chromium landscape
-        if: matrix.suite == 'report'
+        if: matrix.suite == 'report-chromium'
         env:
           BRIEFING_ENGINE: chromium
           BRIEFING_ORIENTATION: landscape

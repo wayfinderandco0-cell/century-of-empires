@@ -1,4 +1,4 @@
-name: Stationary port marker overlap reproduction
+name: Stationary port marker spacing and touch verification
 on:
   push:
     branches: [dot/port-stationary-marker-spacing]
@@ -26,11 +26,18 @@ jobs:
         run: |
           npm install --no-save --package-lock=false playwright
           npx playwright install --with-deps webkit chromium
-      - name: Actual baseline port marker visuals and hit bounds
+      - name: Actual separated markers, extreme zoom and individual touch selection
         env:
           PORT_MARKER_TARGET: ${{ matrix.target }}
           PORT_MARKER_QA_OUT: ${{ runner.temp }}/port-marker-qa
         run: node scripts/port-stationary-marker-browser-qa.cjs
+      - name: Actual departure and moving water route unchanged
+        env:
+          EAST_ISLAND_VOYAGE_QA_OUT: ${{ runner.temp }}/port-marker-qa/voyage
+          PORT_TARGET: ${{ matrix.target }}
+        run: |
+          if [[ "$PORT_TARGET" == mahon ]]; then group=mahon-south; else group=cyprus; fi
+          EAST_ISLAND_VOYAGE_GROUP="$group" node scripts/med-island-eastern-voyage-browser-qa.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -39,7 +39,7 @@ async function voyage(f,engine,viewport){
 }
 async function run(){
  await until(async()=>{try{return (await fetch(base+'/health')).ok}catch{return false}},20000);
- const api=await req('/api/world');for(const id of ["mahon","candia","larnaca"])assert.ok(api.regions.some(r=>r.id===id));assert.equal(api.regions.length,113);assert.ok(Object.keys(api.routeAtlas.sea).length===94);
+ const api=await req('/api/world');for(const id of ["mahon","candia","larnaca"])assert.ok(api.regions.some(r=>r.id===id));assert.equal(api.regions.length,122);assert.ok(Object.keys(api.routeAtlas.sea).length===103);
  const group=process.env.EAST_ISLAND_VOYAGE_GROUP||'mahon-west',groups={'mahon-west':['ES','barcelona','mahon'],'mahon-north':['FR','marseille','mahon'],'mahon-south':['GB','mahon','algiers'],aegean:['OT','izmir','candia'],cretewest:['IT','naples','candia'],cyprus:['OT','larnaca','candia'],anatolia:['OT','izmir','larnaca'],corrected:['FR','marseille','algiers']};const e=groups[group];assert.ok(e);const [nation,origin,destination]=e,token=await join(nation),fleet=await build(token,origin);await voyage({token,origin,destination,fleet},group==='cretewest'||group==='corrected'?chromium:webkit,group==='cretewest'||group==='corrected'?{width:844,height:390}:{width:390,height:844});
  fs.writeFileSync(path.join(out,'results.json'),JSON.stringify(results,null,2));
 }

@@ -1,4 +1,4 @@
-# Character portrait coverage — saved character batch 1
+# Character portrait coverage — saved character batches 1–2
 
 Counts include named roster entries, date-gated historical leadership references, and research-only government figures, not every proposed future historical character. Frederick II is counted in both military and leadership roles; no duplicate artwork assigned to different identities. “Assigned” means an indexed local artwork exists, not a browser acceptance or authenticated historical likeness.
 
@@ -8,8 +8,8 @@ Counts include named roster entries, date-gated historical leadership references
 | France | 5/5 | 5/5 | 1/1 | 0/0 | 3/3 | 0/0 | 0 | 0 |
 | Prussia | 7/7 | 8/8 | 1/1 | 2/2 | 3/3 | 1/1 | 0 | 0 |
 | Austria | 4/4 | 6/6 | 2/2 | 2/2 | 2/2 | 0/0 | 0 | 0 |
-| Russia | 6/6 | 5/5 | 1/1 | 0/0 | 1/1 | 0/0 | 0 | 0 |
-| Spain | 5/5 | 3/3 | 1/1 | 0/0 | 1/1 | 1/1 | 0 | 0 |
+| Russia | 6/6 | 5/5 | 1/1 | 1/1 | 1/1 | 0/0 | 0 | 0 |
+| Spain | 5/5 | 3/3 | 1/1 | 1/1 | 1/1 | 1/1 | 0 | 0 |
 | Ottomans | 2/2 | 3/3 | 1/1 | 0/0 | 1/1 | 1/1 | 0 | 0 |
 | Sweden | 2/2 | 3/3 | 1/1 | 0/0 | 1/1 | 0/0 | 0 | 0 |
 | Poland | 2/2 | 4/4 | 1/1 | 0/0 | 1/1 | 1/1 | 0 | 0 |
@@ -17,14 +17,14 @@ Counts include named roster entries, date-gated historical leadership references
 | Portugal | 2/2 | 4/4 | 1/1 | 0/0 | 1/1 | 1/1 | 0 | 0 |
 | Italian States | 2/2 | 3/3 | 6/6 | 0/0 | 1/1 | 1/1 | 0 | 0 |
 
-Total assignments (role records): 154; indexed: 154; missing: 0; failed index: 0.
+Total assignments (role records): 156; indexed: 156; missing: 0; failed index: 0.
 
 ## Diagnosis and safeguards
 
 - Production bc9e809d served all nine original atlases with HTTP 200 and image/webp. Bytes were identical to the repository decoder output. Visual cross-check against the recovered archive matched all 81 row-major cells. The root problem was missing mappings for most opening characters, not corrupt WebP or 404 responses. Only Rodney of the 12 first opening commanders was mapped before this repair.
 - Added generated artwork on a per-identity basis, original illustrations retained. New artwork is not an authenticated likeness or independently verified uniform reconstruction; historical references stay separate as links.
 - All 12 opening commanders and all named roster commanders/admirals now have local mappings. Additional royal reserves are explicit fictional illustrations, not borrowed historical likenesses. Dynamically generated later reserve IDs without commissioned artwork remain labeled pending.
-- Saved-character batch 1 adds two sourced historical marriage candidates with the existing adult, availability and marriage cutoff gates, and four date-gated historical leadership references; no existing marriage dates, office eligibility, ratings or succession mechanics changed. The 13 starting and four later government research officials remain reference only.
+- Saved-character batch 1 adds two sourced historical marriage candidates with the existing adult, availability and marriage cutoff gates, and four date-gated historical leadership references. Batch 2 adds Charles IV and Paul I date-gated reference cards; no existing marriage dates, office eligibility, ratings or succession mechanics changed. The 13 starting and four later government research officials remain reference only.
 - Strategic map remains star-only; fleet stars support the same portrait detail UI.
 - All current artwork resides in 20 indexed atlases (180 cells), including the original 81 cells.
 - Five originally discussed historical manifests (SW, PL, NL, PT, IT) were not retrievable from saved archives or personal-context search. Existing historical research preserved; new art assigned to the authoritative current roster rather than guessed old sheet cells.
@@ -142,6 +142,7 @@ Total assignments (role records): 154; indexed: 154; missing: 0; failed index: 0
 | Prince Nikolai Borisovich Yusupov | marriage candidate | RY_HISTORICAL_02/03 | assigned |
 | Grand Duke Alexander Pavlovich | marriage candidate | RU_HISTORICAL_01/05 | assigned |
 | Catherine II | opening leadership | CM_HISTORICAL_03/06 | assigned |
+| Paul I of Russia | later leadership reference | RU_HISTORICAL_01/04 | assigned |
 | Nikita Ivanovich Panin | government research | GOV_HISTORICAL_01/06 | assigned |
 
 ### Spain
@@ -157,6 +158,7 @@ Total assignments (role records): 154; indexed: 154; missing: 0; failed index: 0
 | Infante Gabriel of Spain | marriage candidate | RY_HISTORICAL_02/08 | assigned |
 | Infanta Carlota Joaquina | marriage candidate | ES_HISTORICAL_01/03 | assigned |
 | Charles III | opening leadership | CM_HISTORICAL_03/07 | assigned |
+| Charles IV of Spain | later leadership reference | ES_HISTORICAL_01/04 | assigned |
 | José Moñino, Count of Floridablanca | government research | GOV_HISTORICAL_01/07 | assigned |
 | Countess of the Spanish Court 1 | fictional royal reserve | RY_HISTORICAL_06/03 | assigned |
 

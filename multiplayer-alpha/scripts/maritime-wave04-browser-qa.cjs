@@ -41,8 +41,8 @@ async function voyage(f,engine,viewport){
 async function run(){
  await until(async()=>{try{return (await fetch(base+'/health')).ok}catch{return false}},20000);
  const api=await req('/api/world');assert.equal(api.regions.length,86);assert.equal(api.routeAtlas.version,3);assert.equal(Object.keys(api.routeAtlas.sea).length,34);assert.equal(Object.keys(api.routeAtlas.land).length,3);
- const gb=await join('GB'),nl=await join('NL'),ru=await join('RU'),ot=await join('OT'),es=await join('ES');
- const f=[{token:gb,origin:'plymouth',destination:'lisbon'},{token:nl,origin:'amsterdam',destination:'copenhagen'},{token:ru,origin:'st_petersburg',destination:'stockholm'},{token:ot,origin:'constantinople',destination:'izmir'},{token:es,origin:'barcelona',destination:'valencia'}];
+ const gb=await join('GB'),sw=await join('SW'),ru=await join('RU'),ot=await join('OT'),es=await join('ES');
+ const f=[{token:gb,origin:'plymouth',destination:'lisbon'},{token:sw,origin:'copenhagen',destination:'oslo'},{token:ru,origin:'st_petersburg',destination:'stockholm'},{token:ot,origin:'constantinople',destination:'izmir'},{token:es,origin:'barcelona',destination:'valencia'}];
  await Promise.all(f.map(async x=>{x.fleet=await build(x.token,x.origin);}));
  for(let i=0;i<f.length;i++)await voyage(f[i],i<2?webkit:chromium,i%2===0?{width:390,height:844}:{width:844,height:390});
 

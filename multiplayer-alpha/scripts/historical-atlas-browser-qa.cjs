@@ -28,7 +28,7 @@ async function metrics(p){
   const road=document.querySelector('[data-atlas-land-key="paris:rouen"]'),sea=document.querySelector('[data-atlas-sea-key="nantes:plymouth"]');
   const landmarks=[...document.querySelectorAll('[data-atlas-landmark]')].map(g=>({id:g.dataset.atlasLandmark,display:g.style.display,label:g.querySelector('text')?.style.display}));
   const border=document.querySelector('[data-atlas-border]');
-  return {relief:[image.naturalWidth,image.naturalHeight],provinces:document.querySelectorAll('#territories [data-province]').length,rivers:document.querySelectorAll('[data-atlas-river]').length,borderLength:border?.getAttribute('d')?.length||0,road:road?.getAttribute('points'),sea:sea?.getAttribute('points'),landmarks,width:a.viewBox.baseVal.width,nonInteractive:['geography','rivers','nationalBorders','atlasLandmarks'].every(id=>getComputedStyle(document.getElementById(id)).pointerEvents==='none')};
+  return {relief:[image.naturalWidth,image.naturalHeight],provinces:document.querySelectorAll('#territories [data-province]').length,rivers:document.querySelectorAll('[data-atlas-river]').length,borderLength:border?.getAttribute('d')?.length||0,road:road?.getAttribute('points'),sea:sea?.getAttribute('points'),landmarks,width:a.viewBox.baseVal.width,seaLabelsHidden:[...document.querySelectorAll('.seaLabel')].every(n=>getComputedStyle(n).display==='none'),nonInteractive:['geography','rivers','nationalBorders','atlasLandmarks'].every(id=>getComputedStyle(document.getElementById(id)).pointerEvents==='none')};
  });
 }
 function parsePoints(s){return s.trim().split(/\s+/).map(p=>p.split(',').map(Number));}
@@ -57,7 +57,7 @@ async function run(){
    const regional=await metrics(p);assertPilot(regional);assert.ok(regional.width<=280);
    await p.screenshot({path:path.join(out,kind+'-'+orientation+'-regional.png')});
    for(let i=0;i<8;i++)await p.locator('#zoomIn').click();
-   const close=await metrics(p);assertPilot(close);assert.equal(close.width,35);assert.ok(close.landmarks.every(l=>l.display===''&&l.label===''));
+   const close=await metrics(p);assertPilot(close);assert.equal(close.width,35);assert.equal(close.seaLabelsHidden,true,'close sea labels must not cover land');assert.ok(close.landmarks.every(l=>l.display===''&&l.label===''));
    assert.equal(errors.length,0,errors.join('\n'));await p.screenshot({path:path.join(out,kind+'-'+orientation+'-close.png')});
    const result={kind,orientation,provinces:close.provinces,rivers:close.rivers,relief:close.relief,borderLength:close.borderLength,landPoints:parsePoints(close.road).length,seaPoints:parsePoints(close.sea).length,closeLandmarks:close.landmarks};results.push(result);console.log(JSON.stringify(result));await ctx.close();activePage=null;
   }

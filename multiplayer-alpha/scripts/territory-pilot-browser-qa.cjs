@@ -19,6 +19,7 @@ async function session(engine,token,id,label){
  await node.waitFor({state:'attached'});assert.equal(await page.locator('#territories [data-province]').count(),82);
  await page.locator('#zoomHome').click();
  await page.evaluate(({x,y})=>{const svg=document.querySelector('#atlas');for(let i=0;i<15&&svg.viewBox.baseVal.width>100;i++){const p=new DOMPoint(x,y).matrixTransform(svg.getScreenCTM());svg.dispatchEvent(new WheelEvent('wheel',{deltaY:-120,clientX:p.x,clientY:p.y,bubbles:true,cancelable:true}));}},cell);await page.waitForTimeout(250);
+ assert.ok(await page.locator('.seaLabel').evaluateAll(nodes=>nodes.every(n=>getComputedStyle(n).display==='none')),'sea labels must not obscure close territory selection');
  const hit=await page.evaluate(id=>{const node=document.querySelector('#territories [data-province="'+id+'"]'),svg=document.querySelector('#atlas'),m=svg.getScreenCTM(),b=node.getBBox();for(let dx=b.x+1;dx<b.x+b.width;dx+=2)for(let dy=b.y+1;dy<b.y+b.height;dy+=2){if(!node.isPointInFill(new DOMPoint(dx,dy)))continue;const p=new DOMPoint(dx,dy).matrixTransform(m);if(document.elementFromPoint(p.x,p.y)?.closest('[data-province="'+id+'"]'))return {x:p.x,y:p.y};}return null;},id);
  assert.ok(hit,'new territory cannot be selected by its visible polygon');await page.mouse.click(hit.x,hit.y);assert.ok(await node.evaluate(el=>el.classList.contains('selected')));
  const before=await node.evaluate(el=>el.style.fill),friendly=await owned.evaluate(el=>el.style.fill);assert.notEqual(before,friendly);

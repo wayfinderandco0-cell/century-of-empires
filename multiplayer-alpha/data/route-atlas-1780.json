@@ -6237,6 +6237,52 @@
       "year": 1778,
       "url": "https://celt.ucc.ie/published/E780001-001/text028.html",
       "note": "Period Cork port provisioning/trade context; route paths are gameplay abstraction."
+    },
+    "swissFaden1794": {
+      "title": "A new map of Switzerland: divided into the thirteen cantons with their allies & their subjects",
+      "year": 1794,
+      "url": "https://doi.org/10.3931/e-rara-79249",
+      "holding": "Zentralbibliothek Zürich, 4 Hb 04: 59",
+      "license": "Public Domain Mark",
+      "note": "Near-contemporary pre-1798 political boundaries and canton/subject/ally distinction.",
+      "sha256": "c8f88d41c763ad36557a41c744ccf72f2e429fed0af9b5d4e654e290f42464b1"
+    },
+    "swissFaden1778": {
+      "title": "Neue Karte von der Schweiz oder Helvetien in die XIII Eidgenossenschaften, ihre Bundsverwandten und Unterthanen eingetheilt",
+      "year": 1778,
+      "url": "https://doi.org/10.3931/e-rara-79154",
+      "holding": "Zentralbibliothek Zürich, 4 Hb 04: 42; 1789 reissue of Faden 1778 map",
+      "license": "Public Domain Mark",
+      "note": "Period geography corroboration, not exact surveyed boundaries."
+    },
+    "swissShepherd1911": {
+      "title": "William R. Shepherd, The Swiss Confederation 1291–1513, subject/associated districts to 1798, Historical Atlas (1911)",
+      "year": 1911,
+      "url": "https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-090-091b.jpg",
+      "holding": "University of Texas Perry-Castañeda Library Map Collection",
+      "license": "Public domain, published 1911",
+      "note": "Graticule-derived bounded Swiss source trace, source depicts 13 cantons and their subject districts before 1798; strategic cell split is not a cadastral division.",
+      "sha256": "289c459011436b3594a2351e2b319c2a6247f041e9ea2d5eb729eeff447064b5"
+    },
+    "ragusaBellin1764": {
+      "title": "Jacques Nicolas Bellin, Carte de l'etat de Raguse et isles voisines",
+      "year": 1764,
+      "url": "https://commons.wikimedia.org/wiki/File:Jacques-Nicolas_Bellin,_Carte_de_l%27etat_de_Raguse_(FL37479317_2590098).jpg",
+      "holding": "Eran Laor Cartographic Collection, National Library of Israel",
+      "license": "Public Domain Mark",
+      "note": "Period chart confirms physical coastline/ports and nearby islands. Source not georeferenced exact sailing track."
+    },
+    "ragusaHistoricalExtent": {
+      "title": "Historic map of the Republic of Dubrovnik before 1808",
+      "url": "https://commons.wikimedia.org/wiki/File:Dubrovacka_republika.png",
+      "license": "Public domain dedication by creator",
+      "sha256": "4edfc3af62d796981e15fea64d3088df4eada3a9592e74aab0d5671f7a5557b1",
+      "note": "Used only for Ragusan territory footprint, not adjacent post-1797 Habsburg colors; corroborated period chart and 1699/1718 boundary context."
+    },
+    "ragusaOttomanTrade": {
+      "title": "Ragusan spying for the Ottoman Empire, Belleten",
+      "url": "https://www.belleten.gov.tr/tam-metin-pdf/3157/eng",
+      "note": "Historical autonomous aristocratic trading republic under Ottoman protection; frequent commerce with nearby Italian Adriatic ports including Venice/Ancona."
     }
   },
   "landmarks": [
@@ -49392,6 +49438,372 @@
       ],
       "availabilityNote": "New strategic connection to historic Cork port, same Crown abstraction.",
       "sampleStep": 2
+    },
+    "ragusa:venice": {
+      "from": "ragusa",
+      "to": "venice",
+      "referenceYear": 1780,
+      "validFromYear": 1780,
+      "sourceYears": [
+        1764
+      ],
+      "sources": [
+        "ragusaBellin1764",
+        "ragusaOttomanTrade",
+        "med1764"
+      ],
+      "confidence": "Period chart/trade-informed strategic lane; computed water-only schematic, not exact historical voyage.",
+      "notes": "Curved Adriatic water corridor from Ragusa's historical approach to Venice. No added modern port/canal; normal center-distance ETA retained.",
+      "referenceControlPoints": [
+        {
+          "x": 782.5,
+          "y": 727.5
+        },
+        {
+          "x": 715,
+          "y": 716
+        },
+        {
+          "x": 642.5,
+          "y": 672.5
+        }
+      ],
+      "sampleStep": 2,
+      "points": [
+        {
+          "x": 782.5,
+          "y": 727.5
+        },
+        {
+          "x": 780.853,
+          "y": 727.215
+        },
+        {
+          "x": 779.204,
+          "y": 726.92
+        },
+        {
+          "x": 777.554,
+          "y": 726.616
+        },
+        {
+          "x": 775.903,
+          "y": 726.302
+        },
+        {
+          "x": 774.25,
+          "y": 725.979
+        },
+        {
+          "x": 772.595,
+          "y": 725.646
+        },
+        {
+          "x": 770.939,
+          "y": 725.303
+        },
+        {
+          "x": 769.282,
+          "y": 724.952
+        },
+        {
+          "x": 767.623,
+          "y": 724.59
+        },
+        {
+          "x": 765.962,
+          "y": 724.219
+        },
+        {
+          "x": 764.3,
+          "y": 723.839
+        },
+        {
+          "x": 762.637,
+          "y": 723.449
+        },
+        {
+          "x": 760.972,
+          "y": 723.049
+        },
+        {
+          "x": 759.305,
+          "y": 722.64
+        },
+        {
+          "x": 757.638,
+          "y": 722.222
+        },
+        {
+          "x": 755.968,
+          "y": 721.794
+        },
+        {
+          "x": 754.297,
+          "y": 721.356
+        },
+        {
+          "x": 752.625,
+          "y": 720.909
+        },
+        {
+          "x": 750.951,
+          "y": 720.453
+        },
+        {
+          "x": 749.276,
+          "y": 719.987
+        },
+        {
+          "x": 747.599,
+          "y": 719.511
+        },
+        {
+          "x": 745.921,
+          "y": 719.026
+        },
+        {
+          "x": 744.241,
+          "y": 718.531
+        },
+        {
+          "x": 742.559,
+          "y": 718.027
+        },
+        {
+          "x": 740.877,
+          "y": 717.513
+        },
+        {
+          "x": 739.192,
+          "y": 716.99
+        },
+        {
+          "x": 737.507,
+          "y": 716.457
+        },
+        {
+          "x": 735.819,
+          "y": 715.915
+        },
+        {
+          "x": 734.131,
+          "y": 715.363
+        },
+        {
+          "x": 732.441,
+          "y": 714.802
+        },
+        {
+          "x": 730.749,
+          "y": 714.231
+        },
+        {
+          "x": 729.056,
+          "y": 713.651
+        },
+        {
+          "x": 727.361,
+          "y": 713.061
+        },
+        {
+          "x": 725.665,
+          "y": 712.462
+        },
+        {
+          "x": 723.967,
+          "y": 711.853
+        },
+        {
+          "x": 722.268,
+          "y": 711.235
+        },
+        {
+          "x": 720.567,
+          "y": 710.607
+        },
+        {
+          "x": 718.865,
+          "y": 709.969
+        },
+        {
+          "x": 717.162,
+          "y": 709.322
+        },
+        {
+          "x": 715.457,
+          "y": 708.666
+        },
+        {
+          "x": 713.75,
+          "y": 708
+        },
+        {
+          "x": 712.042,
+          "y": 707.325
+        },
+        {
+          "x": 710.332,
+          "y": 706.64
+        },
+        {
+          "x": 708.621,
+          "y": 705.945
+        },
+        {
+          "x": 706.909,
+          "y": 705.241
+        },
+        {
+          "x": 705.195,
+          "y": 704.527
+        },
+        {
+          "x": 703.479,
+          "y": 703.804
+        },
+        {
+          "x": 701.762,
+          "y": 703.072
+        },
+        {
+          "x": 700.044,
+          "y": 702.33
+        },
+        {
+          "x": 698.324,
+          "y": 701.578
+        },
+        {
+          "x": 696.602,
+          "y": 700.817
+        },
+        {
+          "x": 694.88,
+          "y": 700.046
+        },
+        {
+          "x": 693.155,
+          "y": 699.266
+        },
+        {
+          "x": 691.429,
+          "y": 698.476
+        },
+        {
+          "x": 689.702,
+          "y": 697.677
+        },
+        {
+          "x": 687.973,
+          "y": 696.868
+        },
+        {
+          "x": 686.243,
+          "y": 696.05
+        },
+        {
+          "x": 684.511,
+          "y": 695.222
+        },
+        {
+          "x": 682.777,
+          "y": 694.385
+        },
+        {
+          "x": 681.043,
+          "y": 693.538
+        },
+        {
+          "x": 679.306,
+          "y": 692.682
+        },
+        {
+          "x": 677.568,
+          "y": 691.816
+        },
+        {
+          "x": 675.829,
+          "y": 690.941
+        },
+        {
+          "x": 674.088,
+          "y": 690.056
+        },
+        {
+          "x": 672.346,
+          "y": 689.161
+        },
+        {
+          "x": 670.602,
+          "y": 688.257
+        },
+        {
+          "x": 668.857,
+          "y": 687.344
+        },
+        {
+          "x": 667.11,
+          "y": 686.421
+        },
+        {
+          "x": 665.362,
+          "y": 685.488
+        },
+        {
+          "x": 663.612,
+          "y": 684.546
+        },
+        {
+          "x": 661.861,
+          "y": 683.595
+        },
+        {
+          "x": 660.109,
+          "y": 682.634
+        },
+        {
+          "x": 658.354,
+          "y": 681.663
+        },
+        {
+          "x": 656.599,
+          "y": 680.683
+        },
+        {
+          "x": 654.842,
+          "y": 679.694
+        },
+        {
+          "x": 653.083,
+          "y": 678.695
+        },
+        {
+          "x": 651.323,
+          "y": 677.686
+        },
+        {
+          "x": 649.561,
+          "y": 676.668
+        },
+        {
+          "x": 647.798,
+          "y": 675.64
+        },
+        {
+          "x": 646.034,
+          "y": 674.603
+        },
+        {
+          "x": 644.268,
+          "y": 673.556
+        },
+        {
+          "x": 642.5,
+          "y": 672.5
+        }
+      ],
+      "availabilityNote": "New historical strategic lane; source documents regional Adriatic commerce, not an exact 1780 voyage."
     }
   },
   "portApproaches": {
@@ -49868,9 +50280,20 @@
         "corkTrade1778"
       ],
       "note": "Strategic offshore approach southeast of Cork Harbour mouth near Roches Point, avoiding invented inner river berth."
+    },
+    "ragusa": {
+      "x": 782.5,
+      "y": 727.5,
+      "validFromYear": 1780,
+      "referenceYear": 1780,
+      "sources": [
+        "ragusaBellin1764",
+        "ragusaOttomanTrade"
+      ],
+      "note": "Strategic offshore approach in geographic water, not exact 1780 berth."
     }
   },
-  "notes": " Additional 14 strategic maritime lanes and two source-backed road corridors use coast-safe smoothed gameplay geometry; period evidence is not a claim of exact historical voyage/road track. Second reviewed batch adds 19 existing Atlantic, North Sea, Baltic, Gulf of Finland and Aegean/Med lanes. Existing topology and travel timing unchanged. Bounded residual corridor review adds six period-supported water-only records; remaining seven fallback lanes documented for coastline and harbor refinement. North African pilot: seven period-port, water-validated strategic connections. Distinct autonomous regencies under nominal Ottoman suzerainty (faction abstraction); no Moroccan or Oran ownership asserted. RCE Dutch stable exterior water from 1500 and 1850 source intersection; true Zuiderzee–Marsdiep approach, no 1876 canal. Historical port additions in Black Sea/Azov are route-local abstractions. Sicily 1779 chart context and local north coastline derived from pinned 1:10m physical vector; city/port location unchanged. AI-only Morocco and Malta pilot: source-true Malta physical island group from Natural Earth 10m land, contemporaneous ports and six water-safe strategic lanes. Source-derived Corsica and Sardinia main-island shoreline, period Bellin/Roux context, five new water-only strategic lanes and rerouted existing Marseille–Palermo around actual Sardinia coast. Historical ownership explicit 1780 context; no exact voyage survey claim. Cork historic provisioning port, two period-supported maritime lanes and source-anchored Dublin road.",
+  "notes": " Additional 14 strategic maritime lanes and two source-backed road corridors use coast-safe smoothed gameplay geometry; period evidence is not a claim of exact historical voyage/road track. Second reviewed batch adds 19 existing Atlantic, North Sea, Baltic, Gulf of Finland and Aegean/Med lanes. Existing topology and travel timing unchanged. Bounded residual corridor review adds six period-supported water-only records; remaining seven fallback lanes documented for coastline and harbor refinement. North African pilot: seven period-port, water-validated strategic connections. Distinct autonomous regencies under nominal Ottoman suzerainty (faction abstraction); no Moroccan or Oran ownership asserted. RCE Dutch stable exterior water from 1500 and 1850 source intersection; true Zuiderzee–Marsdiep approach, no 1876 canal. Historical port additions in Black Sea/Azov are route-local abstractions. Sicily 1779 chart context and local north coastline derived from pinned 1:10m physical vector; city/port location unchanged. AI-only Morocco and Malta pilot: source-true Malta physical island group from Natural Earth 10m land, contemporaneous ports and six water-safe strategic lanes. Source-derived Corsica and Sardinia main-island shoreline, period Bellin/Roux context, five new water-only strategic lanes and rerouted existing Marseille–Palermo around actual Sardinia coast. Historical ownership explicit 1780 context; no exact voyage survey claim. Cork historic provisioning port, two period-supported maritime lanes and source-anchored Dublin road. | Swiss/Ragusa bounded historical polities: exact source-core cuts preserve existing physical land mask, old city anchors, aggregate production weights; no direct road through CH. Ragusa–Venice manually validated water-only strategic corridor.",
   "routeGeneration": {
     "method": "5-map-unit water grid A-star, land-safe greedy simplification, quadratic corner rounding, equal-arc resampling and sub-map-unit land validation; final subunit water validation tightened to 0.05 map units; 17 local 1:10m physical shoreline arcs, exact existing Naples/Valencia offshore targets. Two period-informed manual Loire routes validated independently.",
     "selectedLanes": [
@@ -51005,6 +51428,10 @@
       "cork": {
         "x": 132.5,
         "y": 537.5
+      },
+      "ragusa": {
+        "x": 782.5,
+        "y": 727.5
       }
     },
     "deferred": {
@@ -51032,7 +51459,8 @@
       "palermo:valletta",
       "tunis:valletta",
       "tripoli:valletta",
-      "cagliari:tunis"
+      "cagliari:tunis",
+      "ragusa:venice"
     ],
     "gatewayNotes": {
       "amsterdam": "Offshore target x442.5,517.5 held for open-sea A-star. Dense source-derived local gateway points begin in Zuiderzee east of Amsterdam and travel north to Marsdiep natural inlet before North Sea. Variable sampling uses arc-length movement only on flagged Amsterdam lanes; ETA unchanged. No North Sea Canal."

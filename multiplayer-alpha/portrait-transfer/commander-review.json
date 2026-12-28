@@ -1,0 +1,372 @@
+{
+  "status": "pending_review",
+  "policy": "Senior command eligibility is distinct from initial military service; no automatic campaign activation.",
+  "candidates": [
+    {
+      "id": "wellesley",
+      "profile": "gb_historical_02_04",
+      "name": "Arthur Wellesley",
+      "nation": "GB",
+      "proposedEntryYear": 1802,
+      "deathDate": "1852-09-14",
+      "specialty": "defense",
+      "portrait": "GB_HISTORICAL_02/04.webp",
+      "source": "https://www.nam.ac.uk/explore/duke-wellington",
+      "historicalReview": {
+        "status": "career_verified",
+        "source": "https://www.nam.ac.uk/explore/duke-wellington",
+        "lifespanSource": "https://www.gov.uk/government/history/past-prime-ministers/arthur-wellesley-1st-duke-of-wellington",
+        "finding": "Major-general 1802; death 1852-09-14; defensive specialty supported."
+      },
+      "proposedCombatBonus": 0.15
+    },
+    {
+      "id": "moore",
+      "profile": "gb_historical_02_06",
+      "name": "John Moore",
+      "nation": "GB",
+      "proposedEntryYear": 1798,
+      "deathDate": "1809-01-16",
+      "specialty": "infantry",
+      "portrait": "GB_HISTORICAL_02/06.webp",
+      "historicalReview": {
+        "status": "career_verified",
+        "source": "https://www.nam.ac.uk/explore/john-moore",
+        "additionalSource": "https://www.dib.ie/biography/moore-sir-john-a5939",
+        "finding": "Major-general in 1798; light infantry reformer; died 1809-01-16. Exact promotion day disputed; year-level eligibility retained."
+      },
+      "proposedCombatBonus": 0.12
+    },
+    {
+      "id": "howe",
+      "profile": "gb_historical_02_07",
+      "name": "Richard Howe",
+      "nation": "GB",
+      "proposedEntryYear": 1780,
+      "deathDate": "1799-08-05",
+      "specialty": "naval",
+      "portrait": "GB_HISTORICAL_02/07.webp",
+      "historicalReview": {
+        "status": "career_verified",
+        "source": "https://www.npg.org.uk/collections/search/personExtended/mp02297/richard-howe-1st-earl-howe?tab=biography",
+        "finding": "Rear-admiral 1770, vice-admiral 1775; alternate-history recruitment at campaign opening, despite historical service gap 1778–1782."
+      },
+      "proposedCombatBonus": 0.12
+    },
+    {
+      "id": "jervis",
+      "profile": "gb_historical_02_08",
+      "name": "John Jervis",
+      "nation": "GB",
+      "proposedEntryYear": 1787,
+      "deathDate": "1823-03-13",
+      "specialty": "naval",
+      "portrait": "GB_HISTORICAL_02/08.webp",
+      "historicalReview": {
+        "status": "career_verified",
+        "source": "https://en.wikisource.org/wiki/Royal_Naval_Biography/John_Jervis%2C_Earl_of_St_Vincent",
+        "finding": "Rear-admiral 1787-09-24"
+      },
+      "proposedEntryDate": "1787-09-24",
+      "proposedCombatBonus": 0.12
+    },
+    {
+      "id": "collingwood",
+      "profile": "gb_historical_02_09",
+      "name": "Cuthbert Collingwood",
+      "nation": "GB",
+      "proposedEntryYear": 1799,
+      "deathDate": "1810-03-07",
+      "specialty": "naval",
+      "portrait": "GB_HISTORICAL_02/09.webp",
+      "historicalReview": {
+        "status": "career_verified",
+        "source": "https://en.wikisource.org/wiki/Dictionary_of_National_Biography%2C_1885-1900/Collingwood%2C_Cuthbert",
+        "lifespanSource": "https://www.nationalarchives.gov.uk/trafalgarancestors/details_print.asp?id=13226",
+        "finding": "Rear-admiral 1799-02-14; death 1810-03-07."
+      },
+      "proposedCombatBonus": 0.12
+    },
+    {
+      "id": "cornwallis",
+      "profile": "gb_historical_02_05",
+      "name": "Charles Cornwallis",
+      "nation": "GB",
+      "proposedEntryYear": 1780,
+      "deathDate": "1805-10-05",
+      "specialty": "infantry",
+      "portrait": "GB_HISTORICAL_02/05.webp",
+      "historicalReview": {
+        "status": "career_verified",
+        "source": "https://www.nps.gov/people/charles-cornwallis.htm",
+        "lifespanSource": "https://academic.oup.com/reference/62399/reference-article-abstract/555372410",
+        "finding": "Major-general by February 1776; died 1805-10-05."
+      },
+      "proposedCombatBonus": 0.1
+    },
+    {
+      "id": "lafayette",
+      "profile": "fr_historical_01_06",
+      "name": "Gilbert du Motier, Marquis de Lafayette",
+      "nation": "FR",
+      "proposedEntryYear": 1780,
+      "deathDate": "1834-05-20",
+      "specialty": "offense",
+      "portrait": "FR_HISTORICAL_01/06.webp",
+      "reviewStatus": "pending_external_verification",
+      "proposedEntryDate": "1780-01-01",
+      "proposedCombatBonus": 0.12,
+      "historicalReview": {
+        "status": "career_verified",
+        "source": "https://www.battlefields.org/learn/biographies/marquis-de-lafayette",
+        "finding": "Continental Army major general 1777; French recruitment is alternate history."
+      }
+    },
+    {
+      "id": "davout",
+      "profile": "fr_historical_01_07",
+      "name": "Louis-Nicolas Davout",
+      "nation": "FR",
+      "proposedEntryYear": 1793,
+      "deathDate": "1823-06-01",
+      "specialty": "infantry",
+      "portrait": "FR_HISTORICAL_01/07.webp",
+      "reviewStatus": "pending_external_verification",
+      "proposedEntryDate": "1793-07-25",
+      "proposedCombatBonus": 0.15,
+      "historicalReview": {
+        "status": "career_verified",
+        "source": "https://www.napoleon.org/en/history-of-the-two-empires/biographies/davout-louis-nicolas/",
+        "finding": "Brigadier July 1793; exact date corroborated by Napoleon Series; historical retirement in August and reinstatement 1794 not forced."
+      }
+    },
+    {
+      "id": "ney",
+      "profile": "fr_historical_01_08",
+      "name": "Michel Ney",
+      "nation": "FR",
+      "proposedEntryYear": 1796,
+      "deathDate": "1815-12-07",
+      "specialty": "cavalry",
+      "portrait": "FR_HISTORICAL_01/08.webp",
+      "reviewStatus": "pending_external_verification",
+      "proposedEntryDate": "1796-08-01",
+      "proposedCombatBonus": 0.12,
+      "historicalReview": {
+        "status": "career_verified",
+        "source": "https://www.napoleon-series.org/research/frenchgenerals/c_frenchgenerals26.html",
+        "finding": "Brigadier 1 August 1796; died 7 December 1815."
+      }
+    },
+    {
+      "id": "scharnhorst",
+      "profile": "pr_historical_01_04",
+      "name": "Gerhard von Scharnhorst",
+      "nation": "PR",
+      "proposedEntryYear": 1807,
+      "deathDate": "1813-06-28",
+      "specialty": "artillery",
+      "portrait": "PR_HISTORICAL_01/04.webp",
+      "reviewStatus": "pending_external_verification",
+      "proposedEntryDate": "1807-07-17",
+      "proposedCombatBonus": 0.12,
+      "historicalReview": {
+        "status": "career_verified",
+        "source": "https://www.napoleon-series.org/research/biographies/Prussia/PrussianGenerals/c_Prussiangenerals99.html",
+        "finding": "Major-general 17 July 1807; artillery and staff experience."
+      }
+    },
+    {
+      "id": "gneisenau",
+      "profile": "pr_historical_01_05",
+      "name": "August Neidhardt von Gneisenau",
+      "nation": "PR",
+      "proposedEntryYear": 1813,
+      "deathDate": "1831-08-23",
+      "specialty": "defense",
+      "portrait": "PR_HISTORICAL_01/05.webp",
+      "reviewStatus": "pending_external_verification",
+      "proposedCombatBonus": 0.12,
+      "historicalReview": {
+        "status": "career_verified",
+        "source": "https://www.archives.gov/files/research/captured-german-records/microfilm/m211.pdf",
+        "finding": "Kolberg defense 1807; major-general 1813; year-level eligibility pending exact date."
+      }
+    },
+    {
+      "id": "yorck",
+      "profile": "pr_historical_01_07",
+      "name": "Ludwig Yorck von Wartenburg",
+      "nation": "PR",
+      "proposedEntryYear": 1807,
+      "deathDate": "1830-10-04",
+      "specialty": "infantry",
+      "portrait": "PR_HISTORICAL_01/07.webp",
+      "reviewStatus": "pending_external_verification",
+      "proposedEntryDate": "1807-10-01",
+      "proposedCombatBonus": 0.12,
+      "historicalReview": {
+        "status": "career_verified",
+        "source": "https://www.deutsche-biographie.de/pnd120310805.html",
+        "lifespanSource": "https://www.napoleon-empire.org/en/personalities/yorck.php",
+        "finding": "Major-general in summer 1807; October 1 is a conservative gameplay date, not an exact promotion date."
+      }
+    },
+    {
+      "id": "schwarzenberg",
+      "profile": "at_historical_01_07",
+      "name": "Karl Philipp, Prince of Schwarzenberg",
+      "nation": "AT",
+      "proposedEntryYear": 1796,
+      "deathDate": "1820-10-15",
+      "specialty": "cavalry",
+      "portrait": "AT_HISTORICAL_01/07.webp",
+      "reviewStatus": "pending_external_verification",
+      "proposedEntryDate": "1796-09-06",
+      "proposedCombatBonus": 0.12,
+      "historicalReview": {
+        "status": "career_verified",
+        "source": "https://www.napoleon-series.org/research/biographies/Austria/AustrianGenerals/c_AustrianGeneralsS1.html",
+        "finding": "Major-general promotion 1796-09-06; lifespan from biographical dictionary."
+      }
+    },
+    {
+      "id": "mack",
+      "profile": "at_historical_01_08",
+      "name": "Karl Mack von Leiberich",
+      "nation": "AT",
+      "proposedEntryYear": 1794,
+      "deathDate": "1828-10-22",
+      "specialty": "defense",
+      "portrait": "AT_HISTORICAL_01/08.webp",
+      "reviewStatus": "pending_external_verification",
+      "proposedEntryDate": "1794-02-24",
+      "proposedCombatBonus": 0.08,
+      "historicalReview": {
+        "status": "career_verified",
+        "source": "https://www.napoleon-series.org/research/biographies/Austria/AustrianGenerals/c_AustrianGeneralsM.html",
+        "finding": "Major-general promotion 1794-02-24; lifespan from biographical dictionary."
+      }
+    },
+    {
+      "id": "potemkin",
+      "profile": "ru_historical_01_06",
+      "name": "Grigory Potemkin",
+      "nation": "RU",
+      "proposedEntryYear": 1780,
+      "deathDate": "1791-10-16",
+      "specialty": "offense",
+      "portrait": "RU_HISTORICAL_01/06.webp",
+      "reviewStatus": "pending_external_verification",
+      "proposedCombatBonus": 0.12,
+      "historicalReview": {
+        "status": "career_verified",
+        "source": "https://www.britannica.com/biography/Grigory-Potemkin",
+        "finding": "Senior command before 1780; Gregorian death date confirmed."
+      }
+    },
+    {
+      "id": "bagration",
+      "profile": "ru_historical_01_07",
+      "name": "Pyotr Bagration",
+      "nation": "RU",
+      "proposedEntryYear": 1799,
+      "deathDate": "1812-09-24",
+      "specialty": "infantry",
+      "portrait": "RU_HISTORICAL_01/07.webp",
+      "reviewStatus": "pending_external_verification",
+      "proposedCombatBonus": 0.15,
+      "historicalReview": {
+        "status": "career_verified",
+        "source": "https://www.napoleon-series.org/research/russians/c_bagration.html",
+        "finding": "1799 campaign command; senior rank year corroborated; exact entry date pending."
+      }
+    },
+    {
+      "id": "barclay",
+      "profile": "ru_historical_01_08",
+      "name": "Michael Andreas Barclay de Tolly",
+      "nation": "RU",
+      "proposedEntryYear": 1799,
+      "deathDate": "1818-05-26",
+      "specialty": "defense",
+      "portrait": "RU_HISTORICAL_01/08.webp",
+      "reviewStatus": "pending_external_verification",
+      "proposedCombatBonus": 0.12,
+      "historicalReview": {
+        "status": "career_verified",
+        "source": "https://www.napoleon.org/en/history-of-the-two-empires/biographies/barclay-de-tolly-michael-andreas-prince/",
+        "finding": "Major-general 1799; exact calendar conversion pending."
+      }
+    },
+    {
+      "id": "ushakov",
+      "profile": "ru_historical_01_09",
+      "name": "Fyodor Ushakov",
+      "nation": "RU",
+      "proposedEntryYear": 1790,
+      "deathDate": "1817-10-14",
+      "specialty": "naval",
+      "portrait": "RU_HISTORICAL_01/09.webp",
+      "reviewStatus": "pending_external_verification",
+      "proposedEntryDate": "1790-04-01",
+      "proposedCombatBonus": 0.15,
+      "historicalReview": {
+        "status": "career_verified",
+        "source": "https://repozytorium.uni.lodz.pl/bitstream/handle/11089/57215/Flagrante_bello_EN.pdf?isAllowed=y&sequence=1",
+        "finding": "Black Sea Fleet command March 1790; April 1 conservative gameplay date; exact death day not independently verified."
+      }
+    },
+    {
+      "id": "cordova",
+      "profile": "es_historical_01_07",
+      "name": "Luis de Córdova y Córdova",
+      "nation": "ES",
+      "proposedEntryYear": 1780,
+      "deathDate": "1796-07-29",
+      "specialty": "naval",
+      "portrait": "ES_HISTORICAL_01/07.webp",
+      "reviewStatus": "pending_external_verification",
+      "proposedEntryDate": "1780-01-01",
+      "proposedCombatBonus": 0.15,
+      "historicalReview": {
+        "status": "provisional",
+        "finding": "Senior Spanish fleet commander at campaign opening."
+      }
+    },
+    {
+      "id": "churruca",
+      "profile": "es_historical_01_08",
+      "name": "Cosme Damián de Churruca",
+      "nation": "ES",
+      "proposedEntryYear": 1802,
+      "deathDate": "1805-10-21",
+      "specialty": "naval",
+      "portrait": "ES_HISTORICAL_01/08.webp",
+      "reviewStatus": "pending_external_verification",
+      "proposedEntryDate": "1802-01-01",
+      "proposedCombatBonus": 0.1,
+      "historicalReview": {
+        "status": "provisional",
+        "finding": "Distinguished naval captain; gameplay eligibility allowance, not flag rank."
+      }
+    },
+    {
+      "id": "castanos",
+      "profile": "es_historical_01_09",
+      "name": "Francisco Javier Castaños",
+      "nation": "ES",
+      "proposedEntryYear": 1795,
+      "deathDate": "1852-09-24",
+      "specialty": "infantry",
+      "portrait": "ES_HISTORICAL_01/09.webp",
+      "reviewStatus": "pending_external_verification",
+      "proposedEntryDate": "1795-02-09",
+      "proposedCombatBonus": 0.12,
+      "historicalReview": {
+        "status": "provisional",
+        "finding": "Proposed field marshal promotion date; source verification required before release."
+      }
+    }
+  ]
+}

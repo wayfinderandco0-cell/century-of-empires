@@ -1,0 +1,144 @@
+{
+  "status": "planning_only",
+  "format": "3x3 row-major, 128x160 output cells",
+  "sheets": [
+    {
+      "id": "GOV_HISTORICAL_01",
+      "rows": 3,
+      "columns": 3,
+      "cells": [
+        {
+          "position": 1,
+          "characterId": "gb_lord_north",
+          "name": "Frederick North",
+          "nation": "GB",
+          "depictedYear": 1780,
+          "status": "pending_reference_review"
+        },
+        {
+          "position": 2,
+          "characterId": "fr_vergennes",
+          "name": "Charles Gravier, comte de Vergennes",
+          "nation": "FR",
+          "depictedYear": 1780,
+          "status": "pending_reference_review"
+        },
+        {
+          "position": 3,
+          "characterId": "fr_necker",
+          "name": "Jacques Necker",
+          "nation": "FR",
+          "depictedYear": 1780,
+          "status": "pending_reference_review"
+        },
+        {
+          "position": 4,
+          "characterId": "at_kaunitz",
+          "name": "Wenzel Anton von Kaunitz",
+          "nation": "AT",
+          "depictedYear": 1780,
+          "status": "pending_reference_review"
+        },
+        {
+          "position": 5,
+          "characterId": "pr_hertzberg",
+          "name": "Ewald Friedrich von Hertzberg",
+          "nation": "PR",
+          "depictedYear": 1780,
+          "status": "pending_reference_review"
+        },
+        {
+          "position": 6,
+          "characterId": "ru_panin",
+          "name": "Nikita Ivanovich Panin",
+          "nation": "RU",
+          "depictedYear": 1780,
+          "status": "pending_reference_review"
+        },
+        {
+          "position": 7,
+          "characterId": "es_floridablanca",
+          "name": "José Moñino, Count of Floridablanca",
+          "nation": "ES",
+          "depictedYear": 1780,
+          "status": "pending_reference_review"
+        },
+        {
+          "position": 8,
+          "characterId": "ot_seyyid_mehmed",
+          "name": "Silahdar Seyyid Mehmed Pasha",
+          "nation": "OT",
+          "depictedYear": 1780,
+          "status": "pending_reference_review"
+        },
+        {
+          "position": 9,
+          "characterId": "sw_scheffer",
+          "name": "Ulrik Scheffer",
+          "nation": "SW",
+          "depictedYear": 1780,
+          "status": "pending_reference_review"
+        }
+      ]
+    },
+    {
+      "id": "GOV_HISTORICAL_02",
+      "rows": 3,
+      "columns": 3,
+      "cells": [
+        {
+          "position": 1,
+          "characterId": "pl_chreptowicz",
+          "name": "Joachim Chreptowicz",
+          "nation": "PL",
+          "depictedYear": 1780,
+          "status": "pending_reference_review"
+        },
+        {
+          "position": 2,
+          "characterId": "nl_bleiswijk",
+          "name": "Pieter van Bleiswijk",
+          "nation": "NL",
+          "depictedYear": 1780,
+          "status": "pending_reference_review"
+        },
+        {
+          "position": 3,
+          "characterId": "pt_melo_castro",
+          "name": "Martinho de Melo e Castro",
+          "nation": "PT",
+          "depictedYear": 1780,
+          "status": "pending_reference_review"
+        },
+        {
+          "position": 4,
+          "characterId": "it_gianni",
+          "name": "Francesco Maria Gianni",
+          "nation": "IT",
+          "depictedYear": 1780,
+          "status": "pending_reference_review"
+        },
+        {
+          "position": 5,
+          "status": "unassigned"
+        },
+        {
+          "position": 6,
+          "status": "unassigned"
+        },
+        {
+          "position": 7,
+          "status": "unassigned"
+        },
+        {
+          "position": 8,
+          "status": "unassigned"
+        },
+        {
+          "position": 9,
+          "status": "unassigned"
+        }
+      ]
+    }
+  ]
+}

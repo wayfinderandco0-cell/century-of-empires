@@ -1,0 +1,282 @@
+{
+  "status": "research_queue_not_active",
+  "campaignStart": "1780-01-01",
+  "candidates": [
+    {
+      "id": "gb_lord_north",
+      "nation": "GB",
+      "name": "Frederick North",
+      "offices": [
+        "treasury",
+        "administration"
+      ],
+      "career": "First minister 1770–1782",
+      "source": "https://www.cambridge.org/core/books/abs/an-enlightenment-statesman-in-whig-britain/shelburne-the-european-powers-and-the-peace-of-1783/8ABB02C8EBB328F80DF179282EE850FA",
+      "portraitStatus": "missing",
+      "officeEligible": false,
+      "ratings": null,
+      "lifespanStatus": "birth_exact_death_year_supported",
+      "birth": "1732-04-13",
+      "deathYear": 1792,
+      "officeEntry": "1770-01-28",
+      "proposedAttributes": {
+        "administration": 74,
+        "economics": 70,
+        "diplomacy": 43
+      },
+      "evidence": [
+        "https://doi.org/10.1093/ref:odnb/20304",
+        "https://victorianweb.org/history/pms/north.html"
+      ]
+    },
+    {
+      "id": "fr_vergennes",
+      "nation": "FR",
+      "name": "Charles Gravier, comte de Vergennes",
+      "offices": [
+        "foreign_affairs"
+      ],
+      "career": "Foreign minister July 1774–February 1787",
+      "source": "https://etheses.whiterose.ac.uk/5070/1/Seaward_L_History_PhD_2013.pdf",
+      "portraitStatus": "missing",
+      "officeEligible": false,
+      "ratings": null,
+      "lifespanStatus": "birth_disputed_BnF_preferred",
+      "birth": "1719-12-28",
+      "death": "1787-02-13",
+      "officeEntry": "1774-12-31",
+      "officeEntryPrecision": "conservative year-end gate",
+      "proposedAttributes": {
+        "diplomacy": 94,
+        "charisma": 78
+      },
+      "evidence": [
+        "https://catalogue.bnf.fr/ark:/12148/cb121606909",
+        "https://franklinpapers.org/bio?ssn=001-45-0006"
+      ],
+      "reviewNote": "BnF gives 1719, Franklin Papers and older Britannica give 1717; provisional BnF date."
+    },
+    {
+      "id": "fr_necker",
+      "nation": "FR",
+      "name": "Jacques Necker",
+      "offices": [
+        "treasury"
+      ],
+      "career": "Director general of treasury in 1780",
+      "source": "https://hit-u.repo.nii.ac.jp/record/2043237/files/HJlaw0110000010.pdf",
+      "portraitStatus": "missing",
+      "officeEligible": false,
+      "ratings": null,
+      "lifespanStatus": "exact_dates_secondary_source_pending_confirmation",
+      "birth": "1732-09-30",
+      "death": "1804-04-09",
+      "officeEntry": "1777-06-29",
+      "proposedAttributes": {
+        "economics": 82,
+        "administration": 76
+      },
+      "evidence": [
+        "https://en.chateauversailles.fr/discover/history/great-characters/jacques-necker",
+        "https://en.wikipedia.org/wiki/Jacques_Necker",
+        "https://www.worldhistory.org/Jacques_Necker/"
+      ]
+    },
+    {
+      "id": "at_kaunitz",
+      "nation": "AT",
+      "name": "Wenzel Anton von Kaunitz",
+      "offices": [
+        "foreign_affairs",
+        "administration"
+      ],
+      "career": "State chancellor from May 1753",
+      "source": "https://doi.org/10.1017/CBO9780511523489.003",
+      "portraitStatus": "missing",
+      "officeEligible": false,
+      "ratings": null,
+      "lifespanStatus": "source_supported",
+      "birth": "1711-02-02",
+      "death": "1794-06-27",
+      "officeEntry": "1753-12-31",
+      "officeEntryPrecision": "conservative year-end gate",
+      "proposedAttributes": {
+        "diplomacy": 95,
+        "charisma": 60,
+        "administration": 90
+      },
+      "evidence": [
+        "https://www.bundeskanzleramt.gv.at/en/federal-chancellery/visit-us/history/the-kaunitz-era.html?lang=en",
+        "https://www.aeiou.at/aeiou.encyclop.k/k255839.htm"
+      ]
+    },
+    {
+      "id": "pr_hertzberg",
+      "nation": "PR",
+      "name": "Ewald Friedrich von Hertzberg",
+      "career": "Prussian cabinet minister before 1780; peace of Teschen negotiations 1779",
+      "source": "https://assets.cambridge.org/97805217/92691/index/9780521792691_index.pdf",
+      "offices": [
+        "foreign_affairs"
+      ],
+      "portraitStatus": "missing",
+      "officeEligible": false,
+      "ratings": null,
+      "proposedAttributes": {
+        "diplomacy": 86
+      },
+      "lifespanStatus": "pending"
+    },
+    {
+      "id": "ru_panin",
+      "nation": "RU",
+      "name": "Nikita Ivanovich Panin",
+      "career": "Foreign affairs minister active in 1780; retired from government 1781",
+      "source": "https://fluorine.seh.ox.ac.uk/browse/",
+      "offices": [
+        "foreign_affairs"
+      ],
+      "portraitStatus": "missing",
+      "officeEligible": false,
+      "ratings": null,
+      "proposedAttributes": {
+        "diplomacy": 88
+      },
+      "lifespanStatus": "pending"
+    },
+    {
+      "id": "es_floridablanca",
+      "nation": "ES",
+      "name": "José Moñino, Count of Floridablanca",
+      "career": "Foreign minister 1777–1792",
+      "source": "https://academic.oup.com/fpa/article-pdf/17/2/oraa024/36114925/oraa024.pdf",
+      "offices": [
+        "foreign_affairs"
+      ],
+      "portraitStatus": "missing",
+      "officeEligible": false,
+      "ratings": null,
+      "proposedAttributes": {
+        "diplomacy": 88,
+        "administration": 80
+      },
+      "lifespanStatus": "pending"
+    },
+    {
+      "id": "ot_seyyid_mehmed",
+      "nation": "OT",
+      "name": "Silahdar Seyyid Mehmed Pasha",
+      "offices": [
+        "administration"
+      ],
+      "portraitStatus": "missing",
+      "officeEligible": false,
+      "ratings": null,
+      "lifespanStatus": "pending",
+      "birthYearRange": [
+        1735,
+        1736
+      ],
+      "deathYear": 1781,
+      "career": "Grand vizier 1779–1781",
+      "source": "https://assets.cambridge.org/97811071/97978/frontmatter/9781107197978_frontmatter.pdf#page=21",
+      "proposedAttributes": {
+        "administration": 70
+      },
+      "ratingReviewStatus": "provisional",
+      "identityReview": "conflicting birth year and identity; do not activate"
+    },
+    {
+      "id": "sw_scheffer",
+      "nation": "SW",
+      "name": "Ulrik Scheffer",
+      "offices": [
+        "foreign_affairs"
+      ],
+      "portraitStatus": "missing",
+      "officeEligible": false,
+      "ratings": null,
+      "lifespanStatus": "source_supported",
+      "birth": "1716-08-05",
+      "death": "1799-03-04",
+      "officeEntry": "1772-08-22",
+      "source": "https://readruneberg.org/nf/scheffer-2",
+      "career": "Chancellery president 1772–1783",
+      "proposedAttributes": {
+        "diplomacy": 82
+      },
+      "ratingReviewStatus": "provisional"
+    },
+    {
+      "id": "pl_chreptowicz",
+      "nation": "PL",
+      "name": "Joachim Chreptowicz",
+      "offices": [
+        "administration"
+      ],
+      "portraitStatus": "missing",
+      "officeEligible": false,
+      "ratings": null,
+      "lifespanStatus": "pending",
+      "source": "https://www.pogon.lt/index.php/biblioteka/41-ostatni-kanclerz-litewski.html",
+      "career": "Lithuanian vice-chancellor from June 1773; education reform",
+      "proposedAttributes": {
+        "administration": 84
+      },
+      "ratingReviewStatus": "provisional"
+    },
+    {
+      "id": "nl_bleiswijk",
+      "nation": "NL",
+      "name": "Pieter van Bleiswijk",
+      "offices": [
+        "administration"
+      ],
+      "portraitStatus": "missing",
+      "officeEligible": false,
+      "ratings": null,
+      "lifespanStatus": "source_supported",
+      "proposedAttributes": {
+        "administration": 76
+      },
+      "ratingReviewStatus": "provisional",
+      "birth": "1724-08-03",
+      "death": "1790-10-29",
+      "officeEntry": "1772-12-01",
+      "source": "https://www.nationaalarchief.nl/onderzoeken/archief/3.01.25/beschrijving/context?page=14"
+    },
+    {
+      "id": "pt_melo_castro",
+      "nation": "PT",
+      "name": "Martinho de Melo e Castro",
+      "offices": [
+        "administration"
+      ],
+      "portraitStatus": "missing",
+      "officeEligible": false,
+      "ratings": null,
+      "lifespanStatus": "pending",
+      "proposedAttributes": {
+        "administration": 80
+      },
+      "ratingReviewStatus": "provisional"
+    },
+    {
+      "id": "it_gianni",
+      "nation": "IT",
+      "name": "Francesco Maria Gianni",
+      "offices": [
+        "treasury"
+      ],
+      "portraitStatus": "missing",
+      "officeEligible": false,
+      "ratings": null,
+      "lifespanStatus": "pending",
+      "factionReview": "Tuscan official; confirm Italian faction mapping",
+      "proposedAttributes": {
+        "economics": 83
+      },
+      "ratingReviewStatus": "provisional"
+    }
+  ]
+}

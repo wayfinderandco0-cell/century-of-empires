@@ -1,0 +1,47 @@
+name: Bounded residual maritime review browser QA
+on:
+  push:
+    branches: ['dot/atlas-residual-maritime-review']
+    paths:
+      - 'multiplayer-alpha/**'
+      - '.github/workflows/qa-residual-maritime.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browsers
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium webkit
+      - name: Six residual maritime voyages
+        env:
+          ROUTE_FINAL_QA_OUT: ${{ runner.temp }}/period-routes-qa/residual
+        run: node scripts/residual-maritime-browser-qa.cjs
+      - name: Five representative new maritime voyages
+        env:
+          ROUTE_WAVE04_QA_OUT: ${{ runner.temp }}/period-routes-qa/wave04
+        run: node scripts/maritime-wave04-browser-qa.cjs
+      - name: Four actual maritime voyages and two period road marches
+        env:
+          ROUTE_EXPANSION_QA_OUT: ${{ runner.temp }}/period-routes-qa/new-routes
+        run: node scripts/period-route-expansion-browser-qa.cjs
+      - name: Original atlas visual and land and maritime regression
+        env:
+          ATLAS_QA_OUT: ${{ runner.temp }}/period-routes-qa/prior-atlas
+        run: node scripts/historical-atlas-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: period-route-expansion-evidence
+          path: ${{ runner.temp }}/period-routes-qa

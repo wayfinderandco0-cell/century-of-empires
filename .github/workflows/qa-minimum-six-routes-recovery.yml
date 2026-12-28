@@ -1,0 +1,71 @@
+name: Exact integrated routes job recovery
+on:
+  push:
+    branches: [dot/minimum-six-routes-recovery]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  routes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify reproducible portrait inventory
+        run: |
+          node scripts/portrait-coverage-report.cjs
+          git diff --exit-code -- portrait-transfer/PORTRAIT-COVERAGE-REPORT.md
+      - name: Install browsers
+        timeout-minutes: 8
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium webkit
+      - name: Six Portuguese Polish Swedish strategic captures
+        env:
+          WAVE05_QA_OUT: ${{ runner.temp }}/minimum-six-camera-qa/territory-wave05
+        run: node scripts/territory-wave05-browser-qa.cjs
+      - name: Three Dutch captures, migration and actual mobile gameplay
+        env:
+          WAVE04_QA_OUT: ${{ runner.temp }}/minimum-six-camera-qa/dutch-wave
+        run: node scripts/territory-wave04-browser-qa.cjs
+      - name: Six residual maritime voyages
+        env:
+          ROUTE_FINAL_QA_OUT: ${{ runner.temp }}/minimum-six-camera-qa/residual
+        run: node scripts/residual-maritime-browser-qa.cjs
+      - name: Five new maritime wave 04 voyages
+        env:
+          ROUTE_WAVE04_QA_OUT: ${{ runner.temp }}/minimum-six-camera-qa/wave04
+        run: node scripts/maritime-wave04-browser-qa.cjs
+      - name: Terrain-guided route actual mobile march, arrival and water checks
+        env:
+          TERRAIN_ROUTE_QA_OUT: ${{ runner.temp }}/minimum-six-camera-qa/terrain-routes
+        run: node scripts/terrain-land-route-browser-qa.cjs
+      - name: Geographic period roads and voyages
+        env:
+          ROUTE_EXPANSION_QA_OUT: ${{ runner.temp }}/minimum-six-camera-qa/period-routes
+        run: node scripts/period-route-expansion-browser-qa.cjs
+      - name: Land route permissions and actual mobile commands
+        env:
+          ROUTE_PERMISSION_QA_OUT: ${{ runner.temp }}/minimum-six-camera-qa/route-permissions
+        run: node scripts/land-route-permissions-browser-qa.cjs
+      - name: Four additional territories, actual mobile selection, capture and saved restart
+        env:
+          WAVE03_QA_OUT: ${{ runner.temp }}/minimum-six-camera-qa/wave03
+        run: node scripts/territory-wave03-browser-qa.cjs
+      - name: Strategic territory capture, fog, production and saved restart QA
+        env:
+          TERRITORY_QA_OUT: ${{ runner.temp }}/minimum-six-camera-qa/territory-pilot
+        run: node scripts/territory-pilot-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: minimum-six-camera-routes-evidence
+          path: ${{ runner.temp }}/minimum-six-camera-qa

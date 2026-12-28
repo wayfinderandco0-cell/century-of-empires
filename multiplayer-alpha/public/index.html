@@ -97,7 +97,7 @@ function renderAtlasLandmarks(){
  const layer=$('atlasLandmarks');if(!layer)return;layer.replaceChildren();for(const [index,p] of (world?.routeAtlas?.landmarks||[]).entries()){
   const g=el('g',{'data-map-x':p.x,'data-map-y':p.y,'data-settlement-marker':'landmark','data-atlas-landmark':p.id,'data-atlas-from':p.validFromYear||1780,'data-atlas-to':p.validToYear||'',transform:`translate(${p.x} ${p.y}) scale(${settlementMarkerScale()})`,'pointer-events':'none'},layer);
   el('circle',{cx:0,cy:0,r:1.35,fill:'#554634',stroke:'#e7ddc5','stroke-width':.65},g);
-  const text=el('text',{x:3.6,y:index%2===0?8:-3,'font-size':8.2,fill:'#3d493e',stroke:'#eee4ce','stroke-width':1.4,'paint-order':'stroke','font-family':'Georgia, serif','font-style':'italic','data-atlas-landmark-label':'true'},g);text.textContent=p.name;
+  const text=el('text',{x:0,y:index%2===0?-6:9,'text-anchor':'middle','font-size':9.7,fill:'#31443f',stroke:'#f0e7d0','stroke-width':1.8,'paint-order':'stroke','font-family':'Georgia, serif','font-style':'italic','data-atlas-landmark-label':'true'},g);text.textContent=p.name;
  }
  updateAtlasLandmarkVisibility();
 }

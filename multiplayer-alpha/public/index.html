@@ -96,21 +96,19 @@ function cameraHeight(width){const ratio=cameraRatio(),e=mapExtent();return widt
 function detailedArmySlot(at,slot,count){const nearest=(world?.regions||[]).filter(r=>r.id!==at.id).sort((a,b)=>Math.hypot(a.x-at.x,a.y-at.y)-Math.hypot(b.x-at.x,b.y-at.y))[0],vertical=nearest&&Math.abs(nearest.x-at.x)>Math.abs(nearest.y-at.y);const row=Math.floor(slot/3),rows=Math.ceil(count/3),n=Math.min(3,count-row*3),col=slot%3,minor=col-(n-1)/2,major=row-(rows-1)/2;return vertical?{dx:major*54,dy:minor*68}:{dx:minor*54,dy:major*68};}
 function syncArmySlots(){const scale=mapUnitScale();for(const g of svg.querySelectorAll('[data-army-slot-x]')){const x=+g.dataset.armySiteX+ +g.dataset.armySlotX*scale,y=+g.dataset.armySiteY+ +g.dataset.armySlotY*scale;if(g.hasAttribute('data-army-slot-link')){g.setAttribute('x2',x);g.setAttribute('y2',y);}else{g.dataset.mapX=x;g.dataset.mapY=y;}}}
 function settlementMarkerScale(){return Math.min(2.5,1/mapScreenPixels());}
-// A compact period-inspired formation header: national ensign, count cartouche and a separate gold commander medallion.
+// Open formation labels: an edge-to-edge period ensign and free-standing troop count, no enclosing cartouche.
 function formationHeader(parent,nation,count,y,commanderIds=[],kind='troops'){
- const label=String(count),countW=Math.max(15,6+label.length*5.25),w=20+countW,left=-w/2;
- const header=el('g',{'data-formation-header':kind,'pointer-events':'none'},parent);
- // The ensign and troop number share a single cartouche, with a fine brass divider.
- el('rect',{x:left,y:y-6,width:w,height:12,rx:6,fill:'#20363e',stroke:'#d7bd83','stroke-width':.85,'data-count-cartouche':'true','data-combined-formation-badge':'true'},header);
- el('rect',{x:left+2.3,y:y-4.5,width:15,height:9,rx:1.2,fill:'#e8dfcb'},header);
- el('image',{x:left+2.8,y:y-4,width:14,height:8,href:flagUri(nation),preserveAspectRatio:'xMidYMid meet','data-formation-flag':'true'},header);
- el('line',{x1:left+19,y1:y-3.7,x2:left+19,y2:y+3.7,stroke:'#b79c65','stroke-width':.7,opacity:.8},header);
- const countText=el('text',{x:left+20+countW/2,y:y+3,'text-anchor':'middle',class:'unitCount',style:'font-family:Georgia,serif;font-size:9px;font-weight:700;fill:#f2e2bf;stroke:none;letter-spacing:.13px','data-formation-count':kind},header);countText.textContent=label;
+ const label=String(count),flagH=9.5,ratios={PL:256/180,IT:240/180,OT:256/172,PR:256/171,RU:256/171,AT:256/171,PT:256/171,ES:256/171},flagW=flagH*(ratios[nation]||40/28),countW=Math.max(13,4+label.length*5),gap=3,w=flagW+gap+countW,left=-w/2;
+ const header=el('g',{'data-formation-header':kind,'data-open-formation-label':'true','pointer-events':'none'},parent);
+ // Preserve the historical image's aspect ratio so its complete arms remain visible. No pale backing.
+ if(nation==='PL')el('rect',{x:left,y:y-flagH/2,width:flagW,height:flagH,fill:'#a02135','data-formation-flag-field':'true'},header);
+ el('image',{x:left,y:y-flagH/2,width:flagW,height:flagH,href:flagUri(nation),preserveAspectRatio:'xMidYMid meet','data-formation-flag':'true'},header);
+ el('rect',{x:left,y:y-flagH/2,width:flagW,height:flagH,fill:'none',stroke:'#354344','stroke-width':.55,'data-formation-flag-frame':'true'},header);
+ const countText=el('text',{x:left+flagW+gap+countW/2,y:y+2.8,'text-anchor':'middle',class:'unitCount',style:'font-family:Georgia,serif;font-size:8.5px;font-weight:700;fill:#fff0d0;paint-order:stroke;stroke:#24343a;stroke-width:1.8px;stroke-linejoin:round;letter-spacing:.13px','data-formation-count':kind},header);countText.textContent=label;
  if(commanderIds.length){
-  // Independent touch medallion sits at the formation's shoulder, not in the badge row.
+  // The independent outlined star is intentionally not enclosed in a badge; its touch radius is unchanged.
   const cx=19,cy=y+13.5,medal=el('g',{'data-formation-commander-medal':'true','pointer-events':'none'},parent);
-  el('circle',{cx,cy,r:5.5,fill:'#293a3b',stroke:'#e2be70','stroke-width':.85},medal);
-  const star=el('text',{x:cx,y:cy+2.9,'text-anchor':'middle',style:'font-size:8.7px;font-weight:700;fill:#f8d57d;stroke:none'},medal);star.textContent='★';
+  const star=el('text',{x:cx,y:cy+3,'text-anchor':'middle',style:'font-size:9.2px;font-weight:700;fill:#f8d57d;paint-order:stroke;stroke:#26383b;stroke-width:1.9px;stroke-linejoin:round'},medal);star.textContent='★';
   el('circle',{'data-commander-hit':'true','data-commander-ids':commanderIds.join(','),cx,cy,r:8.5,fill:'transparent',style:'cursor:pointer;pointer-events:all'},parent);
  }
  return header;

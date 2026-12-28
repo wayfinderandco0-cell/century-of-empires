@@ -14,7 +14,7 @@ test('each of six recovered identities references its own previously unused inde
   }
 });
 test('new marriage candidates respect historical eligibility, adult gate, real nation and in-game reservation',()=>{
-  let date='1780-01-01';const game={marriages:[],eliminated:[]};const ctx={dateLabel:()=>date,game};vm.createContext(ctx);
+  let date='1780-01-01';const game={marriages:[],eliminated:[]};const ctx={dateLabel:()=>date,game};ctx.SAVOY_CANDIDATES=require('../savoy-dynasty').SAVOY_CANDIDATES;vm.createContext(ctx);
   vm.runInContext(s.slice(s.indexOf('const ROYAL_CANDIDATES='),s.indexOf('function marriageAcceptanceChance'))+'\n'+s.split('\n').find(l=>l.startsWith('function royalEligible('))+'\nthis.roster=ROYAL_CANDIDATES;',ctx);
   for(const c of batch.candidates){
     const rows=ctx.roster.filter(x=>x[0]===c.id);assert.equal(rows.length,1,c.id);const x=rows[0];

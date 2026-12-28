@@ -87,10 +87,12 @@ function ensureStartingCommanders(){
 const COMMANDER_DEATH_YEARS={"rodney":1792,"nelson":1805,"rochambeau":1807,"bonaparte":1821,"brunswick":1806,"mollendorff":1816,"blucher":1819,"laudon":1790,"charles":1847,"suvorov":1800,"kutuzov":1813,"galvez":1786,"gravina":1806,"cezayirli":1790,"kucuk":1803,"ehrensvard":1800,"döbeln":1820,"branicki":1819,"kosciuszko":1817,"zoutman":1793,"dewinter":1812,"forbes":1808,"gomes":1817,"colli":1806,"provera":1804};
 // Reviewed British expansion; preserve existing starting commander and save IDs.
 HISTORICAL_COMMANDERS.GB.push(...[["wellesley","Arthur Wellesley",1802,"defense",0.15],["moore","John Moore",1798,"infantry",0.12],["howe","Richard Howe",1780,"naval",0.12],["jervis","John Jervis",1787,"naval",0.12],["collingwood","Cuthbert Collingwood",1799,"naval",0.12],["cornwallis","Charles Cornwallis",1780,"infantry",0.1]]);
+HISTORICAL_COMMANDERS.FR.push(...[["lafayette","Marquis de Lafayette",1780,"offense",0.12],["davout","Louis-Nicolas Davout",1793,"infantry",0.15],["ney","Michel Ney",1796,"cavalry",0.12]]);
 const COMMANDER_EXIT=Object.fromEntries(Object.entries(COMMANDER_DEATH_YEARS).map(([id,year])=>[id,{date:year+'-12-31',status:'deceased'}]));
 Object.assign(COMMANDER_EXIT,{"wellesley":{"date":"1852-09-14","status":"deceased"},"moore":{"date":"1809-01-16","status":"deceased"},"howe":{"date":"1799-08-05","status":"deceased"},"jervis":{"date":"1823-03-13","status":"deceased"},"collingwood":{"date":"1810-03-07","status":"deceased"},"cornwallis":{"date":"1805-10-05","status":"deceased"}});
+Object.assign(COMMANDER_EXIT,{lafayette:{date:"1834-05-20",status:"deceased"},davout:{date:"1823-06-01",status:"deceased"},ney:{date:"1815-12-07",status:"deceased"}});
 COMMANDER_EXIT.frederick={date:'1786-08-17',status:'deceased'};
-const COMMANDER_ENTRY_DATES={jervis:'1787-09-24',collingwood:'1799-02-14'};
+const COMMANDER_ENTRY_DATES={davout:'1793-08-01',ney:'1796-09-01',jervis:'1787-09-24',collingwood:'1799-02-14'};
 function commanderEligible(id,year){return dateLabel()>=(COMMANDER_ENTRY_DATES[id]||year+'-01-01')&&!commanderExit(id);}
 function commanderExit(id){const exit=COMMANDER_EXIT[id]||(game.commanders?.[id]?.retireYear?{date:game.commanders[id].retireYear+'-01-01',status:'retired'}:null);return exit&&dateLabel()>=exit.date?exit:null;}
 const ROYAL_CANDIDATES=[

@@ -1,0 +1,55 @@
+name: Live command draft mobile browser QA
+on:
+  push:
+    branches: ['dot/game-usability-drafts', 'dot/next-release-command-drafts']
+    paths:
+      - 'multiplayer-alpha/**'
+      - '.github/workflows/qa-command-drafts.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browsers
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium webkit
+      - name: Isolated iPhone-sized Chromium and WebKit checks
+        env:
+          DRAFT_QA_OUT: ${{ runner.temp }}/command-draft-qa
+        run: node scripts/command-draft-browser-qa.cjs
+      - name: Verify combined portrait inventory
+        if: github.ref_name == 'dot/next-release-command-drafts'
+        run: |
+          node scripts/portrait-coverage-report.cjs
+          git diff --exit-code -- portrait-transfer/PORTRAIT-COVERAGE-REPORT.md
+      - name: Combined character batch 01 mobile QA
+        if: github.ref_name == 'dot/next-release-command-drafts'
+        env:
+          SAVED_CHARACTER_QA_OUT: ${{ runner.temp }}/command-draft-qa/character01
+        run: node scripts/saved-character-browser-qa.cjs
+      - name: Combined character batch 02 mobile QA
+        if: github.ref_name == 'dot/next-release-command-drafts'
+        env:
+          SAVED_CHARACTER_QA_OUT: ${{ runner.temp }}/command-draft-qa/character02
+        run: node scripts/saved-character-batch02-browser-qa.cjs
+      - name: Combined Field Guide mobile QA
+        if: github.ref_name == 'dot/next-release-command-drafts'
+        env:
+          GUIDE_QA_OUT: ${{ runner.temp }}/command-draft-qa/field-guide
+        run: node scripts/field-guide-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: command-draft-browser-evidence
+          path: ${{ runner.temp }}/command-draft-qa

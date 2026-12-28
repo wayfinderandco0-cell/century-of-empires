@@ -396,7 +396,12 @@
     },
     "traits": [],
     "modifiers": {},
-    "historical_evidence": [],
+    "historical_evidence": [
+      {
+        "source": "https://www.newadvent.org/cathen/10245a.htm",
+        "summary": "Lifespan supported; October 8 definitive appointment distinguished from August 4 minister of state in 1911 Britannica."
+      }
+    ],
     "portrait_paths": [
       "AT_HISTORICAL_01/09.webp"
     ],
@@ -429,13 +434,18 @@
     "death": "1859-06-11",
     "officeEntry": "1809-10-08",
     "officeEligible": false,
-    "officeReviewStatus": "career_date_supported_pending_remaining_review",
+    "officeReviewStatus": "career_supported_pending_final_review",
     "officeEntryPrecision": "source_supported",
     "allowedOffices": [
       "foreign_affairs"
     ],
     "officeCareerSource": "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica%2FMetternich-Winneburg%2C_Clemens_Wenzel_Lothar",
-    "officeCareerNote": "Foreign minister appointment confirmed; exact lifespan still pending."
+    "officeCareerNote": "Foreign minister appointment confirmed; exact lifespan still pending.",
+    "proposedAttributes": {
+      "diplomacy": 95,
+      "charisma": 82,
+      "administration": 76
+    }
   },
   {
     "id": "es_historical_01_01",
@@ -3249,7 +3259,12 @@
     },
     "traits": [],
     "modifiers": {},
-    "historical_evidence": [],
+    "historical_evidence": [
+      {
+        "source": "https://germanhistorydocs.org/en/the-holy-roman-empire-1648-1815/karl-august-von-hardenberg-prussian-statesman-c-1810.pdf",
+        "summary": "Economic and administrative reforms; foreign minister 1804–1806; conservative common eligibility gate June 6 1810; exact lifespan days pending."
+      }
+    ],
     "portrait_paths": [
       "PR_HISTORICAL_01/08.webp"
     ],
@@ -3296,14 +3311,20 @@
     "death": "1822-11-26",
     "officeEntry": "1810-06-06",
     "officeEligible": false,
-    "officeReviewStatus": "career_date_supported_pending_remaining_review",
+    "officeReviewStatus": "career_supported_pending_final_review",
     "officeEntryPrecision": "source_supported",
     "allowedOffices": [
       "administration",
-      "treasury"
+      "treasury",
+      "foreign_affairs"
     ],
     "officeCareerSource": "https://book.wiki/full-en/pg38454.html",
-    "officeCareerNote": "Chancellorship date supported by 1911 Britannica reproduction; exact lifespan still pending."
+    "officeCareerNote": "Chancellorship date supported by 1911 Britannica reproduction; exact lifespan still pending.",
+    "proposedAttributes": {
+      "administration": 92,
+      "economics": 88,
+      "diplomacy": 85
+    }
   },
   {
     "id": "pr_historical_01_09",

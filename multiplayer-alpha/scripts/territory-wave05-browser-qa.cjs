@@ -17,7 +17,7 @@ async function open(f){
  await node.waitFor({state:'attached'});assert.equal(await page.locator('#territories [data-province]').count(),95);await page.locator('#zoomHome').tap();
  await page.evaluate(({x,y})=>{const svg=document.querySelector('#atlas');for(let i=0;i<15&&svg.viewBox.baseVal.width>100;i++){const p=new DOMPoint(x,y).matrixTransform(svg.getScreenCTM());svg.dispatchEvent(new WheelEvent('wheel',{deltaY:-120,clientX:p.x,clientY:p.y,bubbles:true,cancelable:true}));}},cell);await page.waitForTimeout(250);
  const hit=await page.evaluate(id=>{const node=document.querySelector('#territories [data-province="'+id+'"]'),svg=document.querySelector('#atlas'),m=svg.getScreenCTM(),b=node.getBBox(),test=(x,y)=>document.elementFromPoint(x,y)?.closest('[data-province="'+id+'"]');const candidates=[];for(let x=b.x+.5;x<b.x+b.width;x+=1)for(let y=b.y+.5;y<b.y+b.height;y+=1){if(!node.isPointInFill(new DOMPoint(x,y)))continue;const p=new DOMPoint(x,y).matrixTransform(m);if([[0,0],[-4,0],[4,0],[0,-4],[0,4]].every(([dx,dy])=>test(p.x+dx,p.y+dy)))candidates.push({x:p.x,y:p.y,dist:Math.hypot(x-(b.x+b.width/2),y-(b.y+b.height/2))});}return candidates.sort((a,b)=>a.dist-b.dist)[0]||null;},f.target);
- assert.ok(hit,'no actual touch target for '+f.target);await page.touchscreen.tap(hit.x,hit.y);assert.ok(await node.evaluate(el=>el.classList.contains('selected')),'real touch selected wrong territory '+f.target);
+ assert.ok(hit,'no actual touch target for '+f.target);await page.touchscreen.tap(hit.x,hit.y);await page.waitForFunction(id=>document.querySelector('#territories [data-province="'+id+'"]')?.classList.contains('selected')===true,f.target);assert.ok(await node.evaluate(el=>el.classList.contains('selected')),'real touch selected wrong territory '+f.target);
  const before=await node.evaluate(el=>el.style.fill),ownColor=await friendly.evaluate(el=>el.style.fill);assert.notEqual(before,ownColor);await page.screenshot({path:path.join(out,'before-'+f.target+'.png')});return {f,page,context,node,errors,before,ownColor};
 }
 async function run(){
@@ -31,12 +31,17 @@ async function run(){
  saved.mapRevision=4;saved.wars=fixtures.map(f=>[f.nation,f.owner]);fs.writeFileSync(save,JSON.stringify(saved));await start();
  const api=await req('/api/world');assert.equal(api.regions.length,95);assert.equal(api.regions.reduce((s,r)=>s+r.neighbors.length,0)/2,196);
  const fog=await state(observer);for(const f of fixtures){const a=await state(f.token);assert.equal(a.provinces[f.target].controller,f.owner);assert.ok(a.visibleProvinces.includes(f.target));assert.ok(a.provinces[f.target].dailyYield>0);assert.ok(!fog.visibleProvinces.includes(f.target));assert.equal(fog.provinces[f.target].industry,null);}
- browser=await webkit.launch({headless:true});const pages=[];for(const f of fixtures)pages.push(await open(f));
- for(const f of fixtures){const live=await state(f.token),a=live.armies[f.nation+'_1'];console.log(JSON.stringify({launch:f.nation,target:f.target,location:a.location,status:a.status,route:a.route}));assert.equal(a.location,f.from);assert.equal(a.status,'stationed');await order(f.token,{action:'march',army:f.nation+'_1',destination:f.target,attack:true});}
- const captured=await until(async()=>{const states=await Promise.all(fixtures.map(f=>state(f.token)));return states.every((s,i)=>s.provinces[fixtures[i].target].controller===fixtures[i].nation)?states:null;},120000);
- for(let i=0;i<fixtures.length;i++){
-  const f=fixtures[i],s=captured[i],p=pages[i];assert.equal(s.provinces[f.target].owner,f.owner);assert.ok(s.provinces[f.target].dailyYield>0);assert.ok(s.visibleProvinces.includes(f.target));
-  await p.page.waitForFunction(({id,fill})=>document.querySelector('#territories [data-province="'+id+'"]').style.fill===fill,{id:f.target,fill:p.ownColor});assert.notEqual(await p.node.evaluate(el=>el.style.fill),p.before);assert.equal(p.errors.length,0,p.errors.join('\n'));await p.page.screenshot({path:path.join(out,'captured-'+f.target+'.png')});await p.context.close();
+ browser=await webkit.launch({headless:true});
+ // Browser journeys run serially; six concurrent SVG/terrain contexts can saturate WebKit.
+ // Each capture still uses its own actual mobile touch and authoritative live order.
+ for(const f of fixtures){
+  const p=await open(f),live=await state(f.token),a=live.armies[f.nation+'_1'];
+  console.log(JSON.stringify({launch:f.nation,target:f.target,location:a.location,status:a.status,route:a.route}));assert.equal(a.location,f.from);assert.equal(a.status,'stationed');
+  await order(f.token,{action:'march',army:f.nation+'_1',destination:f.target,attack:true});
+  const s=await until(async()=>{const s=await state(f.token);return s.provinces[f.target].controller===f.nation?s:null;},120000);
+  assert.equal(s.provinces[f.target].owner,f.owner);assert.ok(s.provinces[f.target].dailyYield>0);assert.ok(s.visibleProvinces.includes(f.target));
+  await p.page.waitForFunction(({id,fill})=>document.querySelector('#territories [data-province="'+id+'"]').style.fill===fill,{id:f.target,fill:p.ownColor});
+  assert.notEqual(await p.node.evaluate(el=>el.style.fill),p.before);assert.equal(p.errors.length,0,p.errors.join('\n'));await p.page.screenshot({path:path.join(out,'captured-'+f.target+'.png')});await p.context.close();
  }
  await browser.close();browser=null;await stop();await start();
  for(const f of fixtures){const s=await state(f.token);assert.equal(s.provinces[f.target].controller,f.nation);assert.equal(s.provinces[f.target].owner,f.owner);assert.equal(s.armies[f.nation+'_1'].location,f.target);}

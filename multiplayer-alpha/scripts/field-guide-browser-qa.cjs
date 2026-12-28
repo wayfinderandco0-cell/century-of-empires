@@ -22,6 +22,8 @@ async function checkGuide(page,source){
  await guide.locator('#closeFieldGuide').scrollIntoViewIfNeeded();
  await page.screenshot({path:path.join(out,source+'-guide.png')});
  await guide.locator('#closeFieldGuide').tap();
+ // Native dialog close dispatches its close event asynchronously; wait for the listener to remove it.
+ await guide.waitFor({state:'detached'});
  assert.equal(await guide.count(),0,source+': guide did not close');
  return size;
 }

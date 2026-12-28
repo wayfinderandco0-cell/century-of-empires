@@ -1,0 +1,4221 @@
+[
+  {
+    "id": "at_historical_01_01",
+    "name": "Maria Clementina of Austria",
+    "review_status": "pending",
+    "attributes": {
+      "military": null,
+      "naval": null,
+      "tactics": null,
+      "logistics": null,
+      "administration": null,
+      "economics": null,
+      "diplomacy": null,
+      "charisma": null,
+      "loyalty": null,
+      "prestige": null
+    },
+    "traits": [],
+    "modifiers": {},
+    "historical_evidence": [],
+    "portrait_paths": [
+      "AT_HISTORICAL_01/01.webp"
+    ],
+    "historical_trait_draft": {
+      "name": "Neapolitan dynastic connection",
+      "unlock_year": 1797,
+      "modifiers": {
+        "diplomacy": 5
+      },
+      "historical_anchor": "Marriage to Francis of Naples",
+      "evidence_status": "unverified_draft",
+      "sources": [],
+      "requires_campaign_marriage": true,
+      "requires_campaign_office": false
+    },
+    "attribute_rating_status": "unrated_pending_evidence",
+    "research_review": {
+      "status": "pending_external_verification",
+      "issues": [],
+      "required_evidence": [
+        "identity and lifespan",
+        "career or marriage anchor and date",
+        "historical basis for ability",
+        "portrait attribution"
+      ],
+      "rating_policy": "Only relevant attributes rated after evidence review; numeric ratings are gameplay judgments."
+    }
+  },
+  {
+    "id": "marie_louise_1791",
+    "name": "Marie Louise of Austria",
+    "review_status": "pending",
+    "attributes": {
+      "military": null,
+      "naval": null,
+      "tactics": null,
+      "logistics": null,
+      "administration": null,
+      "economics": null,
+      "diplomacy": null,
+      "charisma": null,
+      "loyalty": null,
+      "prestige": null
+    },
+    "traits": [],
+    "modifiers": {},
+    "historical_evidence": [],
+    "portrait_paths": [
+      "AT_HISTORICAL_01/02.webp",
+      "FR_HISTORICAL_01/03.webp"
+    ],
+    "historical_trait_draft": {
+      "name": "Franco-Austrian dynastic bridge",
+      "unlock_year": 1810,
+      "modifiers": {
+        "diplomacy": 8
+      },
+      "historical_anchor": "Marriage to Napoleon",
+      "evidence_status": "unverified_draft",
+      "sources": [],
+      "requires_campaign_marriage": true,
+      "requires_campaign_office": false
+    },
+    "attribute_rating_status": "unrated_pending_evidence",
+    "research_review": {
+      "status": "pending_external_verification",
+      "issues": [
+        "shared identity: verify all portrait mappings and national affiliations"
+      ],
+      "required_evidence": [
+        "identity and lifespan",
+        "career or marriage anchor and date",
+        "historical basis for ability",
+        "portrait attribution"
+      ],
+      "rating_policy": "Only relevant attributes rated after evidence review; numeric ratings are gameplay judgments."
+    }
+  },
+  {
+    "id": "at_historical_01_03",
+    "name": "Maria Theresa of Naples and Sicily",
+    "review_status": "pending",
+    "attributes": {
+      "military": null,
+      "naval": null,
+      "tactics": null,
+      "logistics": null,
+      "administration": null,
+      "economics": null,
+      "diplomacy": null,
+      "charisma": null,
+      "loyalty": null,
+      "prestige": null
+    },
+    "traits": [],
+    "modifiers": {},
+    "historical_evidence": [],
+    "portrait_paths": [
+      "AT_HISTORICAL_01/03.webp"
+    ],
+    "historical_trait_draft": {
+      "name": "Bourbon-Habsburg household",
+      "unlock_year": 1790,
+      "modifiers": {
+        "prestige": 5
+      },
+      "historical_anchor": "Marriage to Francis",
+      "evidence_status": "unverified_draft",
+      "sources": [],
+      "requires_campaign_marriage": true,
+      "requires_campaign_office": false
+    },
+    "attribute_rating_status": "unrated_pending_evidence",
+    "research_review": {
+      "status": "pending_external_verification",
+      "issues": [],
+      "required_evidence": [
+        "identity and lifespan",
+        "career or marriage anchor and date",
+        "historical basis for ability",
+        "portrait attribution"
+      ],
+      "rating_policy": "Only relevant attributes rated after evidence review; numeric ratings are gameplay judgments."
+    }
+  },
+  {
+    "id": "at_historical_01_04",
+    "name": "Leopold II",
+    "review_status": "pending",
+    "attributes": {
+      "military": null,
+      "naval": null,
+      "tactics": null,
+      "logistics": null,
+      "administration": null,
+      "economics": null,
+      "diplomacy": null,
+      "charisma": null,
+      "loyalty": null,
+      "prestige": null
+    },
+    "traits": [],
+    "modifiers": {},
+    "historical_evidence": [],
+    "portrait_paths": [
+      "AT_HISTORICAL_01/04.webp"
+    ],
+    "historical_trait_draft": {
+      "name": "Tuscan reformer",
+      "unlock_year": 1780,
+      "modifiers": {
+        "administration": 10
+      },
+      "historical_anchor": "Reforms as Grand Duke of Tuscany",
+      "evidence_status": "unverified_draft",
+      "sources": [],
+      "requires_campaign_marriage": false,
+      "requires_campaign_office": false
+    },
+    "attribute_rating_status": "unrated_pending_evidence",
+    "research_review": {
+      "status": "pending_external_verification",
+      "issues": [],
+      "required_evidence": [
+        "identity and lifespan",
+        "career or marriage anchor and date",
+        "historical basis for ability",
+        "portrait attribution"
+      ],
+      "rating_policy": "Only relevant attributes rated after evidence review; numeric ratings are gameplay judgments."
+    }
+  },
+  {
+    "id": "at_historical_01_05",
+    "name": "Francis II / Francis I",
+    "review_status": "pending",
+    "attributes": {
+      "military": null,
+      "naval": null,
+      "tactics": null,
+      "logistics": null,
+      "administration": null,
+      "economics": null,
+      "diplomacy": null,
+      "charisma": null,
+      "loyalty": null,
+      "prestige": null
+    },
+    "traits": [],
+    "modifiers": {},
+    "historical_evidence": [],
+    "portrait_paths": [
+      "AT_HISTORICAL_01/05.webp"
+    ],
+    "historical_trait_draft": {
+      "name": "Imperial continuity",
+      "unlock_year": 1804,
+      "modifiers": {
+        "administration": 8
+      },
+      "historical_anchor": "Proclamation of Austrian Empire",
+      "evidence_status": "unverified_draft",
+      "sources": [],
+      "requires_campaign_marriage": false,
+      "requires_campaign_office": false
+    },
+    "attribute_rating_status": "unrated_pending_evidence",
+    "research_review": {
+      "status": "pending_external_verification",
+      "issues": [],
+      "required_evidence": [
+        "identity and lifespan",
+        "career or marriage anchor and date",
+        "historical basis for ability",
+        "portrait attribution"
+      ],
+      "rating_policy": "Only relevant attributes rated after evidence review; numeric ratings are gameplay judgments."
+    }
+  },
+  {
+    "id": "at_historical_01_06",
+    "name": "Archduke John of Austria",
+    "review_status": "pending",
+    "attributes": {
+      "military": null,
+      "naval": null,
+      "tactics": null,
+      "logistics": null,
+      "administration": null,
+      "economics": null,
+      "diplomacy": null,
+      "charisma": null,
+      "loyalty": null,
+      "prestige": null
+    },
+    "traits": [],
+    "modifiers": {},
+    "historical_evidence": [],
+    "portrait_paths": [
+      "AT_HISTORICAL_01/06.webp"
+    ],
+    "historical_trait_draft": {
+      "name": "Alpine defense",
+      "unlock_year": 1809,
+      "modifiers": {
+        "defense": 10
+      },
+      "historical_anchor": "Command in the 1809 campaign",
+      "evidence_status": "unverified_draft",
+      "sources": [],
+      "requires_campaign_marriage": false,
+      "requires_campaign_office": false
+    },
+    "attribute_rating_status": "unrated_pending_evidence",
+    "research_review": {
+      "status": "pending_external_verification",
+      "issues": [],
+      "required_evidence": [
+        "identity and lifespan",
+        "career or marriage anchor and date",
+        "historical basis for ability",
+        "portrait attribution"
+      ],
+      "rating_policy": "Only relevant attributes rated after evidence review; numeric ratings are gameplay judgments."
+    }
+  },
+  {
+    "id": "at_historical_01_07",
+    "name": "Karl Philipp, Prince of Schwarzenberg",
+    "review_status": "pending",
+    "attributes": {
+      "military": null,
+      "naval": null,
+      "tactics": null,
+      "logistics": null,
+      "administration": null,
+      "economics": null,
+      "diplomacy": null,
+      "charisma": null,
+      "loyalty": null,
+      "prestige": null
+    },
+    "traits": [],
+    "modifiers": {},
+    "historical_evidence": [],
+    "portrait_paths": [
+      "AT_HISTORICAL_01/07.webp"
+    ],
+    "historical_trait_draft": {
+      "name": "Coalition coordination",
+      "unlock_year": 1813,
+      "modifiers": {
+        "coalition_coordination": 15
+      },
+      "historical_anchor": "Command of allied armies in 1813",
+      "evidence_status": "unverified_draft",
+      "sources": [],
+      "requires_campaign_marriage": false,
+      "requires_campaign_office": false
+    },
+    "attribute_rating_status": "unrated_pending_evidence",
+    "research_review": {
+      "status": "pending_external_verification",
+      "issues": [],
+      "required_evidence": [
+        "identity and lifespan",
+        "career or marriage anchor and date",
+        "historical basis for ability",
+        "portrait attribution"
+      ],
+      "rating_policy": "Only relevant attributes rated after evidence review; numeric ratings are gameplay judgments."
+    }
+  },
+  {
+    "id": "at_historical_01_08",
+    "name": "Karl Mack von Leiberich",
+    "review_status": "pending",
+    "attributes": {
+      "military": null,
+      "naval": null,
+      "tactics": null,
+      "logistics": null,
+      "administration": null,
+      "economics": null,
+      "diplomacy": null,
+      "charisma": null,
+      "loyalty": null,
+      "prestige": null
+    },
+    "traits": [],
+    "modifiers": {},
+    "historical_evidence": [],
+    "portrait_paths": [
+      "AT_HISTORICAL_01/08.webp"
+    ],
+    "historical_trait_draft": {
+      "name": "Staff organization",
+      "unlock_year": 1794,
+      "modifiers": {
+        "logistics": 8
+      },
+      "historical_anchor": "Austrian staff service",
+      "evidence_status": "unverified_draft",
+      "sources": [],
+      "requires_campaign_marriage": false,
+      "requires_campaign_office": false
+    },
+    "attribute_rating_status": "unrated_pending_evidence",
+    "research_review": {
+      "status": "pending_external_verification",
+      "issues": [],
+      "required_evidence": [
+        "identity and lifespan",
+        "career or marriage anchor and date",
+        "historical basis for ability",
+        "portrait attribution"
+      ],
+      "rating_policy": "Only relevant attributes rated after evidence review; numeric ratings are gameplay judgments."
+    }
+  },
+  {
+    "id": "at_historical_01_09",
+    "name": "Klemens Wenzel von Metternich",
+    "review_status": "pending",
+    "attributes": {
+      "military": null,
+      "naval": null,
+      "tactics": null,
+      "logistics": null,
+      "administration": null,
+      "economics": null,
+      "diplomacy": null,
+      "charisma": null,
+      "loyalty": null,
+      "prestige": null
+    },
+    "traits": [],
+    "modifiers": {},
+    "historical_evidence": [],
+    "portrait_paths": [
+      "AT_HISTORICAL_01/09.webp"
+    ],
+    "historical_trait_draft": {
+      "name": "Congress diplomacy",
+      "unlock_year": 1814,
+      "modifiers": {
+        "treaty_acceptance": 15
+      },
+      "historical_anchor": "Congress of Vienna",
+      "evidence_status": "unverified_draft",
+      "sources": [],
+      "requires_campaign_marriage": false,
+      "requires_campaign_office": false
+    },
+    "attribute_rating_status": "unrated_pending_evidence",
+    "research_review": {
+      "status": "pending_external_verification",
+      "issues": [],
+      "required_evidence": [
+        "identity and lifespan",
+        "career or marriage anchor and date",
+        "historical basis for ability",
+        "portrait attribution"
+      ],
+      "rating_policy": "Only relevant attributes rated after evidence review; numeric ratings are gameplay judgments."
+    }
+  },
+  {
+    "id": "es_historical_01_01",
+    "name": "Maria Luisa of Parma",
+    "review_status": "pending",
+    "attributes": {
+      "military": null,
+      "naval": null,
+      "tactics": null,
+      "logistics": null,
+      "administration": null,
+      "economics": null,
+      "diplomacy": null,
+      "charisma": null,
+      "loyalty": null,
+      "prestige": null
+    },
+    "traits": [],
+    "modifiers": {},
+    "historical_evidence": [],
+    "portrait_paths": [
+      "ES_HISTORICAL_01/01.webp"
+    ],
+    "historical_trait_draft": {
+      "name": "Spanish royal household",
+      "unlock_year": 1788,
+      "modifiers": {
+        "prestige": 5
+      },
+      "historical_anchor": "Accession as queen consort",
+      "evidence_status": "unverified_draft",
+      "sources": [],
+      "requires_campaign_marriage": false,
+      "requires_campaign_office": true
+    },
+    "attribute_rating_status": "unrated_pending_evidence",
+    "research_review": {
+      "status": "pending_external_verification",
+      "issues": [],
+      "required_evidence": [
+        "identity and lifespan",
+        "career or marriage anchor and date",
+        "historical basis for ability",
+        "portrait attribution"
+      ],
+      "rating_policy": "Only relevant attributes rated after evidence review; numeric ratings are gameplay judgments."
+    }
+  },
+  {
+    "id": "es_historical_01_02",
+    "name": "Maria Isabel of Spain",
+    "review_status": "pending",
+    "attributes": {
+      "military": null,
+      "naval": null,
+      "tactics": null,
+      "logistics": null,
+      "administration": null,
+      "economics": null,
+      "diplomacy": null,
+      "charisma": null,
+      "loyalty": null,
+      "prestige": null
+    },
+    "traits": [],
+    "modifiers": {},
+    "historical_evidence": [],
+    "portrait_paths": [
+      "ES_HISTORICAL_01/02.webp"
+    ],
+    "historical_trait_draft": {
+      "name": "Neapolitan royal connection",
+      "unlock_year": 1802,
+      "modifiers": {
+        "diplomacy": 5
+      },
+      "historical_anchor": "Marriage to Francis of Naples",
+      "evidence_status": "unverified_draft",
+      "sources": [],
+      "requires_campaign_marriage": true,
+      "requires_campaign_office": false
+    },
+    "attribute_rating_status": "unrated_pending_evidence",
+    "research_review": {
+      "status": "pending_external_verification",
+      "issues": [
+        "trait unlock before age 16"
+      ],
+      "required_evidence": [
+        "identity and lifespan",
+        "career or marriage anchor and date",
+        "historical basis for ability",
+        "portrait attribution"
+      ],
+      "rating_policy": "Only relevant attributes rated after evidence review; numeric ratings are gameplay judgments."
+    }
+  },
+  {
+    "id": "es_historical_01_03",
+    "name": "Carlota Joaquina of Spain",
+    "review_status": "pending",
+    "attributes": {
+      "military": null,
+      "naval": null,
+      "tactics": null,
+      "logistics": null,
+      "administration": null,
+      "economics": null,
+      "diplomacy": null,
+      "charisma": null,
+      "loyalty": null,
+      "prestige": null
+    },
+    "traits": [],
+    "modifiers": {},
+    "historical_evidence": [],
+    "portrait_paths": [
+      "ES_HISTORICAL_01/03.webp"
+    ],
+    "historical_trait_draft": {
+      "name": "Iberian dynastic connection",
+      "unlock_year": 1785,
+      "modifiers": {
+        "diplomacy": 5
+      },
+      "historical_anchor": "Marriage to John of Portugal; effect gated by minimum age",
+      "evidence_status": "unverified_draft",
+      "sources": [],
+      "requires_campaign_marriage": true,
+      "requires_campaign_office": false
+    },
+    "attribute_rating_status": "unrated_pending_evidence",
+    "research_review": {
+      "status": "pending_external_verification",
+      "issues": [
+        "trait unlock before age 16"
+      ],
+      "required_evidence": [
+        "identity and lifespan",
+        "career or marriage anchor and date",
+        "historical basis for ability",
+        "portrait attribution"
+      ],
+      "rating_policy": "Only relevant attributes rated after evidence review; numeric ratings are gameplay judgments."
+    }
+  },
+  {
+    "id": "es_historical_01_04",
+    "name": "Charles IV of Spain",
+    "review_status": "pending",
+    "attributes": {
+      "military": null,
+      "naval": null,
+      "tactics": null,
+      "logistics": null,
+      "administration": null,
+      "economics": null,
+      "diplomacy": null,
+      "charisma": null,
+      "loyalty": null,
+      "prestige": null
+    },
+    "traits": [],
+    "modifiers": {},
+    "historical_evidence": [],
+    "portrait_paths": [
+      "ES_HISTORICAL_01/04.webp"
+    ],
+    "historical_trait_draft": {
+      "name": "Bourbon court continuity",
+      "unlock_year": 1788,
+      "modifiers": {
+        "prestige": 5
+      },
+      "historical_anchor": "Accession to Spanish throne",
+      "evidence_status": "unverified_draft",
+      "sources": [],
+      "requires_campaign_marriage": false,
+      "requires_campaign_office": true
+    },
+    "attribute_rating_status": "unrated_pending_evidence",
+    "research_review": {
+      "status": "pending_external_verification",
+      "issues": [],
+      "required_evidence": [
+        "identity and lifespan",
+        "career or marriage anchor and date",
+        "historical basis for ability",
+        "portrait attribution"
+      ],
+      "rating_policy": "Only relevant attributes rated after evidence review; numeric ratings are gameplay judgments."
+    }
+  },
+  {
+    "id": "es_historical_01_05",
+    "name": "Ferdinand VII of Spain",
+    "review_status": "pending",
+    "attributes": {
+      "military": null,
+      "naval": null,
+      "tactics": null,
+      "logistics": null,
+      "administration": null,
+      "economics": null,
+      "diplomacy": null,
+      "charisma": null,
+      "loyalty": null,
+      "prestige": null
+    },
+    "traits": [],
+    "modifiers": {},
+    "historical_evidence": [],
+    "portrait_paths": [
+      "ES_HISTORICAL_01/05.webp"
+    ],
+    "historical_trait_draft": {
+      "name": "Restoration of monarchy",
+      "unlock_year": 1814,
+      "modifiers": {
+        "prestige": 8
+      },
+      "historical_anchor": "Return to Spanish throne",
+      "evidence_status": "unverified_draft",
+      "sources": [],
+      "requires_campaign_marriage": false,
+      "requires_campaign_office": true
+    },
+    "attribute_rating_status": "unrated_pending_evidence",
+    "research_review": {
+      "status": "pending_external_verification",
+      "issues": [],
+      "required_evidence": [
+        "identity and lifespan",
+        "career or marriage anchor and date",
+        "historical basis for ability",
+        "portrait attribution"
+      ],
+      "rating_policy": "Only relevant attributes rated after evidence review; numeric ratings are gameplay judgments."
+    }
+  },
+  {
+    "id": "es_historical_01_06",
+    "name": "Manuel Godoy",
+    "review_status": "pending",
+    "attributes": {
+      "military": null,
+      "naval": null,
+      "tactics": null,
+      "logistics": null,
+      "administration": null,
+      "economics": null,
+      "diplomacy": null,
+      "charisma": null,
+      "loyalty": null,
+      "prestige": null
+    },
+    "traits": [],
+    "modifiers": {},
+    "historical_evidence": [],
+    "portrait_paths": [
+      "ES_HISTORICAL_01/06.webp"
+    ],
+    "historical_trait_draft": {
+      "name": "Court diplomacy",
+      "unlock_year": 1792,
+      "modifiers": {
+        "diplomatic_influence": 10
+      },
+      "historical_anchor": "Appointment as chief minister",
+      "evidence_status": "unverified_draft",
+      "sources": [],
+      "requires_campaign_marriage": false,
+      "requires_campaign_office": true
+    },
+    "attribute_rating_status": "unrated_pending_evidence",
+    "research_review": {
+      "status": "pending_external_verification",
+      "issues": [],
+      "required_evidence": [
+        "identity and lifespan",
+        "career or marriage anchor and date",
+        "historical basis for ability",
+        "portrait attribution"
+      ],
+      "rating_policy": "Only relevant attributes rated after evidence review; numeric ratings are gameplay judgments."
+    }
+  },
+  {
+    "id": "es_historical_01_07",
+    "name": "Luis de Córdova y Córdova",
+    "review_status": "pending",
+    "attributes": {
+      "military": null,
+      "naval": null,
+      "tactics": null,
+      "logistics": null,
+      "administration": null,
+      "economics": null,
+      "diplomacy": null,
+      "charisma": null,
+      "loyalty": null,
+      "prestige": null
+    },
+    "traits": [],
+    "modifiers": {},
+    "historical_evidence": [],
+    "portrait_paths": [
+      "ES_HISTORICAL_01/07.webp"
+    ],
+    "historical_trait_draft": {
+      "name": "Fleet concentration",
+      "unlock_year": 1780,
+      "modifiers": {
+        "naval_combat": 10
+      },
+      "historical_anchor": "Capture of a British convoy in 1780",
+      "evidence_status": "unverified_draft",
+      "sources": [],
+      "requires_campaign_marriage": false,
+      "requires_campaign_office": false
+    },
+    "attribute_rating_status": "unrated_pending_evidence",
+    "research_review": {
+      "status": "pending_external_verification",
+      "issues": [],
+      "required_evidence": [
+        "identity and lifespan",
+        "career or marriage anchor and date",
+        "historical basis for ability",
+        "portrait attribution"
+      ],
+      "rating_policy": "Only relevant attributes rated after evidence review; numeric ratings are gameplay judgments."
+    }
+  },
+  {
+    "id": "es_historical_01_08",
+    "name": "Cosme Damián de Churruca",
+    "review_status": "pending",
+    "attributes": {
+      "military": null,
+      "naval": null,
+      "tactics": null,
+      "logistics": null,
+      "administration": null,
+      "economics": null,
+      "diplomacy": null,
+      "charisma": null,
+      "loyalty": null,
+      "prestige": null
+    },
+    "traits": [],
+    "modifiers": {},
+    "historical_evidence": [],
+    "portrait_paths": [
+      "ES_HISTORICAL_01/08.webp"
+    ],
+    "historical_trait_draft": {
+      "name": "Hydrographic expertise",
+      "unlock_year": 1792,
+      "modifiers": {
+        "naval_navigation": 12
+      },
+      "historical_anchor": "Scientific and hydrographic expeditions",
+      "evidence_status": "unverified_draft",
+      "sources": [],
+      "requires_campaign_marriage": false,
+      "requires_campaign_office": false
+    },
+    "attribute_rating_status": "unrated_pending_evidence",
+    "research_review": {
+      "status": "pending_external_verification",
+      "issues": [],
+      "required_evidence": [
+        "identity and lifespan",
+        "career or marriage anchor and date",
+        "historical basis for ability",
+        "portrait attribution"
+      ],
+      "rating_policy": "Only relevant attributes rated after evidence review; numeric ratings are gameplay judgments."
+    }
+  },
+  {
+    "id": "es_historical_01_09",
+    "name": "Francisco Javier Castaños",
+    "review_status": "pending",
+    "attributes": {
+      "military": null,
+      "naval": null,
+      "tactics": null,
+      "logistics": null,
+      "administration": null,
+      "economics": null,
+      "diplomacy": null,
+      "charisma": null,
+      "loyalty": null,
+      "prestige": null
+    },
+    "traits": [],
+    "modifiers": {},
+    "historical_evidence": [],
+    "portrait_paths": [
+      "ES_HISTORICAL_01/09.webp"
+    ],
+    "historical_trait_draft": {
+      "name": "Field coordination",
+      "unlock_year": 1808,
+      "modifiers": {
+        "land_combat": 10
+      },
+      "historical_anchor": "Victory at Bailén",
+      "evidence_status": "unverified_draft",
+      "sources": [],
+      "requires_campaign_marriage": false,
+      "requires_campaign_office": false
+    },
+    "attribute_rating_status": "unrated_pending_evidence",
+    "research_review": {
+      "status": "pending_external_verification",
+      "issues": [],
+      "required_evidence": [
+        "identity and lifespan",
+        "career or marriage anchor and date",
+        "historical basis for ability",
+        "portrait attribution"
+      ],
+      "rating_policy": "Only relevant attributes rated after evidence review; numeric ratings are gameplay judgments."
+    }
+  },
+  {
+    "id": "fr_historical_01_01",
+    "name": "Marie Antoinette",
+    "review_status": "pending",
+    "attributes": {
+      "military": null,
+      "naval": null,
+      "tactics": null,
+      "logistics": null,
+      "administration": null,
+      "economics": null,
+      "diplomacy": null,
+      "charisma": null,
+      "loyalty": null,
+      "prestige": null
+    },
+    "traits": [],
+    "modifiers": {},
+    "historical_evidence": [],
+    "portrait_paths": [
+      "FR_HISTORICAL_01/01.webp"
+    ],
+    "historical_trait_draft": {
+      "name": "Habsburg court connection",
+      "unlock_year": 1780,
+      "modifiers": {
+        "diplomacy": 5
+      },
+      "historical_anchor": "Existing marriage to Louis XVI",
+      "evidence_status": "unverified_draft",
+      "sources": [],
+      "requires_campaign_marriage": true,
+      "requires_campaign_office": false
+    },
+    "attribute_rating_status": "unrated_pending_evidence",
+    "research_review": {
+      "status": "pending_external_verification",
+      "issues": [],
+      "required_evidence": [
+        "identity and lifespan",
+        "career or marriage anchor and date",
+        "historical basis for ability",
+        "portrait attribution"
+      ],
+      "rating_policy": "Only relevant attributes rated after evidence review; numeric ratings are gameplay judgments."
+    }
+  },
+  {
+    "id": "fr_historical_01_02",
+    "name": "Joséphine de Beauharnais",
+    "review_status": "pending",
+    "attributes": {
+      "military": null,
+      "naval": null,
+      "tactics": null,
+      "logistics": null,
+      "administration": null,
+      "economics": null,
+      "diplomacy": null,
+      "charisma": null,
+      "loyalty": null,
+      "prestige": null
+    },
+    "traits": [],
+    "modifiers": {},
+    "historical_evidence": [],
+    "portrait_paths": [
+      "FR_HISTORICAL_01/02.webp"
+    ],
+    "historical_trait_draft": {
+      "name": "Imperial court patronage",
+      "unlock_year": 1804,
+      "modifiers": {
+        "prestige": 8
+      },
+      "historical_anchor": "French imperial court and patronage",
+      "evidence_status": "unverified_draft",
+      "sources": [],
+      "requires_campaign_marriage": false,
+      "requires_campaign_office": false
+    },
+    "attribute_rating_status": "unrated_pending_evidence",
+    "research_review": {
+      "status": "pending_external_verification",
+      "issues": [],
+      "required_evidence": [
+        "identity and lifespan",
+        "career or marriage anchor and date",
+        "historical basis for ability",
+        "portrait attribution"
+      ],
+      "rating_policy": "Only relevant attributes rated after evidence review; numeric ratings are gameplay judgments."
+    }
+  },
+  {
+    "id": "fr_historical_01_04",
+    "name": "Napoleon Bonaparte",
+    "review_status": "pending",
+    "attributes": {
+      "military": null,
+      "naval": null,
+      "tactics": null,
+      "logistics": null,
+      "administration": null,
+      "economics": null,
+      "diplomacy": null,
+      "charisma": null,
+      "loyalty": null,
+      "prestige": null
+    },
+    "traits": [
+      "Rapid maneuver warfare"
+    ],
+    "modifiers": {
+      "movement": 15,
+      "artillery": 15,
+      "offense": 10,
+      "supply_consumption": 5
+    },
+    "historical_evidence": [],
+    "portrait_paths": [
+      "FR_HISTORICAL_01/04.webp"
+    ],
+    "design_note": "Proposed game design; historical evidence and identity mapping require review.",
+    "historical_trait_draft": {
+      "name": "Rapid maneuver warfare",
+      "unlock_year": 1796,
+      "modifiers": {
+        "army_movement": 15
+      },
+      "historical_anchor": "Italian campaign",
+      "evidence_status": "unverified_draft",
+      "sources": [],
+      "requires_campaign_marriage": false,
+      "requires_campaign_office": false
+    },
+    "attribute_rating_status": "unrated_pending_evidence",
+    "research_review": {
+      "status": "pending_external_verification",
+      "issues": [],
+      "required_evidence": [
+        "identity and lifespan",
+        "career or marriage anchor and date",
+        "historical basis for ability",
+        "portrait attribution"
+      ],
+      "rating_policy": "Only relevant attributes rated after evidence review; numeric ratings are gameplay judgments."
+    }
+  },
+  {
+    "id": "fr_historical_01_05",
+    "name": "Louis XVIII",
+    "review_status": "pending",
+    "attributes": {
+      "military": null,
+      "naval": null,
+      "tactics": null,
+      "logistics": null,
+      "administration": null,
+      "economics": null,
+      "diplomacy": null,
+      "charisma": null,
+      "loyalty": null,
+      "prestige": null
+    },
+    "traits": [],
+    "modifiers": {},
+    "historical_evidence": [],
+    "portrait_paths": [
+      "FR_HISTORICAL_01/05.webp"
+    ],
+    "historical_trait_draft": {
+      "name": "Bourbon restoration",
+      "unlock_year": 1814,
+      "modifiers": {
+        "prestige": 10
+      },
+      "historical_anchor": "Restoration of French monarchy",
+      "evidence_status": "unverified_draft",
+      "sources": [],
+      "requires_campaign_marriage": false,
+      "requires_campaign_office": true
+    },
+    "attribute_rating_status": "unrated_pending_evidence",
+    "research_review": {
+      "status": "pending_external_verification",
+      "issues": [],
+      "required_evidence": [
+        "identity and lifespan",
+        "career or marriage anchor and date",
+        "historical basis for ability",
+        "portrait attribution"
+      ],
+      "rating_policy": "Only relevant attributes rated after evidence review; numeric ratings are gameplay judgments."
+    }
+  },
+  {
+    "id": "fr_historical_01_06",
+    "name": "Gilbert du Motier, Marquis de Lafayette",
+    "review_status": "pending",
+    "attributes": {
+      "military": null,
+      "naval": null,
+      "tactics": null,
+      "logistics": null,
+      "administration": null,
+      "economics": null,
+      "diplomacy": null,
+      "charisma": null,
+      "loyalty": null,
+      "prestige": null
+    },
+    "traits": [],
+    "modifiers": {},
+    "historical_evidence": [],
+    "portrait_paths": [
+      "FR_HISTORICAL_01/06.webp"
+    ],
+    "historical_trait_draft": {
+      "name": "Transatlantic connections",
+      "unlock_year": 1780,
+      "modifiers": {
+        "diplomatic_influence": 10
+      },
+      "historical_anchor": "American Revolutionary War service",
+      "evidence_status": "unverified_draft",
+      "sources": [],
+      "requires_campaign_marriage": false,
+      "requires_campaign_office": false
+    },
+    "attribute_rating_status": "unrated_pending_evidence",
+    "research_review": {
+      "status": "pending_external_verification",
+      "issues": [],
+      "required_evidence": [
+        "identity and lifespan",
+        "career or marriage anchor and date",
+        "historical basis for ability",
+        "portrait attribution"
+      ],
+      "rating_policy": "Only relevant attributes rated after evidence review; numeric ratings are gameplay judgments."
+    }
+  },
+  {
+    "id": "fr_historical_01_07",
+    "name": "Louis-Nicolas Davout",
+    "review_status": "pending",
+    "attributes": {
+      "military": null,
+      "naval": null,
+      "tactics": null,
+      "logistics": null,
+      "administration": null,
+      "economics": null,
+      "diplomacy": null,
+      "charisma": null,
+      "loyalty": null,
+      "prestige": null
+    },
+    "traits": [],
+    "modifiers": {},
+    "historical_evidence": [],
+    "portrait_paths": [
+      "FR_HISTORICAL_01/07.webp"
+    ],
+    "historical_trait_draft": {
+      "name": "Corps discipline",
+      "unlock_year": 1806,
+      "modifiers": {
+        "defense": 15
+      },
+      "historical_anchor": "Battle of Auerstedt",
+      "evidence_status": "unverified_draft",
+      "sources": [],
+      "requires_campaign_marriage": false,
+      "requires_campaign_office": false
+    },
+    "attribute_rating_status": "unrated_pending_evidence",
+    "research_review": {
+      "status": "pending_external_verification",
+      "issues": [],
+      "required_evidence": [
+        "identity and lifespan",
+        "career or marriage anchor and date",
+        "historical basis for ability",
+        "portrait attribution"
+      ],
+      "rating_policy": "Only relevant attributes rated after evidence review; numeric ratings are gameplay judgments."
+    }
+  },
+  {
+    "id": "fr_historical_01_08",
+    "name": "Michel Ney",
+    "review_status": "pending",
+    "attributes": {
+      "military": null,
+      "naval": null,
+      "tactics": null,
+      "logistics": null,
+      "administration": null,
+      "economics": null,
+      "diplomacy": null,
+      "charisma": null,
+      "loyalty": null,
+      "prestige": null
+    },
+    "traits": [],
+    "modifiers": {},
+    "historical_evidence": [],
+    "portrait_paths": [
+      "FR_HISTORICAL_01/08.webp"
+    ],
+    "historical_trait_draft": {
+      "name": "Rear guard leadership",
+      "unlock_year": 1812,
+      "modifiers": {
+        "retreat_loss_reduction": 12
+      },
+      "historical_anchor": "Retreat from Russia",
+      "evidence_status": "unverified_draft",
+      "sources": [],
+      "requires_campaign_marriage": false,
+      "requires_campaign_office": false
+    },
+    "attribute_rating_status": "unrated_pending_evidence",
+    "research_review": {
+      "status": "pending_external_verification",
+      "issues": [],
+      "required_evidence": [
+        "identity and lifespan",
+        "career or marriage anchor and date",
+        "historical basis for ability",
+        "portrait attribution"
+      ],
+      "rating_policy": "Only relevant attributes rated after evidence review; numeric ratings are gameplay judgments."
+    }
+  },
+  {
+    "id": "fr_historical_01_09",
+    "name": "Charles-Maurice de Talleyrand-Périgord",
+    "review_status": "pending",
+    "attributes": {
+      "military": null,
+      "naval": null,
+      "tactics": null,
+      "logistics": null,
+      "administration": null,
+      "economics": null,
+      "diplomacy": null,
+      "charisma": null,
+      "loyalty": null,
+      "prestige": null
+    },
+    "traits": [
+      "Master negotiator"
+    ],
+    "modifiers": {
+      "treaty_acceptance": 15,
+      "diplomatic_influence": 20,
+      "peace_negotiation": 10
+    },
+    "historical_evidence": [],
+    "portrait_paths": [
+      "FR_HISTORICAL_01/09.webp"
+    ],
+    "design_note": "Proposed game design; historical evidence and identity mapping require review.",
+    "historical_trait_draft": {
+      "name": "Master negotiator",
+      "unlock_year": 1797,
+      "modifiers": {
+        "treaty_acceptance": 15
+      },
+      "historical_anchor": "Appointment as foreign minister",
+      "evidence_status": "unverified_draft",
+      "sources": [],
+      "requires_campaign_marriage": false,
+      "requires_campaign_office": true
+    },
+    "attribute_rating_status": "unrated_pending_evidence",
+    "research_review": {
+      "status": "pending_external_verification",
+      "issues": [],
+      "required_evidence": [
+        "identity and lifespan",
+        "career or marriage anchor and date",
+        "historical basis for ability",
+        "portrait attribution"
+      ],
+      "rating_policy": "Only relevant attributes rated after evidence review; numeric ratings are gameplay judgments."
+    }
+  },
+  {
+    "id": "gb_historical_01_01",
+    "name": "King George III of Great Britain",
+    "review_status": "pending",
+    "attributes": {
+      "military": null,
+      "naval": null,
+      "tactics": null,
+      "logistics": null,
+      "administration": null,
+      "economics": null,
+      "diplomacy": null,
+      "charisma": null,
+      "loyalty": null,
+      "prestige": null
+    },
+    "traits": [],
+    "modifiers": {},
+    "historical_evidence": [],
+    "portrait_paths": [
+      "GB_HISTORICAL_01/01.webp"
+    ],
+    "historical_trait_draft": {
+      "name": "Hanoverian continuity",
+      "unlock_year": 1780,
+      "modifiers": {
+        "prestige": 8
+      },
+      "historical_anchor": "Reigning British monarch",
+      "evidence_status": "unverified_draft",
+      "sources": [],
+      "requires_campaign_marriage": false,
+      "requires_campaign_office": true
+    },
+    "attribute_rating_status": "unrated_pending_evidence",
+    "research_review": {
+      "status": "pending_external_verification",
+      "issues": [
+        "missing lifespan on at least one portrait record"
+      ],
+      "required_evidence": [
+        "identity and lifespan",
+        "career or marriage anchor and date",
+        "historical basis for ability",
+        "portrait attribution"
+      ],
+      "rating_policy": "Only relevant attributes rated after evidence review; numeric ratings are gameplay judgments."
+    },
+    "historical_date_review": {
+      "birth_year": 1738,
+      "death_year": 1820,
+      "sources": [
+        "https://www.parliament.uk/globalassets/documents/heritage/FamilyTree.pdf"
+      ],
+      "notes": "Reigned from 1760; historical marriage to Charlotte predates campaign.",
+      "status": "partial_source_review"
+    },
+    "royal_household_review": {
+      "spouse_id": "gb_historical_02_01",
+      "marriage_date": "1761-09-08",
+      "married_at_1780_start": true,
+      "represented_children": [
+        "gb_historical_01_09",
+        "gb_historical_01_06",
+        "gb_historical_01_07",
+        "gb_historical_01_08",
+        "gb_historical_02_02",
+        "gb_historical_02_03"
+      ],
+      "historical_child_count": 15,
+      "sources": [
+        "https://www.royal.uk/encyclopedia/queen-charlotte-19-may-1744-17-november-1818?page=2",
+        "https://www.parliament.uk/globalassets/documents/heritage/FamilyTree.pdf",
+        "https://doi.org/10.1093/ref:odnb/59209",
+        "https://doi.org/10.1093/ref:odnb/29451",
+        "https://www.hrp.org.uk/kensington-palace/history-and-stories/queen-victoria/",
+        "https://api.pageplace.de/preview/DT0400.9781399097048_A49460886/preview-9781399097048_A49460886.pdf"
+      ],
+      "status": "partial_source_review"
+    }
+  },
+  {
+    "id": "gb_historical_01_02",
+    "name": "Admiral George Brydges Rodney",
+    "review_status": "pending",
+    "attributes": {
+      "military": null,
+      "naval": null,
+      "tactics": null,
+      "logistics": null,
+      "administration": null,
+      "economics": null,
+      "diplomacy": null,
+      "charisma": null,
+      "loyalty": null,
+      "prestige": null
+    },
+    "traits": [],
+    "modifiers": {},
+    "historical_evidence": [],
+    "portrait_paths": [
+      "GB_HISTORICAL_01/02.webp"
+    ],
+    "historical_trait_draft": {
+      "name": "Fleet tactics",
+      "unlock_year": 1782,
+      "modifiers": {
+        "naval_combat": 12
+      },
+      "historical_anchor": "Battle of the Saintes",
+      "evidence_status": "unverified_draft",
+      "sources": [],
+      "requires_campaign_marriage": false,
+      "requires_campaign_office": false
+    },
+    "attribute_rating_status": "unrated_pending_evidence",
+    "research_review": {
+      "status": "pending_external_verification",
+      "issues": [
+        "missing lifespan on at least one portrait record"
+      ],
+      "required_evidence": [
+        "identity and lifespan",
+        "career or marriage anchor and date",
+        "historical basis for ability",
+        "portrait attribution"
+      ],
+      "rating_policy": "Only relevant attributes rated after evidence review; numeric ratings are gameplay judgments."
+    },
+    "historical_date_review": {
+      "birth_year": 1718,
+      "death_year": 1792,
+      "sources": [
+        "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Rodney%2C_George_Brydges_Rodney%2C_Baron"
+      ],
+      "notes": "Post-captain from 1742; birth year follows 1911 Britannica, pending modern corroboration.",
+      "status": "partial_source_review"
+    }
+  },
+  {
+    "id": "gb_historical_01_03",
+    "name": "Captain Horatio Nelson",
+    "review_status": "pending",
+    "attributes": {
+      "military": null,
+      "naval": null,
+      "tactics": null,
+      "logistics": null,
+      "administration": null,
+      "economics": null,
+      "diplomacy": null,
+      "charisma": null,
+      "loyalty": null,
+      "prestige": null
+    },
+    "traits": [
+      "Decisive naval engagement"
+    ],
+    "modifiers": {
+      "naval_combat": 20,
+      "fleet_morale": 15,
+      "naval_pursuit": 10
+    },
+    "historical_evidence": [],
+    "portrait_paths": [
+      "GB_HISTORICAL_01/03.webp"
+    ],
+    "design_note": "Proposed game design; historical evidence and identity mapping require review.",
+    "historical_trait_draft": {
+      "name": "Decisive naval engagement",
+      "unlock_year": 1798,
+      "modifiers": {
+        "naval_combat": 20
+      },
+      "historical_anchor": "Battle of the Nile",
+      "evidence_status": "unverified_draft",
+      "sources": [],
+      "requires_campaign_marriage": false,
+      "requires_campaign_office": false
+    },
+    "attribute_rating_status": "unrated_pending_evidence",
+    "research_review": {
+      "status": "pending_external_verification",
+      "issues": [
+        "missing lifespan on at least one portrait record"
+      ],
+      "required_evidence": [
+        "identity and lifespan",
+        "career or marriage anchor and date",
+        "historical basis for ability",
+        "portrait attribution"
+      ],
+      "rating_policy": "Only relevant attributes rated after evidence review; numeric ratings are gameplay judgments."
+    },
+    "historical_date_review": {
+      "birth_year": 1758,
+      "death_year": 1805,
+      "sources": [
+        "https://www.royalacademy.org.uk/art-artists/name/horatio-nelson",
+        "https://www.rmg.co.uk/collections/library/rmgl-122491"
+      ],
+      "notes": "Captain 1779, rear admiral 1797, vice admiral 1801.",
+      "status": "partial_source_review"
+    },
+    "career_evidence_review": {
+      "historical_anchor": "Victory at the Nile, 1–3 August 1798.",
+      "source": "https://www.rmg.co.uk/collections/objects/rmgc-object-155786",
+      "proposed_ability": "Decisive naval engagement",
+      "proposed_unlock_year": 1798,
+      "proposed_modifier": {
+        "naval": 15
+      },
+      "status": "source_supported_anchor_pending_balance_and_activation"
+    }
+  },
+  {
+    "id": "gb_historical_01_04",
+    "name": "Elizabeth Chudleigh, Countess of Bristol",
+    "review_status": "pending",
+    "attributes": {
+      "military": null,
+      "naval": null,
+      "tactics": null,
+      "logistics": null,
+      "administration": null,
+      "economics": null,
+      "diplomacy": null,
+      "charisma": null,
+      "loyalty": null,
+      "prestige": null
+    },
+    "traits": [],
+    "modifiers": {},
+    "historical_evidence": [],
+    "portrait_paths": [
+      "GB_HISTORICAL_01/04.webp"
+    ],
+    "historical_trait_draft": {
+      "name": "Continental court connections",
+      "unlock_year": 1780,
+      "modifiers": {
+        "diplomacy": 4
+      },
+      "historical_anchor": "Residence and social connections in continental Europe",
+      "evidence_status": "unverified_draft",
+      "sources": [],
+      "requires_campaign_marriage": false,
+      "requires_campaign_office": false
+    },
+    "attribute_rating_status": "unrated_pending_evidence",
+    "research_review": {
+      "status": "pending_external_verification",
+      "issues": [
+        "missing lifespan on at least one portrait record"
+      ],
+      "required_evidence": [
+        "identity and lifespan",
+        "career or marriage anchor and date",
+        "historical basis for ability",
+        "portrait attribution"
+      ],
+      "rating_policy": "Only relevant attributes rated after evidence review; numeric ratings are gameplay judgments."
+    },
+    "historical_date_review": {
+      "birth_year": 1720,
+      "death_year": 1788,
+      "sources": [
+        "https://academic.oup.com/oxford-dictionary-of-national-biography/reference/63486/reference-article-abstract/579808115",
+        "https://emco.swansea.ac.uk/emco/person/441/?trans=yes"
+      ],
+      "notes": "Approximate birth year; disputed marriage history; keep marriage blocked.",
+      "status": "partial_source_review"
+    }
+  },
+  {
+    "id": "gb_historical_02_03",
+    "name": "Princess Elizabeth of Great Britain",
+    "review_status": "pending",
+    "attributes": {
+      "military": null,
+      "naval": null,
+      "tactics": null,
+      "logistics": null,
+      "administration": null,
+      "economics": null,
+      "diplomacy": null,
+      "charisma": null,
+      "loyalty": null,
+      "prestige": null
+    },
+    "traits": [],
+    "modifiers": {},
+    "historical_evidence": [],
+    "portrait_paths": [
+      "GB_HISTORICAL_01/05.webp",
+      "GB_HISTORICAL_02/03.webp"
+    ],
+    "historical_trait_draft": {
+      "name": "Hesse-Homburg connection",
+      "unlock_year": 1818,
+      "modifiers": {
+        "diplomacy": 5
+      },
+      "historical_anchor": "Marriage to Frederick of Hesse-Homburg",
+      "evidence_status": "unverified_draft",
+      "sources": [],
+      "requires_campaign_marriage": true,
+      "requires_campaign_office": false
+    },
+    "attribute_rating_status": "unrated_pending_evidence",
+    "research_review": {
+      "status": "pending_external_verification",
+      "issues": [
+        "missing lifespan on at least one portrait record",
+        "shared identity: verify all portrait mappings and national affiliations"
+      ],
+      "required_evidence": [
+        "identity and lifespan",
+        "career or marriage anchor and date",
+        "historical basis for ability",
+        "portrait attribution"
+      ],
+      "rating_policy": "Only relevant attributes rated after evidence review; numeric ratings are gameplay judgments."
+    },
+    "historical_date_review": {
+      "birth_year": 1770,
+      "death_year": 1840,
+      "sources": [
+        "https://academic.oup.com/oxford-dictionary-of-national-biography/reference/63486/reference-article-abstract/580488304",
+        "https://en.wikipedia.org/wiki/George_III"
+      ],
+      "notes": "Daughter of George III and Charlotte; historical marriage in 1818.",
+      "status": "partial_source_review"
+    },
+    "royal_household_review": {
+      "parents": [
+        "gb_historical_01_01",
+        "gb_historical_02_01"
+      ],
+      "birth": "1770-05-22",
+      "birth_precision": "day",
+      "married_at_1780_start": false,
+      "historical_spouse": "Frederick VI of Hesse-Homburg",
+      "historical_marriage_year": null,
+      "force_future_marriage": false,
+      "sources": [
+        "https://www.royal.uk/encyclopedia/queen-charlotte-19-may-1744-17-november-1818?page=2",
+        "https://www.parliament.uk/globalassets/documents/heritage/FamilyTree.pdf",
+        "https://doi.org/10.1093/ref:odnb/59209",
+        "https://doi.org/10.1093/ref:odnb/29451",
+        "https://www.hrp.org.uk/kensington-palace/history-and-stories/queen-victoria/",
+        "https://api.pageplace.de/preview/DT0400.9781399097048_A49460886/preview-9781399097048_A49460886.pdf"
+      ],
+      "status": "partial_source_review"
+    }
+  },
+  {
+    "id": "gb_historical_01_06",
+    "name": "Prince William Henry (Duke of Clarence)",
+    "review_status": "pending",
+    "attributes": {
+      "military": null,
+      "naval": null,
+      "tactics": null,
+      "logistics": null,
+      "administration": null,
+      "economics": null,
+      "diplomacy": null,
+      "charisma": null,
+      "loyalty": null,
+      "prestige": null
+    },
+    "traits": [],
+    "modifiers": {},
+    "historical_evidence": [],
+    "portrait_paths": [
+      "GB_HISTORICAL_01/06.webp"
+    ],
+    "historical_trait_draft": {
+      "name": "Royal naval service",
+      "unlock_year": 1789,
+      "modifiers": {
+        "naval": 6
+      },
+      "historical_anchor": "Royal Navy career and appointment as rear admiral",
+      "evidence_status": "unverified_draft",
+      "sources": [],
+      "requires_campaign_marriage": false,
+      "requires_campaign_office": true
+    },
+    "attribute_rating_status": "unrated_pending_evidence",
+    "research_review": {
+      "status": "pending_external_verification",
+      "issues": [
+        "missing lifespan on at least one portrait record"
+      ],
+      "required_evidence": [
+        "identity and lifespan",
+        "career or marriage anchor and date",
+        "historical basis for ability",
+        "portrait attribution"
+      ],
+      "rating_policy": "Only relevant attributes rated after evidence review; numeric ratings are gameplay judgments."
+    },
+    "historical_date_review": {
+      "birth_year": 1765,
+      "death_year": 1837,
+      "sources": [
+        "https://www.parliament.uk/globalassets/documents/heritage/FamilyTree.pdf",
+        "https://en.wikipedia.org/wiki/George_III"
+      ],
+      "notes": "Historical marriage in 1818; naval career.",
+      "status": "partial_source_review"
+    },
+    "royal_household_review": {
+      "parents": [
+        "gb_historical_01_01",
+        "gb_historical_02_01"
+      ],
+      "birth": "1765-08-21",
+      "birth_precision": "day",
+      "married_at_1780_start": false,
+      "historical_spouse": "Adelaide of Saxe-Meiningen",
+      "historical_marriage_year": 1818,
+      "force_future_marriage": false,
+      "sources": [
+        "https://www.royal.uk/encyclopedia/queen-charlotte-19-may-1744-17-november-1818?page=2",
+        "https://www.parliament.uk/globalassets/documents/heritage/FamilyTree.pdf",
+        "https://doi.org/10.1093/ref:odnb/59209",
+        "https://doi.org/10.1093/ref:odnb/29451",
+        "https://www.hrp.org.uk/kensington-palace/history-and-stories/queen-victoria/",
+        "https://api.pageplace.de/preview/DT0400.9781399097048_A49460886/preview-9781399097048_A49460886.pdf"
+      ],
+      "status": "partial_source_review"
+    }
+  },
+  {
+    "id": "gb_historical_01_07",
+    "name": "Prince Edward Augustus (Duke of Kent)",
+    "review_status": "pending",
+    "attributes": {
+      "military": null,
+      "naval": null,
+      "tactics": null,
+      "logistics": null,
+      "administration": null,
+      "economics": null,
+      "diplomacy": null,
+      "charisma": null,
+      "loyalty": null,
+      "prestige": null
+    },
+    "traits": [],
+    "modifiers": {},
+    "historical_evidence": [],
+    "portrait_paths": [
+      "GB_HISTORICAL_01/07.webp"
+    ],
+    "historical_trait_draft": {
+      "name": "Colonial garrison service",
+      "unlock_year": 1799,
+      "modifiers": {
+        "administration": 5
+      },
+      "historical_anchor": "Command in British North America",
+      "evidence_status": "unverified_draft",
+      "sources": [],
+      "requires_campaign_marriage": false,
+      "requires_campaign_office": false
+    },
+    "attribute_rating_status": "unrated_pending_evidence",
+    "research_review": {
+      "status": "pending_external_verification",
+      "issues": [
+        "missing lifespan on at least one portrait record"
+      ],
+      "required_evidence": [
+        "identity and lifespan",
+        "career or marriage anchor and date",
+        "historical basis for ability",
+        "portrait attribution"
+      ],
+      "rating_policy": "Only relevant attributes rated after evidence review; numeric ratings are gameplay judgments."
+    },
+    "historical_date_review": {
+      "birth_year": 1767,
+      "death_year": 1820,
+      "sources": [
+        "https://www.parliament.uk/globalassets/documents/heritage/FamilyTree.pdf",
+        "https://en.wikipedia.org/wiki/George_III"
+      ],
+      "notes": "Historical marriage in 1818.",
+      "status": "partial_source_review"
+    },
+    "royal_household_review": {
+      "parents": [
+        "gb_historical_01_01",
+        "gb_historical_02_01"
+      ],
+      "birth": "1767-11-02",
+      "birth_precision": "day",
+      "married_at_1780_start": false,
+      "historical_spouse": "Victoria of Saxe-Coburg-Saalfeld",
+      "historical_marriage_year": 1818,
+      "force_future_marriage": false,
+      "sources": [
+        "https://www.royal.uk/encyclopedia/queen-charlotte-19-may-1744-17-november-1818?page=2",
+        "https://www.parliament.uk/globalassets/documents/heritage/FamilyTree.pdf",
+        "https://doi.org/10.1093/ref:odnb/59209",
+        "https://doi.org/10.1093/ref:odnb/29451",
+        "https://www.hrp.org.uk/kensington-palace/history-and-stories/queen-victoria/",
+        "https://api.pageplace.de/preview/DT0400.9781399097048_A49460886/preview-9781399097048_A49460886.pdf"
+      ],
+      "status": "partial_source_review"
+    }
+  },
+  {
+    "id": "gb_historical_01_08",
+    "name": "Prince Ernest Augustus (Duke of Cumberland)",
+    "review_status": "pending",
+    "attributes": {
+      "military": null,
+      "naval": null,
+      "tactics": null,
+      "logistics": null,
+      "administration": null,
+      "economics": null,
+      "diplomacy": null,
+      "charisma": null,
+      "loyalty": null,
+      "prestige": null
+    },
+    "traits": [],
+    "modifiers": {},
+    "historical_evidence": [],
+    "portrait_paths": [
+      "GB_HISTORICAL_01/08.webp"
+    ],
+    "historical_trait_draft": {
+      "name": "Hanoverian military service",
+      "unlock_year": 1793,
+      "modifiers": {
+        "military": 5
+      },
+      "historical_anchor": "Military service in continental Europe",
+      "evidence_status": "unverified_draft",
+      "sources": [],
+      "requires_campaign_marriage": false,
+      "requires_campaign_office": false
+    },
+    "attribute_rating_status": "unrated_pending_evidence",
+    "research_review": {
+      "status": "pending_external_verification",
+      "issues": [
+        "missing lifespan on at least one portrait record"
+      ],
+      "required_evidence": [
+        "identity and lifespan",
+        "career or marriage anchor and date",
+        "historical basis for ability",
+        "portrait attribution"
+      ],
+      "rating_policy": "Only relevant attributes rated after evidence review; numeric ratings are gameplay judgments."
+    },
+    "historical_date_review": {
+      "birth_year": 1771,
+      "death_year": 1851,
+      "sources": [
+        "https://www.parliament.uk/globalassets/documents/heritage/FamilyTree.pdf",
+        "https://en.wikipedia.org/wiki/George_III"
+      ],
+      "notes": "Historical marriage in 1815; Hanoverian succession outside campaign.",
+      "status": "partial_source_review"
+    },
+    "royal_household_review": {
+      "parents": [
+        "gb_historical_01_01",
+        "gb_historical_02_01"
+      ],
+      "birth": "1771",
+      "birth_precision": "year",
+      "married_at_1780_start": false,
+      "historical_spouse": "Frederica of Mecklenburg-Strelitz",
+      "historical_marriage_year": null,
+      "force_future_marriage": false,
+      "sources": [
+        "https://www.royal.uk/encyclopedia/queen-charlotte-19-may-1744-17-november-1818?page=2",
+        "https://www.parliament.uk/globalassets/documents/heritage/FamilyTree.pdf",
+        "https://doi.org/10.1093/ref:odnb/59209",
+        "https://doi.org/10.1093/ref:odnb/29451",
+        "https://www.hrp.org.uk/kensington-palace/history-and-stories/queen-victoria/",
+        "https://api.pageplace.de/preview/DT0400.9781399097048_A49460886/preview-9781399097048_A49460886.pdf"
+      ],
+      "status": "partial_source_review"
+    }
+  },
+  {
+    "id": "gb_historical_01_09",
+    "name": "George, Prince of Wales",
+    "review_status": "pending",
+    "attributes": {
+      "military": null,
+      "naval": null,
+      "tactics": null,
+      "logistics": null,
+      "administration": null,
+      "economics": null,
+      "diplomacy": null,
+      "charisma": null,
+      "loyalty": null,
+      "prestige": null
+    },
+    "traits": [],
+    "modifiers": {},
+    "historical_evidence": [],
+    "portrait_paths": [
+      "GB_HISTORICAL_01/09.webp"
+    ],
+    "historical_trait_draft": {
+      "name": "Regency court patronage",
+      "unlock_year": 1811,
+      "modifiers": {
+        "prestige": 8
+      },
+      "historical_anchor": "Prince regency and artistic patronage",
+      "evidence_status": "unverified_draft",
+      "sources": [],
+      "requires_campaign_marriage": false,
+      "requires_campaign_office": false
+    },
+    "attribute_rating_status": "unrated_pending_evidence",
+    "research_review": {
+      "status": "pending_external_verification",
+      "issues": [
+        "missing lifespan on at least one portrait record"
+      ],
+      "required_evidence": [
+        "identity and lifespan",
+        "career or marriage anchor and date",
+        "historical basis for ability",
+        "portrait attribution"
+      ],
+      "rating_policy": "Only relevant attributes rated after evidence review; numeric ratings are gameplay judgments."
+    },
+    "historical_date_review": {
+      "birth_year": 1762,
+      "death_year": 1830,
+      "sources": [
+        "https://www.parliament.uk/globalassets/documents/heritage/FamilyTree.pdf",
+        "https://en.wikipedia.org/wiki/George_III"
+      ],
+      "notes": "Historical regency 1811; accession 1820; marriage 1795.",
+      "status": "partial_source_review"
+    },
+    "royal_household_review": {
+      "parents": [
+        "gb_historical_01_01",
+        "gb_historical_02_01"
+      ],
+      "birth": "1762-08-12",
+      "birth_precision": "day",
+      "married_at_1780_start": false,
+      "historical_spouse": "Caroline of Brunswick",
+      "historical_marriage_year": 1795,
+      "force_future_marriage": false,
+      "sources": [
+        "https://www.royal.uk/encyclopedia/queen-charlotte-19-may-1744-17-november-1818?page=2",
+        "https://www.parliament.uk/globalassets/documents/heritage/FamilyTree.pdf",
+        "https://doi.org/10.1093/ref:odnb/59209",
+        "https://doi.org/10.1093/ref:odnb/29451",
+        "https://www.hrp.org.uk/kensington-palace/history-and-stories/queen-victoria/",
+        "https://api.pageplace.de/preview/DT0400.9781399097048_A49460886/preview-9781399097048_A49460886.pdf"
+      ],
+      "status": "partial_source_review"
+    }
+  },
+  {
+    "id": "gb_historical_02_01",
+    "name": "Charlotte of Mecklenburg-Strelitz",
+    "review_status": "pending",
+    "attributes": {
+      "military": null,
+      "naval": null,
+      "tactics": null,
+      "logistics": null,
+      "administration": null,
+      "economics": null,
+      "diplomacy": null,
+      "charisma": null,
+      "loyalty": null,
+      "prestige": null
+    },
+    "traits": [],
+    "modifiers": {},
+    "historical_evidence": [],
+    "portrait_paths": [
+      "GB_HISTORICAL_02/01.webp"
+    ],
+    "historical_trait_draft": {
+      "name": "Royal arts patronage",
+      "unlock_year": 1780,
+      "modifiers": {
+        "prestige": 6
+      },
+      "historical_anchor": "Patronage of music and arts",
+      "evidence_status": "unverified_draft",
+      "sources": [],
+      "requires_campaign_marriage": false,
+      "requires_campaign_office": false
+    },
+    "attribute_rating_status": "unrated_pending_evidence",
+    "research_review": {
+      "status": "pending_external_verification",
+      "issues": [],
+      "required_evidence": [
+        "identity and lifespan",
+        "career or marriage anchor and date",
+        "historical basis for ability",
+        "portrait attribution"
+      ],
+      "rating_policy": "Only relevant attributes rated after evidence review; numeric ratings are gameplay judgments."
+    },
+    "royal_household_review": {
+      "spouse_id": "gb_historical_01_01",
+      "marriage_date": "1761-09-08",
+      "married_at_1780_start": true,
+      "represented_children": [
+        "gb_historical_01_09",
+        "gb_historical_01_06",
+        "gb_historical_01_07",
+        "gb_historical_01_08",
+        "gb_historical_02_02",
+        "gb_historical_02_03"
+      ],
+      "historical_child_count": 15,
+      "sources": [
+        "https://www.royal.uk/encyclopedia/queen-charlotte-19-may-1744-17-november-1818?page=2",
+        "https://www.parliament.uk/globalassets/documents/heritage/FamilyTree.pdf",
+        "https://doi.org/10.1093/ref:odnb/59209",
+        "https://doi.org/10.1093/ref:odnb/29451",
+        "https://www.hrp.org.uk/kensington-palace/history-and-stories/queen-victoria/",
+        "https://api.pageplace.de/preview/DT0400.9781399097048_A49460886/preview-9781399097048_A49460886.pdf"
+      ],
+      "status": "partial_source_review"
+    }
+  },
+  {
+    "id": "gb_historical_02_02",
+    "name": "Princess Augusta Sophia",
+    "review_status": "pending",
+    "attributes": {
+      "military": null,
+      "naval": null,
+      "tactics": null,
+      "logistics": null,
+      "administration": null,
+      "economics": null,
+      "diplomacy": null,
+      "charisma": null,
+      "loyalty": null,
+      "prestige": null
+    },
+    "traits": [],
+    "modifiers": {},
+    "historical_evidence": [],
+    "portrait_paths": [
+      "GB_HISTORICAL_02/02.webp"
+    ],
+    "historical_trait_draft": {
+      "name": "Royal household continuity",
+      "unlock_year": 1786,
+      "modifiers": {
+        "prestige": 3
+      },
+      "historical_anchor": "Adult daughter of George III; specific patronage evidence needed",
+      "evidence_status": "unverified_draft",
+      "sources": [],
+      "requires_campaign_marriage": false,
+      "requires_campaign_office": false
+    },
+    "attribute_rating_status": "unrated_pending_evidence",
+    "research_review": {
+      "status": "pending_external_verification",
+      "issues": [
+        "Specific patronage evidence missing."
+      ],
+      "required_evidence": [
+        "identity and lifespan",
+        "career or marriage anchor and date",
+        "historical basis for ability",
+        "portrait attribution"
+      ],
+      "rating_policy": "Only relevant attributes rated after evidence review; numeric ratings are gameplay judgments."
+    },
+    "royal_household_review": {
+      "parents": [
+        "gb_historical_01_01",
+        "gb_historical_02_01"
+      ],
+      "birth": "1768-11-08",
+      "birth_precision": "day",
+      "married_at_1780_start": false,
+      "historical_spouse": null,
+      "historical_marriage_year": null,
+      "force_future_marriage": false,
+      "sources": [
+        "https://www.royal.uk/encyclopedia/queen-charlotte-19-may-1744-17-november-1818?page=2",
+        "https://www.parliament.uk/globalassets/documents/heritage/FamilyTree.pdf",
+        "https://doi.org/10.1093/ref:odnb/59209",
+        "https://doi.org/10.1093/ref:odnb/29451",
+        "https://www.hrp.org.uk/kensington-palace/history-and-stories/queen-victoria/",
+        "https://api.pageplace.de/preview/DT0400.9781399097048_A49460886/preview-9781399097048_A49460886.pdf"
+      ],
+      "status": "partial_source_review"
+    }
+  },
+  {
+    "id": "gb_historical_02_04",
+    "name": "Arthur Wellesley",
+    "review_status": "pending",
+    "attributes": {
+      "military": null,
+      "naval": null,
+      "tactics": null,
+      "logistics": null,
+      "administration": null,
+      "economics": null,
+      "diplomacy": null,
+      "charisma": null,
+      "loyalty": null,
+      "prestige": null
+    },
+    "traits": [
+      "Defensive mastery"
+    ],
+    "modifiers": {
+      "defense": 20,
+      "supply_efficiency": 10,
+      "morale_recovery": 10
+    },
+    "historical_evidence": [
+      {
+        "summary": "Commissioned in 1787; major-general in 1802; developed supply and defensive expertise during campaigns in India and Iberia.",
+        "source": "https://www.nam.ac.uk/explore/duke-wellington"
+      }
+    ],
+    "portrait_paths": [
+      "GB_HISTORICAL_02/04.webp"
+    ],
+    "design_note": "Proposed game design; historical evidence and identity mapping require review.",
+    "historical_trait_draft": {
+      "name": "Defensive mastery",
+      "unlock_year": 1810,
+      "modifiers": {
+        "defense": 20
+      },
+      "historical_anchor": "Lines of Torres Vedras",
+      "evidence_status": "source_supported_pending_balance",
+      "sources": [
+        "https://www.nam.ac.uk/explore/duke-wellington"
+      ],
+      "requires_campaign_marriage": false,
+      "requires_campaign_office": false
+    },
+    "attribute_rating_status": "unrated_pending_evidence",
+    "research_review": {
+      "status": "pending_external_verification",
+      "issues": [],
+      "required_evidence": [
+        "identity and lifespan",
+        "career or marriage anchor and date",
+        "historical basis for ability",
+        "portrait attribution"
+      ],
+      "rating_policy": "Only relevant attributes rated after evidence review; numeric ratings are gameplay judgments."
+    },
+    "career_entry_proposal": 1787
+  },
+  {
+    "id": "gb_historical_02_05",
+    "name": "Charles Cornwallis",
+    "review_status": "pending",
+    "attributes": {
+      "military": null,
+      "naval": null,
+      "tactics": null,
+      "logistics": null,
+      "administration": null,
+      "economics": null,
+      "diplomacy": null,
+      "charisma": null,
+      "loyalty": null,
+      "prestige": null
+    },
+    "traits": [],
+    "modifiers": {},
+    "historical_evidence": [],
+    "portrait_paths": [
+      "GB_HISTORICAL_02/05.webp"
+    ],
+    "historical_trait_draft": {
+      "name": "Colonial administration",
+      "unlock_year": 1786,
+      "modifiers": {
+        "administration": 10
+      },
+      "historical_anchor": "Governor-General of Bengal",
+      "evidence_status": "unverified_draft",
+      "sources": [],
+      "requires_campaign_marriage": false,
+      "requires_campaign_office": true
+    },
+    "attribute_rating_status": "unrated_pending_evidence",
+    "research_review": {
+      "status": "pending_external_verification",
+      "issues": [],
+      "required_evidence": [
+        "identity and lifespan",
+        "career or marriage anchor and date",
+        "historical basis for ability",
+        "portrait attribution"
+      ],
+      "rating_policy": "Only relevant attributes rated after evidence review; numeric ratings are gameplay judgments."
+    },
+    "career_evidence_review": {
+      "historical_anchor": "Governor-general and commander-in-chief in India from 1786; instituted civil and military reforms.",
+      "source": "https://academic.oup.com/reference/62399/reference-article-abstract/555372410",
+      "proposed_ability": "Administrative reform",
+      "proposed_unlock_year": 1786,
+      "proposed_modifier": {
+        "administration": 10
+      },
+      "status": "source_supported_anchor_pending_balance_and_activation"
+    }
+  },
+  {
+    "id": "gb_historical_02_06",
+    "name": "John Moore",
+    "review_status": "pending",
+    "attributes": {
+      "military": null,
+      "naval": null,
+      "tactics": null,
+      "logistics": null,
+      "administration": null,
+      "economics": null,
+      "diplomacy": null,
+      "charisma": null,
+      "loyalty": null,
+      "prestige": null
+    },
+    "traits": [],
+    "modifiers": {},
+    "historical_evidence": [
+      {
+        "summary": "Commissioned in 1776; major-general in January 1798; developed light infantry training at Shorncliffe in 1803; died 16 January 1809.",
+        "source": "https://www.dib.ie/biography/moore-sir-john-a5939"
+      }
+    ],
+    "portrait_paths": [
+      "GB_HISTORICAL_02/06.webp"
+    ],
+    "historical_trait_draft": {
+      "name": "Light infantry training",
+      "unlock_year": 1803,
+      "modifiers": {
+        "infantry_training": 12
+      },
+      "historical_anchor": "Shorncliffe training system",
+      "evidence_status": "source_supported_pending_balance",
+      "sources": [
+        "https://www.dib.ie/biography/moore-sir-john-a5939"
+      ],
+      "requires_campaign_marriage": false,
+      "requires_campaign_office": false
+    },
+    "attribute_rating_status": "unrated_pending_evidence",
+    "research_review": {
+      "status": "pending_external_verification",
+      "issues": [],
+      "required_evidence": [
+        "identity and lifespan",
+        "career or marriage anchor and date",
+        "historical basis for ability",
+        "portrait attribution"
+      ],
+      "rating_policy": "Only relevant attributes rated after evidence review; numeric ratings are gameplay judgments."
+    },
+    "career_entry_proposal": 1780
+  },
+  {
+    "id": "gb_historical_02_07",
+    "name": "Richard Howe",
+    "review_status": "pending",
+    "attributes": {
+      "military": null,
+      "naval": null,
+      "tactics": null,
+      "logistics": null,
+      "administration": null,
+      "economics": null,
+      "diplomacy": null,
+      "charisma": null,
+      "loyalty": null,
+      "prestige": null
+    },
+    "traits": [],
+    "modifiers": {},
+    "historical_evidence": [],
+    "portrait_paths": [
+      "GB_HISTORICAL_02/07.webp"
+    ],
+    "historical_trait_draft": {
+      "name": "Fleet coordination",
+      "unlock_year": 1794,
+      "modifiers": {
+        "naval_combat": 12
+      },
+      "historical_anchor": "Glorious First of June",
+      "evidence_status": "unverified_draft",
+      "sources": [],
+      "requires_campaign_marriage": false,
+      "requires_campaign_office": false
+    },
+    "attribute_rating_status": "unrated_pending_evidence",
+    "research_review": {
+      "status": "pending_external_verification",
+      "issues": [],
+      "required_evidence": [
+        "identity and lifespan",
+        "career or marriage anchor and date",
+        "historical basis for ability",
+        "portrait attribution"
+      ],
+      "rating_policy": "Only relevant attributes rated after evidence review; numeric ratings are gameplay judgments."
+    },
+    "career_evidence_review": {
+      "historical_anchor": "Victory at the Glorious First of June, 1 June 1794.",
+      "source": "https://www.rmg.co.uk/collections/objects/rmgc-object-155786",
+      "proposed_ability": "Fleet coordination",
+      "proposed_unlock_year": 1794,
+      "proposed_modifier": {
+        "naval": 12
+      },
+      "status": "source_supported_anchor_pending_balance_and_activation"
+    }
+  },
+  {
+    "id": "gb_historical_02_08",
+    "name": "John Jervis",
+    "review_status": "pending",
+    "attributes": {
+      "military": null,
+      "naval": null,
+      "tactics": null,
+      "logistics": null,
+      "administration": null,
+      "economics": null,
+      "diplomacy": null,
+      "charisma": null,
+      "loyalty": null,
+      "prestige": null
+    },
+    "traits": [],
+    "modifiers": {},
+    "historical_evidence": [],
+    "portrait_paths": [
+      "GB_HISTORICAL_02/08.webp"
+    ],
+    "historical_trait_draft": {
+      "name": "Naval discipline",
+      "unlock_year": 1797,
+      "modifiers": {
+        "fleet_morale": 10
+      },
+      "historical_anchor": "Command at Cape St Vincent",
+      "evidence_status": "unverified_draft",
+      "sources": [],
+      "requires_campaign_marriage": false,
+      "requires_campaign_office": false
+    },
+    "attribute_rating_status": "unrated_pending_evidence",
+    "research_review": {
+      "status": "pending_external_verification",
+      "issues": [],
+      "required_evidence": [
+        "identity and lifespan",
+        "career or marriage anchor and date",
+        "historical basis for ability",
+        "portrait attribution"
+      ],
+      "rating_policy": "Only relevant attributes rated after evidence review; numeric ratings are gameplay judgments."
+    },
+    "career_evidence_review": {
+      "historical_anchor": "Victory at Cape St Vincent, 14 February 1797.",
+      "source": "https://www.rmg.co.uk/collections/objects/rmgc-object-155786",
+      "proposed_ability": "Fleet discipline",
+      "proposed_unlock_year": 1797,
+      "proposed_modifier": {
+        "naval": 12
+      },
+      "status": "source_supported_anchor_pending_balance_and_activation"
+    }
+  },
+  {
+    "id": "gb_historical_02_09",
+    "name": "Cuthbert Collingwood",
+    "review_status": "pending",
+    "attributes": {
+      "military": null,
+      "naval": null,
+      "tactics": null,
+      "logistics": null,
+      "administration": null,
+      "economics": null,
+      "diplomacy": null,
+      "charisma": null,
+      "loyalty": null,
+      "prestige": null
+    },
+    "traits": [],
+    "modifiers": {},
+    "historical_evidence": [],
+    "portrait_paths": [
+      "GB_HISTORICAL_02/09.webp"
+    ],
+    "historical_trait_draft": {
+      "name": "Fleet continuity",
+      "unlock_year": 1805,
+      "modifiers": {
+        "fleet_morale": 12
+      },
+      "historical_anchor": "Command following Trafalgar",
+      "evidence_status": "unverified_draft",
+      "sources": [],
+      "requires_campaign_marriage": false,
+      "requires_campaign_office": false
+    },
+    "attribute_rating_status": "unrated_pending_evidence",
+    "research_review": {
+      "status": "pending_external_verification",
+      "issues": [],
+      "required_evidence": [
+        "identity and lifespan",
+        "career or marriage anchor and date",
+        "historical basis for ability",
+        "portrait attribution"
+      ],
+      "rating_policy": "Only relevant attributes rated after evidence review; numeric ratings are gameplay judgments."
+    },
+    "career_evidence_review": {
+      "historical_anchor": "Commanded a brig from 20 June 1779; succeeded Nelson in command at Trafalgar in 1805.",
+      "source": "https://co-curate.ncl.ac.uk/admiral-lord-collingwood/",
+      "proposed_ability": "Command continuity",
+      "proposed_unlock_year": 1805,
+      "proposed_modifier": {
+        "naval": 10
+      },
+      "status": "source_supported_anchor_pending_balance_and_activation"
+    }
+  },
+  {
+    "id": "ot_historical_01_01",
+    "name": "Nakşidil Sultan",
+    "review_status": "pending",
+    "attributes": {
+      "military": null,
+      "naval": null,
+      "tactics": null,
+      "logistics": null,
+      "administration": null,
+      "economics": null,
+      "diplomacy": null,
+      "charisma": null,
+      "loyalty": null,
+      "prestige": null
+    },
+    "traits": [],
+    "modifiers": {},
+    "historical_evidence": [],
+    "portrait_paths": [
+      "OT_HISTORICAL_01/01.webp"
+    ],
+    "historical_trait_draft": {
+      "name": "Valide household influence",
+      "unlock_year": 1808,
+      "modifiers": {
+        "prestige": 6
+      },
+      "historical_anchor": "Position as mother of Mahmud II",
+      "evidence_status": "unverified_draft",
+      "sources": [],
+      "requires_campaign_marriage": false,
+      "requires_campaign_office": false
+    },
+    "attribute_rating_status": "unrated_pending_evidence",
+    "research_review": {
+      "status": "pending_external_verification",
+      "issues": [],
+      "required_evidence": [
+        "identity and lifespan",
+        "career or marriage anchor and date",
+        "historical basis for ability",
+        "portrait attribution"
+      ],
+      "rating_policy": "Only relevant attributes rated after evidence review; numeric ratings are gameplay judgments."
+    }
+  },
+  {
+    "id": "ot_historical_01_02",
+    "name": "Mihrişah Sultan",
+    "review_status": "pending",
+    "attributes": {
+      "military": null,
+      "naval": null,
+      "tactics": null,
+      "logistics": null,
+      "administration": null,
+      "economics": null,
+      "diplomacy": null,
+      "charisma": null,
+      "loyalty": null,
+      "prestige": null
+    },
+    "traits": [],
+    "modifiers": {},
+    "historical_evidence": [],
+    "portrait_paths": [
+      "OT_HISTORICAL_01/02.webp"
+    ],
+    "historical_trait_draft": {
+      "name": "Charitable foundations",
+      "unlock_year": 1789,
+      "modifiers": {
+        "administration": 6
+      },
+      "historical_anchor": "Valide Sultan and charitable patronage",
+      "evidence_status": "unverified_draft",
+      "sources": [],
+      "requires_campaign_marriage": false,
+      "requires_campaign_office": true
+    },
+    "attribute_rating_status": "unrated_pending_evidence",
+    "research_review": {
+      "status": "pending_external_verification",
+      "issues": [],
+      "required_evidence": [
+        "identity and lifespan",
+        "career or marriage anchor and date",
+        "historical basis for ability",
+        "portrait attribution"
+      ],
+      "rating_policy": "Only relevant attributes rated after evidence review; numeric ratings are gameplay judgments."
+    }
+  },
+  {
+    "id": "ot_historical_01_03",
+    "name": "Esma Sultan (daughter of Abdul Hamid I)",
+    "review_status": "pending",
+    "attributes": {
+      "military": null,
+      "naval": null,
+      "tactics": null,
+      "logistics": null,
+      "administration": null,
+      "economics": null,
+      "diplomacy": null,
+      "charisma": null,
+      "loyalty": null,
+      "prestige": null
+    },
+    "traits": [],
+    "modifiers": {},
+    "historical_evidence": [],
+    "portrait_paths": [
+      "OT_HISTORICAL_01/03.webp"
+    ],
+    "historical_trait_draft": {
+      "name": "Imperial household networks",
+      "unlock_year": 1792,
+      "modifiers": {
+        "prestige": 5
+      },
+      "historical_anchor": "Marriage and Ottoman court position",
+      "evidence_status": "unverified_draft",
+      "sources": [],
+      "requires_campaign_marriage": true,
+      "requires_campaign_office": false
+    },
+    "attribute_rating_status": "unrated_pending_evidence",
+    "research_review": {
+      "status": "pending_external_verification",
+      "issues": [
+        "trait unlock before age 16"
+      ],
+      "required_evidence": [
+        "identity and lifespan",
+        "career or marriage anchor and date",
+        "historical basis for ability",
+        "portrait attribution"
+      ],
+      "rating_policy": "Only relevant attributes rated after evidence review; numeric ratings are gameplay judgments."
+    }
+  },
+  {
+    "id": "ot_historical_01_04",
+    "name": "Selim III",
+    "review_status": "pending",
+    "attributes": {
+      "military": null,
+      "naval": null,
+      "tactics": null,
+      "logistics": null,
+      "administration": null,
+      "economics": null,
+      "diplomacy": null,
+      "charisma": null,
+      "loyalty": null,
+      "prestige": null
+    },
+    "traits": [],
+    "modifiers": {},
+    "historical_evidence": [],
+    "portrait_paths": [
+      "OT_HISTORICAL_01/04.webp"
+    ],
+    "historical_trait_draft": {
+      "name": "New order reforms",
+      "unlock_year": 1793,
+      "modifiers": {
+        "military_research": 12
+      },
+      "historical_anchor": "Nizam-i Cedid reforms",
+      "evidence_status": "unverified_draft",
+      "sources": [],
+      "requires_campaign_marriage": false,
+      "requires_campaign_office": false
+    },
+    "attribute_rating_status": "unrated_pending_evidence",
+    "research_review": {
+      "status": "pending_external_verification",
+      "issues": [],
+      "required_evidence": [
+        "identity and lifespan",
+        "career or marriage anchor and date",
+        "historical basis for ability",
+        "portrait attribution"
+      ],
+      "rating_policy": "Only relevant attributes rated after evidence review; numeric ratings are gameplay judgments."
+    }
+  },
+  {
+    "id": "ot_historical_01_05",
+    "name": "Mustafa IV",
+    "review_status": "pending",
+    "attributes": {
+      "military": null,
+      "naval": null,
+      "tactics": null,
+      "logistics": null,
+      "administration": null,
+      "economics": null,
+      "diplomacy": null,
+      "charisma": null,
+      "loyalty": null,
+      "prestige": null
+    },
+    "traits": [],
+    "modifiers": {},
+    "historical_evidence": [],
+    "portrait_paths": [
+      "OT_HISTORICAL_01/05.webp"
+    ],
+    "historical_trait_draft": {
+      "name": "Court faction dependence",
+      "unlock_year": 1807,
+      "modifiers": {
+        "administration": -5
+      },
+      "historical_anchor": "Accession during opposition to Selim III reforms",
+      "evidence_status": "unverified_draft",
+      "sources": [],
+      "requires_campaign_marriage": false,
+      "requires_campaign_office": true
+    },
+    "attribute_rating_status": "unrated_pending_evidence",
+    "research_review": {
+      "status": "pending_external_verification",
+      "issues": [],
+      "required_evidence": [
+        "identity and lifespan",
+        "career or marriage anchor and date",
+        "historical basis for ability",
+        "portrait attribution"
+      ],
+      "rating_policy": "Only relevant attributes rated after evidence review; numeric ratings are gameplay judgments."
+    }
+  },
+  {
+    "id": "ot_historical_01_06",
+    "name": "Mahmud II",
+    "review_status": "pending",
+    "attributes": {
+      "military": null,
+      "naval": null,
+      "tactics": null,
+      "logistics": null,
+      "administration": null,
+      "economics": null,
+      "diplomacy": null,
+      "charisma": null,
+      "loyalty": null,
+      "prestige": null
+    },
+    "traits": [],
+    "modifiers": {},
+    "historical_evidence": [],
+    "portrait_paths": [
+      "OT_HISTORICAL_01/06.webp"
+    ],
+    "historical_trait_draft": {
+      "name": "Centralization",
+      "unlock_year": 1808,
+      "modifiers": {
+        "administration": 8
+      },
+      "historical_anchor": "Accession and subsequent centralizing policies",
+      "evidence_status": "unverified_draft",
+      "sources": [],
+      "requires_campaign_marriage": false,
+      "requires_campaign_office": true
+    },
+    "attribute_rating_status": "unrated_pending_evidence",
+    "research_review": {
+      "status": "pending_external_verification",
+      "issues": [],
+      "required_evidence": [
+        "identity and lifespan",
+        "career or marriage anchor and date",
+        "historical basis for ability",
+        "portrait attribution"
+      ],
+      "rating_policy": "Only relevant attributes rated after evidence review; numeric ratings are gameplay judgments."
+    }
+  },
+  {
+    "id": "ot_historical_01_07",
+    "name": "Alemdar Mustafa Pasha",
+    "review_status": "pending",
+    "attributes": {
+      "military": null,
+      "naval": null,
+      "tactics": null,
+      "logistics": null,
+      "administration": null,
+      "economics": null,
+      "diplomacy": null,
+      "charisma": null,
+      "loyalty": null,
+      "prestige": null
+    },
+    "traits": [],
+    "modifiers": {},
+    "historical_evidence": [],
+    "portrait_paths": [
+      "OT_HISTORICAL_01/07.webp"
+    ],
+    "historical_trait_draft": {
+      "name": "Provincial mobilization",
+      "unlock_year": 1808,
+      "modifiers": {
+        "recruitment": 10
+      },
+      "historical_anchor": "Political and military intervention in 1808",
+      "evidence_status": "unverified_draft",
+      "sources": [],
+      "requires_campaign_marriage": false,
+      "requires_campaign_office": false
+    },
+    "attribute_rating_status": "unrated_pending_evidence",
+    "research_review": {
+      "status": "pending_external_verification",
+      "issues": [
+        "trait unlock at or after recorded death year"
+      ],
+      "required_evidence": [
+        "identity and lifespan",
+        "career or marriage anchor and date",
+        "historical basis for ability",
+        "portrait attribution"
+      ],
+      "rating_policy": "Only relevant attributes rated after evidence review; numeric ratings are gameplay judgments."
+    }
+  },
+  {
+    "id": "ot_historical_01_08",
+    "name": "Ahmed al-Jazzar (Cezzar Ahmed Pasha)",
+    "review_status": "pending",
+    "attributes": {
+      "military": null,
+      "naval": null,
+      "tactics": null,
+      "logistics": null,
+      "administration": null,
+      "economics": null,
+      "diplomacy": null,
+      "charisma": null,
+      "loyalty": null,
+      "prestige": null
+    },
+    "traits": [],
+    "modifiers": {},
+    "historical_evidence": [],
+    "portrait_paths": [
+      "OT_HISTORICAL_01/08.webp"
+    ],
+    "historical_trait_draft": {
+      "name": "Fortress defense",
+      "unlock_year": 1799,
+      "modifiers": {
+        "fort_defense": 15
+      },
+      "historical_anchor": "Defense of Acre",
+      "evidence_status": "unverified_draft",
+      "sources": [],
+      "requires_campaign_marriage": false,
+      "requires_campaign_office": false
+    },
+    "attribute_rating_status": "unrated_pending_evidence",
+    "research_review": {
+      "status": "pending_external_verification",
+      "issues": [],
+      "required_evidence": [
+        "identity and lifespan",
+        "career or marriage anchor and date",
+        "historical basis for ability",
+        "portrait attribution"
+      ],
+      "rating_policy": "Only relevant attributes rated after evidence review; numeric ratings are gameplay judgments."
+    }
+  },
+  {
+    "id": "ot_historical_01_09",
+    "name": "Yusuf Ziya Pasha",
+    "review_status": "pending",
+    "attributes": {
+      "military": null,
+      "naval": null,
+      "tactics": null,
+      "logistics": null,
+      "administration": null,
+      "economics": null,
+      "diplomacy": null,
+      "charisma": null,
+      "loyalty": null,
+      "prestige": null
+    },
+    "traits": [],
+    "modifiers": {},
+    "historical_evidence": [],
+    "portrait_paths": [
+      "OT_HISTORICAL_01/09.webp"
+    ],
+    "historical_trait_draft": {
+      "name": "Provincial administration",
+      "unlock_year": 1798,
+      "modifiers": {
+        "administration": 6
+      },
+      "historical_anchor": "Grand vizier appointment; identity and dates need verification",
+      "evidence_status": "unverified_draft",
+      "sources": [],
+      "requires_campaign_marriage": false,
+      "requires_campaign_office": true
+    },
+    "attribute_rating_status": "unrated_pending_evidence",
+    "research_review": {
+      "status": "pending_external_verification",
+      "issues": [
+        "missing lifespan on at least one portrait record",
+        "Verify grand vizier identity and lifespan."
+      ],
+      "required_evidence": [
+        "identity and lifespan",
+        "career or marriage anchor and date",
+        "historical basis for ability",
+        "portrait attribution"
+      ],
+      "rating_policy": "Only relevant attributes rated after evidence review; numeric ratings are gameplay judgments."
+    }
+  },
+  {
+    "id": "pr_historical_01_01",
+    "name": "Louise of Mecklenburg-Strelitz",
+    "review_status": "pending",
+    "attributes": {
+      "military": null,
+      "naval": null,
+      "tactics": null,
+      "logistics": null,
+      "administration": null,
+      "economics": null,
+      "diplomacy": null,
+      "charisma": null,
+      "loyalty": null,
+      "prestige": null
+    },
+    "traits": [],
+    "modifiers": {},
+    "historical_evidence": [],
+    "portrait_paths": [
+      "PR_HISTORICAL_01/01.webp"
+    ],
+    "historical_trait_draft": {
+      "name": "Royal public diplomacy",
+      "unlock_year": 1807,
+      "modifiers": {
+        "diplomacy": 8
+      },
+      "historical_anchor": "Meeting with Napoleon at Tilsit",
+      "evidence_status": "unverified_draft",
+      "sources": [],
+      "requires_campaign_marriage": false,
+      "requires_campaign_office": false
+    },
+    "attribute_rating_status": "unrated_pending_evidence",
+    "research_review": {
+      "status": "pending_external_verification",
+      "issues": [],
+      "required_evidence": [
+        "identity and lifespan",
+        "career or marriage anchor and date",
+        "historical basis for ability",
+        "portrait attribution"
+      ],
+      "rating_policy": "Only relevant attributes rated after evidence review; numeric ratings are gameplay judgments."
+    }
+  },
+  {
+    "id": "pr_historical_01_02",
+    "name": "Frederick William II",
+    "review_status": "pending",
+    "attributes": {
+      "military": null,
+      "naval": null,
+      "tactics": null,
+      "logistics": null,
+      "administration": null,
+      "economics": null,
+      "diplomacy": null,
+      "charisma": null,
+      "loyalty": null,
+      "prestige": null
+    },
+    "traits": [],
+    "modifiers": {},
+    "historical_evidence": [],
+    "portrait_paths": [
+      "PR_HISTORICAL_01/02.webp"
+    ],
+    "historical_trait_draft": {
+      "name": "Territorial expansion",
+      "unlock_year": 1793,
+      "modifiers": {
+        "administration": 5
+      },
+      "historical_anchor": "Prussian territorial gains during partitions of Poland",
+      "evidence_status": "unverified_draft",
+      "sources": [],
+      "requires_campaign_marriage": false,
+      "requires_campaign_office": false
+    },
+    "attribute_rating_status": "unrated_pending_evidence",
+    "research_review": {
+      "status": "pending_external_verification",
+      "issues": [],
+      "required_evidence": [
+        "identity and lifespan",
+        "career or marriage anchor and date",
+        "historical basis for ability",
+        "portrait attribution"
+      ],
+      "rating_policy": "Only relevant attributes rated after evidence review; numeric ratings are gameplay judgments."
+    }
+  },
+  {
+    "id": "pr_historical_01_03",
+    "name": "Frederick William III",
+    "review_status": "pending",
+    "attributes": {
+      "military": null,
+      "naval": null,
+      "tactics": null,
+      "logistics": null,
+      "administration": null,
+      "economics": null,
+      "diplomacy": null,
+      "charisma": null,
+      "loyalty": null,
+      "prestige": null
+    },
+    "traits": [],
+    "modifiers": {},
+    "historical_evidence": [],
+    "portrait_paths": [
+      "PR_HISTORICAL_01/03.webp"
+    ],
+    "historical_trait_draft": {
+      "name": "State reconstruction",
+      "unlock_year": 1807,
+      "modifiers": {
+        "administration": 8
+      },
+      "historical_anchor": "Reform era after defeat by France",
+      "evidence_status": "unverified_draft",
+      "sources": [],
+      "requires_campaign_marriage": false,
+      "requires_campaign_office": false
+    },
+    "attribute_rating_status": "unrated_pending_evidence",
+    "research_review": {
+      "status": "pending_external_verification",
+      "issues": [],
+      "required_evidence": [
+        "identity and lifespan",
+        "career or marriage anchor and date",
+        "historical basis for ability",
+        "portrait attribution"
+      ],
+      "rating_policy": "Only relevant attributes rated after evidence review; numeric ratings are gameplay judgments."
+    }
+  },
+  {
+    "id": "pr_historical_01_04",
+    "name": "Gerhard von Scharnhorst",
+    "review_status": "pending",
+    "attributes": {
+      "military": null,
+      "naval": null,
+      "tactics": null,
+      "logistics": null,
+      "administration": null,
+      "economics": null,
+      "diplomacy": null,
+      "charisma": null,
+      "loyalty": null,
+      "prestige": null
+    },
+    "traits": [],
+    "modifiers": {},
+    "historical_evidence": [],
+    "portrait_paths": [
+      "PR_HISTORICAL_01/04.webp"
+    ],
+    "historical_trait_draft": {
+      "name": "Military reform",
+      "unlock_year": 1807,
+      "modifiers": {
+        "military_research": 15
+      },
+      "historical_anchor": "Prussian military reform commission",
+      "evidence_status": "unverified_draft",
+      "sources": [],
+      "requires_campaign_marriage": false,
+      "requires_campaign_office": false
+    },
+    "attribute_rating_status": "unrated_pending_evidence",
+    "research_review": {
+      "status": "pending_external_verification",
+      "issues": [],
+      "required_evidence": [
+        "identity and lifespan",
+        "career or marriage anchor and date",
+        "historical basis for ability",
+        "portrait attribution"
+      ],
+      "rating_policy": "Only relevant attributes rated after evidence review; numeric ratings are gameplay judgments."
+    },
+    "prussian_career_review": {
+      "historical_anchor": "Entered Prussian service in 1801; chaired military reform commission in 1807.",
+      "sources": [
+        "https://www.edb.gov.hk/attachment/en/curriculum-development/kla/pshe/references-and-resources/history/military_history/EDB_Military%20History%20ENG_Intro-First%20Part.pdf",
+        "https://www.ebsco.com/research-starters/history/gerhard-johann-david-von-scharnhorst/"
+      ],
+      "proposed_ability": "Military modernization",
+      "proposed_unlock_year": 1807,
+      "proposed_modifier": {
+        "military": 12
+      },
+      "prussian_service_entry_year": 1801,
+      "conditions": "Requires military reform appointment.",
+      "status": "source_supported_anchor_pending_balance_and_activation"
+    }
+  },
+  {
+    "id": "pr_historical_01_05",
+    "name": "August Neidhardt von Gneisenau",
+    "review_status": "pending",
+    "attributes": {
+      "military": null,
+      "naval": null,
+      "tactics": null,
+      "logistics": null,
+      "administration": null,
+      "economics": null,
+      "diplomacy": null,
+      "charisma": null,
+      "loyalty": null,
+      "prestige": null
+    },
+    "traits": [],
+    "modifiers": {},
+    "historical_evidence": [],
+    "portrait_paths": [
+      "PR_HISTORICAL_01/05.webp"
+    ],
+    "historical_trait_draft": {
+      "name": "Fortress defense",
+      "unlock_year": 1807,
+      "modifiers": {
+        "fort_defense": 15
+      },
+      "historical_anchor": "Defense of Kolberg",
+      "evidence_status": "unverified_draft",
+      "sources": [],
+      "requires_campaign_marriage": false,
+      "requires_campaign_office": false
+    },
+    "attribute_rating_status": "unrated_pending_evidence",
+    "research_review": {
+      "status": "pending_external_verification",
+      "issues": [],
+      "required_evidence": [
+        "identity and lifespan",
+        "career or marriage anchor and date",
+        "historical basis for ability",
+        "portrait attribution"
+      ],
+      "rating_policy": "Only relevant attributes rated after evidence review; numeric ratings are gameplay judgments."
+    },
+    "prussian_career_review": {
+      "historical_anchor": "Entered Prussian service in 1786; defended Kolberg in 1807.",
+      "sources": [
+        "https://www.historyofwar.org/articles/people_gneisenau.html",
+        "https://www.archives.gov/files/research/captured-german-records/microfilm/m211.pdf"
+      ],
+      "proposed_ability": "Fortress defense",
+      "proposed_unlock_year": 1807,
+      "proposed_modifier": {
+        "defense": 15
+      },
+      "prussian_service_entry_year": 1786,
+      "conditions": "Requires assigned fortress defense command.",
+      "status": "source_supported_anchor_pending_balance_and_activation"
+    }
+  },
+  {
+    "id": "pr_historical_01_06",
+    "name": "Carl von Clausewitz",
+    "review_status": "pending",
+    "attributes": {
+      "military": null,
+      "naval": null,
+      "tactics": null,
+      "logistics": null,
+      "administration": null,
+      "economics": null,
+      "diplomacy": null,
+      "charisma": null,
+      "loyalty": null,
+      "prestige": null
+    },
+    "traits": [],
+    "modifiers": {},
+    "historical_evidence": [],
+    "portrait_paths": [
+      "PR_HISTORICAL_01/06.webp"
+    ],
+    "historical_trait_draft": {
+      "name": "Staff analysis",
+      "unlock_year": 1812,
+      "modifiers": {
+        "tactics": 10
+      },
+      "historical_anchor": "Staff service during Napoleonic wars",
+      "evidence_status": "unverified_draft",
+      "sources": [],
+      "requires_campaign_marriage": false,
+      "requires_campaign_office": false
+    },
+    "attribute_rating_status": "unrated_pending_evidence",
+    "research_review": {
+      "status": "pending_external_verification",
+      "issues": [],
+      "required_evidence": [
+        "identity and lifespan",
+        "career or marriage anchor and date",
+        "historical basis for ability",
+        "portrait attribution"
+      ],
+      "rating_policy": "Only relevant attributes rated after evidence review; numeric ratings are gameplay judgments."
+    }
+  },
+  {
+    "id": "pr_historical_01_07",
+    "name": "Ludwig Yorck von Wartenburg",
+    "review_status": "pending",
+    "attributes": {
+      "military": null,
+      "naval": null,
+      "tactics": null,
+      "logistics": null,
+      "administration": null,
+      "economics": null,
+      "diplomacy": null,
+      "charisma": null,
+      "loyalty": null,
+      "prestige": null
+    },
+    "traits": [],
+    "modifiers": {},
+    "historical_evidence": [],
+    "portrait_paths": [
+      "PR_HISTORICAL_01/07.webp"
+    ],
+    "historical_trait_draft": {
+      "name": "Independent diplomacy",
+      "unlock_year": 1812,
+      "modifiers": {
+        "diplomatic_influence": 10
+      },
+      "historical_anchor": "Convention of Tauroggen",
+      "evidence_status": "unverified_draft",
+      "sources": [],
+      "requires_campaign_marriage": false,
+      "requires_campaign_office": false
+    },
+    "attribute_rating_status": "unrated_pending_evidence",
+    "research_review": {
+      "status": "pending_external_verification",
+      "issues": [],
+      "required_evidence": [
+        "identity and lifespan",
+        "career or marriage anchor and date",
+        "historical basis for ability",
+        "portrait attribution"
+      ],
+      "rating_policy": "Only relevant attributes rated after evidence review; numeric ratings are gameplay judgments."
+    }
+  },
+  {
+    "id": "pr_historical_01_08",
+    "name": "Karl August von Hardenberg",
+    "review_status": "pending",
+    "attributes": {
+      "military": null,
+      "naval": null,
+      "tactics": null,
+      "logistics": null,
+      "administration": null,
+      "economics": null,
+      "diplomacy": null,
+      "charisma": null,
+      "loyalty": null,
+      "prestige": null
+    },
+    "traits": [],
+    "modifiers": {},
+    "historical_evidence": [],
+    "portrait_paths": [
+      "PR_HISTORICAL_01/08.webp"
+    ],
+    "historical_trait_draft": {
+      "name": "Administrative reform",
+      "unlock_year": 1810,
+      "modifiers": {
+        "administration": 12
+      },
+      "historical_anchor": "Prussian state reforms",
+      "evidence_status": "unverified_draft",
+      "sources": [],
+      "requires_campaign_marriage": false,
+      "requires_campaign_office": false
+    },
+    "attribute_rating_status": "unrated_pending_evidence",
+    "research_review": {
+      "status": "pending_external_verification",
+      "issues": [],
+      "required_evidence": [
+        "identity and lifespan",
+        "career or marriage anchor and date",
+        "historical basis for ability",
+        "portrait attribution"
+      ],
+      "rating_policy": "Only relevant attributes rated after evidence review; numeric ratings are gameplay judgments."
+    },
+    "career_review": {
+      "historical_anchor": "Chancellor from 1810; cabinet pursued market and tax reforms.",
+      "sources": [
+        "https://germanhistorydocs.org/en/the-holy-roman-empire-1648-1815/karl-august-von-hardenberg-prussian-statesman-c-1810.pdf"
+      ],
+      "proposed_ability": "Economic modernization",
+      "proposed_unlock_year": 1810,
+      "proposed_modifier": {
+        "trade": 12,
+        "tax_revenue": 8
+      },
+      "conditions": "Requires chancellor appointment.",
+      "status": "source_supported_anchor_pending_balance_and_activation"
+    }
+  },
+  {
+    "id": "pr_historical_01_09",
+    "name": "Louis Ferdinand of Prussia",
+    "review_status": "pending",
+    "attributes": {
+      "military": null,
+      "naval": null,
+      "tactics": null,
+      "logistics": null,
+      "administration": null,
+      "economics": null,
+      "diplomacy": null,
+      "charisma": null,
+      "loyalty": null,
+      "prestige": null
+    },
+    "traits": [],
+    "modifiers": {},
+    "historical_evidence": [],
+    "portrait_paths": [
+      "PR_HISTORICAL_01/09.webp"
+    ],
+    "historical_trait_draft": {
+      "name": "Advance guard leadership",
+      "unlock_year": 1806,
+      "modifiers": {
+        "tactics": 8
+      },
+      "historical_anchor": "Command at Saalfeld",
+      "evidence_status": "unverified_draft",
+      "sources": [],
+      "requires_campaign_marriage": false,
+      "requires_campaign_office": false
+    },
+    "attribute_rating_status": "unrated_pending_evidence",
+    "research_review": {
+      "status": "pending_external_verification",
+      "issues": [
+        "trait unlock at or after recorded death year"
+      ],
+      "required_evidence": [
+        "identity and lifespan",
+        "career or marriage anchor and date",
+        "historical basis for ability",
+        "portrait attribution"
+      ],
+      "rating_policy": "Only relevant attributes rated after evidence review; numeric ratings are gameplay judgments."
+    }
+  },
+  {
+    "id": "pr_historical_02_01",
+    "name": "Louise of Prussia",
+    "review_status": "pending",
+    "attributes": {
+      "military": null,
+      "naval": null,
+      "tactics": null,
+      "logistics": null,
+      "administration": null,
+      "economics": null,
+      "diplomacy": null,
+      "charisma": null,
+      "loyalty": null,
+      "prestige": null
+    },
+    "traits": [],
+    "modifiers": {},
+    "historical_evidence": [],
+    "portrait_paths": [
+      "PR_HISTORICAL_02/01.webp"
+    ],
+    "historical_trait_draft": {
+      "name": "Radziwill dynastic connection",
+      "unlock_year": 1796,
+      "modifiers": {
+        "diplomacy": 5
+      },
+      "historical_anchor": "Marriage to Antoni Radziwill",
+      "evidence_status": "unverified_draft",
+      "sources": [],
+      "requires_campaign_marriage": true,
+      "requires_campaign_office": false
+    },
+    "attribute_rating_status": "unrated_pending_evidence",
+    "research_review": {
+      "status": "pending_external_verification",
+      "issues": [
+        "Name and spouse may conflate Louise of Prussia with Louise of Brandenburg-Schwedt; verify identity and dates."
+      ],
+      "required_evidence": [
+        "identity and lifespan",
+        "career or marriage anchor and date",
+        "historical basis for ability",
+        "portrait attribution"
+      ],
+      "rating_policy": "Only relevant attributes rated after evidence review; numeric ratings are gameplay judgments."
+    }
+  },
+  {
+    "id": "pr_historical_02_02",
+    "name": "Wilhelmine of Prussia",
+    "review_status": "pending",
+    "attributes": {
+      "military": null,
+      "naval": null,
+      "tactics": null,
+      "logistics": null,
+      "administration": null,
+      "economics": null,
+      "diplomacy": null,
+      "charisma": null,
+      "loyalty": null,
+      "prestige": null
+    },
+    "traits": [],
+    "modifiers": {},
+    "historical_evidence": [],
+    "portrait_paths": [
+      "PR_HISTORICAL_02/02.webp"
+    ],
+    "historical_trait_draft": {
+      "name": "Dutch royal connection",
+      "unlock_year": 1791,
+      "modifiers": {
+        "diplomacy": 5
+      },
+      "historical_anchor": "Marriage to future William I",
+      "evidence_status": "unverified_draft",
+      "sources": [],
+      "requires_campaign_marriage": true,
+      "requires_campaign_office": false
+    },
+    "attribute_rating_status": "unrated_pending_evidence",
+    "research_review": {
+      "status": "pending_external_verification",
+      "issues": [],
+      "required_evidence": [
+        "identity and lifespan",
+        "career or marriage anchor and date",
+        "historical basis for ability",
+        "portrait attribution"
+      ],
+      "rating_policy": "Only relevant attributes rated after evidence review; numeric ratings are gameplay judgments."
+    }
+  },
+  {
+    "id": "pr_historical_02_03",
+    "name": "Augusta of Prussia",
+    "review_status": "pending",
+    "attributes": {
+      "military": null,
+      "naval": null,
+      "tactics": null,
+      "logistics": null,
+      "administration": null,
+      "economics": null,
+      "diplomacy": null,
+      "charisma": null,
+      "loyalty": null,
+      "prestige": null
+    },
+    "traits": [],
+    "modifiers": {},
+    "historical_evidence": [],
+    "portrait_paths": [
+      "PR_HISTORICAL_02/03.webp"
+    ],
+    "historical_trait_draft": {
+      "name": "Hessian dynastic connection",
+      "unlock_year": 1797,
+      "modifiers": {
+        "diplomacy": 5
+      },
+      "historical_anchor": "Possible Augusta of Prussia married to William of Hesse; identity unresolved",
+      "evidence_status": "unverified_draft",
+      "sources": [],
+      "requires_campaign_marriage": true,
+      "requires_campaign_office": false
+    },
+    "attribute_rating_status": "unrated_pending_evidence",
+    "research_review": {
+      "status": "pending_external_verification",
+      "issues": [
+        "Ambiguous Augusta identity; verify parents, spouse and dates."
+      ],
+      "required_evidence": [
+        "identity and lifespan",
+        "career or marriage anchor and date",
+        "historical basis for ability",
+        "portrait attribution"
+      ],
+      "rating_policy": "Only relevant attributes rated after evidence review; numeric ratings are gameplay judgments."
+    }
+  },
+  {
+    "id": "pr_historical_02_04",
+    "name": "Gebhard Leberecht von Blücher",
+    "review_status": "pending",
+    "attributes": {
+      "military": null,
+      "naval": null,
+      "tactics": null,
+      "logistics": null,
+      "administration": null,
+      "economics": null,
+      "diplomacy": null,
+      "charisma": null,
+      "loyalty": null,
+      "prestige": null
+    },
+    "traits": [
+      "Relentless offensive"
+    ],
+    "modifiers": {
+      "offensive_morale": 15,
+      "pursuit": 15,
+      "retreat_losses": 5
+    },
+    "historical_evidence": [],
+    "portrait_paths": [
+      "PR_HISTORICAL_02/04.webp"
+    ],
+    "design_note": "Proposed game design; historical evidence and identity mapping require review.",
+    "historical_trait_draft": {
+      "name": "Relentless offensive",
+      "unlock_year": 1813,
+      "modifiers": {
+        "offensive_morale": 15
+      },
+      "historical_anchor": "Campaign of 1813",
+      "evidence_status": "unverified_draft",
+      "sources": [],
+      "requires_campaign_marriage": false,
+      "requires_campaign_office": false
+    },
+    "attribute_rating_status": "unrated_pending_evidence",
+    "research_review": {
+      "status": "pending_external_verification",
+      "issues": [],
+      "required_evidence": [
+        "identity and lifespan",
+        "career or marriage anchor and date",
+        "historical basis for ability",
+        "portrait attribution"
+      ],
+      "rating_policy": "Only relevant attributes rated after evidence review; numeric ratings are gameplay judgments."
+    },
+    "prussian_career_review": {
+      "historical_anchor": "Returned to active field command in 1813; aggressive leadership complemented by staff officers.",
+      "sources": [
+        "https://api.pageplace.de/preview/DT0400.9781846035425_A23441438/preview-9781846035425_A23441438.pdf"
+      ],
+      "proposed_ability": "Offensive leadership",
+      "proposed_unlock_year": 1813,
+      "proposed_modifier": {
+        "offense": 15
+      },
+      "prussian_service_entry_year": null,
+      "conditions": "Requires assigned army command; entry date still to verify.",
+      "status": "source_supported_anchor_pending_balance_and_activation"
+    }
+  },
+  {
+    "id": "pr_historical_02_05",
+    "name": "Friedrich Wilhelm Freiherr von Bülow",
+    "review_status": "pending",
+    "attributes": {
+      "military": null,
+      "naval": null,
+      "tactics": null,
+      "logistics": null,
+      "administration": null,
+      "economics": null,
+      "diplomacy": null,
+      "charisma": null,
+      "loyalty": null,
+      "prestige": null
+    },
+    "traits": [],
+    "modifiers": {},
+    "historical_evidence": [],
+    "portrait_paths": [
+      "PR_HISTORICAL_02/05.webp"
+    ],
+    "historical_trait_draft": {
+      "name": "Capital defense",
+      "unlock_year": 1813,
+      "modifiers": {
+        "defense": 12
+      },
+      "historical_anchor": "Battles of Grossbeeren and Dennewitz",
+      "evidence_status": "unverified_draft",
+      "sources": [],
+      "requires_campaign_marriage": false,
+      "requires_campaign_office": false
+    },
+    "attribute_rating_status": "unrated_pending_evidence",
+    "research_review": {
+      "status": "pending_external_verification",
+      "issues": [],
+      "required_evidence": [
+        "identity and lifespan",
+        "career or marriage anchor and date",
+        "historical basis for ability",
+        "portrait attribution"
+      ],
+      "rating_policy": "Only relevant attributes rated after evidence review; numeric ratings are gameplay judgments."
+    }
+  },
+  {
+    "id": "pr_historical_02_06",
+    "name": "Hermann von Boyen",
+    "review_status": "pending",
+    "attributes": {
+      "military": null,
+      "naval": null,
+      "tactics": null,
+      "logistics": null,
+      "administration": null,
+      "economics": null,
+      "diplomacy": null,
+      "charisma": null,
+      "loyalty": null,
+      "prestige": null
+    },
+    "traits": [],
+    "modifiers": {},
+    "historical_evidence": [],
+    "portrait_paths": [
+      "PR_HISTORICAL_02/06.webp"
+    ],
+    "historical_trait_draft": {
+      "name": "Landwehr reform",
+      "unlock_year": 1814,
+      "modifiers": {
+        "reserve_recruitment": 15,
+        "reserve_training_cost": -10
+      },
+      "historical_anchor": "War minister in 1814; military service law of 1814-09-03 established compulsory service and Landwehr. Resigned in 1812, returned in 1813, retired in 1819.",
+      "evidence_status": "source_supported_pending_review",
+      "sources": [
+        "https://www.archives.gov/files/research/captured-german-records/microfilm/m207.pdf",
+        "https://www.deutsche-biographie.de/sfz5461.html"
+      ],
+      "requires_campaign_marriage": false,
+      "requires_campaign_office": true,
+      "unlock_date": "1814-09-03"
+    },
+    "attribute_rating_status": "unrated_pending_evidence",
+    "research_review": {
+      "status": "pending_external_verification",
+      "issues": [],
+      "required_evidence": [
+        "identity and lifespan",
+        "career or marriage anchor and date",
+        "historical basis for ability",
+        "portrait attribution"
+      ],
+      "rating_policy": "Only relevant attributes rated after evidence review; numeric ratings are gameplay judgments."
+    },
+    "career_research": {
+      "historical_anchor": "War minister in 1814; military service law of 1814-09-03 established compulsory service and Landwehr. Resigned in 1812, returned in 1813, retired in 1819.",
+      "sources": [
+        "https://www.archives.gov/files/research/captured-german-records/microfilm/m207.pdf",
+        "https://www.deutsche-biographie.de/sfz5461.html"
+      ],
+      "proposed_ability": "Landwehr reform",
+      "proposed_unlock_year": 1814,
+      "proposed_unlock_date": "1814-09-03",
+      "proposed_modifier": {
+        "reserve_recruitment": 15,
+        "reserve_training_cost": -10
+      },
+      "conditions": "Requires active war minister appointment and reserve system; exact date and modifiers not implemented.",
+      "status": "source_supported_anchor_pending_balance_and_activation",
+      "service_interruption": {
+        "start_year": 1812,
+        "return_year": 1813,
+        "note": "Historical baseline; campaign may diverge."
+      }
+    }
+  },
+  {
+    "id": "pr_historical_02_07",
+    "name": "Prince Henry of Prussia",
+    "review_status": "pending",
+    "attributes": {
+      "military": null,
+      "naval": null,
+      "tactics": null,
+      "logistics": null,
+      "administration": null,
+      "economics": null,
+      "diplomacy": null,
+      "charisma": null,
+      "loyalty": null,
+      "prestige": null
+    },
+    "traits": [],
+    "modifiers": {},
+    "historical_evidence": [],
+    "portrait_paths": [
+      "PR_HISTORICAL_02/07.webp"
+    ],
+    "historical_trait_draft": {
+      "name": "Experienced operational command",
+      "unlock_year": 1780,
+      "modifiers": {
+        "tactics": 10
+      },
+      "historical_anchor": "Possible brother of Frederick II and Seven Years War commander; identity unresolved",
+      "evidence_status": "unverified_draft",
+      "sources": [],
+      "requires_campaign_marriage": false,
+      "requires_campaign_office": false
+    },
+    "attribute_rating_status": "unrated_pending_evidence",
+    "research_review": {
+      "status": "pending_external_verification",
+      "issues": [
+        "Verify which Prince Henry is depicted."
+      ],
+      "required_evidence": [
+        "identity and lifespan",
+        "career or marriage anchor and date",
+        "historical basis for ability",
+        "portrait attribution"
+      ],
+      "rating_policy": "Only relevant attributes rated after evidence review; numeric ratings are gameplay judgments."
+    }
+  },
+  {
+    "id": "pr_historical_02_08",
+    "name": "Karl vom Stein zum Altenstein",
+    "review_status": "pending",
+    "attributes": {
+      "military": null,
+      "naval": null,
+      "tactics": null,
+      "logistics": null,
+      "administration": null,
+      "economics": null,
+      "diplomacy": null,
+      "charisma": null,
+      "loyalty": null,
+      "prestige": null
+    },
+    "traits": [],
+    "modifiers": {},
+    "historical_evidence": [],
+    "portrait_paths": [
+      "PR_HISTORICAL_02/08.webp"
+    ],
+    "historical_trait_draft": {
+      "name": "Educational administration",
+      "unlock_year": 1817,
+      "modifiers": {
+        "administration": 8
+      },
+      "historical_anchor": "Prussian ministry of education",
+      "evidence_status": "unverified_draft",
+      "sources": [],
+      "requires_campaign_marriage": false,
+      "requires_campaign_office": true
+    },
+    "attribute_rating_status": "unrated_pending_evidence",
+    "research_review": {
+      "status": "pending_external_verification",
+      "issues": [],
+      "required_evidence": [
+        "identity and lifespan",
+        "career or marriage anchor and date",
+        "historical basis for ability",
+        "portrait attribution"
+      ],
+      "rating_policy": "Only relevant attributes rated after evidence review; numeric ratings are gameplay judgments."
+    },
+    "career_review": {
+      "historical_anchor": "New education ministry established in 1817; Altenstein centralized university administration.",
+      "sources": [
+        "https://yvesgingras.uqam.ca/wp-content/uploads/sites/150/Turner-GrowthProfessorialResearch-1971.pdf"
+      ],
+      "proposed_ability": "Educational modernization",
+      "proposed_unlock_year": 1817,
+      "proposed_modifier": {
+        "research": 10,
+        "administration": 5
+      },
+      "conditions": "Requires education ministry appointment; research mechanic pending.",
+      "status": "source_supported_anchor_pending_balance_and_activation"
+    }
+  },
+  {
+    "id": "pr_historical_02_09",
+    "name": "Prince Augustus of Prussia",
+    "review_status": "pending",
+    "attributes": {
+      "military": null,
+      "naval": null,
+      "tactics": null,
+      "logistics": null,
+      "administration": null,
+      "economics": null,
+      "diplomacy": null,
+      "charisma": null,
+      "loyalty": null,
+      "prestige": null
+    },
+    "traits": [],
+    "modifiers": {},
+    "historical_evidence": [],
+    "portrait_paths": [
+      "PR_HISTORICAL_02/09.webp"
+    ],
+    "historical_trait_draft": {
+      "name": "Artillery organization",
+      "unlock_year": 1813,
+      "modifiers": {
+        "tactics": 8
+      },
+      "historical_anchor": "Prussian artillery leadership",
+      "evidence_status": "unverified_draft",
+      "sources": [],
+      "requires_campaign_marriage": false,
+      "requires_campaign_office": false
+    },
+    "attribute_rating_status": "unrated_pending_evidence",
+    "research_review": {
+      "status": "pending_external_verification",
+      "issues": [],
+      "required_evidence": [
+        "identity and lifespan",
+        "career or marriage anchor and date",
+        "historical basis for ability",
+        "portrait attribution"
+      ],
+      "rating_policy": "Only relevant attributes rated after evidence review; numeric ratings are gameplay judgments."
+    }
+  },
+  {
+    "id": "ru_historical_01_01",
+    "name": "Elizabeth Alexeievna (Louise of Baden)",
+    "review_status": "pending",
+    "attributes": {
+      "military": null,
+      "naval": null,
+      "tactics": null,
+      "logistics": null,
+      "administration": null,
+      "economics": null,
+      "diplomacy": null,
+      "charisma": null,
+      "loyalty": null,
+      "prestige": null
+    },
+    "traits": [],
+    "modifiers": {},
+    "historical_evidence": [],
+    "portrait_paths": [
+      "RU_HISTORICAL_01/01.webp"
+    ],
+    "historical_trait_draft": {
+      "name": "Baden dynastic connection",
+      "unlock_year": 1793,
+      "modifiers": {
+        "diplomacy": 5
+      },
+      "historical_anchor": "Marriage to Alexander; effect gated by minimum age",
+      "evidence_status": "unverified_draft",
+      "sources": [],
+      "requires_campaign_marriage": true,
+      "requires_campaign_office": false
+    },
+    "attribute_rating_status": "unrated_pending_evidence",
+    "research_review": {
+      "status": "pending_external_verification",
+      "issues": [
+        "trait unlock before age 16"
+      ],
+      "required_evidence": [
+        "identity and lifespan",
+        "career or marriage anchor and date",
+        "historical basis for ability",
+        "portrait attribution"
+      ],
+      "rating_policy": "Only relevant attributes rated after evidence review; numeric ratings are gameplay judgments."
+    }
+  },
+  {
+    "id": "ru_historical_01_02",
+    "name": "Catherine Pavlovna of Russia",
+    "review_status": "pending",
+    "attributes": {
+      "military": null,
+      "naval": null,
+      "tactics": null,
+      "logistics": null,
+      "administration": null,
+      "economics": null,
+      "diplomacy": null,
+      "charisma": null,
+      "loyalty": null,
+      "prestige": null
+    },
+    "traits": [],
+    "modifiers": {},
+    "historical_evidence": [],
+    "portrait_paths": [
+      "RU_HISTORICAL_01/02.webp"
+    ],
+    "historical_trait_draft": {
+      "name": "Wurttemberg dynastic connection",
+      "unlock_year": 1816,
+      "modifiers": {
+        "diplomacy": 6
+      },
+      "historical_anchor": "Marriage to William of Wurttemberg",
+      "evidence_status": "unverified_draft",
+      "sources": [],
+      "requires_campaign_marriage": true,
+      "requires_campaign_office": false
+    },
+    "attribute_rating_status": "unrated_pending_evidence",
+    "research_review": {
+      "status": "pending_external_verification",
+      "issues": [],
+      "required_evidence": [
+        "identity and lifespan",
+        "career or marriage anchor and date",
+        "historical basis for ability",
+        "portrait attribution"
+      ],
+      "rating_policy": "Only relevant attributes rated after evidence review; numeric ratings are gameplay judgments."
+    }
+  },
+  {
+    "id": "ru_historical_01_03",
+    "name": "Maria Pavlovna of Russia",
+    "review_status": "pending",
+    "attributes": {
+      "military": null,
+      "naval": null,
+      "tactics": null,
+      "logistics": null,
+      "administration": null,
+      "economics": null,
+      "diplomacy": null,
+      "charisma": null,
+      "loyalty": null,
+      "prestige": null
+    },
+    "traits": [],
+    "modifiers": {},
+    "historical_evidence": [],
+    "portrait_paths": [
+      "RU_HISTORICAL_01/03.webp"
+    ],
+    "historical_trait_draft": {
+      "name": "Weimar cultural patronage",
+      "unlock_year": 1804,
+      "modifiers": {
+        "prestige": 6
+      },
+      "historical_anchor": "Marriage into Saxe-Weimar and cultural patronage",
+      "evidence_status": "unverified_draft",
+      "sources": [],
+      "requires_campaign_marriage": true,
+      "requires_campaign_office": false
+    },
+    "attribute_rating_status": "unrated_pending_evidence",
+    "research_review": {
+      "status": "pending_external_verification",
+      "issues": [],
+      "required_evidence": [
+        "identity and lifespan",
+        "career or marriage anchor and date",
+        "historical basis for ability",
+        "portrait attribution"
+      ],
+      "rating_policy": "Only relevant attributes rated after evidence review; numeric ratings are gameplay judgments."
+    }
+  },
+  {
+    "id": "ru_historical_01_04",
+    "name": "Paul I of Russia",
+    "review_status": "pending",
+    "attributes": {
+      "military": null,
+      "naval": null,
+      "tactics": null,
+      "logistics": null,
+      "administration": null,
+      "economics": null,
+      "diplomacy": null,
+      "charisma": null,
+      "loyalty": null,
+      "prestige": null
+    },
+    "traits": [],
+    "modifiers": {},
+    "historical_evidence": [],
+    "portrait_paths": [
+      "RU_HISTORICAL_01/04.webp"
+    ],
+    "historical_trait_draft": {
+      "name": "Military regulation",
+      "unlock_year": 1796,
+      "modifiers": {
+        "military": 5
+      },
+      "historical_anchor": "Army regulations during reign",
+      "evidence_status": "unverified_draft",
+      "sources": [],
+      "requires_campaign_marriage": false,
+      "requires_campaign_office": true
+    },
+    "attribute_rating_status": "unrated_pending_evidence",
+    "research_review": {
+      "status": "pending_external_verification",
+      "issues": [],
+      "required_evidence": [
+        "identity and lifespan",
+        "career or marriage anchor and date",
+        "historical basis for ability",
+        "portrait attribution"
+      ],
+      "rating_policy": "Only relevant attributes rated after evidence review; numeric ratings are gameplay judgments."
+    }
+  },
+  {
+    "id": "ru_historical_01_05",
+    "name": "Alexander I of Russia",
+    "review_status": "pending",
+    "attributes": {
+      "military": null,
+      "naval": null,
+      "tactics": null,
+      "logistics": null,
+      "administration": null,
+      "economics": null,
+      "diplomacy": null,
+      "charisma": null,
+      "loyalty": null,
+      "prestige": null
+    },
+    "traits": [],
+    "modifiers": {},
+    "historical_evidence": [],
+    "portrait_paths": [
+      "RU_HISTORICAL_01/05.webp"
+    ],
+    "historical_trait_draft": {
+      "name": "Coalition diplomacy",
+      "unlock_year": 1813,
+      "modifiers": {
+        "diplomacy": 10
+      },
+      "historical_anchor": "Role in coalition against Napoleon",
+      "evidence_status": "unverified_draft",
+      "sources": [],
+      "requires_campaign_marriage": false,
+      "requires_campaign_office": false
+    },
+    "attribute_rating_status": "unrated_pending_evidence",
+    "research_review": {
+      "status": "pending_external_verification",
+      "issues": [],
+      "required_evidence": [
+        "identity and lifespan",
+        "career or marriage anchor and date",
+        "historical basis for ability",
+        "portrait attribution"
+      ],
+      "rating_policy": "Only relevant attributes rated after evidence review; numeric ratings are gameplay judgments."
+    }
+  },
+  {
+    "id": "ru_historical_01_06",
+    "name": "Grigory Potemkin",
+    "review_status": "pending",
+    "attributes": {
+      "military": null,
+      "naval": null,
+      "tactics": null,
+      "logistics": null,
+      "administration": null,
+      "economics": null,
+      "diplomacy": null,
+      "charisma": null,
+      "loyalty": null,
+      "prestige": null
+    },
+    "traits": [],
+    "modifiers": {},
+    "historical_evidence": [],
+    "portrait_paths": [
+      "RU_HISTORICAL_01/06.webp"
+    ],
+    "historical_trait_draft": {
+      "name": "Southern development",
+      "unlock_year": 1783,
+      "modifiers": {
+        "provincial_development": 15
+      },
+      "historical_anchor": "Administration of southern imperial territories",
+      "evidence_status": "unverified_draft",
+      "sources": [],
+      "requires_campaign_marriage": false,
+      "requires_campaign_office": false
+    },
+    "attribute_rating_status": "unrated_pending_evidence",
+    "research_review": {
+      "status": "pending_external_verification",
+      "issues": [],
+      "required_evidence": [
+        "identity and lifespan",
+        "career or marriage anchor and date",
+        "historical basis for ability",
+        "portrait attribution"
+      ],
+      "rating_policy": "Only relevant attributes rated after evidence review; numeric ratings are gameplay judgments."
+    }
+  },
+  {
+    "id": "ru_historical_01_07",
+    "name": "Pyotr Bagration",
+    "review_status": "pending",
+    "attributes": {
+      "military": null,
+      "naval": null,
+      "tactics": null,
+      "logistics": null,
+      "administration": null,
+      "economics": null,
+      "diplomacy": null,
+      "charisma": null,
+      "loyalty": null,
+      "prestige": null
+    },
+    "traits": [],
+    "modifiers": {},
+    "historical_evidence": [],
+    "portrait_paths": [
+      "RU_HISTORICAL_01/07.webp"
+    ],
+    "historical_trait_draft": {
+      "name": "Rear guard tactics",
+      "unlock_year": 1805,
+      "modifiers": {
+        "retreat_loss_reduction": 12
+      },
+      "historical_anchor": "Schöngrabern engagement",
+      "evidence_status": "unverified_draft",
+      "sources": [],
+      "requires_campaign_marriage": false,
+      "requires_campaign_office": false
+    },
+    "attribute_rating_status": "unrated_pending_evidence",
+    "research_review": {
+      "status": "pending_external_verification",
+      "issues": [],
+      "required_evidence": [
+        "identity and lifespan",
+        "career or marriage anchor and date",
+        "historical basis for ability",
+        "portrait attribution"
+      ],
+      "rating_policy": "Only relevant attributes rated after evidence review; numeric ratings are gameplay judgments."
+    }
+  },
+  {
+    "id": "ru_historical_01_08",
+    "name": "Michael Andreas Barclay de Tolly",
+    "review_status": "pending",
+    "attributes": {
+      "military": null,
+      "naval": null,
+      "tactics": null,
+      "logistics": null,
+      "administration": null,
+      "economics": null,
+      "diplomacy": null,
+      "charisma": null,
+      "loyalty": null,
+      "prestige": null
+    },
+    "traits": [],
+    "modifiers": {},
+    "historical_evidence": [],
+    "portrait_paths": [
+      "RU_HISTORICAL_01/08.webp"
+    ],
+    "historical_trait_draft": {
+      "name": "Strategic withdrawal",
+      "unlock_year": 1812,
+      "modifiers": {
+        "retreat_loss_reduction": 15
+      },
+      "historical_anchor": "Russian campaign of 1812",
+      "evidence_status": "unverified_draft",
+      "sources": [],
+      "requires_campaign_marriage": false,
+      "requires_campaign_office": false
+    },
+    "attribute_rating_status": "unrated_pending_evidence",
+    "research_review": {
+      "status": "pending_external_verification",
+      "issues": [],
+      "required_evidence": [
+        "identity and lifespan",
+        "career or marriage anchor and date",
+        "historical basis for ability",
+        "portrait attribution"
+      ],
+      "rating_policy": "Only relevant attributes rated after evidence review; numeric ratings are gameplay judgments."
+    }
+  },
+  {
+    "id": "ru_historical_01_09",
+    "name": "Fyodor Ushakov",
+    "review_status": "pending",
+    "attributes": {
+      "military": null,
+      "naval": null,
+      "tactics": null,
+      "logistics": null,
+      "administration": null,
+      "economics": null,
+      "diplomacy": null,
+      "charisma": null,
+      "loyalty": null,
+      "prestige": null
+    },
+    "traits": [],
+    "modifiers": {},
+    "historical_evidence": [],
+    "portrait_paths": [
+      "RU_HISTORICAL_01/09.webp"
+    ],
+    "historical_trait_draft": {
+      "name": "Fleet maneuver",
+      "unlock_year": 1790,
+      "modifiers": {
+        "naval_combat": 15
+      },
+      "historical_anchor": "Black Sea fleet victories",
+      "evidence_status": "unverified_draft",
+      "sources": [],
+      "requires_campaign_marriage": false,
+      "requires_campaign_office": false
+    },
+    "attribute_rating_status": "unrated_pending_evidence",
+    "research_review": {
+      "status": "pending_external_verification",
+      "issues": [],
+      "required_evidence": [
+        "identity and lifespan",
+        "career or marriage anchor and date",
+        "historical basis for ability",
+        "portrait attribution"
+      ],
+      "rating_policy": "Only relevant attributes rated after evidence review; numeric ratings are gameplay judgments."
+    }
+  }
+]

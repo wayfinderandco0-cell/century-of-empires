@@ -1,0 +1,2176 @@
+{
+  "naturalEarth": {
+    "sha256": "e547d749445eaa0964aba76738090ec88f5e63c4585122170f98c67a7ea922dc",
+    "url": "https://naturalearth.s3.amazonaws.com/10m_physical/ne_10m_land.zip",
+    "rings": [
+      {
+        "shape": 3,
+        "part": 243,
+        "points": [
+          [
+            14.548024936000047,
+            35.89004140800006
+          ],
+          [
+            14.563161655000044,
+            35.870021877000056
+          ],
+          [
+            14.567149285000085,
+            35.84560781500005
+          ],
+          [
+            14.561778191000087,
+            35.82982005400004
+          ],
+          [
+            14.548024936000047,
+            35.836004950000074
+          ],
+          [
+            14.532481316000087,
+            35.821966864000046
+          ],
+          [
+            14.527517123000052,
+            35.81354401200008
+          ],
+          [
+            14.527517123000052,
+            35.801214911000045
+          ],
+          [
+            14.51148522200009,
+            35.80646393400008
+          ],
+          [
+            14.507090691000087,
+            35.808661200000074
+          ],
+          [
+            14.472666863000086,
+            35.811428127000056
+          ],
+          [
+            14.424489780000044,
+            35.82367584800005
+          ],
+          [
+            14.381521030000044,
+            35.842962958000044
+          ],
+          [
+            14.36304772200009,
+            35.86668528900009
+          ],
+          [
+            14.359873894000089,
+            35.86969635600008
+          ],
+          [
+            14.345713738000086,
+            35.87592194200005
+          ],
+          [
+            14.342621290000068,
+            35.88068268400008
+          ],
+          [
+            14.342621290000068,
+            35.91168854400007
+          ],
+          [
+            14.338226759000065,
+            35.946966864000046
+          ],
+          [
+            14.332530144000089,
+            35.96283600500004
+          ],
+          [
+            14.32203209700009,
+            35.97313060100004
+          ],
+          [
+            14.334727410000085,
+            35.98236725500004
+          ],
+          [
+            14.347504102000073,
+            35.988714911000045
+          ],
+          [
+            14.361501498000052,
+            35.99241771000004
+          ],
+          [
+            14.377289259000065,
+            35.99363841400009
+          ],
+          [
+            14.377289259000065,
+            35.98623281500005
+          ],
+          [
+            14.368174675000091,
+            35.98484935100004
+          ],
+          [
+            14.362315300000091,
+            35.982407945000034
+          ],
+          [
+            14.34937584700009,
+            35.97313060100004
+          ],
+          [
+            14.428477410000085,
+            35.965725002000056
+          ],
+          [
+            14.44507897200009,
+            35.96035390800006
+          ],
+          [
+            14.478688998000052,
+            35.93695709800005
+          ],
+          [
+            14.507823113000086,
+            35.92853424700007
+          ],
+          [
+            14.512868686000047,
+            35.920803127000056
+          ],
+          [
+            14.514008009000065,
+            35.91083405200004
+          ],
+          [
+            14.513926629000082,
+            35.900824286000045
+          ],
+          [
+            14.51929772200009,
+            35.89996979400007
+          ],
+          [
+            14.548024936000047,
+            35.89004140800006
+          ]
+        ]
+      },
+      {
+        "shape": 5,
+        "part": 90,
+        "points": [
+          [
+            14.256602410000085,
+            36.07558828300006
+          ],
+          [
+            14.28256269600007,
+            36.06785716400009
+          ],
+          [
+            14.314789259000065,
+            36.05109284100007
+          ],
+          [
+            14.334239129000082,
+            36.034369208000044
+          ],
+          [
+            14.32203209700009,
+            36.02716705900008
+          ],
+          [
+            14.30445397200009,
+            36.026597398000035
+          ],
+          [
+            14.277598504000082,
+            36.01666901200008
+          ],
+          [
+            14.260020379000082,
+            36.01349518400008
+          ],
+          [
+            14.241465691000087,
+            36.01463450700004
+          ],
+          [
+            14.220876498000052,
+            36.019191799000055
+          ],
+          [
+            14.201182488000086,
+            36.02606842700004
+          ],
+          [
+            14.18490644600007,
+            36.03461334800005
+          ],
+          [
+            14.187998894000089,
+            36.04539622600004
+          ],
+          [
+            14.184336785000085,
+            36.056301174000055
+          ],
+          [
+            14.183604363000086,
+            36.06476471600007
+          ],
+          [
+            14.195485873000052,
+            36.06810130400004
+          ],
+          [
+            14.256602410000085,
+            36.07558828300006
+          ]
+        ]
+      },
+      {
+        "shape": 8,
+        "part": 1806,
+        "points": [
+          [
+            14.332530144000089,
+            36.018866278000075
+          ],
+          [
+            14.343597852000073,
+            36.01557038000004
+          ],
+          [
+            14.350596550000091,
+            36.00950755400004
+          ],
+          [
+            14.338145379000082,
+            36.00454336100006
+          ],
+          [
+            14.327972852000073,
+            36.00328196800007
+          ],
+          [
+            14.327321811000047,
+            36.003892320000034
+          ],
+          [
+            14.324636264000048,
+            36.00344472900008
+          ],
+          [
+            14.32585696700005,
+            36.006374416000085
+          ],
+          [
+            14.323171420000051,
+            36.01166413000004
+          ],
+          [
+            14.321787957000083,
+            36.01699453300006
+          ],
+          [
+            14.325450066000087,
+            36.01911041900007
+          ],
+          [
+            14.332530144000089,
+            36.018866278000075
+          ]
+        ]
+      }
+    ],
+    "projected": [
+      [
+        [
+          695.41,
+          843.8
+        ],
+        [
+          695.79,
+          844.14
+        ],
+        [
+          695.89,
+          844.56
+        ],
+        [
+          695.75,
+          844.83
+        ],
+        [
+          695.41,
+          844.72
+        ],
+        [
+          695.03,
+          844.96
+        ],
+        [
+          694.9,
+          845.1
+        ],
+        [
+          694.9,
+          845.31
+        ],
+        [
+          694.51,
+          845.22
+        ],
+        [
+          694.4,
+          845.19
+        ],
+        [
+          693.54,
+          845.14
+        ],
+        [
+          692.35,
+          844.93
+        ],
+        [
+          691.28,
+          844.6
+        ],
+        [
+          690.83,
+          844.2
+        ],
+        [
+          690.75,
+          844.14
+        ],
+        [
+          690.4,
+          844.04
+        ],
+        [
+          690.32,
+          843.96
+        ],
+        [
+          690.32,
+          843.43
+        ],
+        [
+          690.21,
+          842.82
+        ],
+        [
+          690.07,
+          842.55
+        ],
+        [
+          689.81,
+          842.38
+        ],
+        [
+          690.12,
+          842.22
+        ],
+        [
+          690.44,
+          842.11
+        ],
+        [
+          690.79,
+          842.05
+        ],
+        [
+          691.18,
+          842.03
+        ],
+        [
+          691.18,
+          842.15
+        ],
+        [
+          690.95,
+          842.18
+        ],
+        [
+          690.81,
+          842.22
+        ],
+        [
+          690.49,
+          842.38
+        ],
+        [
+          692.45,
+          842.5
+        ],
+        [
+          692.86,
+          842.59
+        ],
+        [
+          693.69,
+          842.99
+        ],
+        [
+          694.42,
+          843.14
+        ],
+        [
+          694.54,
+          843.27
+        ],
+        [
+          694.57,
+          843.44
+        ],
+        [
+          694.57,
+          843.61
+        ],
+        [
+          694.7,
+          843.63
+        ],
+        [
+          695.41,
+          843.8
+        ]
+      ],
+      [
+        [
+          688.19,
+          840.62
+        ],
+        [
+          688.83,
+          840.75
+        ],
+        [
+          689.63,
+          841.04
+        ],
+        [
+          690.11,
+          841.33
+        ],
+        [
+          689.81,
+          841.45
+        ],
+        [
+          689.37,
+          841.46
+        ],
+        [
+          688.71,
+          841.63
+        ],
+        [
+          688.27,
+          841.69
+        ],
+        [
+          687.81,
+          841.67
+        ],
+        [
+          687.3,
+          841.59
+        ],
+        [
+          686.81,
+          841.47
+        ],
+        [
+          686.41,
+          841.32
+        ],
+        [
+          686.49,
+          841.14
+        ],
+        [
+          686.39,
+          840.95
+        ],
+        [
+          686.38,
+          840.81
+        ],
+        [
+          686.67,
+          840.75
+        ],
+        [
+          688.19,
+          840.62
+        ]
+      ],
+      [
+        [
+          690.07,
+          841.59
+        ],
+        [
+          690.34,
+          841.65
+        ],
+        [
+          690.52,
+          841.75
+        ],
+        [
+          690.21,
+          841.84
+        ],
+        [
+          689.96,
+          841.86
+        ],
+        [
+          689.94,
+          841.85
+        ],
+        [
+          689.87,
+          841.86
+        ],
+        [
+          689.9,
+          841.81
+        ],
+        [
+          689.84,
+          841.72
+        ],
+        [
+          689.8,
+          841.63
+        ],
+        [
+          689.89,
+          841.59
+        ],
+        [
+          690.07,
+          841.59
+        ]
+      ]
+    ]
+  },
+  "morocco": {
+    "source": "https://cdm21069.contentdm.oclc.org/digital/collection/p21069coll2/id/353/",
+    "seams": {
+      "rabat": [
+        [
+          187.69,
+          846.02
+        ],
+        [
+          179.89,
+          856.46
+        ],
+        [
+          163.33,
+          873.89
+        ],
+        [
+          144.94,
+          880.78
+        ],
+        [
+          120.06,
+          888.37
+        ],
+        [
+          104.12,
+          899.51
+        ],
+        [
+          100.79,
+          908.14
+        ],
+        [
+          91.37,
+          922.13
+        ],
+        [
+          92.26,
+          925
+        ],
+        [
+          194,
+          925
+        ],
+        [
+          192,
+          913
+        ],
+        [
+          197,
+          904
+        ],
+        [
+          190,
+          893
+        ],
+        [
+          184,
+          881
+        ],
+        [
+          190,
+          870
+        ],
+        [
+          185,
+          858
+        ]
+      ],
+      "fez": [
+        [
+          274.8,
+          856.4
+        ],
+        [
+          272.3,
+          857.25
+        ],
+        [
+          268.6,
+          857.1
+        ],
+        [
+          266.26,
+          856.5
+        ],
+        [
+          263.35,
+          854.76
+        ],
+        [
+          266.58,
+          856.96
+        ],
+        [
+          263.9,
+          856.71
+        ],
+        [
+          262.69,
+          855.99
+        ],
+        [
+          262.84,
+          854.52
+        ],
+        [
+          261.62,
+          853.33
+        ],
+        [
+          261.25,
+          852.6
+        ],
+        [
+          261.52,
+          851.59
+        ],
+        [
+          261.11,
+          851.36
+        ],
+        [
+          258.42,
+          854.05
+        ],
+        [
+          257.41,
+          853.95
+        ],
+        [
+          255.5,
+          854.89
+        ],
+        [
+          251.36,
+          855.63
+        ],
+        [
+          245.68,
+          854.98
+        ],
+        [
+          242.99,
+          854
+        ],
+        [
+          240.81,
+          855.38
+        ],
+        [
+          237.92,
+          855.3
+        ],
+        [
+          237.29,
+          854.8
+        ],
+        [
+          237.79,
+          854.6
+        ],
+        [
+          237.54,
+          854.41
+        ],
+        [
+          226.22,
+          856.36
+        ],
+        [
+          223.26,
+          855.87
+        ],
+        [
+          220.88,
+          853.33
+        ],
+        [
+          205.94,
+          846.1
+        ],
+        [
+          187.69,
+          846.02
+        ],
+        [
+          185,
+          858
+        ],
+        [
+          190,
+          870
+        ],
+        [
+          184,
+          881
+        ],
+        [
+          190,
+          893
+        ],
+        [
+          197,
+          904
+        ],
+        [
+          192,
+          913
+        ],
+        [
+          194,
+          925
+        ],
+        [
+          265,
+          925
+        ],
+        [
+          271,
+          908
+        ],
+        [
+          267,
+          894
+        ],
+        [
+          276,
+          882
+        ],
+        [
+          270,
+          868
+        ]
+      ]
+    },
+    "warning": "Strategic curves inferred, not surveyed 1780 borders."
+  },
+  "minorSeats": [
+    "rabat",
+    "fez",
+    "valletta"
+  ],
+  "seaKeys": [
+    "lisbon:rabat",
+    "rabat:seville",
+    "algiers:rabat",
+    "palermo:valletta",
+    "tunis:valletta",
+    "tripoli:valletta"
+  ],
+  "previousMajorRegions": [
+    {
+      "id": "london",
+      "owner": "GB",
+      "baseYield": 3,
+      "territoryWeight": 0.65,
+      "resource": "food",
+      "neighbors": [
+        "oxford",
+        "norwich"
+      ]
+    },
+    {
+      "id": "edinburgh",
+      "owner": "GB",
+      "resource": "food",
+      "neighbors": [
+        "manchester",
+        "glasgow"
+      ]
+    },
+    {
+      "id": "bristol",
+      "owner": "GB",
+      "resource": "food",
+      "neighbors": [
+        "manchester",
+        "plymouth",
+        "dublin",
+        "nantes",
+        "oxford"
+      ]
+    },
+    {
+      "id": "manchester",
+      "owner": "GB",
+      "resource": "food",
+      "neighbors": [
+        "edinburgh",
+        "bristol",
+        "norwich",
+        "dublin",
+        "oxford"
+      ]
+    },
+    {
+      "id": "norwich",
+      "owner": "GB",
+      "resource": "food",
+      "neighbors": [
+        "london",
+        "manchester"
+      ]
+    },
+    {
+      "id": "plymouth",
+      "owner": "GB",
+      "resource": "food",
+      "neighbors": [
+        "bristol",
+        "dublin",
+        "nantes"
+      ]
+    },
+    {
+      "id": "glasgow",
+      "owner": "GB",
+      "resource": "food",
+      "neighbors": [
+        "edinburgh"
+      ]
+    },
+    {
+      "id": "dublin",
+      "owner": "GB",
+      "resource": "food",
+      "neighbors": [
+        "bristol",
+        "manchester",
+        "plymouth"
+      ]
+    },
+    {
+      "id": "paris",
+      "owner": "FR",
+      "baseYield": 1,
+      "territoryWeight": 0.47,
+      "resource": "food",
+      "neighbors": [
+        "orleans",
+        "lille",
+        "dijon",
+        "rouen"
+      ]
+    },
+    {
+      "id": "lyon",
+      "owner": "FR",
+      "resource": "food",
+      "neighbors": [
+        "marseille",
+        "toulouse",
+        "dijon",
+        "turin",
+        "orleans"
+      ]
+    },
+    {
+      "id": "marseille",
+      "owner": "FR",
+      "resource": "food",
+      "neighbors": [
+        "lyon",
+        "toulouse",
+        "barcelona",
+        "turin",
+        "florence",
+        "palermo"
+      ]
+    },
+    {
+      "id": "bordeaux",
+      "owner": "FR",
+      "resource": "food",
+      "neighbors": [
+        "toulouse",
+        "nantes",
+        "rouen",
+        "zaragoza",
+        "bilbao",
+        "orleans"
+      ]
+    },
+    {
+      "id": "toulouse",
+      "owner": "FR",
+      "resource": "food",
+      "neighbors": [
+        "lyon",
+        "marseille",
+        "bordeaux",
+        "barcelona",
+        "zaragoza",
+        "orleans"
+      ]
+    },
+    {
+      "id": "nantes",
+      "owner": "FR",
+      "resource": "food",
+      "neighbors": [
+        "bristol",
+        "plymouth",
+        "bordeaux",
+        "rouen"
+      ]
+    },
+    {
+      "id": "lille",
+      "owner": "FR",
+      "resource": "food",
+      "neighbors": [
+        "paris",
+        "dijon",
+        "rouen",
+        "rotterdam",
+        "breda"
+      ]
+    },
+    {
+      "id": "strasbourg",
+      "owner": "FR",
+      "resource": "food",
+      "neighbors": [
+        "dijon",
+        "halle",
+        "munster",
+        "innsbruck",
+        "turin",
+        "milan",
+        "breda"
+      ]
+    },
+    {
+      "id": "dijon",
+      "owner": "FR",
+      "resource": "food",
+      "neighbors": [
+        "paris",
+        "lyon",
+        "lille",
+        "strasbourg",
+        "turin",
+        "orleans",
+        "breda"
+      ]
+    },
+    {
+      "id": "rouen",
+      "owner": "FR",
+      "resource": "food",
+      "neighbors": [
+        "paris",
+        "bordeaux",
+        "nantes",
+        "lille",
+        "orleans"
+      ]
+    },
+    {
+      "id": "berlin",
+      "owner": "PR",
+      "resource": "iron",
+      "neighbors": [
+        "potsdam",
+        "stettin",
+        "frankfurt_oder",
+        "prague",
+        "copenhagen"
+      ]
+    },
+    {
+      "id": "potsdam",
+      "owner": "PR",
+      "resource": "iron",
+      "neighbors": [
+        "berlin",
+        "magdeburg",
+        "halle",
+        "copenhagen",
+        "pilsen"
+      ]
+    },
+    {
+      "id": "koenigsberg",
+      "owner": "PR",
+      "resource": "iron",
+      "neighbors": [
+        "breslau",
+        "stettin",
+        "helsinki",
+        "warsaw",
+        "grodno"
+      ]
+    },
+    {
+      "id": "breslau",
+      "owner": "PR",
+      "resource": "iron",
+      "neighbors": [
+        "koenigsberg",
+        "stettin",
+        "frankfurt_oder",
+        "prague",
+        "brno",
+        "warsaw",
+        "krakow",
+        "kielce"
+      ]
+    },
+    {
+      "id": "stettin",
+      "owner": "PR",
+      "resource": "iron",
+      "neighbors": [
+        "berlin",
+        "koenigsberg",
+        "breslau",
+        "frankfurt_oder",
+        "copenhagen",
+        "stockholm"
+      ]
+    },
+    {
+      "id": "magdeburg",
+      "owner": "PR",
+      "resource": "iron",
+      "neighbors": [
+        "potsdam",
+        "halle",
+        "munster",
+        "copenhagen"
+      ]
+    },
+    {
+      "id": "frankfurt_oder",
+      "owner": "PR",
+      "resource": "iron",
+      "neighbors": [
+        "berlin",
+        "breslau",
+        "stettin",
+        "prague"
+      ]
+    },
+    {
+      "id": "halle",
+      "owner": "PR",
+      "resource": "iron",
+      "neighbors": [
+        "strasbourg",
+        "potsdam",
+        "magdeburg",
+        "innsbruck",
+        "salzburg",
+        "pilsen"
+      ]
+    },
+    {
+      "id": "munster",
+      "owner": "PR",
+      "resource": "iron",
+      "neighbors": [
+        "strasbourg",
+        "magdeburg",
+        "gothenburg",
+        "copenhagen",
+        "nijmegen",
+        "breda"
+      ]
+    },
+    {
+      "id": "vienna",
+      "owner": "AT",
+      "resource": "food",
+      "neighbors": [
+        "prague",
+        "budapest",
+        "graz",
+        "brno",
+        "zagreb"
+      ]
+    },
+    {
+      "id": "prague",
+      "owner": "AT",
+      "baseYield": 3,
+      "territoryWeight": 0.72,
+      "resource": "food",
+      "neighbors": [
+        "pilsen",
+        "berlin",
+        "breslau",
+        "frankfurt_oder",
+        "vienna",
+        "graz",
+        "salzburg",
+        "brno"
+      ]
+    },
+    {
+      "id": "budapest",
+      "owner": "AT",
+      "resource": "food",
+      "neighbors": [
+        "vienna",
+        "brno",
+        "zagreb",
+        "belgrade",
+        "sarajevo",
+        "krakow"
+      ]
+    },
+    {
+      "id": "graz",
+      "owner": "AT",
+      "resource": "food",
+      "neighbors": [
+        "vienna",
+        "prague",
+        "salzburg",
+        "ljubljana",
+        "zagreb"
+      ]
+    },
+    {
+      "id": "innsbruck",
+      "owner": "AT",
+      "resource": "food",
+      "neighbors": [
+        "strasbourg",
+        "halle",
+        "salzburg",
+        "milan",
+        "venice",
+        "florence"
+      ]
+    },
+    {
+      "id": "salzburg",
+      "owner": "AT",
+      "resource": "food",
+      "neighbors": [
+        "halle",
+        "prague",
+        "graz",
+        "innsbruck",
+        "ljubljana",
+        "venice",
+        "pilsen"
+      ]
+    },
+    {
+      "id": "brno",
+      "owner": "AT",
+      "resource": "food",
+      "neighbors": [
+        "breslau",
+        "vienna",
+        "prague",
+        "budapest",
+        "krakow"
+      ]
+    },
+    {
+      "id": "ljubljana",
+      "owner": "AT",
+      "resource": "food",
+      "neighbors": [
+        "graz",
+        "salzburg",
+        "zagreb",
+        "venice"
+      ]
+    },
+    {
+      "id": "zagreb",
+      "owner": "AT",
+      "resource": "food",
+      "neighbors": [
+        "vienna",
+        "budapest",
+        "graz",
+        "ljubljana",
+        "sarajevo"
+      ]
+    },
+    {
+      "id": "st_petersburg",
+      "owner": "RU",
+      "resource": "timber",
+      "neighbors": [
+        "novgorod",
+        "pskov",
+        "tver",
+        "helsinki"
+      ]
+    },
+    {
+      "id": "moscow",
+      "owner": "RU",
+      "resource": "timber",
+      "neighbors": [
+        "tver",
+        "kaluga",
+        "tula",
+        "ryazan"
+      ]
+    },
+    {
+      "id": "smolensk",
+      "owner": "RU",
+      "resource": "timber",
+      "neighbors": [
+        "novgorod",
+        "pskov",
+        "tver",
+        "kaluga",
+        "constantinople",
+        "ankara",
+        "bucharest",
+        "vilnius"
+      ]
+    },
+    {
+      "id": "novgorod",
+      "owner": "RU",
+      "resource": "timber",
+      "neighbors": [
+        "st_petersburg",
+        "smolensk",
+        "pskov",
+        "tver"
+      ]
+    },
+    {
+      "id": "pskov",
+      "owner": "RU",
+      "resource": "timber",
+      "neighbors": [
+        "st_petersburg",
+        "smolensk",
+        "novgorod",
+        "helsinki",
+        "vilnius"
+      ]
+    },
+    {
+      "id": "tver",
+      "owner": "RU",
+      "resource": "timber",
+      "neighbors": [
+        "st_petersburg",
+        "moscow",
+        "smolensk",
+        "novgorod",
+        "kaluga"
+      ]
+    },
+    {
+      "id": "kaluga",
+      "owner": "RU",
+      "resource": "timber",
+      "neighbors": [
+        "moscow",
+        "smolensk",
+        "tver",
+        "tula",
+        "ankara"
+      ]
+    },
+    {
+      "id": "tula",
+      "owner": "RU",
+      "baseYield": 1,
+      "territoryWeight": 0.957486,
+      "resource": "timber",
+      "neighbors": [
+        "moscow",
+        "kaluga",
+        "ryazan",
+        "ankara",
+        "taganrog"
+      ]
+    },
+    {
+      "id": "ryazan",
+      "owner": "RU",
+      "resource": "timber",
+      "neighbors": [
+        "moscow",
+        "tula",
+        "ankara"
+      ]
+    },
+    {
+      "id": "madrid",
+      "owner": "ES",
+      "baseYield": 2,
+      "territoryWeight": 0.58,
+      "resource": "food",
+      "neighbors": [
+        "toledo",
+        "valencia",
+        "zaragoza",
+        "bilbao",
+        "granada",
+        "braganca"
+      ]
+    },
+    {
+      "id": "seville",
+      "owner": "ES",
+      "resource": "food",
+      "neighbors": [
+        "granada",
+        "toledo",
+        "viseu",
+        "evora"
+      ]
+    },
+    {
+      "id": "valencia",
+      "owner": "ES",
+      "resource": "food",
+      "neighbors": [
+        "madrid",
+        "barcelona",
+        "zaragoza",
+        "granada"
+      ]
+    },
+    {
+      "id": "barcelona",
+      "owner": "ES",
+      "resource": "food",
+      "neighbors": [
+        "marseille",
+        "toulouse",
+        "valencia",
+        "zaragoza",
+        "palermo"
+      ]
+    },
+    {
+      "id": "zaragoza",
+      "owner": "ES",
+      "resource": "food",
+      "neighbors": [
+        "bordeaux",
+        "toulouse",
+        "madrid",
+        "valencia",
+        "barcelona",
+        "bilbao"
+      ]
+    },
+    {
+      "id": "bilbao",
+      "owner": "ES",
+      "resource": "food",
+      "neighbors": [
+        "bordeaux",
+        "madrid",
+        "zaragoza",
+        "braganca"
+      ]
+    },
+    {
+      "id": "granada",
+      "owner": "ES",
+      "resource": "food",
+      "neighbors": [
+        "madrid",
+        "seville",
+        "valencia",
+        "toledo"
+      ]
+    },
+    {
+      "id": "constantinople",
+      "owner": "OT",
+      "baseYield": 1,
+      "territoryWeight": 0.71242,
+      "resource": "food",
+      "neighbors": [
+        "smolensk",
+        "ankara",
+        "izmir",
+        "bucharest"
+      ]
+    },
+    {
+      "id": "ankara",
+      "owner": "OT",
+      "baseYield": 1,
+      "territoryWeight": 0.979119,
+      "resource": "food",
+      "neighbors": [
+        "smolensk",
+        "kaluga",
+        "tula",
+        "ryazan",
+        "constantinople",
+        "izmir",
+        "sinop"
+      ]
+    },
+    {
+      "id": "izmir",
+      "owner": "OT",
+      "baseYield": 1,
+      "territoryWeight": 0.75,
+      "resource": "food",
+      "neighbors": [
+        "constantinople",
+        "ankara",
+        "salonika",
+        "sofia",
+        "bucharest"
+      ]
+    },
+    {
+      "id": "salonika",
+      "owner": "OT",
+      "baseYield": 2,
+      "territoryWeight": 0.75,
+      "resource": "food",
+      "neighbors": [
+        "izmir",
+        "sofia",
+        "belgrade",
+        "sarajevo"
+      ]
+    },
+    {
+      "id": "sofia",
+      "owner": "OT",
+      "resource": "food",
+      "neighbors": [
+        "izmir",
+        "salonika",
+        "bucharest",
+        "belgrade"
+      ]
+    },
+    {
+      "id": "bucharest",
+      "owner": "OT",
+      "resource": "food",
+      "neighbors": [
+        "smolensk",
+        "constantinople",
+        "izmir",
+        "sofia",
+        "belgrade",
+        "lublin",
+        "vilnius",
+        "varna"
+      ]
+    },
+    {
+      "id": "belgrade",
+      "owner": "OT",
+      "resource": "food",
+      "neighbors": [
+        "budapest",
+        "salonika",
+        "sofia",
+        "bucharest",
+        "sarajevo",
+        "lublin",
+        "krakow"
+      ]
+    },
+    {
+      "id": "sarajevo",
+      "owner": "OT",
+      "resource": "food",
+      "neighbors": [
+        "budapest",
+        "zagreb",
+        "salonika",
+        "belgrade",
+        "naples"
+      ]
+    },
+    {
+      "id": "stockholm",
+      "owner": "SW",
+      "baseYield": 2,
+      "territoryWeight": 0.473945,
+      "resource": "timber",
+      "neighbors": [
+        "falun",
+        "stettin",
+        "copenhagen",
+        "helsinki"
+      ]
+    },
+    {
+      "id": "gothenburg",
+      "owner": "SW",
+      "resource": "timber",
+      "neighbors": [
+        "munster",
+        "oslo",
+        "copenhagen",
+        "falun"
+      ]
+    },
+    {
+      "id": "oslo",
+      "owner": "SW",
+      "resource": "timber",
+      "neighbors": [
+        "gothenburg",
+        "falun"
+      ]
+    },
+    {
+      "id": "copenhagen",
+      "owner": "SW",
+      "resource": "timber",
+      "neighbors": [
+        "berlin",
+        "potsdam",
+        "stettin",
+        "magdeburg",
+        "munster",
+        "gothenburg",
+        "stockholm"
+      ]
+    },
+    {
+      "id": "helsinki",
+      "owner": "SW",
+      "resource": "timber",
+      "neighbors": [
+        "koenigsberg",
+        "st_petersburg",
+        "pskov",
+        "stockholm",
+        "vilnius"
+      ]
+    },
+    {
+      "id": "warsaw",
+      "owner": "PL",
+      "resource": "food",
+      "neighbors": [
+        "koenigsberg",
+        "breslau",
+        "lublin",
+        "grodno",
+        "kielce"
+      ]
+    },
+    {
+      "id": "krakow",
+      "owner": "PL",
+      "baseYield": 2,
+      "territoryWeight": 0.780319,
+      "resource": "food",
+      "neighbors": [
+        "breslau",
+        "budapest",
+        "brno",
+        "belgrade",
+        "lublin",
+        "kielce"
+      ]
+    },
+    {
+      "id": "vilnius",
+      "owner": "PL",
+      "baseYield": 2,
+      "territoryWeight": 0.80454,
+      "resource": "food",
+      "neighbors": [
+        "smolensk",
+        "pskov",
+        "bucharest",
+        "lublin",
+        "grodno",
+        "helsinki"
+      ]
+    },
+    {
+      "id": "lublin",
+      "owner": "PL",
+      "resource": "food",
+      "neighbors": [
+        "bucharest",
+        "belgrade",
+        "warsaw",
+        "krakow",
+        "vilnius",
+        "grodno",
+        "kielce"
+      ]
+    },
+    {
+      "id": "amsterdam",
+      "owner": "NL",
+      "baseYield": 1,
+      "territoryWeight": 0.208073,
+      "resource": "food",
+      "neighbors": [
+        "rotterdam",
+        "utrecht"
+      ]
+    },
+    {
+      "id": "rotterdam",
+      "owner": "NL",
+      "baseYield": 1,
+      "territoryWeight": 0.229392,
+      "resource": "food",
+      "neighbors": [
+        "lille",
+        "amsterdam",
+        "utrecht",
+        "breda"
+      ]
+    },
+    {
+      "id": "lisbon",
+      "owner": "PT",
+      "baseYield": 1,
+      "territoryWeight": 0.497262,
+      "resource": "food",
+      "neighbors": [
+        "coimbra",
+        "evora"
+      ]
+    },
+    {
+      "id": "porto",
+      "owner": "PT",
+      "baseYield": 1,
+      "territoryWeight": 0.295221,
+      "resource": "food",
+      "neighbors": [
+        "viseu",
+        "coimbra",
+        "braganca"
+      ]
+    },
+    {
+      "id": "rome",
+      "owner": "IT",
+      "resource": "food",
+      "neighbors": [
+        "naples",
+        "venice",
+        "florence"
+      ]
+    },
+    {
+      "id": "naples",
+      "owner": "IT",
+      "resource": "food",
+      "neighbors": [
+        "sarajevo",
+        "rome",
+        "palermo"
+      ]
+    },
+    {
+      "id": "turin",
+      "owner": "IT",
+      "resource": "food",
+      "neighbors": [
+        "lyon",
+        "marseille",
+        "strasbourg",
+        "dijon",
+        "milan",
+        "florence"
+      ]
+    },
+    {
+      "id": "milan",
+      "owner": "IT",
+      "resource": "food",
+      "neighbors": [
+        "strasbourg",
+        "innsbruck",
+        "turin",
+        "florence"
+      ]
+    },
+    {
+      "id": "venice",
+      "owner": "IT",
+      "resource": "food",
+      "neighbors": [
+        "innsbruck",
+        "salzburg",
+        "ljubljana",
+        "rome",
+        "florence"
+      ]
+    },
+    {
+      "id": "florence",
+      "owner": "IT",
+      "resource": "food",
+      "neighbors": [
+        "marseille",
+        "innsbruck",
+        "rome",
+        "turin",
+        "milan",
+        "venice"
+      ]
+    },
+    {
+      "id": "palermo",
+      "owner": "IT",
+      "resource": "food",
+      "neighbors": [
+        "marseille",
+        "barcelona",
+        "naples"
+      ]
+    },
+    {
+      "id": "oxford",
+      "owner": "GB",
+      "baseYield": 1,
+      "territoryWeight": 0.35,
+      "resource": "food",
+      "neighbors": [
+        "london",
+        "bristol",
+        "manchester"
+      ]
+    },
+    {
+      "id": "orleans",
+      "owner": "FR",
+      "baseYield": 1,
+      "territoryWeight": 0.53,
+      "resource": "food",
+      "neighbors": [
+        "paris",
+        "lyon",
+        "bordeaux",
+        "toulouse",
+        "dijon",
+        "rouen"
+      ]
+    },
+    {
+      "id": "toledo",
+      "owner": "ES",
+      "baseYield": 1,
+      "territoryWeight": 0.42,
+      "resource": "food",
+      "neighbors": [
+        "madrid",
+        "seville",
+        "granada",
+        "viseu",
+        "braganca"
+      ]
+    },
+    {
+      "id": "coimbra",
+      "owner": "PT",
+      "baseYield": 1,
+      "territoryWeight": 0.075116,
+      "resource": "food",
+      "neighbors": [
+        "lisbon",
+        "porto",
+        "evora",
+        "viseu"
+      ]
+    },
+    {
+      "id": "utrecht",
+      "owner": "NL",
+      "baseYield": 1,
+      "territoryWeight": 0.174195,
+      "resource": "food",
+      "neighbors": [
+        "amsterdam",
+        "rotterdam",
+        "nijmegen",
+        "breda"
+      ]
+    },
+    {
+      "id": "pilsen",
+      "owner": "AT",
+      "baseYield": 1,
+      "territoryWeight": 0.28,
+      "resource": "food",
+      "neighbors": [
+        "prague",
+        "potsdam",
+        "halle",
+        "salzburg"
+      ]
+    },
+    {
+      "id": "leeuwarden",
+      "owner": "NL",
+      "baseYield": 1,
+      "territoryWeight": 0.141927,
+      "resource": "food",
+      "neighbors": [
+        "nijmegen"
+      ]
+    },
+    {
+      "id": "nijmegen",
+      "owner": "NL",
+      "baseYield": 1,
+      "territoryWeight": 0.475805,
+      "resource": "food",
+      "neighbors": [
+        "munster",
+        "leeuwarden",
+        "utrecht"
+      ]
+    },
+    {
+      "id": "breda",
+      "owner": "NL",
+      "baseYield": 1,
+      "territoryWeight": 0.770608,
+      "resource": "food",
+      "neighbors": [
+        "lille",
+        "strasbourg",
+        "dijon",
+        "munster",
+        "rotterdam",
+        "utrecht"
+      ]
+    },
+    {
+      "id": "evora",
+      "owner": "PT",
+      "baseYield": 1,
+      "territoryWeight": 0.502738,
+      "resource": "food",
+      "neighbors": [
+        "coimbra",
+        "seville",
+        "lisbon",
+        "viseu"
+      ]
+    },
+    {
+      "id": "viseu",
+      "owner": "PT",
+      "baseYield": 1,
+      "territoryWeight": 0.234884,
+      "resource": "food",
+      "neighbors": [
+        "seville",
+        "porto",
+        "toledo",
+        "coimbra",
+        "evora",
+        "braganca"
+      ]
+    },
+    {
+      "id": "braganca",
+      "owner": "PT",
+      "baseYield": 1,
+      "territoryWeight": 0.394779,
+      "resource": "food",
+      "neighbors": [
+        "bilbao",
+        "madrid",
+        "porto",
+        "toledo",
+        "viseu"
+      ]
+    },
+    {
+      "id": "grodno",
+      "owner": "PL",
+      "baseYield": 1,
+      "territoryWeight": 0.19546,
+      "resource": "food",
+      "neighbors": [
+        "koenigsberg",
+        "warsaw",
+        "vilnius",
+        "lublin"
+      ]
+    },
+    {
+      "id": "kielce",
+      "owner": "PL",
+      "baseYield": 1,
+      "territoryWeight": 0.219681,
+      "resource": "food",
+      "neighbors": [
+        "breslau",
+        "warsaw",
+        "krakow",
+        "lublin"
+      ]
+    },
+    {
+      "id": "falun",
+      "owner": "SW",
+      "baseYield": 2,
+      "territoryWeight": 0.526055,
+      "resource": "timber",
+      "neighbors": [
+        "stockholm",
+        "gothenburg",
+        "oslo"
+      ]
+    },
+    {
+      "id": "algiers",
+      "owner": "OT",
+      "baseYield": 1,
+      "territoryWeight": 0.25,
+      "resource": "food",
+      "neighbors": [
+        "tunis"
+      ]
+    },
+    {
+      "id": "tunis",
+      "owner": "OT",
+      "baseYield": 1,
+      "territoryWeight": 0.25,
+      "resource": "food",
+      "neighbors": [
+        "algiers",
+        "tripoli"
+      ]
+    },
+    {
+      "id": "tripoli",
+      "owner": "OT",
+      "baseYield": 1,
+      "territoryWeight": 0.25,
+      "resource": "food",
+      "neighbors": [
+        "tunis"
+      ]
+    },
+    {
+      "id": "varna",
+      "owner": "OT",
+      "baseYield": 1,
+      "territoryWeight": 0.03758,
+      "resource": "food",
+      "neighbors": [
+        "bucharest"
+      ]
+    },
+    {
+      "id": "sinop",
+      "owner": "OT",
+      "baseYield": 1,
+      "territoryWeight": 0.020881,
+      "resource": "food",
+      "neighbors": [
+        "ankara"
+      ]
+    },
+    {
+      "id": "taganrog",
+      "owner": "RU",
+      "baseYield": 1,
+      "territoryWeight": 0.042514,
+      "resource": "timber",
+      "neighbors": [
+        "tula"
+      ]
+    }
+  ],
+  "originalCounts": {
+    "GB": 9,
+    "FR": 11,
+    "PR": 9,
+    "AT": 10,
+    "RU": 10,
+    "ES": 8,
+    "OT": 13,
+    "SW": 6,
+    "PL": 6,
+    "NL": 6,
+    "PT": 6,
+    "IT": 7
+  },
+  "originalNavalCount": 73,
+  "previousRegionHashes": {
+    "london": "d61b41a80571088a8b2dcca7a51506b7ec72f656091ce21cdde3d2fd4bdc356f",
+    "edinburgh": "a766c90dd45e9f96c8a68ff3102ed4f9ba6469326c811d329720fa942eb8529a",
+    "bristol": "339f8a6178a1444e7be0440806674b374465ec5346d7cc503911df4b3f6e1776",
+    "manchester": "ada5791e036055179c30f644bd4bd4a092df6241b0a1f551e6737e266bedf51b",
+    "norwich": "1bab25728a507278aec6d8a555942a5a64672d26b94e4bd957869f4e6d598707",
+    "plymouth": "e2d9b7812655165ff22baeef759d1afb53649209c2ba2f28579b27a5043b2fb7",
+    "glasgow": "4c202ff77ae4b9303a872dbd7f32258633bd393adfde4b74edd25ea55f1c948a",
+    "dublin": "a5ef7cf0a17550f1c489907c0d714873cfd3827861facb1fca3bd9545b58c04d",
+    "paris": "24dbaef9e3b570a30b2bb0ea70a43a87f9b26f9a9d12803f5a28ff1fd9264af4",
+    "lyon": "79023adcbad00c31728bda47f72f1c5a6930f42deda9545369a2d2ed6d157f79",
+    "marseille": "dc8504324b38563b67b4ce3b8fdbd75b04a4753056c085f8f73cec91620a2f0a",
+    "bordeaux": "d5a06a32892d0140e31083c6b51cad7e67ddde04377685946ab832afcb3284a1",
+    "toulouse": "dd0e2bd0431d967e3670b47560d6080bbfacfe3d2d53969d47ca84f9cefc9330",
+    "nantes": "f84d786a32b71b00ca4c8c9dadc410f57213403ca5bb1a113ccd5b3cc5472230",
+    "lille": "294b6b6b967815077b3cb041c8cc403caceb38178ad652ca1a20dbf66d0baca0",
+    "strasbourg": "5f573f378c275219169a332fa37d220b7e29e366e39941f4439bb0b0e5cbd82a",
+    "dijon": "c47aa4438047427a26184038949e2abaaccef7f08d617580f59a28a4698639cc",
+    "rouen": "47852dda88258bdeaf302ba66da2739f1fddcccf75d2a57d55435f8300e63e46",
+    "berlin": "31ef2a77f58093aff6e16aba48241fc89092acfa4e555c1c7bb194f7da3f624c",
+    "potsdam": "db3b4ce32d003dc95b37e44c9035aa12bd3f02951968c12dec48db817911421d",
+    "koenigsberg": "15892e24a5de0904bd9e31608e02ce01e25146c1356baa24351fa8b9b49604a1",
+    "breslau": "aff473ab4e0e8f81bfcae9f5320fa5b775cb52ba1b0e28c454016736eca15b4b",
+    "stettin": "a0355bd7e2b7a94754480883b6ecb2be4941dc037101295309b13a8f89b4f55f",
+    "magdeburg": "bf796f7411945bd6a68d5ad6a1abb1c6f54d0dc182a8e84b3bc6a02d849d1fb3",
+    "frankfurt_oder": "24879fe48edca6128288d93fd9d13fcbd09b353768b79565b82d454e1c6c3d84",
+    "halle": "04ca3283657d7fd729f388e37f29af6780874668767875a37a74047d821ef5d4",
+    "munster": "398e8e78fcf2f2b1d9bb886852286bd58c3c0803d8ec28c87cb17cb079d2002f",
+    "vienna": "5b736817ee80c3f9ad9120c728b4b24e08e6a788aa411df342f240347e159cb2",
+    "prague": "ab225c66b014fe2e1b370f6716c4a15556652e1dfe56f2440e77ebef64959ff0",
+    "budapest": "2a3b52eda00e4a253f284bb5d1546ef22eda6b5383c00fc9021e3f731f507d22",
+    "graz": "376a3db9b2d91ea17b087b5d3307095d0c4f82dacad62e540cce4b8abf42cf94",
+    "innsbruck": "1ed3fc9d739282270c62c08003dd88efa6505691a1f386431d4cb4b17c122f85",
+    "salzburg": "a1b07a3aeca961c9d68b6b1be8a6770e04cef3282ac33d82772e5e7b791185dd",
+    "brno": "32ae031319adad3ef8ac59f71cb9c5f22a9da0f71a9b9f20e3e2486d3c8c163e",
+    "ljubljana": "bfad78d3e539ba07d7cfa8f85a3620a9ce08bf2dce903f2e532ae2a133109388",
+    "zagreb": "f1a6adcbd6f759a844266f23145f45935e4532f1fa52d334126b76575c3d640d",
+    "st_petersburg": "71cf8840010cd74e2a11d3e2a475a9eafe83ec5b0eb99c356c2e03102b6822a2",
+    "moscow": "71da0ea15d92266f9ad106e1668fd14b369dd57401a74645b9cc18ebef2b41c6",
+    "smolensk": "79e179ff2db0ef3e4be48a5b29569871274e3dbaac2c082dabe4dc02b80e65f3",
+    "novgorod": "1a9d935f4e463d57528e8c33a880a9149ddab300e691426310ae96914de9bde1",
+    "pskov": "31a6a58b15c7a62edbe26e056d30194aef62d11fcfaf6be55178cba96fc7327c",
+    "tver": "e3d5c17b1a9e43128e76a693fda5e5949dd628edf1a64f2467818e868ab787bd",
+    "kaluga": "905dbc39ad6355305c349f2a2f5345ffb22e778fb3365a19dff6113b252d4bb2",
+    "tula": "c4de2c13ec09dcea56cdf1c1de8f9a7e266a1da1fa0f75d4231099fd0d677da8",
+    "ryazan": "dcba3f2e41c5d189cec116ed6ff1e48c4c00a8f9bd566ccf623b9e433d0bb013",
+    "madrid": "299e7cc515dbe524fa7e15d98257a454b89a11fdfcd94db0aba5f118d1d94886",
+    "seville": "417ba8a1fd192514924ff5625e33571d4a677481a884eced481b2e615049e9fe",
+    "valencia": "fbe0e4728e3b5747d90185c0392eaf7d67c8fd8363d9cf3bc8db960616e89d1a",
+    "barcelona": "8c08eb46a55841bf67829f3ae5fef31a5b8794c9f7940af8d30567445bd835de",
+    "zaragoza": "b8b0cb8948d40ef4d43b5fc974ddce5f421d62950dfb9f00489aaeb67945bbd0",
+    "bilbao": "66e73fd9a47dfecdcdbd7f22dccb79a410b9df615e6c938db52ed65d29df7f5a",
+    "granada": "c1bc7a8c7e24a88d9fcb982c40d669094fc60b8ae11aa57c9063a6a7655452b5",
+    "constantinople": "c342c470da3d0a21f71aac3e3d5ae86f1e5e22f1add80e496adf0d2a7f074127",
+    "ankara": "53481770ad341f0fe5c70ea97383bb3e3c886f3ce2bd991bb42c39b7117fd8c4",
+    "izmir": "efe1b9c7ce97a793db708d602a8345afc34ffb954a66887d700bb2ef3dc3500a",
+    "salonika": "d5bffeb6cdeb806ba55faaf8fb1ec3ea68de77b7f70999479b4c14d5678cd1fe",
+    "sofia": "2b81e15318d8c6e6c54658e1c698cb6258c31a20afb48a3d151619ae8ea51993",
+    "bucharest": "bf0cdf840eba811edfacdc4168f472a2a095bca3efbaebb708682cd150def4f2",
+    "belgrade": "87189911c5dd49ceb5ee69fa2e9ad20288afead6a9284cb7c41788fe25ba4f36",
+    "sarajevo": "795709680d776e82f4e7bdcdff501424e60603fa3e96921ec931f1e9bea4a9e5",
+    "stockholm": "08129ab917d963c999ae5da98d4f58ce3d7ccda7cc4204d45a5095c437d9b66e",
+    "gothenburg": "3ad7a87921c05a461554f1a9e3c9f00a0b73d998d8a8fcbaefc7c1e333ed1eb8",
+    "oslo": "0cd7ad988bd3ca990139f2470fc38d079720074400455c07127b4e69b37aac7b",
+    "copenhagen": "be0a2f6b12a4eaacf30b38fecc72cea99af9d11e479ccf949fe0d150fee9c99e",
+    "helsinki": "fe930e9f22d7a9e787776f310a38870f1a2ebfd3439b4d230e82dd590a69ec1e",
+    "warsaw": "eda5b5ef3d7197d48d2cc64cf0dd6518869875df6a167d908f92cfd0d954fdd3",
+    "krakow": "120be715e6b0927007f0e536603dcdd3ff0c0a019518290b18bba2c24bce4041",
+    "vilnius": "187bd851350ba1fb090361604eb28d7745e56751af81ebf45e2e373e775161ae",
+    "lublin": "84f6945c9806bac0d6fe46d78db700cf4f3fe4c60e472c70da8a633de60c5e9c",
+    "amsterdam": "2eb9f9dbf0f5b0109cb823cd1ccf57e12b94335de14355a3636196ca10aadfe6",
+    "rotterdam": "3c80a9428375d7035dc9a8d8e741000712a10d9fab9caa4b92d38f9b8a53ffc8",
+    "lisbon": "fb61449638b80c1ce4cc5b1576d6e5ef79e0820aa68ba060b09a2aba720d3032",
+    "porto": "f567252ae6409d18fcacd1e585774d606d8555a6838f58569ca2280457cc9c9a",
+    "rome": "903e6337bfd3dc1bfe72f3cb06b708e5264195036bcd673fb17082730b83808f",
+    "naples": "b393f0f5738c8523ee76cfbfca9516a54e49ef1d69770d9dd2d8d0bcc1a4b18d",
+    "turin": "efbf3dd8df8f4f4b3a778d6732ac1a57d463cae3a65c6e804833a9436fd6b878",
+    "milan": "84cb36f48ad90a12e777ede4a4e2ec94bd2a8adc8d902b599d4a8c15304b3ddd",
+    "venice": "a1bc7d075bd2af0071f3288cb84e18615e26e63d94fcbf3089f8642225f68505",
+    "florence": "15fa50a836b069cea1a3b26ea7d87b456c47f1fe013f698b1178d4b13c1feb7b",
+    "palermo": "4221eeda6ac9b9b413771da600c927a9fa0c3ce25c9021d4999c0376b6d8e31b",
+    "oxford": "af954d50fd7f063773a5b7d5e8ae3003815724dec1a32b48b5a9c9ff1b4ad215",
+    "orleans": "44689da0d1b75a58cfca25b631a790b137481aeedab481650051c4046d61c924",
+    "toledo": "456c387bc05d825f04176c1c794bbc181158047aa4e263cfd0bbbb5a149e5b9b",
+    "coimbra": "1a297261e9ecb6a23c196e37de4419d8968fd9ea982c56ac7b31513776ec50a6",
+    "utrecht": "b001349eca35e48c37958251518e9e66b798a5cb668328cf1f10223215667ded",
+    "pilsen": "050d31fc3df3ddd67e43cc14cde1e541a86b6dea33d2fbe43789a3bfa3a4d684",
+    "leeuwarden": "9b0d915529ece086d9001c32d1e2fabd260d437936202b64300225e2c552691a",
+    "nijmegen": "5eaa559d11933315af78217b30d4280f88efd31b26ae83d712005471bbe3c8ae",
+    "breda": "1b3362018a389bfd451f52689ba03b8899cc6bd11bb936f24a3436efd474f4fb",
+    "evora": "ad5ba40b2524c2e4e1f016bb3b4674b25eae6c6240ae63a7426c714d031c2c68",
+    "viseu": "932137e639298f77514e78acda99c1ef02194f833c976b17914bf9ba2177d500",
+    "braganca": "c0689cab2cd48c1226fc4e8e478fea1c635c254ddc905402eda5f14b657dfacc",
+    "grodno": "816df17d86f8c04b1b754e153d965123cedf990be7040dd888382199e3832f88",
+    "kielce": "66142c0ebf7796786db65129a65f325943c4b300d0bac49aadb287b56551b7f4",
+    "falun": "18b35e381b5af39f1e9d512b0b0553ed27c8e19c57a061ed2b67053408d5c01b",
+    "algiers": "08e84de667873cbce1176c58064dd85f9eb926c09a4d032562d6630d11802e0a",
+    "tunis": "f0b971948500e261a950b12629a71f2dd602a35e262894759ee1e803f7a6ceca",
+    "tripoli": "919bcf78c93e17b368e2112e7aef6f3f4b91ce87a7fa806d77faeec338af9ee3",
+    "varna": "1e00802436e169c05b670a9f492e413014bbc2c36feb4afcf498289824c13858",
+    "sinop": "d268ffbb18de279f6ba7f15efbaa1a6b1f9462b531b166ecf97e5f22dddd0e15",
+    "taganrog": "0fa60b989303cdaf1cd1dd49677519aeaec03d5d15da4d17cd0f150343871563"
+  }
+}

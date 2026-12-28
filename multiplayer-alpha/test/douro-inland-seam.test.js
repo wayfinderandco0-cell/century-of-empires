@@ -11,7 +11,7 @@ const inside=(p,x,y)=>p.reduce((s,a,i)=>{const b=p[(i+1)%p.length];return ((a[1]
 const orient=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);
 const proper=(a,b,c,d)=>orient(a,b,c)*orient(a,b,d)<-1e-9&&orient(c,d,a)*orient(c,d,b)<-1e-9;
 test('Douro historic regional boundary remains an exact shared partition; no new owners, resources, topology or city positions',()=>{
- assert.equal(world.regions.length,110);const actual=old.map(o=>world.regions.find(r=>r.id===o.id));for(let i=0;i<old.length;i++){const {path:before,...meta}=old[i],{path:after,...newMeta}=actual[i];assert.deepEqual(newMeta,meta);assert.ok(inside(parse(after),actual[i].x,actual[i].y));}
+ assert.equal(world.regions.length,113);const actual=old.map(o=>world.regions.find(r=>r.id===o.id));for(let i=0;i<old.length;i++){const {path:before,...meta}=old[i],{path:after,...newMeta}=actual[i];assert.deepEqual(newMeta,meta);assert.ok(inside(parse(after),actual[i].x,actual[i].y));}
  const before=old.map(r=>parse(r.path)),after=actual.map(r=>parse(r.path));assert.deepEqual(unionEdges(after),unionEdges(before),'exterior altered');
  assert.ok(Math.abs(after.reduce((s,p)=>s+area(p),0)-before.reduce((s,p)=>s+area(p),0))<1e-7,'combined area changed');
  for(let i=0;i<2;i++){assert.ok(Math.abs(area(after[i])-area(before[i]))/area(before[i])<.02,'local exchange >2%');const p=after[i];for(let j=0;j<p.length-1;j++)for(let k=j+2;k<p.length-1;k++){if(j===0&&k===p.length-2)continue;assert.ok(!proper(p[j],p[j+1],p[k],p[k+1]),'self-intersection');}}

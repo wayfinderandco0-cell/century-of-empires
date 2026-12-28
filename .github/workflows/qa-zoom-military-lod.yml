@@ -1,4 +1,4 @@
-name: Actual expanded map military LOD baseline
+name: Mobile military zoom LOD, sparse nautical waymarks and artillery help
 on:
   push:
     branches: [dot/zoom-military-lod-and-nautical-waymarks]
@@ -6,12 +6,13 @@ on:
 permissions:
   contents: read
 jobs:
-  baseline:
+  lod:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 25
     strategy:
       fail-fast: false
       matrix:
+        engine: [webkit, chromium]
         orientation: [portrait, landscape]
     defaults:
       run:
@@ -20,20 +21,102 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: {node-version: '22'}
-      - name: Install WebKit
+      - name: Install browser
         timeout-minutes: 12
         run: |
           npm install --no-save --package-lock=false playwright
-          npx playwright install --with-deps webkit
-      - name: Reproduce actual mobile map fit and military clutter
+          npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Actual overview, natural zoom, pinch, hidden hit surfaces and active route
         env:
-          LOD_ENGINE: webkit
+          LOD_ENGINE: ${{ matrix.engine }}
           LOD_ORIENTATION: ${{ matrix.orientation }}
-          LOD_BASELINE: '1'
-          LOD_QA_OUT: ${{ runner.temp }}/lod-baseline
+          LOD_QA_OUT: ${{ runner.temp }}/lod
         run: node scripts/zoom-military-lod-browser-qa.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: lod-baseline-${{ matrix.orientation }}
-          path: ${{ runner.temp }}/lod-baseline
+          name: lod-${{ matrix.engine }}-${{ matrix.orientation }}
+          path: ${{ runner.temp }}/lod
+  artillery:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - engine: webkit
+            orientation: portrait
+          - engine: chromium
+            orientation: landscape
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Install browser
+        timeout-minutes: 12
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Actual infantry-only toggle, accessible help and real eligible manual/auto costs
+        env:
+          ARTILLERY_HELP_ENGINE: ${{ matrix.engine }}
+          ARTILLERY_HELP_ORIENTATION: ${{ matrix.orientation }}
+          ARTILLERY_HELP_QA_OUT: ${{ runner.temp }}/artillery-help
+        run: node scripts/tactical-artillery-help-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: artillery-help-${{ matrix.engine }}-${{ matrix.orientation }}
+          path: ${{ runner.temp }}/artillery-help
+  compatibility:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [map, orders, markers, perf]
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Install browsers
+        timeout-minutes: 12
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps webkit chromium
+      - name: Actual regression suite
+        env:
+          SUITE: ${{ matrix.suite }}
+        run: |
+          case "$SUITE" in
+          map)
+            CAMERA_QA_OUT="$RUNNER_TEMP/lod-regression/camera" node scripts/full-world-camera-browser-qa.cjs
+            LABEL_QA_OUT="$RUNNER_TEMP/lod-regression/labels" node scripts/province-label-completeness-browser-qa.cjs
+            for p in mahon candia; do PORT_MARKER_TARGET="$p" PORT_MARKER_QA_OUT="$RUNNER_TEMP/lod-regression/$p" node scripts/port-stationary-marker-browser-qa.cjs; done
+            ;;
+          orders)
+            ROUTE_PERMISSION_QA_OUT="$RUNNER_TEMP/lod-regression/permissions" node scripts/land-route-permissions-browser-qa.cjs
+            DRAFT_QA_OUT="$RUNNER_TEMP/lod-regression/drafts" node scripts/command-draft-browser-qa.cjs
+            ;;
+          markers)
+            MARKER_QA_OUT="$RUNNER_TEMP/lod-regression/markers" node scripts/formation-marker-browser-qa.cjs
+            HERALDRY_QA_OUT="$RUNNER_TEMP/lod-regression/heraldry" node scripts/heraldry-browser-qa.cjs
+            for g in mahon-south cyprus; do EAST_ISLAND_VOYAGE_GROUP="$g" EAST_ISLAND_VOYAGE_QA_OUT="$RUNNER_TEMP/lod-regression/$g" node scripts/med-island-eastern-voyage-browser-qa.cjs; done
+            ;;
+          perf)
+            MOBILE_PERF_ENGINE=webkit MOBILE_PERF_ORIENTATION=portrait MOBILE_PERF_OUT="$RUNNER_TEMP/lod-regression/perf-webkit" node scripts/mobile-gameplay-performance-qa.cjs
+            MOBILE_PERF_ENGINE=chromium MOBILE_PERF_ORIENTATION=landscape MOBILE_PERF_OUT="$RUNNER_TEMP/lod-regression/perf-chromium" node scripts/mobile-gameplay-performance-qa.cjs
+            ;;
+          esac
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lod-regression-${{ matrix.suite }}
+          path: ${{ runner.temp }}/lod-regression

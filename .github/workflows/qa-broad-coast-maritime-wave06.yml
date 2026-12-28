@@ -1,0 +1,178 @@
+name: Integrated coast, maritime and Douro geographic QA
+on:
+  push:
+    branches: [dot/broader-coast-douro-integrated]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  atlantic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browsers
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium webkit
+      - name: Actual ships, movement and arrival
+        env:
+          SEA_WAVE06_QA_OUT: ${{ runner.temp }}/sea-wave06/atlantic
+          SEA_WAVE06_GROUP: atlantic
+        run: node scripts/sea-wave06-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sea-wave06-atlantic
+          path: ${{ runner.temp }}/sea-wave06
+  northsea:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browsers
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium webkit
+      - name: Actual ships, movement and arrival
+        env:
+          SEA_WAVE06_QA_OUT: ${{ runner.temp }}/sea-wave06/northsea
+          SEA_WAVE06_GROUP: northsea
+        run: node scripts/sea-wave06-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sea-wave06-northsea
+          path: ${{ runner.temp }}/sea-wave06
+  baltic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browsers
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium webkit
+      - name: Actual ships, movement and arrival
+        env:
+          SEA_WAVE06_QA_OUT: ${{ runner.temp }}/sea-wave06/baltic
+          SEA_WAVE06_GROUP: baltic
+        run: node scripts/sea-wave06-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sea-wave06-baltic
+          path: ${{ runner.temp }}/sea-wave06
+  mediterranean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browsers
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium webkit
+      - name: Actual ships, movement and arrival
+        env:
+          SEA_WAVE06_QA_OUT: ${{ runner.temp }}/sea-wave06/mediterranean
+          SEA_WAVE06_GROUP: mediterranean
+        run: node scripts/sea-wave06-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sea-wave06-mediterranean
+          path: ${{ runner.temp }}/sea-wave06
+  coast:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browsers
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium webkit
+      - name: Actual before map from exact pre-wave code
+        env:
+          SEA_WAVE06_GROUP: visual
+          BASELINE_ONLY: '1'
+          SEA_WAVE06_QA_OUT: ${{ runner.temp }}/coast-wave06/before
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/pre-coast-wave" b8390fdb4cf57da5d95c7b8d6e1f19008c957328
+          ln -s "$PWD/node_modules" "$RUNNER_TEMP/pre-coast-wave/multiplayer-alpha/node_modules"
+          cp scripts/sea-wave06-browser-qa.cjs "$RUNNER_TEMP/pre-coast-wave/multiplayer-alpha/scripts/"
+          cd "$RUNNER_TEMP/pre-coast-wave/multiplayer-alpha"
+          node scripts/sea-wave06-browser-qa.cjs
+      - name: Actual source-coast mobile and landscape map
+        env:
+          SEA_WAVE06_GROUP: visual
+          SEA_WAVE06_QA_OUT: ${{ runner.temp }}/coast-wave06/after
+        run: node scripts/sea-wave06-browser-qa.cjs
+      - name: Touch selection, conquest and restart new eastern Scottish coast
+        env:
+          COAST_WAVE06_CAPTURE_QA_OUT: ${{ runner.temp }}/coast-wave06/capture
+        run: node scripts/coast-wave06-capture-browser-qa.cjs
+      - name: Terrain road browser compatibility
+        env:
+          TERRAIN_ROUTE_QA_OUT: ${{ runner.temp }}/coast-wave06/terrain-routes
+        run: node scripts/terrain-land-route-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: coast-wave06-before-after-capture
+          path: ${{ runner.temp }}/coast-wave06
+  douro:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browsers
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium webkit
+      - name: Actual source-guided Douro seam selection and capture
+        env:
+          DOURO_QA_OUT: ${{ runner.temp }}/integrated-geo/douro
+        run: node scripts/douro-inland-seam-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: integrated-geo-douro
+          path: ${{ runner.temp }}/integrated-geo

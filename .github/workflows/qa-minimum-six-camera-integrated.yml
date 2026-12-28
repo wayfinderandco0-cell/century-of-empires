@@ -1,7 +1,7 @@
 name: Integrated minimum six territories, living geography and camera QA
 on:
   push:
-    branches: [dot/minimum-six-camera-integrated]
+    branches: [dot/minimum-six-camera-integrated, dot/broader-coast-douro-integrated]
   workflow_dispatch:
 permissions:
   contents: read

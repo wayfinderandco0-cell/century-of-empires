@@ -12,7 +12,7 @@
       ],
       "career": "First minister 1770–1782",
       "source": "https://www.cambridge.org/core/books/abs/an-enlightenment-statesman-in-whig-britain/shelburne-the-european-powers-and-the-peace-of-1783/8ABB02C8EBB328F80DF179282EE850FA",
-      "portraitStatus": "missing",
+      "portraitStatus": "generated_illustration_pending_review",
       "officeEligible": false,
       "ratings": null,
       "lifespanStatus": "birth_exact_death_year_supported",
@@ -27,7 +27,8 @@
       "evidence": [
         "https://doi.org/10.1093/ref:odnb/20304",
         "https://victorianweb.org/history/pms/north.html"
-      ]
+      ],
+      "portrait": "GOV_HISTORICAL_01/01.webp"
     },
     {
       "id": "fr_vergennes",
@@ -38,7 +39,7 @@
       ],
       "career": "Foreign minister July 1774–February 1787",
       "source": "https://etheses.whiterose.ac.uk/5070/1/Seaward_L_History_PhD_2013.pdf",
-      "portraitStatus": "missing",
+      "portraitStatus": "generated_illustration_pending_review",
       "officeEligible": false,
       "ratings": null,
       "lifespanStatus": "birth_disputed_BnF_preferred",
@@ -54,7 +55,8 @@
         "https://catalogue.bnf.fr/ark:/12148/cb121606909",
         "https://franklinpapers.org/bio?ssn=001-45-0006"
       ],
-      "reviewNote": "BnF gives 1719, Franklin Papers and older Britannica give 1717; provisional BnF date."
+      "reviewNote": "BnF gives 1719, Franklin Papers and older Britannica give 1717; provisional BnF date.",
+      "portrait": "GOV_HISTORICAL_01/02.webp"
     },
     {
       "id": "fr_necker",
@@ -65,7 +67,7 @@
       ],
       "career": "Director general of treasury in 1780",
       "source": "https://hit-u.repo.nii.ac.jp/record/2043237/files/HJlaw0110000010.pdf",
-      "portraitStatus": "missing",
+      "portraitStatus": "generated_illustration_pending_review",
       "officeEligible": false,
       "ratings": null,
       "lifespanStatus": "exact_dates_secondary_source_pending_confirmation",
@@ -80,7 +82,8 @@
         "https://en.chateauversailles.fr/discover/history/great-characters/jacques-necker",
         "https://en.wikipedia.org/wiki/Jacques_Necker",
         "https://www.worldhistory.org/Jacques_Necker/"
-      ]
+      ],
+      "portrait": "GOV_HISTORICAL_01/03.webp"
     },
     {
       "id": "at_kaunitz",
@@ -92,7 +95,7 @@
       ],
       "career": "State chancellor from May 1753",
       "source": "https://doi.org/10.1017/CBO9780511523489.003",
-      "portraitStatus": "missing",
+      "portraitStatus": "generated_illustration_pending_review",
       "officeEligible": false,
       "ratings": null,
       "lifespanStatus": "source_supported",
@@ -108,7 +111,8 @@
       "evidence": [
         "https://www.bundeskanzleramt.gv.at/en/federal-chancellery/visit-us/history/the-kaunitz-era.html?lang=en",
         "https://www.aeiou.at/aeiou.encyclop.k/k255839.htm"
-      ]
+      ],
+      "portrait": "GOV_HISTORICAL_01/04.webp"
     },
     {
       "id": "pr_hertzberg",
@@ -119,13 +123,14 @@
       "offices": [
         "foreign_affairs"
       ],
-      "portraitStatus": "missing",
+      "portraitStatus": "generated_illustration_pending_review",
       "officeEligible": false,
       "ratings": null,
       "proposedAttributes": {
         "diplomacy": 86
       },
-      "lifespanStatus": "pending"
+      "lifespanStatus": "pending",
+      "portrait": "GOV_HISTORICAL_01/05.webp"
     },
     {
       "id": "ru_panin",
@@ -136,13 +141,14 @@
       "offices": [
         "foreign_affairs"
       ],
-      "portraitStatus": "missing",
+      "portraitStatus": "generated_illustration_pending_review",
       "officeEligible": false,
       "ratings": null,
       "proposedAttributes": {
         "diplomacy": 88
       },
-      "lifespanStatus": "pending"
+      "lifespanStatus": "pending",
+      "portrait": "GOV_HISTORICAL_01/06.webp"
     },
     {
       "id": "es_floridablanca",
@@ -153,14 +159,15 @@
       "offices": [
         "foreign_affairs"
       ],
-      "portraitStatus": "missing",
+      "portraitStatus": "generated_illustration_pending_review",
       "officeEligible": false,
       "ratings": null,
       "proposedAttributes": {
         "diplomacy": 88,
         "administration": 80
       },
-      "lifespanStatus": "pending"
+      "lifespanStatus": "pending",
+      "portrait": "GOV_HISTORICAL_01/07.webp"
     },
     {
       "id": "ot_seyyid_mehmed",
@@ -169,7 +176,7 @@
       "offices": [
         "administration"
       ],
-      "portraitStatus": "missing",
+      "portraitStatus": "generated_illustration_pending_review",
       "officeEligible": false,
       "ratings": null,
       "lifespanStatus": "pending",
@@ -184,7 +191,8 @@
         "administration": 70
       },
       "ratingReviewStatus": "provisional",
-      "identityReview": "conflicting birth year and identity; do not activate"
+      "identityReview": "conflicting birth year and identity; do not activate",
+      "portrait": "GOV_HISTORICAL_01/08.webp"
     },
     {
       "id": "sw_scheffer",
@@ -193,7 +201,7 @@
       "offices": [
         "foreign_affairs"
       ],
-      "portraitStatus": "missing",
+      "portraitStatus": "generated_illustration_pending_review",
       "officeEligible": false,
       "ratings": null,
       "lifespanStatus": "source_supported",
@@ -205,7 +213,8 @@
       "proposedAttributes": {
         "diplomacy": 82
       },
-      "ratingReviewStatus": "provisional"
+      "ratingReviewStatus": "provisional",
+      "portrait": "GOV_HISTORICAL_01/09.webp"
     },
     {
       "id": "pl_chreptowicz",
@@ -214,7 +223,7 @@
       "offices": [
         "administration"
       ],
-      "portraitStatus": "missing",
+      "portraitStatus": "generated_illustration_pending_review",
       "officeEligible": false,
       "ratings": null,
       "lifespanStatus": "pending",
@@ -223,7 +232,8 @@
       "proposedAttributes": {
         "administration": 84
       },
-      "ratingReviewStatus": "provisional"
+      "ratingReviewStatus": "provisional",
+      "portrait": "GOV_HISTORICAL_02/01.webp"
     },
     {
       "id": "nl_bleiswijk",
@@ -232,7 +242,7 @@
       "offices": [
         "administration"
       ],
-      "portraitStatus": "missing",
+      "portraitStatus": "generated_illustration_pending_review",
       "officeEligible": false,
       "ratings": null,
       "lifespanStatus": "source_supported",
@@ -243,7 +253,8 @@
       "birth": "1724-08-03",
       "death": "1790-10-29",
       "officeEntry": "1772-12-01",
-      "source": "https://www.nationaalarchief.nl/onderzoeken/archief/3.01.25/beschrijving/context?page=14"
+      "source": "https://www.nationaalarchief.nl/onderzoeken/archief/3.01.25/beschrijving/context?page=14",
+      "portrait": "GOV_HISTORICAL_02/02.webp"
     },
     {
       "id": "pt_melo_castro",
@@ -252,14 +263,15 @@
       "offices": [
         "administration"
       ],
-      "portraitStatus": "missing",
+      "portraitStatus": "generated_illustration_pending_review",
       "officeEligible": false,
       "ratings": null,
       "lifespanStatus": "pending",
       "proposedAttributes": {
         "administration": 80
       },
-      "ratingReviewStatus": "provisional"
+      "ratingReviewStatus": "provisional",
+      "portrait": "GOV_HISTORICAL_02/03.webp"
     },
     {
       "id": "it_gianni",
@@ -268,7 +280,7 @@
       "offices": [
         "treasury"
       ],
-      "portraitStatus": "missing",
+      "portraitStatus": "generated_illustration_pending_review",
       "officeEligible": false,
       "ratings": null,
       "lifespanStatus": "pending",
@@ -276,7 +288,8 @@
       "proposedAttributes": {
         "economics": 83
       },
-      "ratingReviewStatus": "provisional"
+      "ratingReviewStatus": "provisional",
+      "portrait": "GOV_HISTORICAL_02/04.webp"
     }
   ]
 }

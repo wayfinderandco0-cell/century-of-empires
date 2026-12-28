@@ -10,7 +10,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const nationNames={GB:'Great Britain',FR:'France',PR:'Prussia',AT:'Austria',RU:'Russia',ES:'Spain',OT:'Ottomans',SW:'Sweden',PL:'Poland',NL:'Netherlands',PT:'Portugal',IT:'Italian States'};
 const manifest=require('../portrait-transfer/index.json');
 const atlasNames=[...new Set(Object.values(manifest).map(p=>p.atlas))];
-const results=[];
+const results=[];let activeBrowser=null,activePage=null;
 async function inspect(p,scope,nation,category){
  const frames=p.locator(scope+' .characterPortrait');
  const pending=p.locator(scope+' .characterPortraitPending');
@@ -28,11 +28,11 @@ async function run(){
  for(const name of atlasNames){const u=base+'/assets/portraits/'+name;const res=await fetch(u);assert.equal(res.status,200);assert.equal(res.headers.get('content-type'),'image/webp');const head=await fetch(u,{method:'HEAD'});assert.equal(head.status,200);assert.equal(head.headers.get('content-length'),res.headers.get('content-length'));assert.equal((await fetch(u,{headers:{'if-none-match':res.headers.get('etag')}})).status,304);assert.equal(Buffer.from(await res.arrayBuffer()).subarray(8,12).toString(),'WEBP');}
  assert.equal((await fetch(base+'/assets/portraits/not-allowlisted.webp')).status,404);
  for(const [engine,kind] of [[chromium,'chromium'],[webkit,'webkit']]){
-  const browser=await engine.launch({headless:true});
+  const browser=await engine.launch({headless:true});activeBrowser=browser;
   for(const [tag,name] of Object.entries(nationNames)){
    // Use a freshly isolated browser context for every nation, with a real local server join.
    const ctx=await browser.newContext({viewport:{width:390,height:844},deviceScaleFactor:2,isMobile:true,hasTouch:true});
-   const p=await ctx.newPage();const errors=[];p.on('pageerror',e=>errors.push(e.message));
+   const p=await ctx.newPage();activePage=p;p.setDefaultTimeout(10000);console.log('TEST',kind,tag);const errors=[];p.on('pageerror',e=>errors.push(e.message));
    const join=await fetch(base+'/api/join',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({nation:tag,name:'Portrait QA '+tag})});
    // Second engine uses the same isolated seat token; never log it.
    let token;
@@ -47,11 +47,14 @@ async function run(){
    await p.locator('#commanderManager section').first().screenshot({path:path.join(out,kind+'-'+tag+'-commander.png')});
    await p.getByRole('button',{name:'Government appointments'}).click();
    await p.locator('#governmentManager').waitFor({state:'visible'});
-   await inspect(p,'#governmentManager',tag,kind+' government');
+   await p.locator('#governmentManager .governmentResearch > summary').click();
+   const officials=await inspect(p,'#governmentManager',tag,kind+' government research');assert.ok(officials.length>=1,tag+' government research portrait missing');
+   await p.locator('#governmentManager .governmentResearch section').first().screenshot({path:path.join(out,kind+'-'+tag+'-government.png')});
    await p.getByRole('button',{name:'Back to commanders'}).click();
    await p.locator('#commanderManager').getByRole('button',{name:'Close',exact:true}).click();
    // No character portrait may be an image in the strategic SVG.
    assert.equal(await p.locator('#atlas image[href*="/assets/portraits/"]').count(),0);
+   if(tag==='GB')await p.screenshot({path:path.join(out,kind+'-star-map.png')});
    const leader=await p.evaluate(()=>state.commanders.find(c=>c.nation===state.player.nation&&c.status==='assigned'));
    assert.ok(leader,tag+' missing starting assigned leader');
    await p.evaluate(()=>centerNation());
@@ -76,6 +79,13 @@ async function run(){
     await order({action:'commander_assign',commander:leader.id,army:leader.army});
     await p.evaluate(()=>refresh());
    }
+   if(tag==='GB'){
+    await p.evaluate(id=>{const l=state.commanders.find(c=>c.id===id);const province=l.location;state.battles=[{province,attacker:'GB',defender:'FR',sides:[{nation:'GB',troops:50,morale:90},{nation:'FR',troops:50,morale:80}],daysRemaining:3,rounds:0}];openTacticalBattle(province);},leader.id);
+    const tactical=await inspect(p,'#tacticalBattleView',tag,kind+' tactical fixture');assert.ok(tactical.some(c=>c.id===leader.id));
+    await p.locator('#tacticalBattleView section').screenshot({path:path.join(out,kind+'-tactical.png')});
+    await p.locator('#tacticalBattleView').getByRole('button',{name:'Close · Return to map'}).click();
+    await p.evaluate(()=>refresh());
+   }
    // The diplomacy controls are built by the live renderer; open a foreign nation and its leadership details.
    await p.locator('#navDiplomacy').click();
    const other=tag==='GB'?'FR':'GB';
@@ -89,12 +99,12 @@ async function run(){
    await inspect(p,'#portraitQaRoyalCards',tag,kind+' eligible marriage cards');
    if(royals.length)await p.locator('#portraitQaRoyalCards section').first().screenshot({path:path.join(out,kind+'-'+tag+'-marriage.png')});
    assert.equal(errors.length,0,errors.join('\n'));
-   await ctx.close();
+   await ctx.close();activePage=null;
   }
-  await browser.close();
+  await browser.close();activeBrowser=null;
  }
  fs.writeFileSync(path.join(out,'results.json'),JSON.stringify(results,null,2));
  console.log(JSON.stringify(results));
 }
 const tokens={};
-run().catch(e=>{console.error(e);process.exitCode=1;}).finally(()=>server.kill('SIGTERM'));
+run().catch(async e=>{console.error(e);process.exitCode=1;try{if(activePage)await activePage.screenshot({path:path.join(out,'failure.png'),timeout:5000});}catch{}fs.writeFileSync(path.join(out,'results.json'),JSON.stringify(results,null,2));}).finally(async()=>{if(activeBrowser)await activeBrowser.close();server.kill('SIGTERM');});

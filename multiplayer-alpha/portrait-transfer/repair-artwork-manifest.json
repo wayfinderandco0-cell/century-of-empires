@@ -385,6 +385,468 @@
           "role": "commander"
         }
       ]
+    },
+    {
+      "atlas": "RY_HISTORICAL_03",
+      "source": "exec-8266dafb-cbb2-44f1-b9a6-c98521f060ff.png",
+      "source_dimensions": [
+        1122,
+        1402
+      ],
+      "output_dimensions": [
+        384,
+        480
+      ],
+      "cells": [
+        {
+          "position": 1,
+          "characterId": "sw_sophia",
+          "nation": "SW",
+          "name": "Princess Sophia Albertina of Sweden",
+          "role": "marriage candidate"
+        },
+        {
+          "position": 2,
+          "characterId": "it_victor",
+          "nation": "IT",
+          "name": "Victor Emmanuel, Duke of Aosta",
+          "role": "marriage candidate"
+        },
+        {
+          "position": 3,
+          "characterId": "ruler_pl",
+          "nation": "PL",
+          "name": "Stanisław August Poniatowski",
+          "role": "ruler"
+        },
+        {
+          "position": 4,
+          "characterId": "ruler_nl",
+          "nation": "NL",
+          "name": "William V",
+          "role": "ruler"
+        },
+        {
+          "position": 5,
+          "characterId": "ruler_ot",
+          "nation": "OT",
+          "name": "Abdul Hamid I",
+          "role": "ruler"
+        },
+        {
+          "position": 6,
+          "characterId": "ruler_at_maria_theresa",
+          "nation": "AT",
+          "name": "Maria Theresa",
+          "role": "ruler"
+        },
+        {
+          "position": 7,
+          "characterId": "ruler_at_joseph_ii",
+          "nation": "AT",
+          "name": "Joseph II",
+          "role": "ruler"
+        },
+        {
+          "position": 8,
+          "characterId": "ruler_it_Victor Amadeus III",
+          "nation": "IT",
+          "name": "Victor Amadeus III",
+          "role": "ruler"
+        },
+        {
+          "position": 9,
+          "characterId": "ruler_it_Ferdinand IV / III",
+          "nation": "IT",
+          "name": "Ferdinand IV / III",
+          "role": "ruler"
+        }
+      ]
+    },
+    {
+      "atlas": "GOV_HISTORICAL_01",
+      "source": "exec-460f53f8-dc53-419f-9657-c6716e3f488e.png",
+      "source_dimensions": [
+        1086,
+        1448
+      ],
+      "output_dimensions": [
+        384,
+        480
+      ],
+      "cells": [
+        {
+          "position": 1,
+          "characterId": "gb_lord_north",
+          "nation": "GB",
+          "name": "Frederick North",
+          "role": "government official"
+        },
+        {
+          "position": 2,
+          "characterId": "fr_vergennes",
+          "nation": "FR",
+          "name": "Charles Gravier, comte de Vergennes",
+          "role": "government official"
+        },
+        {
+          "position": 3,
+          "characterId": "fr_necker",
+          "nation": "FR",
+          "name": "Jacques Necker",
+          "role": "government official"
+        },
+        {
+          "position": 4,
+          "characterId": "at_kaunitz",
+          "nation": "AT",
+          "name": "Wenzel Anton von Kaunitz",
+          "role": "government official"
+        },
+        {
+          "position": 5,
+          "characterId": "pr_hertzberg",
+          "nation": "PR",
+          "name": "Ewald Friedrich von Hertzberg",
+          "role": "government official"
+        },
+        {
+          "position": 6,
+          "characterId": "ru_panin",
+          "nation": "RU",
+          "name": "Nikita Ivanovich Panin",
+          "role": "government official"
+        },
+        {
+          "position": 7,
+          "characterId": "es_floridablanca",
+          "nation": "ES",
+          "name": "José Moñino, Count of Floridablanca",
+          "role": "government official"
+        },
+        {
+          "position": 8,
+          "characterId": "ot_seyyid_mehmed",
+          "nation": "OT",
+          "name": "Silahdar Seyyid Mehmed Pasha",
+          "role": "government official"
+        },
+        {
+          "position": 9,
+          "characterId": "sw_scheffer",
+          "nation": "SW",
+          "name": "Ulrik Scheffer",
+          "role": "government official"
+        }
+      ]
+    },
+    {
+      "atlas": "GOV_HISTORICAL_02",
+      "source": "exec-61bdd9d9-1536-49ce-bfdd-576e01718ee0.png",
+      "source_dimensions": [
+        1122,
+        1402
+      ],
+      "output_dimensions": [
+        384,
+        480
+      ],
+      "cells": [
+        {
+          "position": 1,
+          "characterId": "pl_chreptowicz",
+          "nation": "PL",
+          "name": "Joachim Chreptowicz",
+          "role": "government official"
+        },
+        {
+          "position": 2,
+          "characterId": "nl_bleiswijk",
+          "nation": "NL",
+          "name": "Pieter van Bleiswijk",
+          "role": "government official"
+        },
+        {
+          "position": 3,
+          "characterId": "pt_melo_castro",
+          "nation": "PT",
+          "name": "Martinho de Melo e Castro",
+          "role": "government official"
+        },
+        {
+          "position": 4,
+          "characterId": "it_gianni",
+          "nation": "IT",
+          "name": "Francesco Maria Gianni",
+          "role": "government official"
+        },
+        {
+          "position": 5,
+          "characterId": "ruler_it_Peter Leopold",
+          "nation": "IT",
+          "name": "Peter Leopold",
+          "role": "ruler"
+        },
+        {
+          "position": 6,
+          "characterId": "ruler_it_Pius VI",
+          "nation": "IT",
+          "name": "Pius VI",
+          "role": "ruler"
+        },
+        {
+          "position": 7,
+          "characterId": "ruler_it_Paolo Renier",
+          "nation": "IT",
+          "name": "Paolo Renier",
+          "role": "ruler"
+        },
+        {
+          "position": 8,
+          "characterId": "ruler_it_Ercole III d’Este",
+          "nation": "IT",
+          "name": "Ercole III d’Este",
+          "role": "ruler"
+        },
+        {
+          "position": 9,
+          "characterId": "pt_benedita",
+          "nation": "PT",
+          "name": "Infanta Maria Benedita",
+          "role": "marriage candidate"
+        }
+      ]
+    },
+    {
+      "atlas": "RY_HISTORICAL_05",
+      "source": "exec-bdcc5ccb-a285-4a0f-b54b-b6b02b965b73.png",
+      "source_dimensions": [
+        1086,
+        1448
+      ],
+      "output_dimensions": [
+        384,
+        480
+      ],
+      "cells": [
+        {
+          "position": 1,
+          "characterId": "pr_frederica",
+          "nation": "PR",
+          "name": "Princess Frederica Charlotte of Prussia",
+          "role": "marriage candidate"
+        },
+        {
+          "position": 2,
+          "characterId": "it_maria",
+          "nation": "IT",
+          "name": "Maria Carolina of Savoy",
+          "role": "marriage candidate"
+        },
+        {
+          "position": 3,
+          "characterId": "gb_charlotte",
+          "nation": "GB",
+          "name": "Charlotte, Princess Royal",
+          "role": "marriage candidate"
+        },
+        {
+          "position": 4,
+          "characterId": "gb_augustus",
+          "nation": "GB",
+          "name": "Prince Augustus Frederick",
+          "role": "marriage candidate"
+        },
+        {
+          "position": 5,
+          "characterId": "fr_elisabeth",
+          "nation": "FR",
+          "name": "Madame Élisabeth",
+          "role": "marriage candidate"
+        },
+        {
+          "position": 6,
+          "characterId": "pr_ludwig",
+          "nation": "PR",
+          "name": "Prince Louis Charles of Prussia",
+          "role": "marriage candidate"
+        },
+        {
+          "position": 7,
+          "characterId": "at_theresa",
+          "nation": "AT",
+          "name": "Maria Theresa of Austria",
+          "role": "marriage candidate"
+        },
+        {
+          "position": 8,
+          "characterId": "sw_gustav",
+          "nation": "SW",
+          "name": "Crown Prince Gustav Adolf",
+          "role": "marriage candidate"
+        },
+        {
+          "position": 9,
+          "characterId": "nl_william",
+          "nation": "NL",
+          "name": "William Frederick of Orange",
+          "role": "marriage candidate"
+        }
+      ]
+    },
+    {
+      "atlas": "RY_HISTORICAL_06",
+      "source": "exec-37878162-d929-4bbd-aa3b-cb1dc3227228.png",
+      "source_dimensions": [
+        1122,
+        1402
+      ],
+      "output_dimensions": [
+        384,
+        480
+      ],
+      "cells": [
+        {
+          "position": 1,
+          "characterId": "pt_joao",
+          "nation": "PT",
+          "name": "Infante João",
+          "role": "marriage candidate"
+        },
+        {
+          "position": 2,
+          "characterId": "royal_reserve_PR_M_1",
+          "nation": "PR",
+          "name": "Count of the Prussian Court 1",
+          "role": "fictional royal reserve"
+        },
+        {
+          "position": 3,
+          "characterId": "royal_reserve_ES_F_1",
+          "nation": "ES",
+          "name": "Countess of the Spanish Court 1",
+          "role": "fictional royal reserve"
+        },
+        {
+          "position": 4,
+          "characterId": "royal_reserve_OT_M_1",
+          "nation": "OT",
+          "name": "Count of the Ottoman Court 1",
+          "role": "fictional royal reserve"
+        },
+        {
+          "position": 5,
+          "characterId": "royal_reserve_PL_F_1",
+          "nation": "PL",
+          "name": "Countess of the Polish Court 1",
+          "role": "fictional royal reserve"
+        },
+        {
+          "position": 6,
+          "characterId": "royal_reserve_NL_M_1",
+          "nation": "NL",
+          "name": "Count of the Dutch Court 1",
+          "role": "fictional royal reserve"
+        },
+        {
+          "position": 7,
+          "characterId": "royal_reserve_PT_M_1",
+          "nation": "PT",
+          "name": "Count of the Portuguese Court 1",
+          "role": "fictional royal reserve"
+        },
+        {
+          "position": 8,
+          "characterId": "royal_reserve_IT_F_1",
+          "nation": "IT",
+          "name": "Countess of the Italian Court 1",
+          "role": "fictional royal reserve"
+        },
+        {
+          "position": 9,
+          "characterId": "reserve_GB",
+          "nation": "GB",
+          "name": "Fictional British reserve commander",
+          "role": "fictional military reserve"
+        }
+      ]
+    },
+    {
+      "atlas": "RY_HISTORICAL_04",
+      "source": "exec-0c69b673-e8b5-468f-a52e-1d4e65163804.png",
+      "source_dimensions": [
+        1086,
+        1448
+      ],
+      "output_dimensions": [
+        384,
+        480
+      ],
+      "cells": [
+        {
+          "position": 1,
+          "characterId": "ot_hatice",
+          "nation": "OT",
+          "name": "Hatice Sultan",
+          "role": "marriage candidate"
+        },
+        {
+          "position": 2,
+          "characterId": "fr_angouleme",
+          "nation": "FR",
+          "name": "Louis Antoine, Duke of Angoulême",
+          "role": "marriage candidate"
+        },
+        {
+          "position": 3,
+          "characterId": "pl_izabela_lubomirska",
+          "nation": "PL",
+          "name": "Izabela Lubomirska",
+          "role": "marriage candidate"
+        },
+        {
+          "position": 4,
+          "characterId": "nl_louise_orange",
+          "nation": "NL",
+          "name": "Princess Louise of Orange-Nassau",
+          "role": "marriage candidate"
+        },
+        {
+          "position": 5,
+          "characterId": "nl_frederick_orange",
+          "nation": "NL",
+          "name": "Prince Frederick of Orange-Nassau",
+          "role": "marriage candidate"
+        },
+        {
+          "position": 6,
+          "characterId": "nl_karl_nassau",
+          "nation": "NL",
+          "name": "Prince Karl Friedrich Wilhelm of Nassau-Weilburg",
+          "role": "marriage candidate"
+        },
+        {
+          "position": 7,
+          "characterId": "nl_luise_nassau",
+          "nation": "NL",
+          "name": "Princess Wilhelmine Luise of Nassau-Weilburg",
+          "role": "marriage candidate"
+        },
+        {
+          "position": 8,
+          "characterId": "pl_czartoryski",
+          "nation": "PL",
+          "name": "Adam Jerzy Czartoryski",
+          "role": "marriage candidate"
+        },
+        {
+          "position": 9,
+          "characterId": "pt_maria",
+          "nation": "PT",
+          "name": "Infanta Mariana Vitória",
+          "role": "marriage candidate"
+        }
+      ]
     }
   ]
 }

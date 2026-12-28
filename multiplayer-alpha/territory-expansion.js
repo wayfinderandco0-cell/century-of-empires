@@ -15,7 +15,9 @@ function migrateTerritoryState(state,world){
  const expand=(origin,route)=>{
   if(!Array.isArray(route)||!route.length)return {route,firstChanged:false};
   const result=[];let from=origin;
-  for(const to of route){const via=bridges[[from,to].sort().join(':')];if(via)result.push(via);result.push(to);from=to;}
+  // Multiple topology revisions can subdivide an already substituted leg; recurse with a cycle guard.
+  const leg=(from,to,seen=new Set())=>{const key=[from,to].sort().join(':'),via=bridges[key];if(!via)return [to];if(seen.has(key)||via===from||via===to)throw Error('Cyclic territory route migration '+key);const next=new Set(seen);next.add(key);return [...leg(from,via,next),...leg(via,to,next)];};
+  for(const to of route){result.push(...leg(from,to));from=to;}
   return {route:result,firstChanged:result[0]!==route[0]};
  };
  for(const army of Object.values(state.armies||{})){

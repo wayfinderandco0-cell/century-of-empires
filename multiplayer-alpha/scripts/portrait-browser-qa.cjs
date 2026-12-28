@@ -29,6 +29,45 @@ async function run(){
  assert.equal((await fetch(base+'/assets/portraits/not-allowlisted.webp')).status,404);
  for(const [engine,kind] of [[chromium,'chromium'],[webkit,'webkit']]){
   const browser=await engine.launch({headless:true});activeBrowser=browser;
+  // Supplemental read-only rendering check using the production page and assets.
+  // The isolated window receives an in-memory test hook only. No production seat or orders.
+  const audit=fs.readFileSync(path.join(__dirname,'portrait-coverage-report.cjs'),'utf8').split('const lines=')[0];
+  const roster=Function('require','__dirname',audit+'\nreturn report;')(require,__dirname);
+  const live=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
+  const gallery=await live.newPage();activePage=gallery;
+  const baseURL='https://century-of-empires-alpha.onrender.com/';
+  const errors=[];
+  gallery.on('console',m=>{if(m.type()==='error')errors.push(m.text().slice(0,200))});
+  gallery.on('pageerror',e=>errors.push(e.message));
+  await gallery.route(baseURL,async route=>{
+   const res=await route.fetch(),html=await res.text();
+   assert.ok(html===fs.readFileSync(path.join(root,'public/index.html'),'utf8'),'Production HTML differs from tested version');
+   await route.fulfill({response:res,body:html.replace('requestAnimationFrame(animateUnits);start();})();','window.qaPortrait=localHistoricalPortrait;})();')});
+  });
+  await gallery.goto(baseURL,{waitUntil:'domcontentloaded'});
+  await gallery.evaluate(()=>{document.body.replaceChildren();document.body.style.cssText='display:block;overflow:auto;height:auto';});
+  const records=[];
+  for(const [tag,rows] of Object.entries(roster)){
+   await gallery.evaluate(rows=>{
+    const container=document.createElement('main');container.id='gallery';container.style.cssText='display:grid;grid-template-columns:1fr 1fr;gap:8px;color:white;background:#183141';
+    document.body.replaceChildren(container);
+    for(const r of rows){
+     const card=document.createElement('div');card.style.cssText='text-align:center;font-size:13px;overflow-wrap:anywhere';
+     const frame=window.qaPortrait(r.id,r.name,r.role.includes('government research')?r.cell+'.webp':undefined);
+     if(!frame)throw Error(r.id);card.append(frame,document.createTextNode(r.name));container.append(card);
+    }
+   },rows);
+   const rendered=await inspect(gallery,'#gallery',tag,kind+' production artwork fixture');
+   assert.equal(rendered.length,rows.length);
+   for(const [i,r] of rendered.entries()){
+    assert.equal(r.id,rows[i].id);assert.equal(r.atlas+'/'+String(r.cell).padStart(2,'0'),rows[i].cell);
+    assert.deepEqual(r.pic,[336,420]);records.push({...rows[i],nation:tag});
+   }
+   await gallery.screenshot({fullPage:true,path:path.join(out,kind+'-'+tag+'-all.png')});
+  }
+  console.log('Full roster',kind,records.length,'records',new Set(records.map(r=>r.id)).size,'unique IDs',errors);
+  assert.equal(records.length,148);assert.deepEqual(errors,[]);
+  await live.close();activePage=null;
   for(const [tag,name] of Object.entries(nationNames)){
    // Use a freshly isolated browser context for every nation, with a real local server join.
    const ctx=await browser.newContext({viewport:{width:390,height:844},deviceScaleFactor:2,isMobile:true,hasTouch:true});

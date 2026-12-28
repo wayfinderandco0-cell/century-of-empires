@@ -16,7 +16,7 @@ async function tapArmy(page,id){
 async function tapProvince(page,id){
  const target=world.regions.find(r=>r.id===id);let point=null;
  for(let i=0;i<5&&!point;i++){
-  point=await page.evaluate(({x,y,id})=>{const atlas=document.querySelector('#atlas'),m=atlas.getScreenCTM();for(const [dx,dy] of [[0,0],[-5,0],[5,0],[0,-5],[0,5],[-8,-8],[8,8],[8,-8],[-12,0],[12,0],[0,12],[0,-12]]){const s=new DOMPoint(x+dx,y+dy).matrixTransform(m);if(document.elementFromPoint(s.x,s.y)?.closest('[data-province="'+id+'"]'))return {x:s.x,y:s.y};}return null;},{x:target.x,y:target.y,id});
+  point=await page.evaluate(({x,y,id})=>{const atlas=document.querySelector('#atlas'),m=atlas.getScreenCTM(),land=document.querySelector('[data-province="'+id+'"]');if(!land)return null;const b=land.getBBox();const points=[[x,y]];for(let ix=1;ix<10;ix++)for(let iy=1;iy<10;iy++)points.push([b.x+b.width*ix/10,b.y+b.height*iy/10]);for(const [px,py] of points){const s=new DOMPoint(px,py).matrixTransform(m);if(document.elementFromPoint(s.x,s.y)?.closest('[data-province="'+id+'"]'))return {x:s.x,y:s.y};}return null;},{x:target.x,y:target.y,id});
   if(!point)await page.locator('#zoomOut').tap();
  }
  assert.ok(point,'could not find province tap target '+id);await page.touchscreen.tap(point.x,point.y);
@@ -32,7 +32,7 @@ async function run(){
  for(const [engine,kind] of [[chromium,'chromium'],[webkit,'webkit']]){
   const browser=await engine.launch({headless:true});activeBrowser=browser;
   for(const [orientation,viewport] of [['portrait',{width:390,height:844}],['landscape',{width:844,height:390}]]){
-   const [nation,capital,dest]=[['FR','paris','rouen'],['GB','london','norwich'],['PR','berlin','potsdam'],['AT','vienna','brno']][fixtureIdx++];
+   const [nation,capital,dest]=[['FR','paris','lyon'],['GB','london','manchester'],['PR','berlin','stettin'],['AT','vienna','budapest']][fixtureIdx++];
    const join=await fetch(base+'/api/join',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({nation,name:'Isolated draft QA '+nation})});assert.ok(join.ok);const {token}=await join.json();
    const lead=nation+'_1';await order(token,{action:'split_army',army:lead,amount:4});await order(token,{action:'split_army',army:lead,amount:4});
    const ctx=await browser.newContext({viewport,isMobile:true,hasTouch:true,deviceScaleFactor:2});

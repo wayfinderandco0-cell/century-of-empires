@@ -298,7 +298,7 @@ function updateDetail(){if(!state)return;if(tacticalBattle&&!document.getElement
  if(state.player){const reserves=state.resources?.[state.player.nation];if(reserves){const panel=document.createElement('div');panel.style.cssText='display:flex;flex-wrap:wrap;gap:10px;padding:10px;border:1px solid #ffffff30;border-radius:8px;width:100%;font-size:13px';for(const [key,label] of [['food','🌾 Food'],['iron','Iron'],['timber','🪵 Timber']]){const item=document.createElement('span');item.textContent=label+' '+reserves[key];panel.append(item)}if(state.supplyShortages?.[state.player.nation]){const warning=document.createElement('div');warning.style.cssText='color:#ffb5a0;width:100%;font-weight:bold';warning.textContent='⚠ Food shortage: army morale falling';panel.append(warning);}$('reserveBar').replaceChildren(...panel.childNodes);}if(marketOpen)marketControls();}
  if(!armySelected&&!selection&&!selectedFleet&&!marketOpen){action('Field Guide',openFieldGuide,true);action('World rankings',openRankings);action('Campaign reports',dispatch);action('Campaign Gazette',openGazette);if(state.player)action('Quit Campaign',quitCampaign);}
  if(!$('events').classList.contains('hidden')){$('events').replaceChildren();for(const x of state.log){const row=document.createElement('div');row.textContent=fmt(x.at)+' · '+x.message;row.style.cssText='padding:6px 0;border-bottom:1px solid #ffffff22';$('events').append(row);}}
- }finally{if(saved)restoreDeckDrafts(actions,deck,saved);}
+ }finally{if(saved)restoreDeckDrafts(actions,deck,saved);else deck.scrollTop=0;}
 }
 function gazetteSignificant(e){
  const m=String(e.message||'');

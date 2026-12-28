@@ -46,7 +46,7 @@ test('compact settlement marks and distinct non-gold friendly routes preserve ma
  assert.ok(html.includes('color:#8b8176">┄</span> Blocked nearby road'));
  assert.ok(html.includes("anchor.setAttribute('data-unit-anchor','true')"));
  assert.ok(html.includes("reserved.push({l:l-pad,r:r+pad,t:t-pad,b:b+pad})"));
- assert.ok(html.includes("provinceLabelMetrics.set(t,cache)"));
+ assert.ok(html.includes("provinceLabelMetrics.set(e.t,e.cache)"));const prepare=html.indexOf("const measurable=[];"),read=html.indexOf("for(const e of measurable){if(e.unit)continue;const bounds=e.t.getBBox()"),place=html.indexOf("for(const e of measurable){const {t,x,y,id,important,capital,fontSize,unit}=e");assert.ok(prepare>=0&&read>prepare&&place>read,"prepare visible labels, read metrics, then place");
  assert.ok(html.includes("updateMapScale(false)"));
 });
 

@@ -294,7 +294,8 @@ function occupation(army,province,attackers=[army],resolve=false){const owner=ga
  return true;
 }
 function formationSpeed(army){if(!army.groupId)return unitStats(army).speed;return Math.min(unitStats(army).speed,...Object.values(game.armies).filter(a=>a.nation===army.nation&&a.groupId===army.groupId).map(a=>unitStats(a).speed));}
-function marchLegMs(army,from,to){return legTime(from,to)*1000/formationSpeed(army)/(NATIONAL_TRAITS[army.nation]?.march||1)*(1-0.1*Math.min(3,game.provinces[from]?.roads||0,game.provinces[to]?.roads||0))*(game.supplyShortages?.[army.nation]?1.35:1);}
+function commanderLogisticsMultiplier(army){const leader=game.commanders?.[army.commander];if(!leader||leader.status!=='assigned'||leader.army!==army.id||leader.nation!==army.nation)return 1;const profile=commanderProfilesById.get(leader.id);return 1+attributeModifier(profile?.attribute_rating_status==='approved'?profile.attributes?.logistics:null,.10);}
+function marchLegMs(army,from,to){return legTime(from,to)*1000/formationSpeed(army)/commanderLogisticsMultiplier(army)/(NATIONAL_TRAITS[army.nation]?.march||1)*(1-0.1*Math.min(3,game.provinces[from]?.roads||0,game.provinces[to]?.roads||0))*(game.supplyShortages?.[army.nation]?1.35:1);}
 function marchEta(army){if(army.status!=='marching'||!army.route?.length)return null;let eta=army.arriveAt;for(let i=1;i<army.route.length;i++)eta+=marchLegMs(army,army.route[i-1],army.route[i]);return eta;}
 function startLeg(army,now){delete army.pausedAt;if(!army.route.length){army.status='stationed';army.arriveAt=0;return}
  army.origin=army.location;army.departAt=now;army.arriveAt=now+marchLegMs(army,army.location,army.route[0]);army.status='marching';dirty()}

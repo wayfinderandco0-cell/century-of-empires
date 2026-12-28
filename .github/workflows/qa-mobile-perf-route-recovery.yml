@@ -1,0 +1,36 @@
+name: Current historical border permission and port touch recovery
+on:
+  push:
+    branches: [dot/mobile-perf-route-recovery]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  route:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Install browsers
+        timeout-minutes: 12
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps webkit chromium
+      - name: Actual trade, non-aggression, alliance, protectorate, passage and redirect
+        env:
+          ROUTE_PERMISSION_QA_OUT: ${{ runner.temp }}/route-perf-qa/permissions
+        run: node scripts/land-route-permissions-browser-qa.cjs
+      - name: Actual Maó and Candia deep zoom marker touch selection
+        run: |
+          for p in mahon candia; do PORT_MARKER_TARGET="$p" PORT_MARKER_QA_OUT="$RUNNER_TEMP/route-perf-qa/$p" node scripts/port-stationary-marker-browser-qa.cjs; done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: current-border-perf-qa
+          path: ${{ runner.temp }}/route-perf-qa

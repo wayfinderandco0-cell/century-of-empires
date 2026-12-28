@@ -22,6 +22,46 @@
       "deathDate": "1809-01-16",
       "specialty": "infantry",
       "portrait": "GB_HISTORICAL_02/06.webp"
+    },
+    {
+      "id": "howe",
+      "profile": "gb_historical_02_07",
+      "name": "Richard Howe",
+      "nation": "GB",
+      "proposedEntryYear": 1780,
+      "deathDate": "1799-08-05",
+      "specialty": "naval",
+      "portrait": "GB_HISTORICAL_02/07.webp"
+    },
+    {
+      "id": "jervis",
+      "profile": "gb_historical_02_08",
+      "name": "John Jervis",
+      "nation": "GB",
+      "proposedEntryYear": 1787,
+      "deathDate": "1823-03-13",
+      "specialty": "naval",
+      "portrait": "GB_HISTORICAL_02/08.webp"
+    },
+    {
+      "id": "collingwood",
+      "profile": "gb_historical_02_09",
+      "name": "Cuthbert Collingwood",
+      "nation": "GB",
+      "proposedEntryYear": 1799,
+      "deathDate": "1810-03-07",
+      "specialty": "naval",
+      "portrait": "GB_HISTORICAL_02/09.webp"
+    },
+    {
+      "id": "cornwallis",
+      "profile": "gb_historical_02_05",
+      "name": "Charles Cornwallis",
+      "nation": "GB",
+      "proposedEntryYear": 1780,
+      "deathDate": "1805-10-05",
+      "specialty": "infantry",
+      "portrait": "GB_HISTORICAL_02/05.webp"
     }
   ]
 }

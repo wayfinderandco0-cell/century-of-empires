@@ -198,11 +198,19 @@
       "profile": "pr_historical_01_07",
       "name": "Ludwig Yorck von Wartenburg",
       "nation": "PR",
-      "proposedEntryYear": 1809,
+      "proposedEntryYear": 1807,
       "deathDate": "1830-10-04",
       "specialty": "infantry",
       "portrait": "PR_HISTORICAL_01/07.webp",
-      "reviewStatus": "pending_external_verification"
+      "reviewStatus": "pending_external_verification",
+      "proposedEntryDate": "1807-10-01",
+      "proposedCombatBonus": 0.12,
+      "historicalReview": {
+        "status": "career_verified",
+        "source": "https://www.deutsche-biographie.de/pnd120310805.html",
+        "lifespanSource": "https://www.napoleon-empire.org/en/personalities/yorck.php",
+        "finding": "Major-general in summer 1807; October 1 is a conservative gameplay date, not an exact promotion date."
+      }
     },
     {
       "id": "schwarzenberg",

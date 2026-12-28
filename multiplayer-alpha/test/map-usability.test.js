@@ -1,9 +1,9 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const html=fs.readFileSync(path.join(__dirname,'../public/index.html'),'utf8');
-const names=['mapScreenPixels','mapMarkerScale','mapUnitScale','broadArmyStackView','mapOnlyOverview','cameraRatio','mapExtent','cameraHeight','settlementMarkerScale','markerScaleFor','zoomTo','zoomFromAnchor','pan'];
+const names=['withMapPixels','mapScreenPixels','mapMarkerScale','mapUnitScale','broadArmyStackView','mapOnlyOverview','cameraRatio','mapExtent','cameraHeight','settlementMarkerScale','markerScaleFor','zoomTo','zoomFromAnchor','pan'];
 const declarations=html.split('\n').filter(line=>names.some(name=>line.startsWith('function '+name+'('))).join('\n');
-function setup(){let scale=.25;const attrs={};const c={svg:{clientWidth:390,clientHeight:650,getScreenCTM(){return {a:scale,b:0}},setAttribute(k,v){attrs[k]=v}},cam:{x:0,y:-90,w:1500,h:1015},world:null,state:null,render(){},updateMapScale(){},scheduleProvinceLabelLayout(){}};vm.createContext(c);vm.runInContext('let mapZoomAnchor=null;\n'+declarations,c);return {c,attrs,scale(s){scale=s}};}
+function setup(){let scale=.25,reads=0;const attrs={};const c={svg:{clientWidth:390,clientHeight:650,getScreenCTM(){reads++;return {a:scale,b:0}},setAttribute(k,v){attrs[k]=v}},cam:{x:0,y:-90,w:1500,h:1015},world:null,state:null,render(){},updateMapScale(){},scheduleProvinceLabelLayout(){}};vm.createContext(c);vm.runInContext('let mapZoomAnchor=null,mapPixelScope=null,dragPanInverse=null;\n'+declarations,c);return {c,attrs,scale(s){scale=s},reads(){return reads}};}
 test('armies and fleets grow in screen pixels as the map zooms; fixed UI stays compact',()=>{
  const {c,scale}=setup();let last=0;const widths=[];
  for(const px of [.18,.26,.5,1,2,4,8,12]){
@@ -74,3 +74,5 @@ test('real territory labels have priority over optional landmarks and close seat
 
 
 test('repeated minimum/maximum zoom avoids redundant layout without changing visible camera bounds',()=>{const {c,attrs}=setup();let layouts=0;c.updateMapScale=()=>layouts++;c.zoomTo(300,400,35);assert.equal(layouts,1);c.zoomTo(300,400,10);assert.equal(layouts,1);const min=attrs.viewBox;c.zoomTo(300,400,2);assert.equal(attrs.viewBox,min);c.zoomTo(300,400,1500);assert.equal(layouts,2);c.zoomTo(300,400,1800);assert.equal(layouts,2);assert.equal(attrs.viewBox,'0 -90 1500 1015');});
+
+ test('one synchronous map paint shares a single SVG scale read and the next paint observes the new scale',()=>{const {c,scale,reads}=setup();scale(.4);let first;const start=reads();c.withMapPixels(()=>{first=c.mapScreenPixels();assert.equal(c.mapScreenPixels(),first);assert.equal(c.mapUnitScale()*first,c.mapUnitScale()*first);});assert.equal(reads()-start,1);scale(.8);assert.equal(c.withMapPixels(()=>c.mapScreenPixels()),.8);assert.equal(reads()-start,2);});

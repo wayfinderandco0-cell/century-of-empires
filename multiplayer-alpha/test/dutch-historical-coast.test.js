@@ -1,4 +1,5 @@
 'use strict';
+const {preDanishTerrain}=require('./danish-compat.cjs');
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
 const world=require('../data/world.json'),atlas=require('../data/route-atlas-1780.json'),landRoutes=require('../data/terrain-land-routes-1780.json'),proof=require('../data/dutch-historical-coast-1780.json'),server=fs.readFileSync(require.resolve('../server.js'),'utf8'),html=fs.readFileSync(require('node:path').join(__dirname,'../public/index.html'),'utf8');
 const hash=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(16).padStart(8,'0')};
@@ -20,7 +21,7 @@ test('conservative historical Dutch source removes stable open water without new
 });
 test('201 legal land links retained (combined); only Lille–Rotterdam inferred geometry adjusted by local finer-grid source',()=>{
  assert.equal(landRoutes.legal,215);assert.equal(landRoutes.authored,36);assert.equal(Object.keys(landRoutes.records).length,170);assert.equal(Object.keys(landRoutes.deferred).length,9);
- for(const [k,v]of Object.entries(proof.baseline.landRouteHashes))assert.equal(hash(JSON.stringify(require('../data/minor-polities-ch-rg-source.json').priorRoadRecords[k]||landRoutes.records[k])),v,k);
+ for(const [k,v]of Object.entries(proof.baseline.landRouteHashes))assert.equal(hash(JSON.stringify(require('../data/minor-polities-ch-rg-source.json').priorRoadRecords[k]||preDanishTerrain(k,landRoutes.records[k]))),v,k);
  const r=landRoutes.records['lille:rotterdam'],a=by.get(r.from),b=by.get(r.to),A=shape(pts(a.path)),B=shape(pts(b.path));assert.ok(a.neighbors.includes(b.id)&&b.neighbors.includes(a.id));sample([a,...r.waypoints,b],(x,y)=>{assert.ok(currentLand.inside(x,y),'Lille–Rotterdam water');assert.ok(A.inside(x,y)||B.inside(x,y),'third territory');});
 });
 test('all 73 mapped sea paths water-only; seven Amsterdam paths use source gateway and scoped arc-length progress with unchanged ETA',()=>{

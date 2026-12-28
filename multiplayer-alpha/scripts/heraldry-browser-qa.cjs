@@ -6,11 +6,12 @@ const changed=['PR','PL','RU','AT','IT','ES','PT','OT','DK'],accepted=['GB','FR'
 const legacy=JSON.parse(execFileSync('git',['show','d571685c68d45b88ab5b5602fe72045cef393934:multiplayer-alpha/public/index.html'],{cwd:root,encoding:'utf8',maxBuffer:4e6}).split('\n').find(l=>l.startsWith('const campaignFlags=')).slice('const campaignFlags='.length,-1));
 const current=JSON.parse(fs.readFileSync(path.join(root,'public/index.html'),'utf8').split('\n').find(l=>l.startsWith('const campaignFlags=')).slice('const campaignFlags='.length,-1));
 assert.deepEqual(Object.keys(current).sort(),accepted.sort());for(const id of accepted)assert.equal(current[id],legacy[id],id+' accepted/period simple art changed');
+assert.equal(require('node:crypto').createHash('sha256').update(fs.readFileSync(path.join(root,'public/assets/flags/DK.webp'))).digest('hex'),'8cc6c171533917b75501bf58efcd2c3ec3d680fd83fdc7c1b936b9a4a953240e');
 const expected=Object.fromEntries(allIds.map(id=>[id,[...changed,...minors].includes(id)?'/assets/flags/'+id+'.webp':'data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 28">'+current[id]+'</svg>')]));
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const ottomanSha='d1b8d574fdec0f888e8ca6b14a038c98409e041db1a0e0adc9ed74e6bde93e35';
 const exactPrevious='c965ce25222fa05bdaf366e133037e1fa8206630';
-for(const tag of changed.filter(t=>t!=='OT'))assert.deepEqual(fs.readFileSync(path.join(root,'public',expected[tag].slice(1))),execFileSync('git',['show',exactPrevious+':multiplayer-alpha/public'+expected[tag]],{cwd:root,maxBuffer:2e6}),tag+' source image changed unexpectedly');
+for(const tag of changed.filter(t=>t!=='OT'&&t!=='DK'))assert.deepEqual(fs.readFileSync(path.join(root,'public',expected[tag].slice(1))),execFileSync('git',['show',exactPrevious+':multiplayer-alpha/public'+expected[tag]],{cwd:root,maxBuffer:2e6}),tag+' source image changed unexpectedly');
 assert.equal(require('node:crypto').createHash('sha256').update(fs.readFileSync(path.join(root,'public/assets/flags/OT.webp'))).digest('hex'),ottomanSha);
 async function checkOttomanFullBleed(page){
  const metrics=await page.evaluate(async()=>{

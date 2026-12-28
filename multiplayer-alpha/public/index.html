@@ -97,14 +97,14 @@ function syncArmySlots(){const scale=mapUnitScale();for(const g of svg.querySele
 function settlementMarkerScale(){return Math.min(2.5,1/mapScreenPixels());}
 // A compact period-inspired formation header: national ensign, count cartouche and a separate gold commander medallion.
 function formationHeader(parent,nation,count,y,commanderIds=[],kind='troops'){
- const label=String(count),countW=Math.max(15,6+label.length*5.25),w=17+countW,left=-w/2;
+ const label=String(count),countW=Math.max(15,6+label.length*5.25),w=20+countW,left=-w/2;
  const header=el('g',{'data-formation-header':kind,'pointer-events':'none'},parent);
  // The ensign and troop number share a single cartouche, with a fine brass divider.
  el('rect',{x:left,y:y-6,width:w,height:12,rx:6,fill:'#20363e',stroke:'#d7bd83','stroke-width':.85,'data-count-cartouche':'true','data-combined-formation-badge':'true'},header);
- el('rect',{x:left+2.3,y:y-3.9,width:12.1,height:7.8,rx:1.2,fill:'#e8dfcb'},header);
- el('image',{x:left+2.7,y:y-3.5,width:11.3,height:7,href:flagUri(nation),preserveAspectRatio:'xMidYMid meet','data-formation-flag':'true'},header);
- el('line',{x1:left+16,y1:y-3.7,x2:left+16,y2:y+3.7,stroke:'#b79c65','stroke-width':.7,opacity:.8},header);
- const countText=el('text',{x:left+17+countW/2,y:y+3,'text-anchor':'middle',class:'unitCount',style:'font-family:Georgia,serif;font-size:9px;font-weight:700;fill:#f2e2bf;stroke:none;letter-spacing:.13px','data-formation-count':kind},header);countText.textContent=label;
+ el('rect',{x:left+2.3,y:y-4.5,width:15,height:9,rx:1.2,fill:'#e8dfcb'},header);
+ el('image',{x:left+2.8,y:y-4,width:14,height:8,href:flagUri(nation),preserveAspectRatio:'xMidYMid meet','data-formation-flag':'true'},header);
+ el('line',{x1:left+19,y1:y-3.7,x2:left+19,y2:y+3.7,stroke:'#b79c65','stroke-width':.7,opacity:.8},header);
+ const countText=el('text',{x:left+20+countW/2,y:y+3,'text-anchor':'middle',class:'unitCount',style:'font-family:Georgia,serif;font-size:9px;font-weight:700;fill:#f2e2bf;stroke:none;letter-spacing:.13px','data-formation-count':kind},header);countText.textContent=label;
  if(commanderIds.length){
   // Independent touch medallion sits at the formation's shoulder, not in the badge row.
   const cx=19,cy=y+13.5,medal=el('g',{'data-formation-commander-medal':'true','pointer-events':'none'},parent);

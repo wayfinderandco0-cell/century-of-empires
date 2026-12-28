@@ -257,7 +257,13 @@
       "deathDate": "1791-10-16",
       "specialty": "offense",
       "portrait": "RU_HISTORICAL_01/06.webp",
-      "reviewStatus": "pending_external_verification"
+      "reviewStatus": "pending_external_verification",
+      "proposedCombatBonus": 0.12,
+      "historicalReview": {
+        "status": "career_verified",
+        "source": "https://www.britannica.com/biography/Grigory-Potemkin",
+        "finding": "Senior command before 1780; Gregorian death date confirmed."
+      }
     },
     {
       "id": "bagration",
@@ -298,11 +304,18 @@
       "profile": "ru_historical_01_09",
       "name": "Fyodor Ushakov",
       "nation": "RU",
-      "proposedEntryYear": 1789,
+      "proposedEntryYear": 1790,
       "deathDate": "1817-10-14",
       "specialty": "naval",
       "portrait": "RU_HISTORICAL_01/09.webp",
-      "reviewStatus": "pending_external_verification"
+      "reviewStatus": "pending_external_verification",
+      "proposedEntryDate": "1790-04-01",
+      "proposedCombatBonus": 0.15,
+      "historicalReview": {
+        "status": "career_verified",
+        "source": "https://repozytorium.uni.lodz.pl/bitstream/handle/11089/57215/Flagrante_bello_EN.pdf?isAllowed=y&sequence=1",
+        "finding": "Black Sea Fleet command March 1790; April 1 conservative gameplay date; exact death day not independently verified."
+      }
     },
     {
       "id": "cordova",

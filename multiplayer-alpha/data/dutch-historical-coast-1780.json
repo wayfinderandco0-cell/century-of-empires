@@ -10720,7 +10720,17 @@
   "stats": {
     "removedWorldArea": 443.09831064699404,
     "worldVerticesBefore": 1573,
-    "worldVerticesAfter": 3613
+    "worldVerticesAfter": 3613,
+    "regionRemoved": {
+      "lille": 5.352065813793185,
+      "munster": 10.806829402357677,
+      "amsterdam": 162.6570409151032,
+      "rotterdam": 79.16402669402501,
+      "utrecht": 98.29993652272816,
+      "leeuwarden": 50.92511800590256,
+      "nijmegen": 35.849526045863016,
+      "breda": 0
+    }
   },
   "gateway": {
     "historicalPort": {

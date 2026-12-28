@@ -6,8 +6,9 @@ if(!person||person.nation!==nation||!/^\d{4}-\d{2}-\d{2}$/.test(person.birth||''
 const adult=String(Number(person.birth.slice(0,4))+18)+person.birth.slice(4);
 return date>=adult&&date<person.death&&(!person.officeEntry||date>=person.officeEntry)&&person.officeEligible===true;
 }
+function eligibleForSpecificOffice(office,person,nation,date){return Object.hasOwn(OFFICES,office)&&eligibleForOffice(person,nation,date)&&Array.isArray(person.allowedOffices)&&person.allowedOffices.includes(office);}
 function officeModifier(office,person,nation,date){
-if(!Object.hasOwn(OFFICES,office)||!eligibleForOffice(person,nation,date)||person.attribute_rating_status!=='approved')return 0;
+if(!eligibleForSpecificOffice(office,person,nation,date)||person.attribute_rating_status!=='approved')return 0;
 return combinedModifier(OFFICES[office].map(k=>attributeModifier(person.attributes?.[k],.05)));
 }
 function appointOffice(game,office,person,nation,date){
@@ -21,4 +22,4 @@ function currentOfficeModifier(game,office,nation,date,profiles){
 const id=game.characterOffices?.[nation]?.[office];
 return id?officeModifier(office,profiles.get(id),nation,date):0;
 }
-module.exports={OFFICES,eligibleForOffice,officeModifier,appointOffice,currentOfficeModifier};
+module.exports={OFFICES,eligibleForOffice,eligibleForSpecificOffice,officeModifier,appointOffice,currentOfficeModifier};

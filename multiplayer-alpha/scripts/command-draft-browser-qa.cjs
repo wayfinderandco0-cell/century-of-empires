@@ -39,6 +39,27 @@ async function run(){
    const p=await ctx.newPage();activePage=p;p.setDefaultTimeout(15000);const errors=[],orders=[];p.on('pageerror',e=>errors.push(e.message));p.on('request',r=>{if(r.url().endsWith('/api/order'))orders.push(r.method());});
    await ctx.addInitScript(t=>localStorage.setItem('coe_alpha_token',t),token);await p.goto(base,{waitUntil:'domcontentloaded'});await p.locator('#lobby').waitFor({state:'hidden'});await p.locator('#zoomHome').tap();
    await tapArmy(p,lead);await p.locator('#commandDeck').waitFor({state:'visible'});
+   // Broad map presents one display stack with a real, accessible per-formation picker.
+   const fixtureState=await (await fetch(base+'/api/state',{headers:{authorization:'Bearer '+token}})).json();
+   const localIds=Object.values(fixtureState.armies).filter(a=>a.nation===nation&&a.location===capital&&a.status==='stationed').map(a=>a.id).sort();
+   assert.equal(localIds.length,3);const broad=p.locator('[data-overview-stack="true"][data-army="'+lead+'"]');
+   await broad.waitFor({state:'attached'});assert.deepEqual((await broad.getAttribute('data-army-members')).split(',').sort(),localIds);
+   const pick=p.locator('[data-deck-draft="local-formations"]');await pick.waitFor({state:'attached'});assert.equal(await pick.locator('[data-local-formation]').count(),3);
+   for(const id of localIds){const b=pick.locator('[data-local-formation="'+id+'"]');await b.tap();assert.equal(await b.getAttribute('aria-pressed'),'true');}
+   await pick.locator('[data-local-formation="'+lead+'"]').tap();assert.equal(await pick.locator('[data-local-formation="'+lead+'"]').getAttribute('aria-pressed'),'true');
+   // At close zoom, each formation remains an actual map marker with a usable independent hit surface.
+   await p.locator('#deckToggle').tap();
+   for(let i=0;i<12;i++){const width=await p.locator('#atlas').evaluate(s=>s.viewBox.baseVal.width);if(width<=122)break;await p.locator('#zoomIn').tap();}
+   await p.waitForFunction(ids=>ids.every(id=>document.querySelector('[data-army="'+id+'"]'))&&document.querySelector('#atlas').viewBox.baseVal.width<=140,localIds);
+   const hitWidths={};for(const id of localIds){
+    const g=p.locator('[data-army="'+id+'"]');const width=await g.evaluate(el=>{const rect=el.querySelector('rect[fill="transparent"]').getBoundingClientRect();let best=0;for(let fy of [.35,.5,.65]){let max=0,run=0;for(let x=rect.left+1;x<rect.right-1;x+=1){const hit=document.elementFromPoint(x,rect.top+rect.height*fy);if(hit?.closest('[data-army]')===el&&!hit.closest('[data-commander-hit]')){run++;max=Math.max(max,run);}else run=0;}best=Math.max(best,max);}return best;});
+    assert.ok(width>=24,'close formation hit width too narrow '+id+' '+width);hitWidths[id]=width;
+    await tapArmy(p,id);assert.equal(await p.locator('[data-local-formation="'+id+'"]').getAttribute('aria-pressed'),'true','actual close map tap selected wrong formation '+id);
+   }
+   await p.screenshot({path:path.join(out,kind+'-'+orientation+'-close-formations.png')});
+   await p.locator('#zoomHome').tap();await p.locator('#deckToggle').tap();await p.locator('[data-local-formation="'+lead+'"]').tap();assert.equal(await p.locator('[data-local-formation="'+lead+'"]').getAttribute('aria-pressed'),'true');
+   console.log(JSON.stringify({kind,orientation,nation,broadPicker:localIds.length,closeHitWidths:hitWidths,actualTouchSelection:true}));
+
    // Both operations are exposed distinctly, with a real eligible merge pair in the fixture.
    const merge=p.getByRole('button',{name:'Merge all compatible',exact:true});assert.ok(await merge.isEnabled());
    assert.ok(await p.getByRole('button',{name:'Group all troops',exact:true}).isVisible());

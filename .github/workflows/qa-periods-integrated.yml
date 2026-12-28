@@ -1,7 +1,7 @@
 name: Combined historical character, atlas and controls QA
 on:
   push:
-    branches: [dot/next-release-character-periods]
+    branches: [dot/next-release-character-periods, dot/map-stack-selection-fix]
   workflow_dispatch:
 permissions:
   contents: read
@@ -25,6 +25,10 @@ jobs:
         run: |
           npm install --no-save --package-lock=false playwright
           npx playwright install --with-deps chromium webkit
+      - name: Live command draft controls
+        env:
+          DRAFT_QA_OUT: ${{ runner.temp }}/periods-integrated-qa/command-drafts
+        run: node scripts/command-draft-browser-qa.cjs
       - name: Character batch 01 mobile QA
         env:
           SAVED_CHARACTER_QA_OUT: ${{ runner.temp }}/periods-integrated-qa/character01
@@ -45,10 +49,6 @@ jobs:
         env:
           ATLAS_QA_OUT: ${{ runner.temp }}/periods-integrated-qa/atlas
         run: node scripts/historical-atlas-browser-qa.cjs
-      - name: Live command draft controls
-        env:
-          DRAFT_QA_OUT: ${{ runner.temp }}/periods-integrated-qa/command-drafts
-        run: node scripts/command-draft-browser-qa.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:

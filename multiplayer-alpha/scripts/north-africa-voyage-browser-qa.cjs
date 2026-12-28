@@ -41,7 +41,7 @@ async function voyage(f,engine,viewport){
 
 async function run(){
  await until(async()=>{try{return (await fetch(base+'/health')).ok}catch{return false}},20000);
- const api=await req('/api/world');assert.equal(api.regions.length,107);assert.equal(Object.keys(api.routeAtlas.sea).length,86);
+ const api=await req('/api/world');assert.equal(api.regions.length,110);assert.equal(Object.keys(api.routeAtlas.sea).length,87);
  const ot=await join('OT');let fleet=await build(ot,'algiers');
  for(const [i,[origin,destination]] of [['algiers','tunis'],['tunis','tripoli'],['tripoli','izmir']].entries()){await voyage({token:ot,fleet,origin,destination},i===1?chromium:webkit,i===1?{width:844,height:390}:{width:390,height:844});fleet=(await state(ot)).fleets[fleet.id];}
  fs.writeFileSync(path.join(out,'voyage-results.json'),JSON.stringify(results,null,2));

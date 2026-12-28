@@ -2,7 +2,7 @@ const {chromium,webkit}=require('playwright');
 const fs=require('node:fs'),path=require('node:path'),os=require('node:os'),assert=require('node:assert/strict'),{spawn,execFileSync}=require('node:child_process');
 const root=path.join(__dirname,'..'),dir=fs.mkdtempSync(path.join(os.tmpdir(),'sourced-heraldry-qa-')),out=process.env.HERALDRY_QA_OUT||path.join(dir,'screenshots');fs.mkdirSync(out,{recursive:true});
 const base='http://127.0.0.1:18795',server=spawn(process.execPath,['server.js'],{cwd:root,env:{...process.env,PORT:'18795',DAY_SEC:'86400',SAVE_FILE:path.join(dir,'campaign.json'),UPSTASH_REDIS_REST_URL:'',UPSTASH_REDIS_REST_TOKEN:''},stdio:'inherit'});
-const changed=['PR','PL','RU','AT','IT','ES','PT','OT'],accepted=['GB','FR','SW','NL'],ids=[...changed,...accepted],minors=['MA','MT','SA'],allIds=[...ids,...minors],results=[];
+const changed=['PR','PL','RU','AT','IT','ES','PT','OT'],accepted=['GB','FR','SW','NL'],ids=[...changed,...accepted],minors=['MA','MT','SA','CH','RG'],allIds=[...ids,...minors],results=[];
 const legacy=JSON.parse(execFileSync('git',['show','d571685c68d45b88ab5b5602fe72045cef393934:multiplayer-alpha/public/index.html'],{cwd:root,encoding:'utf8',maxBuffer:4e6}).split('\n').find(l=>l.startsWith('const campaignFlags=')).slice('const campaignFlags='.length,-1));
 const current=JSON.parse(fs.readFileSync(path.join(root,'public/index.html'),'utf8').split('\n').find(l=>l.startsWith('const campaignFlags=')).slice('const campaignFlags='.length,-1));
 assert.deepEqual(Object.keys(current).sort(),accepted.sort());for(const id of accepted)assert.equal(current[id],legacy[id],id+' accepted/period simple art changed');
@@ -44,7 +44,7 @@ if(id==='PR'){await p.locator('#navDiplomacy').tap();await p.locator('.dipNation
  // Closing via actual button, then opening standings from the normal command menu.
  const close=p.locator('#closeDiplomacy');if(await close.isVisible())await close.tap();await p.locator('#navMore').tap();await p.getByRole('button',{name:'World rankings'}).tap();await p.locator('#rankingsDialog [data-standings-flag]').first().waitFor();await checkImages(p,'#rankingsDialog [data-standings-flag]',allIds);await p.screenshot({path:path.join(out,kind+'-'+orientation+'-standings.png')});}
 await context.close();}
-results.push({kind,orientation,all12Lobby:true,all12ActualArmyFlags:true,standings15:true,diplomacy14:true,sourceAssets:11,contrast:distances,ottomanEdges});}
+results.push({kind,orientation,all12Lobby:true,all12ActualArmyFlags:true,standings17:true,diplomacy16:true,sourceAssets:13,contrast:distances,ottomanEdges});}
 }finally{await browser.close()}}
 }
 main().then(()=>{fs.writeFileSync(path.join(out,'results.json'),JSON.stringify(results,null,2));console.log(results)}).catch(e=>{console.error(e);process.exitCode=1}).finally(()=>server.kill('SIGTERM'));

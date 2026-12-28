@@ -39,7 +39,15 @@ async function run(){
    if(join.ok){token=(await join.json()).token;tokens[tag]=token;}else token=tokens[tag];
    assert.ok(token,tag);
    await ctx.addInitScript(t=>localStorage.setItem('coe_alpha_token',t),token);
-   await p.goto(base,{waitUntil:'domcontentloaded'});await p.waitForFunction(()=>typeof state!=='undefined'&&state?.player?.nation);
+   // Use the application as delivered. Only the tactical fixture gets an extra test hook.
+   if(tag==='FR')await p.route(base+'/',async route=>{
+    const response=await route.fetch(),html=await response.text();
+    assert.ok(html.includes('requestAnimationFrame(animateUnits);start();})();'));
+    await route.fulfill({response,body:html.replace('requestAnimationFrame(animateUnits);start();})();',
+     "window.__portraitTacticalFixture=(id)=>{const l=state.commanders.find(x=>x.id===id);state.battles=[{province:l.location,attacker:'FR',defender:'GB',sides:[{nation:'FR',troops:50,morale:90},{nation:'GB',troops:50,morale:80}],daysRemaining:3,rounds:0}];openTacticalBattle(l.location);};requestAnimationFrame(animateUnits);start();})();")});
+   });
+   const readState=async()=>{const r=await fetch(base+'/api/state',{headers:{authorization:'Bearer '+token}});assert.ok(r.ok);return r.json();};
+   await p.goto(base,{waitUntil:'domcontentloaded'});await p.locator('#lobby').waitFor({state:'hidden'});
    await p.locator('#navLeaders').click();
    await p.locator('#commanderManager').waitFor({state:'visible'});
    const commanders=await inspect(p,'#commanderManager',tag,kind+' commanders');
@@ -55,49 +63,61 @@ async function run(){
    // No character portrait may be an image in the strategic SVG.
    assert.equal(await p.locator('#atlas image[href*="/assets/portraits/"]').count(),0);
    if(tag==='GB')await p.screenshot({path:path.join(out,kind+'-star-map.png')});
-   const leader=await p.evaluate(()=>state.commanders.find(c=>c.nation===state.player.nation&&c.status==='assigned'));
+   const snapshot=await readState();const leader=snapshot.commanders.find(c=>c.nation===tag&&c.status==='assigned');
    assert.ok(leader,tag+' missing starting assigned leader');
-   await p.evaluate(()=>centerNation());
+   await p.locator('#zoomHome').click();
    const star=p.locator('[data-commander-hit][data-commander-ids*="'+leader.id+'"]').first();
    assert.ok(await star.count(),tag+' missing assigned map star');
    await star.click({force:true});
    await p.locator('#commanderIntel').waitFor({state:'visible'});
-   await inspect(p,'#commanderIntel',tag,kind+' assigned intel');
+   const intel=await inspect(p,'#commanderIntel',tag,kind+' assigned intel');assert.ok(intel.some(r=>r.id===leader.id),tag+' assigned portrait missing');
    await p.locator('#commanderIntel .panel').screenshot({path:path.join(out,kind+'-'+tag+'-intel.png')});
    await p.locator('#commanderIntel').getByRole('button',{name:'Close',exact:true}).click();
-   if(tag==='GB'){
-    const order=async body=>{const r=await fetch(base+'/api/order',{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+token},body:JSON.stringify(body)});assert.ok(r.ok,await r.text());};
+   if(tag==='FR'){
+    const order=async body=>{const r=await fetch(base+'/api/order',{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+token},body:JSON.stringify(body)});if(!r.ok)throw Error(await r.text());};
     await order({action:'commander_detach',commander:leader.id});
-    await p.evaluate(()=>refresh());
-    await p.waitForFunction(id=>state.commanders.some(c=>c.id===id&&c.status==='available'),leader.id);
+    await p.locator('[data-independent-commander="'+leader.id+'"]').waitFor({state:'visible'});
     const independent=p.locator('[data-independent-commander="'+leader.id+'"]');
     await independent.click({force:true});
     await p.locator('#commanderIntel').waitFor({state:'visible'});
-    await inspect(p,'#commanderIntel',tag,kind+' independent intel');
+    const freeIntel=await inspect(p,'#commanderIntel',tag,kind+' independent intel');assert.ok(freeIntel.some(r=>r.id===leader.id),tag+' independent portrait missing');
     await p.locator('#commanderIntel .panel').screenshot({path:path.join(out,kind+'-independent.png')});
     await p.locator('#commanderIntel').getByRole('button',{name:'Close',exact:true}).click();
     await order({action:'commander_assign',commander:leader.id,army:leader.army});
-    await p.evaluate(()=>refresh());
+    await star.waitFor({state:'visible'});
    }
-   if(tag==='GB'){
-    await p.evaluate(id=>{const l=state.commanders.find(c=>c.id===id);const province=l.location;state.battles=[{province,attacker:'GB',defender:'FR',sides:[{nation:'GB',troops:50,morale:90},{nation:'FR',troops:50,morale:80}],daysRemaining:3,rounds:0}];openTacticalBattle(province);},leader.id);
+   if(tag==='FR'){
+    await p.evaluate(id=>window.__portraitTacticalFixture(id),leader.id);
     const tactical=await inspect(p,'#tacticalBattleView',tag,kind+' tactical fixture');assert.ok(tactical.some(c=>c.id===leader.id));
     await p.locator('#tacticalBattleView section').screenshot({path:path.join(out,kind+'-tactical.png')});
     await p.locator('#tacticalBattleView').getByRole('button',{name:'Close · Return to map'}).click();
-    await p.evaluate(()=>refresh());
    }
    // The diplomacy controls are built by the live renderer; open a foreign nation and its leadership details.
    await p.locator('#navDiplomacy').click();
-   const other=tag==='GB'?'FR':'GB';
-   await p.locator('#diplomacyList details[data-nation="'+other+'"] > summary').click();
-   const leadership=p.locator('#diplomacyList details[data-nation="'+other+'"] details').filter({hasText:'Historical leadership · 1780'}).first();
+   const tags=Object.keys(nationNames),other=tags[(tags.indexOf(tag)+1)%tags.length];
+   const row=p.locator('#diplomacyList details[data-nation="'+other+'"]');
+   await row.locator(':scope > summary').click();
+   const leadership=row.locator('details').filter({has:p.locator('summary',{hasText:'Historical leadership · 1780'})}).first();
    await leadership.locator('summary').first().click();
-   await inspect(p,'#diplomacyDialog',tag,kind+' diplomacy');
-   // Render actual eligible marriage candidate cards via same live card renderer (no proposal submitted).
-   const royals=await p.evaluate(()=>state.royalCandidates.filter(c=>c[1]===state.player.nation));
-   await p.evaluate(candidates=>{const host=document.createElement('div');host.id='portraitQaRoyalCards';host.className='modal';const panel=document.createElement('div');panel.className='panel';host.append(panel);document.body.append(host);for(const c of candidates)appendRoyalCard(panel,c);},royals);
-   await inspect(p,'#portraitQaRoyalCards',tag,kind+' eligible marriage cards');
-   if(royals.length)await p.locator('#portraitQaRoyalCards section').first().screenshot({path:path.join(out,kind+'-'+tag+'-marriage.png')});
+   // Italian opening leadership consists of six individual regional rulers.
+   if(other==='IT')for(const sub of await leadership.locator('details > summary').all())await sub.click();
+   const rulers=await inspect(p,'#diplomacyDialog',other,kind+' diplomacy');
+   assert.ok(rulers.length>=1,other+' opening ruler portrait missing');
+   await leadership.screenshot({path:path.join(out,kind+'-'+other+'-ruler.png')});
+   const marriage=row.locator('details').filter({has:p.locator('summary',{hasText:'Negotiate royal marriage'})}).first();
+   if(await marriage.count()){
+    await marriage.locator('summary').first().click();
+    const own=marriage.getByRole('combobox',{name:'Your royal candidate'}),foreign=marriage.getByRole('combobox',{name:'Foreign royal candidate'});
+    for(const id of await own.locator('option').evaluateAll(es=>es.map(e=>e.value))){
+     await own.selectOption(id);
+     const cards=await inspect(p,'#diplomacyDialog',tag,kind+' marriage own '+id);assert.ok(cards.some(c=>c.id===id),id+' marriage portrait missing');
+     for(const target of await foreign.locator('option').evaluateAll(es=>es.map(e=>e.value))){
+      await foreign.selectOption(target);
+      const cards=await inspect(p,'#diplomacyDialog',other,kind+' marriage foreign '+target);assert.ok(cards.some(c=>c.id===target),target+' marriage portrait missing');
+     }
+    }
+    if(await marriage.locator('.characterPortrait').count())await marriage.locator('section').first().screenshot({path:path.join(out,kind+'-'+tag+'-marriage.png')});
+   }
    assert.equal(errors.length,0,errors.join('\n'));
    await ctx.close();activePage=null;
   }

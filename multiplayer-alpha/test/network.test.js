@@ -22,7 +22,7 @@ test('two players, protected orders, continuous campaign, saved state',async()=>
   assert.equal((await request('/api/join',{method:'POST',body:{nation:'PR'}})).status,400);
   assert.equal((await request('/api/order',{method:'POST',body:{action:'march',army:'PR_1',destination:'prague'},token:fr})).status,400);
   assert.equal((await request('/api/order',{method:'POST',body:{action:'march',army:'PR_1',destination:'prague'},token:pr})).status,400);
-  assert.equal((await request('/api/order',{method:'POST',body:{action:'march',army:'PR_1',destination:'prague',attack:true},token:pr})).status,200);
+  assert.equal((await request('/api/order',{method:'POST',body:{action:'march',army:'PR_1',destination:'prague',attack:true},token:pr})).status,400);assert.equal((await request('/api/order',{method:'POST',body:{action:'march',army:'PR_1',destination:'prague',attack:true,warConsent:{route:['prague'],legs:[{province:'prague',owner:'AT'}]}},token:pr})).status,200);
   assert.equal((await request('/api/order',{method:'POST',body:{action:'march',army:'FR_1',destination:'rouen'},token:fr})).status,200);
   assert.equal((await request('/api/order',{method:'POST',body:{action:'build',province:'paris'},token:fr})).status,200);
   await sleep(2500);

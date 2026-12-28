@@ -1,0 +1,80 @@
+name: Combined historical court, diplomacy, territory and controls QA
+on:
+  push:
+    branches: [dot/next-release-court-diplomacy]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify reproducible portrait inventory
+        run: |
+          node scripts/portrait-coverage-report.cjs
+          git diff --exit-code -- portrait-transfer/PORTRAIT-COVERAGE-REPORT.md
+      - name: Install browsers
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium webkit
+      - name: Strategic territory capture, fog, production and saved restart QA
+        env:
+          TERRITORY_QA_OUT: ${{ runner.temp }}/court-diplomacy-integrated-qa/territory-pilot
+        run: node scripts/territory-pilot-browser-qa.cjs
+      - name: Live command draft controls
+        env:
+          DRAFT_QA_OUT: ${{ runner.temp }}/court-diplomacy-integrated-qa/command-drafts
+        run: node scripts/command-draft-browser-qa.cjs
+      - name: Actual diplomacy decisions and confirmations
+        env:
+          DIPLOMACY_QA_OUT: ${{ runner.temp }}/court-diplomacy-integrated-qa/diplomacy
+        run: node scripts/diplomacy-decisions-browser-qa.cjs
+      - name: Character batch 01 mobile QA
+        env:
+          SAVED_CHARACTER_QA_OUT: ${{ runner.temp }}/court-diplomacy-integrated-qa/character01
+        run: node scripts/saved-character-browser-qa.cjs
+      - name: Character batch 02 mobile QA
+        env:
+          SAVED_CHARACTER_QA_OUT: ${{ runner.temp }}/court-diplomacy-integrated-qa/character02
+        run: node scripts/saved-character-batch02-browser-qa.cjs
+      - name: Character batch 03 period boundaries, consorts and mobile portrait QA
+        env:
+          SAVED_CHARACTER_QA_OUT: ${{ runner.temp }}/court-diplomacy-integrated-qa/character03
+        run: node scripts/saved-character-batch03-browser-qa.cjs
+      - name: Character batch 04 consort references mobile QA
+        env:
+          SAVED_CHARACTER_QA_OUT: ${{ runner.temp }}/court-diplomacy-integrated-qa/character04
+        run: node scripts/saved-character-batch04-browser-qa.cjs
+      - name: Character batch 05 court and office references mobile QA
+        env:
+          SAVED_CHARACTER_QA_OUT: ${{ runner.temp }}/court-diplomacy-integrated-qa/character05
+        run: node scripts/saved-character-batch05-browser-qa.cjs
+      - name: Field Guide portrait and landscape mobile QA
+        env:
+          GUIDE_QA_OUT: ${{ runner.temp }}/court-diplomacy-integrated-qa/field-guide
+        run: node scripts/field-guide-browser-qa.cjs
+      - name: Historical atlas, land routes and maritime voyages
+        env:
+          ATLAS_QA_OUT: ${{ runner.temp }}/court-diplomacy-integrated-qa/atlas
+        run: node scripts/historical-atlas-browser-qa.cjs
+      - name: Market exchange mobile QA
+        env:
+          MARKET_QA_OUT: ${{ runner.temp }}/court-diplomacy-integrated-qa/market
+        run: node scripts/market-exchange-browser-qa.cjs
+      - name: Province production mobile QA
+        env:
+          PRODUCTION_QA_OUT: ${{ runner.temp }}/court-diplomacy-integrated-qa/production
+        run: node scripts/province-production-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: court-diplomacy-integrated-mobile-evidence
+          path: ${{ runner.temp }}/court-diplomacy-integrated-qa

@@ -1,0 +1,96 @@
+{
+  "status": "Exact saved manifests, repository row-major atlas cells and source-backed historical office/court date windows verified; generated illustrations not authenticated likenesses.",
+  "datePolicy": "Gregorian calendar, starts inclusive and ends exclusive. Maternal valide references begin at son's accession and end at documented death. The manifest birth years 1745/1767 are unverified and deliberately null in the reference record; no fabricated ages. Historical office windows cover Godoy's first Secretary tenure and Boyen's first war ministry only; no continuous influence, later title or game mechanic inferred.",
+  "court": [
+    {
+      "id": "historical_ot_mihrisah_valide",
+      "name": "Mihrişah Sultan",
+      "nation": "OT",
+      "birth": null,
+      "death": "1805-10-16",
+      "from": "1789-04-07",
+      "until": "1805-10-16",
+      "title": "Valide Sultan · mother of Selim III",
+      "profile": "ot_historical_01_02",
+      "atlas": "OT_HISTORICAL_01",
+      "cell": 2,
+      "sourceManifest": "OT_HISTORICAL_01_manifest.json",
+      "manifestIdentity": "Mihrişah Sultan",
+      "depictedAge": 50,
+      "bio": "Mother of Selim III and a patron of charitable institutions. Her court reference begins with her son's accession and ends at her death. Her exact birth date is not established.",
+      "sources": [
+        "https://eyupsultan.bel.tr/tr/main/pages/mihrisah-sultan/1094",
+        "https://ekitap.yek.gov.tr/Uploads/ProductsFiles/4a688d50-5b56-4af7-8034-a4366f891d0d.pdf#page=104",
+        "https://belleten.gov.tr/eng/full-text/251/tur"
+      ]
+    },
+    {
+      "id": "historical_ot_naksidil_valide",
+      "name": "Nakşidil Sultan",
+      "nation": "OT",
+      "birth": null,
+      "death": "1817-09-06",
+      "from": "1808-07-28",
+      "until": "1817-09-06",
+      "title": "Valide Sultan · mother of Mahmud II",
+      "profile": "ot_historical_01_01",
+      "atlas": "OT_HISTORICAL_01",
+      "cell": 1,
+      "sourceManifest": "OT_HISTORICAL_01_manifest.json",
+      "manifestIdentity": "Nakşidil Sultan",
+      "depictedAge": 40,
+      "bio": "Mother of Mahmud II and a patron of charitable works. Her precise birth date and origins are uncertain. The archival death date is 6 September 1817.",
+      "sources": [
+        "https://islamansiklopedisi.org.tr/naksidil-sultan",
+        "https://islamansiklopedisi.org.tr/naksidil-sultan-kulliyesi",
+        "https://islamansiklopedisi.org.tr/valide-sultan"
+      ]
+    }
+  ],
+  "offices": [
+    {
+      "id": "historical_es_godoy_secretary",
+      "name": "Manuel Godoy",
+      "nation": "ES",
+      "birth": "1767-05-12",
+      "death": "1851-10-04",
+      "from": "1792-11-15",
+      "until": "1798-03-28",
+      "title": "First Secretary of State, Spain",
+      "profile": "es_historical_01_06",
+      "atlas": "ES_HISTORICAL_01",
+      "cell": 6,
+      "sourceManifest": "ES_HISTORICAL_01_manifest.json",
+      "manifestIdentity": "Manuel Godoy",
+      "depictedAge": 40,
+      "bio": "Succeeded the Count of Aranda in November 1792; was replaced by Francisco Saavedra in March 1798. The reference is limited to that historical office, not his later influence.",
+      "sources": [
+        "https://www.cervantesvirtual.com/portales/reyes_y_reinas_espana_contemporanea/carlos_iv_cronologia/",
+        "https://pares.cultura.gob.es/ParesBusquedas20/catalogo/autoridad/47060",
+        "https://historia-hispanica.rah.es/biografias/20230-undefined"
+      ]
+    },
+    {
+      "id": "historical_pr_boyen_war_minister",
+      "name": "Hermann von Boyen",
+      "nation": "PR",
+      "birth": "1771-06-23",
+      "death": "1848-02-15",
+      "from": "1814-06-03",
+      "until": "1819-12-25",
+      "title": "Prussian Minister of War · first tenure",
+      "profile": "pr_historical_02_06",
+      "atlas": "PR_HISTORICAL_02",
+      "cell": 6,
+      "sourceManifest": "PR_HISTORICAL_02_manifest.json",
+      "manifestIdentity": "Hermann von Boyen",
+      "depictedAge": 40,
+      "bio": "Appointed war minister on 3 June 1814, withdrew at Christmas 1819. This first historical tenure is separate from his later service, and does not change the game's military or recruitment system.",
+      "sources": [
+        "https://www.deutsche-biographie.de/sfz5461.html",
+        "https://www.archives.gov/files/research/captured-german-records/microfilm/m207.pdf",
+        "https://www.preussenchronik.de/person_jsp/key%3Dperson_hermann%2Bvon_boyen.html"
+      ]
+    }
+  ]
+}

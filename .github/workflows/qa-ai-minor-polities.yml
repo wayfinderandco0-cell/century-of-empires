@@ -1,0 +1,109 @@
+name: AI-only historical minor polities, secure join and naval landing
+on:
+  push:
+    branches: [dot/ai-minor-polities-morocco-malta]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  minor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browsers
+        timeout-minutes: 8
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps webkit chromium
+      - name: Human lobby denial, AI treaty and war decisions, actual sea landings, conquest, annexation and persistence
+        env:
+          MINOR_QA_OUT: ${{ runner.temp }}/minor-polities/new
+        run: node scripts/ai-minor-polities-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: minor-polities-mobile-evidence
+          path: ${{ runner.temp }}/minor-polities
+  compatibility:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browsers
+        timeout-minutes: 8
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps webkit chromium
+      - name: Prior safe reconnect proof and actual mobile sessions
+        env:
+          RECONNECT_QA_OUT: ${{ runner.temp }}/minor-compat/reconnect
+        run: node scripts/campaign-reconnect-browser-qa.cjs
+      - name: Prior major diplomacy decisions
+        env:
+          DIPLOMACY_QA_OUT: ${{ runner.temp }}/minor-compat/diplomacy
+        run: node scripts/diplomacy-decisions-browser-qa.cjs
+      - name: Full world and minor cells visible
+        env:
+          CAMERA_QA_OUT: ${{ runner.temp }}/minor-compat/camera
+        run: node scripts/full-world-camera-browser-qa.cjs
+      - name: All 104 actual seat labels, major selection
+        env:
+          LABEL_QA_OUT: ${{ runner.temp }}/minor-compat/labels
+        run: node scripts/province-label-completeness-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: minor-polities-compatibility-evidence
+          path: ${{ runner.temp }}/minor-compat
+  heritage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browsers
+        timeout-minutes: 8
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps webkit chromium
+      - name: All 12 human formation/lobby flags, all 14 standings and minor diplomacy, full-bleed Ottoman and Polish geometry
+        env:
+          HERALDRY_QA_OUT: ${{ runner.temp }}/minor-heritage/flags
+        run: node scripts/heraldry-browser-qa.cjs
+      - name: Refined open troop labels, commander targets and actual selection
+        env:
+          MARKER_QA_OUT: ${{ runner.temp }}/minor-heritage/markers
+        run: node scripts/formation-marker-browser-qa.cjs
+      - name: Actual national report and private chat compatibility
+        env:
+          BRIEFING_QA_OUT: ${{ runner.temp }}/minor-heritage/status
+          BRIEFING_ENGINE: webkit
+          BRIEFING_ORIENTATION: portrait
+        run: node scripts/national-status-chat-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: minor-polities-integrated-heritage-evidence
+          path: ${{ runner.temp }}/minor-heritage

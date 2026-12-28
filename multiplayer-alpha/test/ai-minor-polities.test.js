@@ -1,0 +1,36 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),crypto=require('node:crypto'),path=require('node:path');
+const world=require('../data/world.json'),atlas=require('../data/route-atlas-1780.json'),proof=require('../data/ai-minor-polities-1780.json'),{PLAYABLE_NATIONS,MINOR_POLITIES,isPlayableNation,isMinorNation,initializeMinorPolities,humanCampaignSeat}=require('../minor-polities'),{migrateTerritoryState,weightedTerritoryCount,baseProvinceYield}=require('../territory-expansion');
+const by=new Map(world.regions.map(r=>[r.id,r])),ids=['rabat','fez','valletta'];
+const pts=d=>d.split('Z').filter(Boolean).map(r=>[...r.matchAll(/(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/g)].map(q=>[+q[1],+q[2]]));
+const cache=new WeakMap;function inside(rings,x,y){let n=0;for(const ring of rings){let b=cache.get(ring);if(!b){b=[Math.min(...ring.map(p=>p[0])),Math.max(...ring.map(p=>p[0])),Math.min(...ring.map(p=>p[1])),Math.max(...ring.map(p=>p[1]))];cache.set(ring,b);}if(x<b[0]||x>b[1]||y<b[2]||y>b[3])continue;for(let i=0,j=ring.length-1;i<ring.length;j=i++){const a=ring[j],b=ring[i],d=(b[0]-a[0])*(y-a[1])-(x-a[0])*(b[1]-a[1]);if(a[1]<=y&&b[1]>y&&d>0)n++;if(a[1]>y&&b[1]<=y&&d<0)n--;}}return n!==0;}
+const coast=pts(world.landPath),sample=(points,fn)=>{for(let i=1;i<points.length;i++){const a=points[i-1],b=points[i],n=Math.max(1,Math.ceil(Math.hypot(b.x-a.x,b.y-a.y)/.05));for(let j=0;j<=n;j++){const t=j/n;fn(a.x+(b.x-a.x)*t,a.y+(b.y-a.y)*t);}}};
+const pathOf=r=>r.map((q,i)=>(i?'L':'M')+q.map(n=>n.toFixed(2)).join(',')).join(' ')+'Z';
+test('AI-only polity roster distinct from original human 12; preserve every prior major region ownership, topology and balance',()=>{
+ assert.deepEqual(PLAYABLE_NATIONS,['GB','FR','PR','AT','RU','ES','OT','SW','PL','NL','PT','IT']);assert.deepEqual(Object.keys(MINOR_POLITIES),['MA','MT']);assert.equal(world.regions.length,104);assert.equal(world.mapRevision,8);
+ for(const [id,h] of Object.entries(proof.previousRegionHashes)){assert.equal(crypto.createHash('sha256').update(JSON.stringify(by.get(id))).digest('hex'),h,id+' original major region mutated');}
+ for(const r of proof.previousMajorRegions){const actual=by.get(r.id);const {id,owner,baseYield,territoryWeight,resource,neighbors}=actual;assert.deepEqual(JSON.parse(JSON.stringify({id,owner,baseYield,territoryWeight,resource,neighbors})),r);assert.ok(isPlayableNation(owner));}
+ for(const [n,count] of Object.entries(proof.originalCounts)){assert.equal(world.regions.filter(r=>r.owner===n).length,count);assert.ok(count>=6);}
+ assert.deepEqual(ids.map(id=>by.get(id).owner),['MA','MA','MT']);assert.equal(world.regions.filter(r=>isMinorNation(r.owner)).length,3);assert.equal(isPlayableNation('MA'),false);assert.equal(isPlayableNation('MT'),false);
+ assert.equal(humanCampaignSeat({t:{nation:'MA'}},'t'),null);assert.equal(humanCampaignSeat({t:{nation:'MT'}},'t'),null);assert.equal(humanCampaignSeat({t:{nation:'GB'}},'t').nation,'GB');assert.equal(humanCampaignSeat({},'__proto__'),null);
+ for(const [tag,hash] of Object.entries({MA:'a5182a5c4b0d395a17d515987acfbd12f1b634ee050052ea7b6b15d0b7251ea4',MT:'45523509bf7f8ef7b09c424ef77b3b5fd0512bd3ddfc67040e38b0bf43af3f2d'})){const b=fs.readFileSync(path.join(__dirname,'../public/assets/flags',tag+'.webp'));assert.equal(crypto.createHash('sha256').update(b).digest('hex'),hash);}
+ assert.ok(!by.has('oran'),'Spanish Oran still not fabricated');assert.ok(!world.regions.some(r=>r.owner==='MA'&&r.id!=='fez'&&r.id!=='rabat'));
+});
+test('source true Malta island group adds land without overlapping actual prior strategic polygons; Morocco subdivisions valid',()=>{
+ assert.equal(proof.naturalEarth.sha256,'e547d749445eaa0964aba76738090ec88f5e63c4585122170f98c67a7ea922dc');
+ const malta=proof.naturalEarth.projected.map(pathOf).join(' ');assert.equal(by.get('valletta').path,malta);assert.ok(world.landPath.endsWith(malta));assert.ok(proof.naturalEarth.rings.length===3);
+ const a=by.get('rabat'),b=by.get('fez'),c=by.get('valletta');for(const r of [a,b,c]){assert.ok(inside(coast,r.x,r.y));assert.ok(inside(pts(r.path),r.x,r.y));assert.match(r.history.source,/^https:/);}
+ const old=proof.previousMajorRegions.map(r=>pts(by.get(r.id).path));const newShapes=[a,b,c].map(r=>pts(r.path));
+ for(const [xmin,xmax,ymin,ymax] of [[90,280,844,925],[685,697,840,846]])for(let x=xmin+.017;x<xmax;x+=.23)for(let y=ymin+.033;y<ymax;y+=.23){const number=newShapes.filter(q=>inside(q,x,y)).length;assert.ok(number<=1);if(number){assert.ok(inside(coast,x,y));assert.ok(!old.some(q=>inside(q,x,y)));}}
+ const road=atlas.land['fez:rabat'];assert.ok(a.neighbors.includes(b.id)&&b.neighbors.includes(a.id));sample([b,...road.waypoints,a],(x,y)=>assert.ok(inside(coast,x,y)&&(inside(pts(a.path),x,y)||inside(pts(b.path),x,y))));
+ const server=fs.readFileSync(require.resolve('../server.js'),'utf8'),lanes=JSON.parse(server.match(/const SEA_LANES=(\[\[.*?\]\])\.filter/)[1].replaceAll("'",'"')).map(p=>p.sort().join(':'));assert.equal(lanes.length,83);assert.equal(Object.keys(atlas.sea).length,79);
+ for(const key of proof.seaKeys){const r=atlas.sea[key];assert.ok(lanes.includes(key)&&r.validFromYear===1780);assert.ok(r.sources.every(id=>atlas.sources[id]));assert.deepEqual(r.points[0],{x:atlas.portApproaches[r.from].x,y:atlas.portApproaches[r.from].y});assert.deepEqual(r.points.at(-1),{x:atlas.portApproaches[r.to].x,y:atlas.portApproaches[r.to].y});sample(r.points,(x,y)=>assert.ok(!inside(coast,x,y),key+' land'));}
+});
+test('old save initializes new AI-only territories and funds/forces once, preserves major state and never resurrects captured minor',()=>{
+ const state={mapRevision:7,provinces:Object.fromEntries(world.regions.filter(r=>!ids.includes(r.id)).map(r=>[r.id,{owner:r.owner,controller:r.owner,industry:2,fort:1,morale:80,unrest:3}])),armies:{GB_1:{nation:'GB',location:'london',troops:24,route:[]}},treasury:{GB:123},resources:{GB:{food:17,iron:22,timber:30}},fleets:{},players:{t:{nation:'GB',name:'Player',joinProofHash:'example'}}};
+ const original=structuredClone(state);assert.deepEqual(migrateTerritoryState(state,world).changed,ids);assert.deepEqual(initializeMinorPolities(state),['MA','MT']);
+ for(const id of ids)assert.equal(state.provinces[id].controller,by.get(id).owner);
+ for(const [nation,p]of Object.entries(MINOR_POLITIES)){assert.equal(state.armies[nation+'_1'].troops,p.troops);assert.equal(state.armies[nation+'_1'].location,p.capital);assert.equal(state.fleets[nation+'_fleet_1'].location,p.port);assert.equal(state.treasury[nation],p.treasury);assert.deepEqual(state.resources[nation],p.stock);}
+ assert.deepEqual(state.players,original.players);assert.deepEqual(state.armies.GB_1,original.armies.GB_1);assert.equal(state.treasury.GB,123);assert.deepEqual(state.resources.GB,original.resources.GB);for(const [id,p] of Object.entries(original.provinces))assert.deepEqual(state.provinces[id],p);
+ state.provinces.valletta.controller='IT';state.provinces.valletta.owner='IT';state.eliminated=['MT'];delete state.armies.MT_1;delete state.fleets.MT_fleet_1;state.treasury.MT=0;const after=structuredClone(state);assert.deepEqual(initializeMinorPolities(state),[]);assert.deepEqual(state,after);assert.equal(migrateTerritoryState(state,world).modified,false);
+});

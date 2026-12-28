@@ -3,8 +3,8 @@
   "referenceYear": 1780,
   "source": "NOAA NCEI ETOPO 2022 60 arcsecond surface-elevation model, sampled every 15 cells to 0.25 degree, quantized to 25m",
   "model": "Inferred terrain-guided strategic connections, not surveyed period roads",
-  "legal": 201,
-  "authored": 34,
+  "legal": 202,
+  "authored": 35,
   "records": {
     "london:norwich": {
       "from": "london",

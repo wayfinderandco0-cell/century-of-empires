@@ -25,6 +25,10 @@ jobs:
         env:
           ROUTE_PERMISSION_QA_OUT: ${{ runner.temp }}/route-permission-qa
         run: node scripts/land-route-permissions-browser-qa.cjs
+      - name: Existing mobile command and stack draft controls
+        env:
+          DRAFT_QA_OUT: ${{ runner.temp }}/route-permission-qa/command-drafts
+        run: node scripts/command-draft-browser-qa.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:

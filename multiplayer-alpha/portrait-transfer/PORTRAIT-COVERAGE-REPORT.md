@@ -1,30 +1,30 @@
-# Character portrait coverage — saved character batches 1–5
+# Character portrait coverage — saved character batches 1–6
 
-Counts include named roster entries, date-gated historical leadership, consort, court and office references, and research-only government figures, not every proposed future historical character. Frederick II is counted in both military and leadership roles; no duplicate artwork assigned to different identities. “Assigned” means an indexed local artwork exists, not a browser acceptance or authenticated historical likeness.
+Counts include named roster entries, date-gated historical leadership, consort, court, office and military career references, and research-only government figures, not every proposed future historical character. Frederick II is counted in both military and leadership roles; no duplicate artwork assigned to different identities. “Assigned” means an indexed local artwork exists, not a browser acceptance or authenticated historical likeness.
 
-| Nation | Commanders/admirals | Historical marriage candidates | Opening leaders | Later leadership references | Royal consort references | Royal court references | Historical office references | Government research | Fictional reserves | Missing | Failed index |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Great Britain | 8/8 | 10/10 | 1/1 | 0/0 | 1/1 | 0/0 | 0/0 | 1/1 | 1/1 | 0 | 0 |
-| France | 5/5 | 5/5 | 1/1 | 1/1 | 1/1 | 0/0 | 0/0 | 3/3 | 0/0 | 0 | 0 |
-| Prussia | 7/7 | 8/8 | 1/1 | 2/2 | 1/1 | 0/0 | 1/1 | 3/3 | 1/1 | 0 | 0 |
-| Austria | 4/4 | 6/6 | 2/2 | 2/2 | 1/1 | 0/0 | 0/0 | 2/2 | 0/0 | 0 | 0 |
-| Russia | 6/6 | 5/5 | 1/1 | 1/1 | 1/1 | 0/0 | 0/0 | 1/1 | 0/0 | 0 | 0 |
-| Spain | 5/5 | 3/3 | 1/1 | 2/2 | 1/1 | 0/0 | 1/1 | 1/1 | 1/1 | 0 | 0 |
-| Ottomans | 2/2 | 3/3 | 1/1 | 3/3 | 0/0 | 2/2 | 0/0 | 1/1 | 1/1 | 0 | 0 |
-| Sweden | 2/2 | 3/3 | 1/1 | 0/0 | 0/0 | 0/0 | 0/0 | 1/1 | 0/0 | 0 | 0 |
-| Poland | 2/2 | 4/4 | 1/1 | 0/0 | 0/0 | 0/0 | 0/0 | 1/1 | 1/1 | 0 | 0 |
-| Netherlands | 2/2 | 6/6 | 1/1 | 0/0 | 0/0 | 0/0 | 0/0 | 1/1 | 1/1 | 0 | 0 |
-| Portugal | 2/2 | 4/4 | 1/1 | 0/0 | 0/0 | 0/0 | 0/0 | 1/1 | 1/1 | 0 | 0 |
-| Italian States | 2/2 | 3/3 | 6/6 | 0/0 | 0/0 | 0/0 | 0/0 | 1/1 | 1/1 | 0 | 0 |
+| Nation | Commanders/admirals | Historical marriage candidates | Opening leaders | Later leadership references | Royal consort references | Royal court references | Historical office references | Historical military career references | Government research | Fictional reserves | Missing | Failed index |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Great Britain | 8/8 | 10/10 | 1/1 | 0/0 | 1/1 | 0/0 | 0/0 | 0/0 | 1/1 | 1/1 | 0 | 0 |
+| France | 5/5 | 5/5 | 1/1 | 1/1 | 1/1 | 0/0 | 0/0 | 0/0 | 3/3 | 0/0 | 0 | 0 |
+| Prussia | 7/7 | 8/8 | 1/1 | 2/2 | 1/1 | 0/0 | 1/1 | 3/3 | 3/3 | 1/1 | 0 | 0 |
+| Austria | 4/4 | 6/6 | 2/2 | 2/2 | 1/1 | 0/0 | 0/0 | 0/0 | 2/2 | 0/0 | 0 | 0 |
+| Russia | 6/6 | 5/5 | 1/1 | 1/1 | 1/1 | 0/0 | 0/0 | 0/0 | 1/1 | 0/0 | 0 | 0 |
+| Spain | 5/5 | 3/3 | 1/1 | 2/2 | 1/1 | 0/0 | 1/1 | 0/0 | 1/1 | 1/1 | 0 | 0 |
+| Ottomans | 2/2 | 3/3 | 1/1 | 3/3 | 0/0 | 2/2 | 1/1 | 0/0 | 1/1 | 1/1 | 0 | 0 |
+| Sweden | 2/2 | 3/3 | 1/1 | 0/0 | 0/0 | 0/0 | 0/0 | 0/0 | 1/1 | 0/0 | 0 | 0 |
+| Poland | 2/2 | 4/4 | 1/1 | 0/0 | 0/0 | 0/0 | 0/0 | 0/0 | 1/1 | 1/1 | 0 | 0 |
+| Netherlands | 2/2 | 6/6 | 1/1 | 0/0 | 0/0 | 0/0 | 0/0 | 0/0 | 1/1 | 1/1 | 0 | 0 |
+| Portugal | 2/2 | 4/4 | 1/1 | 0/0 | 0/0 | 0/0 | 0/0 | 0/0 | 1/1 | 1/1 | 0 | 0 |
+| Italian States | 2/2 | 3/3 | 6/6 | 0/0 | 0/0 | 0/0 | 0/0 | 0/0 | 1/1 | 1/1 | 0 | 0 |
 
-Total assignments (role records): 171; indexed: 171; missing: 0; failed index: 0.
+Total assignments (role records): 175; indexed: 175; missing: 0; failed index: 0.
 
 ## Diagnosis and safeguards
 
 - Production bc9e809d served all nine original atlases with HTTP 200 and image/webp. Bytes were identical to the repository decoder output. Visual cross-check against the recovered archive matched all 81 row-major cells. The root problem was missing mappings for most opening characters, not corrupt WebP or 404 responses. Only Rodney of the 12 first opening commanders was mapped before this repair.
 - Added generated artwork on a per-identity basis, original illustrations retained. New artwork is not an authenticated likeness or independently verified uniform reconstruction; historical references stay separate as links.
 - All 12 opening commanders and all named roster commanders/admirals now have local mappings. Additional royal reserves are explicit fictional illustrations, not borrowed historical likenesses. Dynamically generated later reserve IDs without commissioned artwork remain labeled pending.
-- Saved-character batch 1 adds two sourced historical marriage candidates with the existing adult, availability and marriage cutoff gates, and four date-gated historical leadership references. Batch 2 adds Charles IV and Paul I date-gated reference cards. Batch 3 adds five more date-gated rulers (including two interrupted reigns) and two already-married consort reference cards. Batch 4 adds four source-dated consort references for Spain, Prussia, Austria and Russia. Batch 5 adds two Ottoman valide court references and two dated historical government office references; no existing marriage dates, office eligibility, ratings or succession mechanics changed. The 13 starting and four later government research officials remain reference only.
+- Saved-character batch 1 adds two sourced historical marriage candidates with the existing adult, availability and marriage cutoff gates, and four date-gated historical leadership references. Batch 2 adds Charles IV and Paul I date-gated reference cards. Batch 3 adds five more date-gated rulers (including two interrupted reigns) and two already-married consort reference cards. Batch 4 adds four source-dated consort references for Spain, Prussia, Austria and Russia. Batch 5 adds two Ottoman valide court references and two dated historical government office references; no existing marriage dates, office eligibility, ratings or succession mechanics changed. Batch 6 adds three military career references and Yusuf Ziya Pasha’s second grand vizierate, without adding recruitability or appointment authority. Three remaining original cells are retained as unassigned for historical or contextual reasons. The 13 starting and four later government research officials remain reference only.
 - Strategic map remains star-only; fleet stars support the same portrait detail UI.
 - All current artwork resides in 20 indexed atlases (180 cells), including the original 81 cells.
 - Five originally discussed historical manifests (SW, PL, NL, PT, IT) were not retrievable from saved archives or personal-context search. Existing historical research preserved; new art assigned to the authoritative current roster rather than guessed old sheet cells.
@@ -105,6 +105,9 @@ Total assignments (role records): 171; indexed: 171; missing: 0; failed index: 0
 | Frederick William III | later leadership reference | PR_HISTORICAL_01/03 | assigned |
 | Queen Louise of Mecklenburg-Strelitz | royal consort reference | PR_HISTORICAL_01/01 | assigned |
 | Hermann von Boyen | historical office reference | PR_HISTORICAL_02/06 | assigned |
+| Prince Henry of Prussia | historical military reference | PR_HISTORICAL_02/07 | assigned |
+| Friedrich Wilhelm von Bülow | historical military reference | PR_HISTORICAL_02/05 | assigned |
+| Carl von Clausewitz | historical military reference | PR_HISTORICAL_01/06 | assigned |
 | Ewald Friedrich von Hertzberg | government research | GOV_HISTORICAL_01/05 | assigned |
 | Karl August von Hardenberg | later government research | PR_HISTORICAL_01/08 | assigned |
 | Karl vom Stein zum Altenstein | later government research | PR_HISTORICAL_02/08 | assigned |
@@ -187,6 +190,7 @@ Total assignments (role records): 171; indexed: 171; missing: 0; failed index: 0
 | Mahmud II | later leadership reference | OT_HISTORICAL_01/06 | assigned |
 | Mihrişah Sultan | royal court reference | OT_HISTORICAL_01/02 | assigned |
 | Nakşidil Sultan | royal court reference | OT_HISTORICAL_01/01 | assigned |
+| Yusuf Ziya Pasha | historical office reference | OT_HISTORICAL_01/09 | assigned |
 | Silahdar Seyyid Mehmed Pasha | government research | GOV_HISTORICAL_01/08 | assigned |
 | Count of the Ottoman Court 1 | fictional royal reserve | RY_HISTORICAL_06/04 | assigned |
 

@@ -43,7 +43,7 @@ async function run(){
  await until(async()=>{try{return (await fetch(base+'/health')).ok}catch{return false}},20000);
  const image=await fetch(base+atlas.terrain.path);assert.ok(image.ok);assert.equal(image.headers.get('content-type'),'image/webp');const bytes=Buffer.from(await image.arrayBuffer());assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'),atlas.terrain.assetSha256);
  const head=await fetch(base+atlas.terrain.path,{method:'HEAD'});assert.equal(+head.headers.get('content-length'),bytes.length);assert.equal((await fetch(base+atlas.terrain.path,{headers:{'if-none-match':head.headers.get('etag')}})).status,304);
- const api=await request('/api/world');assert.equal(api.regions.length,95);assert.equal(api.regions.reduce((n,r)=>n+r.neighbors.length,0)/2,196);assert.deepEqual(api.routeAtlas.sea['nantes:plymouth'].points,atlas.sea['nantes:plymouth'].points);
+ const api=await request('/api/world');assert.equal(api.regions.length,98);assert.equal(api.regions.reduce((n,r)=>n+r.neighbors.length,0)/2,199);assert.deepEqual(api.routeAtlas.sea['nantes:plymouth'].points,atlas.sea['nantes:plymouth'].points);
  assert.ok(!api.regions.find(r=>r.id==='plymouth').neighbors.includes('nantes'),'sea-only edge was accidentally reopened to land');
  const fr=(await request('/api/join',{nation:'FR',name:'Atlas QA France'})).token;
  const au=(await request('/api/join',{nation:'AT',name:'Atlas QA Austria'})).token;

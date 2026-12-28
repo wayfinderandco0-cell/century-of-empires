@@ -33,7 +33,7 @@ async function metrics(p){
 }
 function parsePoints(s){return s.trim().split(/\s+/).map(p=>p.split(',').map(Number));}
 function assertPilot(m){
- assert.deepEqual(m.relief,[3000,1850]);assert.equal(m.provinces,107);assert.equal(m.rivers,23);assert.ok(m.borderLength>100);assert.ok(m.nonInteractive);
+ assert.deepEqual(m.relief,[3000,1850]);assert.equal(m.provinces,110);assert.equal(m.rivers,23);assert.ok(m.borderLength>100);assert.ok(m.nonInteractive);
  const rd=parsePoints(m.road),se=parsePoints(m.sea),rp=atlas.land['paris:rouen'],sp=atlas.sea['nantes:plymouth'];
  assert.equal(rd.length,rp.waypoints.length+2);assert.deepEqual(rd.slice(1,-1),rp.waypoints.map(q=>[q.x,q.y]));
  // Existing SEA_LANES data lists Plymouth first; rendering should reverse shared Nantes-first geometry exactly.
@@ -43,7 +43,7 @@ async function run(){
  await until(async()=>{try{return (await fetch(base+'/health')).ok}catch{return false}},20000);
  const image=await fetch(base+atlas.terrain.path);assert.ok(image.ok);assert.equal(image.headers.get('content-type'),'image/webp');const bytes=Buffer.from(await image.arrayBuffer());assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'),atlas.terrain.assetSha256);
  const head=await fetch(base+atlas.terrain.path,{method:'HEAD'});assert.equal(+head.headers.get('content-length'),bytes.length);assert.equal((await fetch(base+atlas.terrain.path,{headers:{'if-none-match':head.headers.get('etag')}})).status,304);
- const api=await request('/api/world');assert.equal(api.regions.length,107);assert.equal(api.regions.reduce((n,r)=>n+r.neighbors.length,0)/2,203);assert.deepEqual(api.routeAtlas.sea['nantes:plymouth'].points,atlas.sea['nantes:plymouth'].points);
+ const api=await request('/api/world');assert.equal(api.regions.length,110);assert.equal(api.regions.reduce((n,r)=>n+r.neighbors.length,0)/2,203);assert.deepEqual(api.routeAtlas.sea['nantes:plymouth'].points,atlas.sea['nantes:plymouth'].points);
  assert.ok(!api.regions.find(r=>r.id==='plymouth').neighbors.includes('nantes'),'sea-only edge was accidentally reopened to land');
  const fr=(await request('/api/join',{nation:'FR',name:'Atlas QA France'})).token;
  const au=(await request('/api/join',{nation:'AT',name:'Atlas QA Austria'})).token;

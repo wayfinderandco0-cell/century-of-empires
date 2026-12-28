@@ -8,7 +8,7 @@ const key=p=>p.map(x=>x.toFixed(2)).join(',');
 const edges=r=>new Set(points(r.path).flatMap(poly=>poly.map((p,i)=>[key(p),key(poly[(i+1)%poly.length])].sort().join('|')).filter(s=>s.split('|')[0]!==s.split('|')[1])));
 function contains(polys,x,y){let z=false;for(const poly of polys){for(let i=0,j=poly.length-1;i<poly.length;j=i++)if((poly[i][1]>y)!==(poly[j][1]>y)&&x<(poly[j][0]-poly[i][0])*(y-poly[i][1])/(poly[j][1]-poly[i][1])+poly[i][0])z=!z;}return z;}
 test('historically anchored strategic cells precisely partition their original game polygons and keep actual adjacency',()=>{
- assert.equal(world.regions.length,107);assert.equal(new Set(world.regions.map(r=>r.id)).size,107);
+ assert.equal(world.regions.length,110);assert.equal(new Set(world.regions.map(r=>r.id)).size,110);
  assert.equal(world.regions.reduce((sum,r)=>sum+r.neighbors.length,0)/2,229);
  for(const [id,childId] of [['london','oxford'],['paris','orleans']]){
   const parent=byId.get(id),child=byId.get(childId),old=original[id];

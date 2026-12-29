@@ -17,7 +17,23 @@ test('actual midpoint naval fight does not disclose opponent next/final port thr
  assert.ok(british&&french,'both participants receive battle report');
  assert.ok(!api.stateView('gamma').navalBattles.length&&!api.stateView('').navalBattles.length,'outside and anonymous viewers cannot see report');
  assert.ok(british.nations.includes('FR')&&british.ships.length===2);
+ const hostile=api.stateView('alpha').fleets.b;assert.ok(hostile?.contact?.moving);assert.equal(hostile.route.length,0);assert.equal(hostile.contact.endpoint,null);
  assert.equal(british.from,undefined,'hostile firing-fleet origin must not appear');assert.equal(british.to,undefined,'hostile firing-fleet route endpoint must not appear');
  assert.equal(french.from,'nantes');assert.equal(french.to,'plymouth');assert.ok(Number.isFinite(british.position?.x)&&Number.isFinite(british.position?.y),'marker uses actual contact coordinates');
  assert.ok(Math.hypot(british.position.x-ap.x,british.position.y-ap.y)<68);
+});
+
+test('legacy persisted naval report never exposes an enemy endpoint, while own or currently allied course data remains permitted',()=>{
+ const {api,g,now}=fixture();
+ g.navalBattles=[{id:'a:b',from:'nantes',to:'plymouth',nations:['FR','GB'],ships:[],expires:now+100000}];
+ api.setGame(JSON.parse(JSON.stringify(g)));
+ const hostile=api.stateView('alpha').navalBattles[0];assert.ok(hostile);assert.equal(hostile.from,undefined);assert.equal(hostile.to,undefined);assert.equal(hostile.position,undefined);
+ const own=api.stateView('beta').navalBattles[0];assert.equal(own.from,'nantes');assert.equal(own.to,'plymouth');
+ const alliedState=api.getGame();alliedState.wars=[];alliedState.alliances=[['FR','GB']];
+ const authorized=api.stateView('alpha').navalBattles[0];assert.equal(authorized.from,'nantes');assert.equal(authorized.to,'plymouth');
+});
+test('battle marker reads contact coordinates independently of route endpoints',()=>{
+ const html=fs.readFileSync(path.resolve(__dirname,'../public/index.html'),'utf8');
+ assert.ok(html.includes("pos=Number.isFinite(b.position?.x)&&Number.isFinite(b.position?.y)?b.position:p&&q?"));
+ assert.ok(html.includes("'data-map-x':pos.x,'data-map-y':pos.y"));
 });

@@ -7,7 +7,7 @@ const coast=points(world.landPath),byId=new Map(world.regions.map(p=>[p.id,p]));
 function checkSurface(pts,land){for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i],n=Math.max(1,Math.ceil(Math.hypot(b.x-a.x,b.y-a.y)*5));for(let j=0;j<=n;j++){const f=j/n;assert.equal(inside(coast,a.x+(b.x-a.x)*f,a.y+(b.y-a.y)*f),land,'invalid surface on segment '+i+' fraction '+f);}}}
 test('source-pinned original atlas relief file and natural rivers contain no transport or modern political layers',()=>{
  const b=fs.readFileSync(path.join(root,'public',atlas.terrain.path.slice(1)));assert.equal(crypto.createHash('sha256').update(b).digest('hex'),atlas.terrain.assetSha256);assert.equal(b.subarray(8,12).toString(),'WEBP');
- assert.equal(atlas.terrain.width,3000);assert.equal(atlas.terrain.height,1850);assert.equal(Object.keys(atlas.hydrography.rivers).length,23);
+ assert.equal(atlas.terrain.width,3000);assert.equal(atlas.terrain.height,1850);assert.equal(Object.keys(atlas.hydrography.rivers).length,24);
  for(const [name,parts] of Object.entries(atlas.hydrography.rivers)){assert.doesNotMatch(name,/canal|reservoir/i);assert.ok(parts.length>0);for(const part of parts)assert.ok(part.length>=2);}
  assert.equal(world.regions.length,122);assert.equal(atlas.sources.denis1776.year,1776);
 });

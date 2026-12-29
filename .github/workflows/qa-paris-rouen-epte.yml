@@ -1,0 +1,72 @@
+name: Historical Epte local Western seam and integrated geography
+on:
+  push:
+    branches: [dot/paris-rouen-epte]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm test
+  mobile:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - engine: webkit
+            orientation: portrait
+          - engine: chromium
+            orientation: landscape
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install browser
+        run: |
+          timeout 120 npm install --no-save --package-lock=false playwright || timeout 120 npm install --no-save --package-lock=false playwright
+          timeout 210 npx playwright install --with-deps ${{ matrix.engine }} || timeout 210 npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Actual Epte before and after; opposite transferred-strip touch, dry capture and restart
+        env:
+          EPTE_ENGINE: ${{ matrix.engine }}
+          EPTE_ORIENTATION: ${{ matrix.orientation }}
+          EPTE_SEAM_QA_OUT: ${{ runner.temp }}/epte
+        run: node scripts/paris-rouen-epte-seam-browser-qa.cjs
+      - name: Preserve actual Severn physical river and legal routes
+        env:
+          SEVERN_ENGINE: ${{ matrix.engine }}
+          SEVERN_ORIENTATION: ${{ matrix.orientation }}
+          SEVERN_QA_OUT: ${{ runner.temp }}/severn
+        run: node scripts/severn-geography-browser-qa.cjs
+      - name: Preserve actual optional relief failure isolation (Bohemian and Carpathian)
+        env:
+          PERF_ENGINE: ${{ matrix.engine }}
+        run: node scripts/qa-bohemian-relief-optional-failure.cjs
+      - name: Preserve exact road renderer, grounded coastal formations and dry travel
+        run: |
+          ROAD_QA_OUT="$RUNNER_TEMP/roads" ROAD_ENGINE=${{ matrix.engine }} ROAD_ORIENTATION=${{ matrix.orientation }} node scripts/visible-natural-road-network-browser-qa.cjs
+          GROUND_QA_OUT="$RUNNER_TEMP/grounded" GROUND_QA_ENGINE=${{ matrix.engine }} GROUND_QA_ORIENTATION=${{ matrix.orientation }} node scripts/grounded-coastal-formations-browser-qa.cjs
+          DRY_TRAVEL_QA_OUT="$RUNNER_TEMP/dry" DRY_TRAVEL_ENGINE=${{ matrix.engine }} DRY_TRAVEL_ORIENTATION=${{ matrix.orientation }} node scripts/dry-land-travel-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: epte-seam-${{ matrix.engine }}-${{ matrix.orientation }}
+          path: |
+            ${{ runner.temp }}/epte
+            ${{ runner.temp }}/severn
+            ${{ runner.temp }}/roads
+            ${{ runner.temp }}/grounded
+            ${{ runner.temp }}/dry

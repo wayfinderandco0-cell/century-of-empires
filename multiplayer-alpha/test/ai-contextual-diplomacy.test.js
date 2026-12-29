@@ -11,7 +11,7 @@ function loadServer(){
  const tail=source.indexOf('\nlet timer;');assert.ok(tail>0,'server boot boundary changed');
  const mod=new Module(file,module);mod.filename=file;mod.paths=Module._nodeModulePaths(path.dirname(file));
  mod._compile(source.slice(0,tail)+`
-module.exports={fresh,get:()=>game,set:v=>{game=v;dirty();},save,historicalEvents,armedNeutralityPressure,aiOfferSurplusTrade,aiReviewTradeOffers,order,stock,marketView,relation,PORTS,observedFleetContact,navalContactContext,blockadedPorts};
+module.exports={fresh,get:()=>game,set:v=>{game=v;dirty();},save,historicalEvents,armedNeutralityPressure,aiOfferSurplusTrade,aiReviewTradeOffers,order,stock,marketView,relation,nations,aiTurn,ensureStartingCommanders,PORTS,observedFleetContact,navalContactContext,blockadedPorts};
 `,file);
  return mod.exports;
 }
@@ -90,6 +90,30 @@ test('Friendly partners and surplus required; no duplicate offers, no human targ
  }
  const g=setupTrade(s,{treaty:false,alliance:true});assert.equal(s.aiOfferSurplusTrade('GB',5,40,command(s,'GB')),true);assert.equal(g.tradeOffers[0].to,'PT');
  g.elapsedDays=11;assert.throws(()=>s.order({nation:'PT'},{action:'trade_accept',offer:g.tradeOffers[0].id}),/expired/);
+});
+test('Real AI daily turn accepts bilateral food first and buys only remaining shortfall; rejected or absent offers fall back to market',()=>{
+ const s=loadServer();
+ for(const mode of ['accepted','rejected','none']){
+  const g=setupTrade(s);g.fleets={};g.commanders={};s.ensureStartingCommanders();
+  // Keep unrelated nations provisioned so the market-food delta belongs to Portugal.
+  for(const n of s.nations){
+   Object.assign(s.stock(n),{food:n==='PT'?0:100,iron:100,timber:100});
+   g.treasury[n]=n==='PT'?100:300;
+  }
+  g.marketStock={food:600,iron:600,timber:600};
+  if(mode==='accepted')assert.equal(s.aiOfferSurplusTrade('GB',5,40,command(s,'GB')),true);
+  if(mode==='rejected')s.order({nation:'GB'},{action:'trade_offer',target:'PT',resource:'food',amount:10,price:30});
+  g.elapsedDays=7;g.log=[];s.aiTurn(7);
+  const trades=g.log.filter(e=>e.message.includes('traded 10 food with Portugal'));
+  const buys=g.log.filter(e=>/Portugal bought (10|20) food/.test(e.message));
+  assert.equal(trades.length,mode==='accepted'?1:0,mode+': actual trade events '+JSON.stringify(g.log));
+  assert.equal(buys.length,1,mode+': actual market events '+JSON.stringify(g.log));
+  assert.match(buys[0].message,mode==='accepted'?/bought 10 food/:/bought 20 food/);
+  if(mode==='accepted')assert.ok(g.log.indexOf(trades[0])>g.log.indexOf(buys[0]),'newest-first journal shows bilateral transaction preceded market fill');
+  assert.equal(g.tradeOffers?.length??0,0);
+  assert.equal(g.marketStock.food,mode==='accepted'?590:580);
+  assert.equal(s.stock('PT').food,20);
+ }
 });
 test('Current AI loop invokes buyer and seller policies, and historical hook belongs to daily economy',()=>{
  assert.match(source,/aiReviewTradeOffers\(nation,foodTarget,reserves,command\);/);

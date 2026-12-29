@@ -1,0 +1,33 @@
+name: Formation integration command refresh diagnostic (test only)
+on:
+  push:
+    branches: [dot/direct-formation-draft-diagnostic]
+permissions:
+  contents: read
+jobs:
+  actual:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        attempt: [1,2]
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - run: |
+          timeout 120 npm install --no-save --package-lock=false playwright || timeout 120 npm install --no-save --package-lock=false playwright
+          timeout 180 npx playwright install --with-deps chromium || timeout 180 npx playwright install --with-deps chromium
+      - name: Unchanged actual command-control assertion with semantic snapshot and render diagnostics
+        env:
+          DRAFT_QA_OUT: ${{ runner.temp }}/diagnostic
+        run: node scripts/formation-draft-diagnostic-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: formation-draft-diagnostic-${{ matrix.attempt }}
+          path: ${{ runner.temp }}/diagnostic

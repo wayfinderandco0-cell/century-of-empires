@@ -1,0 +1,91 @@
+name: Integrated Western Bug, lower Saône and Pembrokeshire geography
+on:
+  push:
+    branches: [dot/bug-saone-pembrokeshire-integrated]
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - run: node --test test/western-bug-physical-river-1780.test.js test/saone-physical-river-1780.test.js test/pembrokeshire-coast-1780.test.js test/paris-rouen-epte-seam-1780.test.js
+      - run: npm test
+  combined-mobile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+        group: [new-rivers, shore-history, prior-mechanics]
+        include:
+          - engine: chromium
+            orientation: landscape
+          - engine: webkit
+            orientation: portrait
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - name: Install browser
+        run: |
+          timeout 120 npm install --no-save --package-lock=false playwright || timeout 120 npm install --no-save --package-lock=false playwright
+          timeout 210 npx playwright install --with-deps ${{ matrix.engine }} || timeout 210 npx playwright install --with-deps ${{ matrix.engine }}
+      - name: New Western Bug exact before/after, river and road touch, actual capture/restart
+        if: matrix.group == 'new-rivers'
+        run: WESTERN_BUG_QA_OUT="$RUNNER_TEMP/bug" WESTERN_BUG_ENGINE=${{ matrix.engine }} WESTERN_BUG_ORIENTATION=${{ matrix.orientation }} node scripts/western-bug-geography-browser-qa.cjs
+      - name: New lower Saône exact before/after, road and capture/restart
+        if: matrix.group == 'new-rivers'
+        run: SAONE_QA_OUT="$RUNNER_TEMP/saone" SAONE_ENGINE=${{ matrix.engine }} SAONE_ORIENTATION=${{ matrix.orientation }} node scripts/saone-geography-browser-qa.cjs
+      - name: Preserve Nordic physical rivers and historical Finnish seam, actual dry capture and production
+        if: matrix.group == 'new-rivers'
+        run: |
+          NORDIC_HYDRO_QA_OUT="$RUNNER_TEMP/nordic" NORDIC_ENGINE=${{ matrix.engine }} NORDIC_ORIENTATION=${{ matrix.orientation }} node scripts/nordic-natural-rivers-browser-qa.cjs
+          FINNISH_SEAM_QA_OUT="$RUNNER_TEMP/finnish" NORDIC_ENGINE=${{ matrix.engine }} NORDIC_ORIENTATION=${{ matrix.orientation }} node scripts/abo-helsinki-historical-seam-browser-qa.cjs
+      - name: New Pembrokeshire exact coastal geometry, touch, capture, sea arrival and restart
+        if: matrix.group == 'shore-history'
+        run: PEMBROKE_QA_OUT="$RUNNER_TEMP/pembroke" PEMBROKE_ENGINE=${{ matrix.engine }} PEMBROKE_ORIENTATION=${{ matrix.orientation }} node scripts/pembrokeshire-coast-browser-qa.cjs
+      - name: Preserve actual Epte before/after opposite captures and Severn
+        if: matrix.group == 'shore-history'
+        run: |
+          EPTE_SEAM_QA_OUT="$RUNNER_TEMP/epte" EPTE_ENGINE=${{ matrix.engine }} EPTE_ORIENTATION=${{ matrix.orientation }} node scripts/paris-rouen-epte-seam-browser-qa.cjs
+          SEVERN_QA_OUT="$RUNNER_TEMP/severn" SEVERN_ENGINE=${{ matrix.engine }} SEVERN_ORIENTATION=${{ matrix.orientation }} node scripts/severn-geography-browser-qa.cjs
+      - name: Preserve optional relief failure isolation, 205 roads, grounded coastal markers and dry travel
+        if: matrix.group == 'prior-mechanics'
+        run: |
+          PERF_ENGINE=${{ matrix.engine }} node scripts/qa-bohemian-relief-optional-failure.cjs
+          ROAD_QA_OUT="$RUNNER_TEMP/roads" ROAD_ENGINE=${{ matrix.engine }} ROAD_ORIENTATION=${{ matrix.orientation }} node scripts/visible-natural-road-network-browser-qa.cjs
+          GROUND_QA_OUT="$RUNNER_TEMP/grounded" GROUND_QA_ENGINE=${{ matrix.engine }} GROUND_QA_ORIENTATION=${{ matrix.orientation }} node scripts/grounded-coastal-formations-browser-qa.cjs
+          DRY_TRAVEL_QA_OUT="$RUNNER_TEMP/dry" DRY_TRAVEL_ENGINE=${{ matrix.engine }} DRY_TRAVEL_ORIENTATION=${{ matrix.orientation }} node scripts/dry-land-travel-browser-qa.cjs
+      - name: Preserve real formation pursuit, battle and privacy, naval contact/cargo
+        if: matrix.group == 'prior-mechanics'
+        run: |
+          TARGET_QA_OUT="$RUNNER_TEMP/formation" TARGET_ENGINE=${{ matrix.engine }} TARGET_ORIENTATION=${{ matrix.orientation }} node scripts/direct-formation-target-browser-qa.cjs
+          NAVAL_TARGET_QA_OUT="$RUNNER_TEMP/naval" NAVAL_TARGET_ENGINE=${{ matrix.engine }} NAVAL_TARGET_ORIENTATION=${{ matrix.orientation }} node scripts/naval-visible-contact-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: integrated-map-${{ matrix.engine }}-${{ matrix.group }}
+          path: |
+            ${{runner.temp}}/bug
+            ${{runner.temp}}/saone
+            ${{runner.temp}}/nordic
+            ${{runner.temp}}/finnish
+            ${{runner.temp}}/pembroke
+            ${{runner.temp}}/epte
+            ${{runner.temp}}/severn
+            ${{runner.temp}}/roads
+            ${{runner.temp}}/grounded
+            ${{runner.temp}}/dry
+            ${{runner.temp}}/formation
+            ${{runner.temp}}/naval

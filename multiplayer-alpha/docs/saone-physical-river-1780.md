@@ -1,0 +1,3 @@
+# Natural lower Saône river (display-only)
+
+One source-pinned natural river, 64 unmodified projected vertices, record 879 (Natural Earth ID 1159128935; archive record name Sane). The 1787 Moithey hydrographic dictionary documents the historical river and Rhône confluence. Physical geography only: today's generalized natural shape is not an exact 1780 channel, political boundary or crossing rule. No synthetic connector to the existing generalized Rhône feature. All 796 tested points are dry and within current Lyon/Dijon polygons. Existing roads, towns, ownership, capture, production, routes, water mask, UI and server unchanged. Pinned archive and period evidence in the source JSON.

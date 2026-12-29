@@ -2,7 +2,7 @@ const test=require('node:test'),assert=require('node:assert/strict'),vm=require(
 const source=fs.readFileSync(path.join(__dirname,'../server.js'),'utf8');
 const pos=(a,t)=>({x:t/100,y:4});
 const ctx={game:{coalitions:[{members:['GB','PT']}]},allied:(a,b)=>a==='GB'&&b==='NL',nationWars:()=>false,armyPosition:pos,fleetPosition:pos};
-vm.runInNewContext(source.slice(source.indexOf('function sharesCourse('),source.indexOf('function stateView(token)')),ctx);
+vm.runInNewContext(source.slice(source.indexOf('function physicallyVisitedJunction('),source.indexOf('function formationVisibility('))+source.slice(source.indexOf('function sharesCourse('),source.indexOf('function stateView(token)')),ctx);
 for(const nation of ['FR','NL','PT']){
  test('Observed army and vessel routes for '+nation,()=>{
  const a={nation,location:'origin',status:'marching',route:['middle','secret'],departAt:50,arriveAt:550,cargo:{troops:12},targetPursuit:'secret',destination:'secret'};

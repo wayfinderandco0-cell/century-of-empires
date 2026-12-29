@@ -1,0 +1,60 @@
+name: Moving orders reverse and redirect mobile QA
+on:
+  push:
+    branches: [dot/moving-orders-redirect, dot/moving-orders-integrated-qa, dot/moving-orders-integrated-controls]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: moving-orders-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  mobile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - engine: webkit
+            orientation: portrait
+          - engine: chromium
+            orientation: landscape
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - run: |
+          timeout 120 npm install --no-save --package-lock=false playwright || timeout 120 npm install --no-save --package-lock=false playwright
+          timeout 210 npx playwright install --with-deps ${{ matrix.engine }} || timeout 210 npx playwright install --with-deps ${{ matrix.engine }}
+      - run: node scripts/moving-orders-browser-qa.cjs
+        env:
+          LOD_ENGINE: ${{ matrix.engine }}
+          LOD_ORIENTATION: ${{ matrix.orientation }}
+          MOVING_QA_OUT: ${{ runner.temp }}/moving-orders
+      - name: Integrated Dutch sea course clarity
+        env:
+          LOD_ENGINE: ${{ matrix.engine }}
+          LOD_ORIENTATION: ${{ matrix.orientation }}
+          LOD_QA_OUT: ${{ runner.temp }}/moving-orders/naval-clarity
+        run: node scripts/naval-course-clarity-browser-qa.cjs
+      - name: Integrated Jutland land route rights and actual arrival
+        env:
+          JUTLAND_ENGINE: ${{ matrix.engine }}
+          JUTLAND_ORIENTATION: ${{ matrix.orientation }}
+          JUTLAND_QA_OUT: ${{ runner.temp }}/moving-orders/jutland
+        run: node scripts/jutland-road-browser-qa.cjs
+      - name: Integrated allied attack and commander effects
+        run: |
+          MULTI_BATTLE_QA_OUT="$RUNNER_TEMP/moving-orders/offense" MULTI_BATTLE_ENGINE=${{ matrix.engine }} MULTI_BATTLE_ORIENTATION=${{ matrix.orientation }} node scripts/allied-battle-join-browser-qa.cjs
+          MULTI_BATTLE_QA_OUT="$RUNNER_TEMP/moving-orders/defense" MULTI_BATTLE_ENGINE=${{ matrix.engine }} MULTI_BATTLE_ORIENTATION=${{ matrix.orientation }} node scripts/compatible-land-battle-browser-qa.cjs
+          COMMANDER_ENGINE=${{ matrix.engine }} node scripts/attached-commanders-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: moving-orders-${{ matrix.engine }}-${{ matrix.orientation }}
+          path: ${{ runner.temp }}/moving-orders

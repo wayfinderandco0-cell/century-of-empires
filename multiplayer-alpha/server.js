@@ -487,6 +487,68 @@ function aiCoordinateDefense(nation,observation,visible,land){
   }if(!sent)break;
  }
 }
+function aiNavalTurn(nation,day,own,visible,knownArmies,command,orderedArmies,strategicPlan,cashReserve){
+ // Only use public land visibility for prospective landings and public stationary maritime contacts for naval threats.
+ const now=Date.now(),ctx=navalContactContext(nation,now,visible),fleets=Object.values(game.fleets||{}).filter(f=>f.nation===nation);
+ const enemies=Object.values(game.fleets||{}).filter(f=>f.nation!==nation&&nationWars(nation,f.nation)&&!allied(nation,f.nation)&&!protectedTreaty(nation,f.nation)).map(f=>observedFleetContact(f,ctx)).filter(c=>c&&!c.moving).map(c=>({id:c.fleet.id,nation:c.fleet.nation,location:c.endpoint,shipType:c.fleet.shipType,hp:c.fleet.hp??SHIPS[c.fleet.shipType].hp}));
+ const hostile=id=>{const owner=game.provinces[id]?.controller;return visible.has(id)&&owner&&nationWars(nation,owner)&&!allied(nation,owner)&&!protectedTreaty(nation,owner)};
+ const ready=f=>game.fleets[f.id]&&!f.route.length&&!f.transfer&&!f.navalPursuit;
+ const hull=f=>(f.hp??SHIPS[f.shipType].hp)/SHIPS[f.shipType].hp;
+ const routeCache=new Map(),route=(from,to)=>{const k=from+':'+to;if(!routeCache.has(k)){const r=seaRoute(from,to);routeCache.set(k,r===null?null:{legs:r,ms:r.reduce((s,id,i)=>s+seaLegTime(i?r[i-1]:from,id),0)});}return routeCache.get(k)};
+ const threatened=id=>enemies.some(e=>e.location===id&&e.shipType!=='transport');
+ const safePort=f=>own.filter(id=>PORTS.has(id)&&!threatened(id)).map(id=>({id,r:route(f.location,id)})).filter(x=>x.r!==null).sort((a,b)=>a.r.ms-b.r.ms||a.id.localeCompare(b.id))[0]?.id;
+ const targetPorts=(f,power)=>[...PORTS].filter(id=>hostile(id)&&!threatened(id)).map(id=>({id,r:route(f.location,id),defense:knownArmies().filter(a=>a.location===id&&a.nation!==nation&&a.status==='stationed').reduce((n,a)=>n+aiLandDefensePower(a),0)*(1+(game.provinces[id]?.fort||0)*.25)*terrainDefense(id)})).filter(x=>x.r!==null&&power>=x.defense*1.6+8).sort((a,b)=>a.r.ms-b.r.ms||a.id.localeCompare(b.id));
+ const cargoPower=f=>cargoUnits(f).reduce((n,a)=>n+aiLandAttackPower(a),0);
+ const reserved=new Set();
+ // Low-hull vessels withdraw, and repair only using the normal paid order with a treasury floor.
+ for(const f of fleets.filter(f=>ready(f)&&hull(f)<.75)){
+  if(game.provinces[f.location]?.controller!==nation||threatened(f.location)){
+   const id=safePort(f);if(id&&id!==f.location&&command({action:'sail',fleet:f.id,destination:id}))reserved.add(f.id);
+  }else{
+   const restored=Math.min(30,SHIPS[f.shipType].hp-(f.hp??SHIPS[f.shipType].hp));
+   if(!blockadedPorts().includes(f.location)&&now>=(f.nextRepair||0)&&game.treasury[nation]>=cashReserve+Math.ceil(restored/3)&&stock(nation).timber>=Math.ceil(restored/5)&&stock(nation).iron>=Math.ceil(restored/10))command({action:'repair_ship',fleet:f.id});
+  }
+  reserved.add(f.id);
+ }
+ const atWar=game.wars.some(w=>w.includes(nation)),canOffend=atWar&&!game.supplyShortages?.[nation]&&strategicPlan.posture!=='recovery';
+ // Existing cargo is considered before empty ships; a peace treaty, shortage or lost contact returns cargo to friendly soil.
+ for(const f of fleets.filter(f=>ready(f)&&f.cargo&&!reserved.has(f.id))){
+  const target=canOffend?targetPorts(f,cargoPower(f))[0]:null;
+  if(target){
+   if(target.id===f.location)command({action:'disembark',fleet:f.id});
+   else{
+    const escort=fleets.find(e=>e.id!==f.id&&!reserved.has(e.id)&&ready(e)&&!e.cargo&&e.shipType!=='transport'&&hull(e)>=.75&&e.location===f.location);
+    if(escort&&command({action:'escort_sail',fleet:f.id,escort:escort.id,destination:target.id}))reserved.add(escort.id);
+    else command({action:'sail',fleet:f.id,destination:target.id});
+   }
+  }else if(game.provinces[f.location]?.controller===nation)command({action:'disembark',fleet:f.id});
+  else{const id=safePort(f);if(id&&id!==f.location)command({action:'sail',fleet:f.id,destination:id});}
+  reserved.add(f.id);
+ }
+ // Do not load or march soldiers to port just because a transport is waiting. A known adequate landing must exist.
+ for(const f of fleets.filter(f=>ready(f)&&!f.cargo&&f.shipType==='transport'&&!reserved.has(f.id))){
+  if(game.provinces[f.location]?.controller!==nation){const id=safePort(f);if(id&&id!==f.location)command({action:'sail',fleet:f.id,destination:id});continue;}
+  if(!canOffend||threatened(f.location))continue;
+  const local=Object.values(game.armies).filter(a=>a.nation===nation&&a.location===f.location&&a.status==='stationed');
+  // Pending departures and transfers should not count toward remaining defenders.
+  const departing=fleets.filter(e=>e.transfer?.action==='embark'&&e.location===f.location).reduce((n,e)=>n+(e.transfer.amount||0),0);
+  const garrison=local.filter(a=>!orderedArmies.has(a.id)||a.transferUntil).reduce((n,a)=>n+a.troops,0)-departing;
+  const floor=f.location===CAPITALS[nation]?12:Math.max(10,Math.ceil(garrison*.25));
+  const frontier=BYID.get(f.location).neighbors.some(id=>hostile(id));
+  if(frontier)continue;
+  const plans=local.filter(a=>a.troops>=12&&a.morale>=75&&!a.transferUntil&&!orderedArmies.has(a.id)).map(a=>{const amount=Math.min(freeBerths(f),a.troops,Math.max(0,garrison-floor));return {a,amount,target:amount>=12?targetPorts(f,aiLandAttackPower({...a,troops:amount})).find(x=>x.id!==f.location):null};}).filter(p=>p.target).sort((a,b)=>a.target.r.ms-b.target.r.ms||b.amount-a.amount||a.a.id.localeCompare(b.a.id));
+  if(plans.length){const p=plans[0];command({action:'embark',fleet:f.id,army:p.a.id,amount:p.amount});}
+ }
+ // Warships never chase unobserved targets or send empty cargo transports on blockade duty.
+ if(day%5===0&&canOffend)for(const f of fleets.filter(f=>ready(f)&&!f.cargo&&f.shipType!=='transport'&&!reserved.has(f.id)&&hull(f)>=.75)){
+  const targets=enemies.filter(e=>e.location!==f.location&&hostile(e.location)&&route(f.location,e.location)?.legs.length&&SHIPS[f.shipType].attack*hull(f)>=SHIPS[e.shipType].attack*(e.hp/SHIPS[e.shipType].hp)).map(e=>({...e,r:route(f.location,e.location)})).sort((a,b)=>a.r.ms-b.r.ms||a.id.localeCompare(b.id));
+  if(targets.length){command({action:'sail',fleet:f.id,destination:targets[0].location});continue;}
+  // Preserve independent blockade duty, but avoid unobserved and battery-protected destinations.
+  const claimed=new Set(fleets.filter(e=>e.id!==f.id&&e.shipType!=='transport').map(e=>e.route.at(-1)||e.location));
+  const ports=[...PORTS].filter(id=>hostile(id)&&!claimed.has(id)&&!threatened(id)&&!(game.provinces[id]?.fort||0)).map(id=>({id,r:route(f.location,id)})).filter(x=>x.r!==null).map(x=>({...x,score:provinceYield(x.id,game.provinces[x.id])+(BYID.get(x.id).resource==='food'?12:0)+(game.provinces[x.id].tradingpost||0)*3-x.r.legs.length*3+(x.id===f.location?8:0)})).sort((a,b)=>b.score-a.score||a.id.localeCompare(b.id));
+  if(ports.length&&ports[0].id!==f.location)command({action:'sail',fleet:f.id,destination:ports[0].id});
+ }
+}
 function aiTurn(day){
  game.peaceOffers??=[];
  if(process.env.AI_ENABLED==='0'||!Object.keys(game.players).length)return;
@@ -595,20 +657,7 @@ function aiTurn(day){
  const rivals=[...borders].map(t=>({nation:t,strength:Math.max(24,Object.values(game.provinces).filter(p=>p.controller===t).length*8,knownArmies().filter(a=>a.nation===t).reduce((sum,a)=>sum+a.troops*unitStats(a).defense,0))})).filter(t=>relation(nation,t.nation)<20&&strength>=t.strength*1.6+12).sort((a,b)=>a.strength-b.strength);
  if(rivals.length)command({action:'declare_war',target:rivals[0].nation});
  }
- if(day%5===0){const fleets=knownFleets().filter(f=>f.nation===nation);for(const f of fleets.filter(f=>!f.route.length&&!f.cargo&&(f.hp??SHIPS[f.shipType].hp)>=SHIPS[f.shipType].hp*.6)){const targets=knownFleets().filter(e=>nationWars(nation,e.nation)&&!e.route.length&&e.location!==f.location&&seaRoute(f.location,e.location)?.length&&SHIPS[f.shipType].attack>=SHIPS[e.shipType].attack).sort((a,b)=>seaRoute(f.location,a.location).length-seaRoute(f.location,b.location).length);if(targets.length){command({action:'sail',fleet:f.id,destination:targets[0].location});}else if(!game.supplyShortages?.[nation]&&strategicPlan.posture!=='recovery'){const occupied=new Set(fleets.filter(e=>e.id!==f.id&&e.shipType!=='transport').map(e=>e.route?.at(-1)||e.location));const ports=[...PORTS].filter(id=>nationWars(nation,game.provinces[id]?.controller)&&!occupied.has(id)&&seaRoute(f.location,id)!==null&&!knownFleets().some(e=>nationWars(nation,e.nation)&&e.location===id&&e.shipType!=='transport')).map(id=>({id,score:provinceYield(id,game.provinces[id])+(BYID.get(id).resource==='food'?12:0)+(game.provinces[id].tradingpost||0)*3-seaRoute(f.location,id).length*3+(id===f.location?8:0)})).sort((a,b)=>b.score-a.score);if(ports.length&&ports[0].id!==f.location)command({action:'sail',fleet:f.id,destination:ports[0].id});}}}
- // AI amphibious operations: one transport, only during an existing war.
- if(game.wars.some(w=>w.includes(nation))&&!game.supplyShortages?.[nation]){
- const transports=knownFleets().filter(f=>f.nation===nation&&(f.cargo||f.shipType==='transport'));
- for(const f of transports.filter(f=>!f.route.length)){
- if(f.cargo){const hostile=id=>nationWars(nation,game.provinces[id]?.controller)&&!allied(nation,game.provinces[id]?.controller);const defense=id=>knownArmies().filter(a=>a.location===id&&a.nation!==nation&&a.status==='stationed').reduce((sum,a)=>sum+a.troops*unitStats(a).defense*a.morale/100,0)*(1+(game.provinces[id]?.fort||0)*.25);const power=f.cargo.troops*unitStats(f.cargo).attack*f.cargo.morale/100;
- const targets=[...PORTS].filter(id=>hostile(id)&&visible.has(id)&&seaRoute(f.location,id)!==null&&power>=defense(id)*1.6+8&&!knownFleets().some(e=>e.location===id&&nationWars(nation,e.nation)&&e.shipType!=='transport')).sort((a,b)=>seaRoute(f.location,a).length-seaRoute(f.location,b).length);
- if(targets.length){if(targets[0]===f.location)command({action:'disembark',fleet:f.id});else command({action:'sail',fleet:f.id,destination:targets[0]});}else if(game.provinces[f.location]?.controller===nation)command({action:'disembark',fleet:f.id});else{const safe=own.find(id=>PORTS.has(id)&&seaRoute(f.location,id)?.length);if(safe)command({action:'sail',fleet:f.id,destination:safe});}
- }else if(game.provinces[f.location]?.controller===nation){const ready=armies.find(a=>a.location===f.location&&a.status==='stationed'&&a.troops>=12&&a.morale>=75);if(isMinorNation(nation)){if(!ready)continue;const garrison=armies.filter(a=>a.location===f.location&&a.status==='stationed').reduce((n,a)=>n+a.troops,0),amount=Math.min(SHIPS[f.shipType].capacity,ready.troops,Math.max(0,garrison-10));if(amount<12)continue;const power=amount*unitStats(ready).attack*ready.morale/100;const viable=[...PORTS].some(id=>id!==f.location&&visible.has(id)&&nationWars(nation,game.provinces[id]?.controller)&&!allied(nation,game.provinces[id]?.controller)&&seaRoute(f.location,id)?.length>0&&!knownFleets().some(e=>e.location===id&&nationWars(nation,e.nation)&&e.shipType!=='transport')&&power>=knownArmies().filter(a=>a.location===id&&a.nation!==nation&&a.status==='stationed').reduce((sum,a)=>sum+a.troops*unitStats(a).defense*a.morale/100,0)*(1+(game.provinces[id]?.fort||0)*.25)*1.6+8);if(viable)command({action:'embark',fleet:f.id,army:ready.id,amount});continue;}if(ready)command({action:'embark',fleet:f.id,army:ready.id,amount:Math.min(SHIPS[f.shipType].capacity,ready.troops)});else{const candidate=armies.find(a=>a.status==='stationed'&&a.troops>=12&&a.morale>=75&&shortestRoute(a.location,f.location)?.every(id=>game.provinces[id].controller===nation));if(candidate)command({action:'march',army:candidate.id,destination:f.location,attack:false});}}
- else{const safe=own.find(id=>PORTS.has(id)&&seaRoute(f.location,id)?.length);if(safe)command({action:'sail',fleet:f.id,destination:safe});}
- }
- }
- // Repair damaged AI warships at safe home ports.
- for(const f of knownFleets()){if(f.nation===nation&&!f.route.length&&game.provinces[f.location]?.controller===nation&&f.hp<SHIPS[f.shipType].hp*.75&&game.treasury[nation]>=35)command({action:'repair_ship',fleet:f.id});}
+ aiNavalTurn(nation,day,own,visible,knownArmies,command,orderedArmies,strategicPlan,cashReserve);
  // Emergency homeland defense: protect visible threats before reclaiming lost territory.
  if(atWar){
  aiCoordinateDefense(nation,landObservation,visible,land);

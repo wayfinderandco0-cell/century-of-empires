@@ -1,0 +1,91 @@
+name: Approved upper Don natural gameplay sector QA
+on:
+  push:
+    branches: [dot/don-sector-preview]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Exact current runtime, map and source regressions
+        run: |
+          git rev-parse HEAD HEAD^{tree}
+          test "$(git hash-object server.js)" = "9bcb9dc2e3c837405093b48570f082f389f17c4c"
+          test "$(git hash-object public/index.html)" = "15e5eb8cb77a800a3af1ab2d8df8b335c45c7f8e"
+          npm test
+  mobile:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - engine: webkit
+            orientation: portrait
+          - engine: chromium
+            orientation: landscape
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install browser
+        run: |
+          timeout 120 npm install --no-save --package-lock=false playwright || timeout 120 npm install --no-save --package-lock=false playwright
+          timeout 210 npx playwright install --with-deps ${{ matrix.engine }} || timeout 210 npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Actual Don design preview before and after, strip touch, exact ETA/yield and opposite captures
+        env:
+          DON_ENGINE: ${{ matrix.engine }}
+          DON_ORIENTATION: ${{ matrix.orientation }}
+          DON_SECTOR_QA_OUT: ${{ runner.temp }}/don
+        run: node scripts/upper-don-gameplay-sector-browser-qa.cjs
+      - name: Actual Epte before and after; opposite transferred-strip touch, dry capture and restart
+        env:
+          EPTE_ENGINE: ${{ matrix.engine }}
+          EPTE_ORIENTATION: ${{ matrix.orientation }}
+          EPTE_SEAM_QA_OUT: ${{ runner.temp }}/epte
+        run: node scripts/paris-rouen-epte-seam-browser-qa.cjs
+      - name: Preserve actual Severn physical river and legal routes
+        env:
+          SEVERN_ENGINE: ${{ matrix.engine }}
+          SEVERN_ORIENTATION: ${{ matrix.orientation }}
+          SEVERN_QA_OUT: ${{ runner.temp }}/severn
+        run: node scripts/severn-geography-browser-qa.cjs
+      - name: Preserve actual optional relief failure isolation (Bohemian and Carpathian)
+        env:
+          PERF_ENGINE: ${{ matrix.engine }}
+        run: node scripts/qa-bohemian-relief-optional-failure.cjs
+      - name: Preserve exact road renderer, grounded coastal formations and dry travel
+        run: |
+          ROAD_QA_OUT="$RUNNER_TEMP/roads" ROAD_ENGINE=${{ matrix.engine }} ROAD_ORIENTATION=${{ matrix.orientation }} node scripts/visible-natural-road-network-browser-qa.cjs
+          GROUND_QA_OUT="$RUNNER_TEMP/grounded" GROUND_QA_ENGINE=${{ matrix.engine }} GROUND_QA_ORIENTATION=${{ matrix.orientation }} node scripts/grounded-coastal-formations-browser-qa.cjs
+          DRY_TRAVEL_QA_OUT="$RUNNER_TEMP/dry" DRY_TRAVEL_ENGINE=${{ matrix.engine }} DRY_TRAVEL_ORIENTATION=${{ matrix.orientation }} node scripts/dry-land-travel-browser-qa.cjs
+      - name: Preserve actual allied reinforcement, compatible defense and attached commanders
+        run: |
+          MULTI_BATTLE_QA_OUT="$RUNNER_TEMP/offense" MULTI_BATTLE_ENGINE=${{ matrix.engine }} MULTI_BATTLE_ORIENTATION=${{ matrix.orientation }} node scripts/allied-battle-join-browser-qa.cjs
+          MULTI_BATTLE_QA_OUT="$RUNNER_TEMP/defense" MULTI_BATTLE_ENGINE=${{ matrix.engine }} MULTI_BATTLE_ORIENTATION=${{ matrix.orientation }} node scripts/compatible-land-battle-browser-qa.cjs
+          COMMANDER_ENGINE=${{ matrix.engine }} node scripts/attached-commanders-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: don-sector-preview-${{ matrix.engine }}-${{ matrix.orientation }}
+          path: |
+            ${{ runner.temp }}/don
+            ${{ runner.temp }}/epte
+            ${{ runner.temp }}/severn
+            ${{ runner.temp }}/roads
+            ${{ runner.temp }}/grounded
+            ${{ runner.temp }}/dry
+            ${{ runner.temp }}/offense
+            ${{ runner.temp }}/defense

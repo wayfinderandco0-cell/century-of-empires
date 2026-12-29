@@ -24,7 +24,7 @@ jobs:
         with:
           node-version: 22
       - run: |
-          test "$(git hash-object server.js)" = "235f282e7c05b20e2b3829ea2a3ffd945d5c0d89"
+          test "$(git hash-object server.js)" = "0535b52e295d005adb95300a8db626034c250621"
           test "$(git hash-object public/index.html)" = "4af1d98e5579d485d5e363385219e66bd443da89"
       - run: timeout 120 npm install --no-save --package-lock=false playwright || timeout 120 npm install --no-save --package-lock=false playwright
       - run: npx playwright install --with-deps ${{ matrix.engine }}

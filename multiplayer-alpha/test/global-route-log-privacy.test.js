@@ -56,6 +56,8 @@ test('legacy unscoped route logs are filtered after actual save/reload; formal c
  assert.ok(!loaded.stateView('gamma').log.some(sensitive),'no disclosure to formerly allied nation');
  restored.coalitions=[{id:'audit',name:'Audit',members:['GB','PT']}];
  assert.ok(loaded.stateView('gamma').log.some(sensitive),'explicit coalition shares course');
+ restored.alliances=[['GB','FR']];restored.coalitions=[{id:'stale',name:'Stale',members:['GB','FR']}];
+ const hostile=loaded.stateView('beta');assert.ok(!hostile.log.some(sensitive),'actual war overrides stale saved alliance and coalition');assert.ok(hostile.armies.GB_1,'stale coalition visibility reaches actual moving formation');assert.equal(hostile.armies.GB_1.route.length,0);assert.equal(hostile.armies.GB_1.contact.endpoint,undefined);
 });
 test('public economy, war declarations and historical notices, plus participant battle notifications stay visible',t=>{
  const {api,g}=fixture(t);

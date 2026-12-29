@@ -29,7 +29,9 @@ test('legacy persisted naval report never exposes an enemy endpoint, while own o
  api.setGame(JSON.parse(JSON.stringify(g)));
  const hostile=api.stateView('alpha').navalBattles[0];assert.ok(hostile);assert.equal(hostile.from,undefined);assert.equal(hostile.to,undefined);assert.equal(hostile.position,undefined);
  const own=api.stateView('beta').navalBattles[0];assert.equal(own.from,'nantes');assert.equal(own.to,'plymouth');
- const alliedState=api.getGame();alliedState.wars=[];alliedState.alliances=[['FR','GB']];
+ const alliedState=api.getGame();alliedState.alliances=[['FR','GB']];alliedState.coalitions=[{id:'stale',name:'Stale',members:['FR','GB']}];
+ const stale=api.stateView('alpha');assert.equal(stale.navalBattles[0].from,undefined);assert.equal(stale.navalBattles[0].to,undefined);assert.equal(stale.fleets.b.route.length,0);assert.equal(stale.fleets.b.contact.endpoint,null);
+ alliedState.wars=[];
  const authorized=api.stateView('alpha').navalBattles[0];assert.equal(authorized.from,'nantes');assert.equal(authorized.to,'plymouth');
 });
 test('battle marker reads contact coordinates independently of route endpoints',()=>{

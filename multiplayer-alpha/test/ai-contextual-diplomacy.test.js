@@ -102,6 +102,9 @@ test('Real AI daily turn accepts bilateral food first and buys only remaining sh
    Object.assign(s.stock(n),{food:n==='PT'?0:100,iron:100,timber:100});
    g.treasury[n]=n==='PT'?100:300;
   }
+  // Keep only food eligible for GB's surplus offer: this fixture isolates the buyer's
+  // food-before-market behavior, not the seller's public-production preference.
+  Object.assign(s.stock('GB'),{iron:60,timber:60});
   g.marketStock={food:600,iron:600,timber:600};
   if(mode==='accepted')assert.equal(s.aiOfferSurplusTrade('GB',5,40,command(s,'GB')),true);
   if(mode==='rejected')s.order({nation:'GB'},{action:'trade_offer',target:'PT',resource:'food',amount:10,price:30});

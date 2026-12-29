@@ -1,0 +1,83 @@
+name: Carpathian arc and Danube basin regional terrain
+on:
+  push:
+    branches: ['dot/carpathian-danube-relief']
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - run: node --test test/carpathian-danube-relief.test.js test/prague-brno-historical-seam.test.js
+      - run: npm test
+  actual-mobile-paired:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - engine: webkit
+            orientation: portrait
+          - engine: chromium
+            orientation: landscape
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: 796630fac578e208ae17e821706423d107457927
+          path: baseline
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Install browser
+        working-directory: multiplayer-alpha
+        run: |
+          timeout 120 npm install --no-save --package-lock=false playwright || timeout 120 npm install --no-save --package-lock=false playwright
+          timeout 480 npx playwright install --with-deps ${{ matrix.engine }} || timeout 480 npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Exact current terrain before views, actual touch, route and capture
+        working-directory: multiplayer-alpha
+        env:
+          CARPATHIAN_QA_ROOT: ${{ github.workspace }}/baseline/multiplayer-alpha
+          CARPATHIAN_BASELINE: '1'
+          CARPATHIAN_ENGINE: ${{ matrix.engine }}
+          CARPATHIAN_ORIENTATION: ${{ matrix.orientation }}
+          CARPATHIAN_QA_OUT: ${{ runner.temp }}/carpathian/before
+        run: node scripts/carpathian-danube-relief-browser-qa.cjs
+      - name: Actual after views, optional timing/alpha/fade, zoom, opposite capture, fog and restart
+        working-directory: multiplayer-alpha
+        env:
+          CARPATHIAN_ENGINE: ${{ matrix.engine }}
+          CARPATHIAN_ORIENTATION: ${{ matrix.orientation }}
+          CARPATHIAN_QA_OUT: ${{ runner.temp }}/carpathian/after
+        run: node scripts/carpathian-danube-relief-browser-qa.cjs
+      - name: Failed new or existing optional asset and base asset preserve map and no retry
+        working-directory: multiplayer-alpha
+        env:
+          PERF_ENGINE: ${{ matrix.engine }}
+        run: node scripts/qa-bohemian-relief-optional-failure.cjs
+      - name: Existing adjacent Bohemian actual highland seam/capture and deferred relief
+        working-directory: multiplayer-alpha
+        env:
+          BOHEMIAN_ENGINE: ${{ matrix.engine }}
+          BOHEMIAN_ORIENTATION: ${{ matrix.orientation }}
+          BOHEMIAN_QA_OUT: ${{ runner.temp }}/carpathian/bohemian
+        run: node scripts/prague-brno-seam-browser-qa.cjs
+      - name: Current terrain road, dry route/fog and grounded coastal markers
+        working-directory: multiplayer-alpha
+        run: |
+          ROAD_QA_OUT="$RUNNER_TEMP/carpathian/roads" ROAD_ENGINE=${{ matrix.engine }} ROAD_ORIENTATION=${{ matrix.orientation }} node scripts/visible-natural-road-network-browser-qa.cjs
+          GROUND_QA_OUT="$RUNNER_TEMP/carpathian/grounded" GROUND_QA_ENGINE=${{ matrix.engine }} GROUND_QA_ORIENTATION=${{ matrix.orientation }} node scripts/grounded-coastal-formations-browser-qa.cjs
+          DRY_TRAVEL_QA_OUT="$RUNNER_TEMP/carpathian/dry" DRY_TRAVEL_ENGINE=${{ matrix.engine }} DRY_TRAVEL_ORIENTATION=${{ matrix.orientation }} node scripts/dry-land-travel-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: carpathian-relief-${{ matrix.engine }}-${{ matrix.orientation }}
+          path: ${{ runner.temp }}/carpathian
+          if-no-files-found: warn

@@ -82713,6 +82713,18 @@
       "source": "etopo2022BohemianMoravian",
       "assetSha256": "5f3f5bb8eb33d36e65421873cda975d680119d791b68f84e5c2401dfd867b078",
       "note": "Feathered, restrained measured elevation gradient; covers the eastern Bohemian–Moravian uplands, no historical land-cover or watershed claim. Non-interactive artwork only."
+    },
+    {
+      "path": "/assets/map/carpathian-danube-relief-1780.webp",
+      "x": 774,
+      "y": 567,
+      "width": 226,
+      "height": 108,
+      "pixelWidth": 565,
+      "pixelHeight": 270,
+      "source": "etopo2022BohemianMoravian",
+      "assetSha256": "b6a9060266b3756623ddad66c688d9573169d98bc6fc904cd63180e07451adbf",
+      "note": "Measured Carpathian arc and adjacent Pannonian interior relief; 14-map-unit feather, quiet warm highlights and muted green-gray shadows, no political, terrain-rule, road or historical land-cover claim."
     }
   ],
   "viewport": {

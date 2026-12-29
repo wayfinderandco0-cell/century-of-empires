@@ -28,7 +28,7 @@
   "hydrography": {
     "source": "naturalEarthRivers",
     "sourceSha256": "c607d9d7e7702827a7996fff6dc17b87a338c5ed3b52d12c402e0c9669cc7b56",
-    "note": "24 selected long-established natural rivers; reservoir centerline and canal features omitted; modern generalized river geometry approximate, not exact 1780 channel. Individual higher-detail river sources are identified below. Porto–Viseu bounded Douro reach uses documented 1:10m Natural Earth physical river samples; no canals or synthetic river geometry. Oka and main Moskva River use the pinned 1:10m Natural Earth natural River features; modern Moscow Canal, lake centerlines, separate Siberian Oka and ambiguous northern Moskva-record branch omitted. Indalsälven lower natural river and Kokemäenjoki upstream of Pori use separately identified 1:10m physical river features; no modern canals, reservoir/lake centerlines, altered delta or political changes.",
+    "note": "24 selected long-established natural rivers; reservoir centerline and canal features omitted; modern generalized river geometry approximate, not exact 1780 channel. Individual higher-detail river sources are identified below. Porto–Viseu bounded Douro reach uses documented 1:10m Natural Earth physical river samples; no canals or synthetic river geometry. Oka and main Moskva River use the pinned 1:10m Natural Earth natural River features; modern Moscow Canal, lake centerlines, separate Siberian Oka and ambiguous northern Moskva-record branch omitted. Indalsälven lower natural river and Kokemäenjoki upstream of Pori use separately identified 1:10m physical river features; no modern canals, reservoir/lake centerlines, altered delta or political changes. Severn uses the pinned British 1:10m Natural Earth natural River feature only; same-name Canadian rivers excluded. Physical geography, not historic administrative boundaries or crossings.",
     "rivers": {
       "Danube": [
         [
@@ -9989,6 +9989,406 @@
             290.06
           ]
         ]
+      ],
+      "Severn": [
+        [
+          [
+            243.21,
+            519.02
+          ],
+          [
+            243.88,
+            519.12
+          ],
+          [
+            244.35,
+            519.25
+          ],
+          [
+            244.69,
+            519.72
+          ],
+          [
+            245.14,
+            520.02
+          ],
+          [
+            245.79,
+            520.28
+          ],
+          [
+            246.43,
+            520.45
+          ],
+          [
+            246.85,
+            520.49
+          ],
+          [
+            247.69,
+            520.76
+          ],
+          [
+            248.26,
+            520.76
+          ],
+          [
+            248.81,
+            520.7
+          ],
+          [
+            249.29,
+            520.47
+          ],
+          [
+            249.49,
+            520.22
+          ],
+          [
+            249.73,
+            519.68
+          ],
+          [
+            249.89,
+            519.44
+          ],
+          [
+            250.16,
+            519.24
+          ],
+          [
+            250.48,
+            519.12
+          ],
+          [
+            251.17,
+            519.03
+          ],
+          [
+            253.45,
+            519.08
+          ],
+          [
+            254.18,
+            518.9
+          ],
+          [
+            254.69,
+            518.66
+          ],
+          [
+            255.61,
+            518
+          ],
+          [
+            256.46,
+            517.17
+          ],
+          [
+            258.51,
+            514.5
+          ],
+          [
+            258.94,
+            514.19
+          ],
+          [
+            259.11,
+            514.11
+          ],
+          [
+            259.21,
+            514.09
+          ],
+          [
+            259.3,
+            514.06
+          ],
+          [
+            259.63,
+            514.05
+          ],
+          [
+            261.08,
+            514.19
+          ],
+          [
+            262.13,
+            514.18
+          ],
+          [
+            262.49,
+            514.24
+          ],
+          [
+            263.19,
+            514.41
+          ],
+          [
+            263.55,
+            514.47
+          ],
+          [
+            264.04,
+            514.43
+          ],
+          [
+            265.01,
+            514.18
+          ],
+          [
+            265.51,
+            514.15
+          ],
+          [
+            265.55,
+            514.22
+          ],
+          [
+            265.54,
+            514.53
+          ],
+          [
+            265.59,
+            514.63
+          ],
+          [
+            265.85,
+            514.69
+          ],
+          [
+            266.67,
+            514.62
+          ],
+          [
+            267.09,
+            514.69
+          ],
+          [
+            267.27,
+            514.8
+          ],
+          [
+            267.36,
+            514.95
+          ],
+          [
+            267.53,
+            515.16
+          ],
+          [
+            268.72,
+            516.1
+          ],
+          [
+            269.44,
+            516.49
+          ],
+          [
+            270.09,
+            516.64
+          ],
+          [
+            272.37,
+            516.31
+          ],
+          [
+            273.17,
+            516.46
+          ],
+          [
+            273.6,
+            516.75
+          ],
+          [
+            273.89,
+            517.18
+          ],
+          [
+            274.25,
+            518.17
+          ],
+          [
+            274.29,
+            518.42
+          ],
+          [
+            274.29,
+            518.93
+          ],
+          [
+            274.36,
+            519.18
+          ],
+          [
+            275.87,
+            521.27
+          ],
+          [
+            276.56,
+            521.99
+          ],
+          [
+            277.59,
+            522.79
+          ],
+          [
+            278.01,
+            523.28
+          ],
+          [
+            278.27,
+            523.52
+          ],
+          [
+            278.38,
+            523.72
+          ],
+          [
+            278.4,
+            523.86
+          ],
+          [
+            278.37,
+            524.22
+          ],
+          [
+            278.4,
+            524.4
+          ],
+          [
+            278.55,
+            524.71
+          ],
+          [
+            278.91,
+            525.28
+          ],
+          [
+            279.06,
+            525.64
+          ],
+          [
+            279.15,
+            526.32
+          ],
+          [
+            279.21,
+            526.48
+          ],
+          [
+            279.38,
+            526.78
+          ],
+          [
+            279.44,
+            526.95
+          ],
+          [
+            279.46,
+            527.37
+          ],
+          [
+            279.28,
+            528.19
+          ],
+          [
+            279.26,
+            528.57
+          ],
+          [
+            279.38,
+            528.85
+          ],
+          [
+            280.44,
+            530.51
+          ],
+          [
+            280.71,
+            530.79
+          ],
+          [
+            281.28,
+            531.17
+          ],
+          [
+            281.33,
+            531.21
+          ],
+          [
+            279.67,
+            532.57
+          ],
+          [
+            278.86,
+            533
+          ],
+          [
+            278.66,
+            533.19
+          ],
+          [
+            278.81,
+            533.55
+          ],
+          [
+            278.83,
+            533.67
+          ],
+          [
+            278.73,
+            533.82
+          ],
+          [
+            278.59,
+            533.96
+          ],
+          [
+            277.91,
+            534.47
+          ],
+          [
+            277.71,
+            534.5
+          ],
+          [
+            277.48,
+            534.45
+          ],
+          [
+            277.05,
+            534.46
+          ],
+          [
+            276.74,
+            534.56
+          ],
+          [
+            276.59,
+            534.73
+          ],
+          [
+            276.51,
+            534.94
+          ],
+          [
+            276.38,
+            535.17
+          ],
+          [
+            276.14,
+            535.38
+          ],
+          [
+            275.6,
+            535.73
+          ],
+          [
+            275.43,
+            535.97
+          ]
+        ]
       ]
     },
     "riverSourceOverrides": {
@@ -10043,6 +10443,12 @@
           30
         ],
         "note": "Physical geography only, bounded natural source through inland reach ending upstream of Pori delta; omit modern delta vertices. Generalized modern geometry, not surveyed 1780 channel or boundary."
+      },
+      "Severn": {
+        "source": "naturalEarthBritishSevern10m",
+        "sourceSha256": "bb854a900ecbd3b408df46d5e16e3e0f974ba55993f9d8b5c26e855273c0905a",
+        "feature": "870River",
+        "note": "Physical geography only; generalized modern natural-river alignment, not surveyed 1780 channel or administrative boundary. No dam, reservoir, crossing penalty or ownership change."
       }
     }
   },
@@ -10748,6 +11154,14 @@
       "historyFinland": "https://expo.oscapps.jyu.fi/s/vanhakartta/item/54992",
       "historyWetterstedt": "https://expo.oscapps.jyu.fi/s/vanhakartta/item/55946",
       "deltaHistory": "https://cms.pori.fi/uploads/sites/2/2022/09/sedimentaatio_kokemaenjoen_suun_vesialueella.pdf#page=38"
+    },
+    "naturalEarthBritishSevern10m": {
+      "title": "Natural Earth 1:10m Rivers and Lake Centerlines v5.0.0, British Severn River feature",
+      "url": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-rivers-lake-centerlines/",
+      "download": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.0.0/geojson/ne_10m_rivers_lake_centerlines.geojson",
+      "license": "Public domain per Natural Earth Terms of Use",
+      "history": "https://collections.canalrivertrust.org.uk/bw178.20",
+      "historyNote": "1775 plan records the River Severn at Framiload; 1777 Taylor survey corroborates its long-established winding course near Gloucester. Not a historic county-border trace."
     }
   },
   "landmarks": [
@@ -83162,6 +83576,18 @@
       "source": "etopo2022BohemianMoravian",
       "assetSha256": "5f3f5bb8eb33d36e65421873cda975d680119d791b68f84e5c2401dfd867b078",
       "note": "Feathered, restrained measured elevation gradient; covers the eastern Bohemian–Moravian uplands, no historical land-cover or watershed claim. Non-interactive artwork only."
+    },
+    {
+      "path": "/assets/map/carpathian-danube-relief-1780.webp",
+      "x": 774,
+      "y": 567,
+      "width": 226,
+      "height": 108,
+      "pixelWidth": 565,
+      "pixelHeight": 270,
+      "source": "etopo2022BohemianMoravian",
+      "assetSha256": "b6a9060266b3756623ddad66c688d9573169d98bc6fc904cd63180e07451adbf",
+      "note": "Measured Carpathian arc and adjacent Pannonian interior relief; 14-map-unit feather, quiet warm highlights and muted green-gray shadows, no political, terrain-rule, road or historical land-cover claim."
     }
   ],
   "viewport": {

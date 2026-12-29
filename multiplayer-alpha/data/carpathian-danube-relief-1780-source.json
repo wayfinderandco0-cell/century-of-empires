@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "referenceYear": 1780,
+  "scope": "Display-only physical relief over the existing Carpathian arc / Pannonian-Danube interior. No historical border or land-cover claim; no territory geometry, ownership, route, town, terrain property, economy, or mechanics change.",
+  "base": {
+    "commit": "123f5588a13ce8ffaf5ac5f2332d850b835d5afa",
+    "world": "b15155f17e40c4ab28be5ad2f02424a2b81b17a7",
+    "atlas": "fd9799957aede8fc0692950c6093dc4f471ab6ed",
+    "server": "aacc40121111b8c5a93b116a2bd1a2485f3d0c0e",
+    "ui": "d8f6fe6dacdacf388487233ba3992aa10d070857",
+    "terrain": "0e5174e9a8931977d699b32f18693943088a8d96",
+    "landTravel": "1b6d84afbd0446957949fb083b0853e785595d5d"
+  },
+  "source": {
+    "title": "NOAA NCEI ETOPO 2022 15 arc-second surface elevation model N60E015",
+    "url": "https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.ngdc.mgg.dem%3Aetopo_2022",
+    "download": "https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO2022/data/15s/15s_surface_elev_gtif/ETOPO_2022_v1_15s_N60E015_surface.tif",
+    "license": "CC0-1.0",
+    "sha256": "70f4cc2bb28724db6616182f449ac33b649cc137539d6913a78b8128b4c4eb9c"
+  },
+  "sourceReuse": "Exact same 15 arc-second NOAA N60E015 surface tile as previous Bohemian–Moravian relief; no duplicate source asset or new runtime data source.",
+  "projection": {
+    "xScale": 24.79352226720648,
+    "xOffset": 334.7152226720648,
+    "yScale": -793.4130605061828,
+    "yOffset": 1376.8951281067657,
+    "fitMaxError": [
+      0.013,
+      0.01
+    ]
+  },
+  "tile": {
+    "path": "/assets/map/carpathian-danube-relief-1780.webp",
+    "x": 774,
+    "y": 567,
+    "width": 226,
+    "height": 108,
+    "pixelWidth": 565,
+    "pixelHeight": 270,
+    "source": "etopo2022BohemianMoravian",
+    "assetSha256": "b6a9060266b3756623ddad66c688d9573169d98bc6fc904cd63180e07451adbf",
+    "note": "Measured Carpathian arc and adjacent Pannonian interior relief; 14-map-unit feather, quiet warm highlights and muted green-gray shadows, no political, terrain-rule, road or historical land-cover claim."
+  },
+  "alpha": {
+    "maximum": 48,
+    "allOuterEdges": 0,
+    "quantization": 3,
+    "featherUnits": 14,
+    "nonzeroPercent": 63.226483120288435,
+    "atLeast12Percent": 29.202228777450017
+  },
+  "assetBytes": 109512,
+  "geographyContext": [
+    {
+      "title": "Carpathian Mountains physical geography",
+      "url": "https://www.sopsr.sk/files/transgreen/Dokument_2_Guidelines_final_small.pdf#page=43",
+      "note": "State Nature Conservancy Slovakia publication describes the arc and surrounding Pannonian, lower Danube and Galician plains. Only measured NOAA physical elevation used in raster."
+    },
+    {
+      "title": "Carpathian Basin geological context",
+      "url": "https://link.springer.com/article/10.1007/s10963-018-9115-1",
+      "note": "Scientific geographic context for the low basin bounded north and east by Carpathians, no map illustration reused."
+    }
+  ],
+  "boundsWgs84": {
+    "west": 17.717723709993468,
+    "east": 26.833007838014368,
+    "north": 50.37018580403851,
+    "south": 45.13270294315585
+  },
+  "probes": {
+    "krakow": {
+      "x": 842,
+      "y": 590
+    },
+    "budapest": {
+      "x": 827,
+      "y": 635
+    }
+  },
+  "route": {
+    "from": "budapest",
+    "to": "krakow",
+    "note": "Existing 65.1-unit terrain-guided dry route crosses the displayed geographic area; no survey-accuracy claim, no route changes."
+  }
+}

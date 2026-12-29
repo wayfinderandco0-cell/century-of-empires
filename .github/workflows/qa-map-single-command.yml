@@ -7,7 +7,7 @@ permissions:
   contents: read
 concurrency:
   group: map-single-command-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   mobile:
     runs-on: ubuntu-24.04
@@ -18,8 +18,16 @@ jobs:
         include:
           - engine: webkit
             orientation: portrait
+            part: movement
           - engine: chromium
             orientation: landscape
+            part: movement
+          - engine: webkit
+            orientation: portrait
+            part: combat
+          - engine: chromium
+            orientation: landscape
+            part: combat
     defaults:
       run:
         working-directory: multiplayer-alpha
@@ -32,40 +40,47 @@ jobs:
           timeout 120 npm install --no-save --package-lock=false playwright || timeout 120 npm install --no-save --package-lock=false playwright
           timeout 210 npx playwright install --with-deps ${{ matrix.engine }} || timeout 210 npx playwright install --with-deps ${{ matrix.engine }}
       - run: node scripts/map-context-orders-browser-qa.cjs
+        if: matrix.part == 'movement'
         env:
           LOD_ENGINE: ${{ matrix.engine }}
           LOD_ORIENTATION: ${{ matrix.orientation }}
           MOVING_QA_OUT: ${{ runner.temp }}/moving-orders
       - name: Actual stationary map march and neutral formation attack
+        if: matrix.part == 'movement'
         env:
           JUTLAND_ENGINE: ${{ matrix.engine }}
           JUTLAND_ORIENTATION: ${{ matrix.orientation }}
           JUTLAND_QA_OUT: ${{ runner.temp }}/moving-orders/context-land
         run: node scripts/map-context-land-browser-qa.cjs
       - name: Integrated Dutch sea course clarity
+        if: matrix.part == 'movement'
         env:
           LOD_ENGINE: ${{ matrix.engine }}
           LOD_ORIENTATION: ${{ matrix.orientation }}
           LOD_QA_OUT: ${{ runner.temp }}/moving-orders/naval-clarity
         run: node scripts/naval-course-clarity-browser-qa.cjs
       - name: Integrated Jutland land route rights and actual arrival
+        if: matrix.part == 'movement'
         env:
           JUTLAND_ENGINE: ${{ matrix.engine }}
           JUTLAND_ORIENTATION: ${{ matrix.orientation }}
           JUTLAND_QA_OUT: ${{ runner.temp }}/moving-orders/jutland
         run: node scripts/jutland-road-browser-qa.cjs
       - name: Integrated allied attack and commander effects
+        if: matrix.part == 'combat'
         run: |
           MULTI_BATTLE_QA_OUT="$RUNNER_TEMP/moving-orders/offense" MULTI_BATTLE_ENGINE=${{ matrix.engine }} MULTI_BATTLE_ORIENTATION=${{ matrix.orientation }} node scripts/allied-battle-join-browser-qa.cjs
           MULTI_BATTLE_QA_OUT="$RUNNER_TEMP/moving-orders/defense" MULTI_BATTLE_ENGINE=${{ matrix.engine }} MULTI_BATTLE_ORIENTATION=${{ matrix.orientation }} node scripts/compatible-land-battle-browser-qa.cjs
           COMMANDER_ENGINE=${{ matrix.engine }} node scripts/attached-commanders-browser-qa.cjs
       - name: Actual directed army, ship, coastal and naval barrage
+        if: matrix.part == 'combat'
         env:
           DIRECTED_FIRE_ENGINE: ${{ matrix.engine }}
           DIRECTED_FIRE_ORIENTATION: ${{ matrix.orientation }}
           DIRECTED_FIRE_QA_OUT: ${{ runner.temp }}/moving-orders/directed-fire
         run: node scripts/directed-fire-browser-qa.cjs
       - name: Actual moving and stationary opposing naval contact pursuit and privacy
+        if: matrix.part == 'combat'
         env:
           NAVAL_TARGET_ENGINE: ${{ matrix.engine }}
           NAVAL_TARGET_ORIENTATION: ${{ matrix.orientation }}
@@ -74,5 +89,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: moving-orders-${{ matrix.engine }}-${{ matrix.orientation }}
+          name: moving-orders-${{ matrix.engine }}-${{ matrix.orientation }}-${{ matrix.part }}
           path: ${{ runner.temp }}/moving-orders

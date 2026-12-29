@@ -1,0 +1,42 @@
+name: Exact d8f live integration audit
+on:
+  push:
+    branches: [dot/live-d8f-regression-audit]
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [source,land,naval]
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Exact application source (only audit workflow differs)
+        run: git diff --exit-code d8f679ba4d279904d2b6e586da1f67cdb614d1f5 -- .
+      - if: matrix.suite == 'source'
+        run: node --test test/london-army.test.js test/transport-multi-port.test.js test/visible-course.test.js
+      - if: matrix.suite != 'source'
+        run: |
+          timeout 120 npm install --no-save --package-lock=false playwright || timeout 120 npm install --no-save --package-lock=false playwright
+          timeout 210 npx playwright install --with-deps chromium || timeout 210 npx playwright install --with-deps chromium
+      - if: matrix.suite == 'land'
+        env: {TARGET_ENGINE: chromium, TARGET_ORIENTATION: landscape}
+        run: |
+          TARGET_QA_OUT="$RUNNER_TEMP/audit/direct" node scripts/direct-formation-target-browser-qa.cjs
+          TARGET_QA_OUT="$RUNNER_TEMP/audit/neutral" node scripts/direct-formation-neutral-browser-qa.cjs
+      - if: matrix.suite == 'naval'
+        env: {NAVAL_TARGET_ENGINE: chromium, NAVAL_TARGET_ORIENTATION: portrait}
+        run: NAVAL_TARGET_QA_OUT="$RUNNER_TEMP/audit/naval" node scripts/naval-visible-contact-browser-qa.cjs
+      - if: always() && matrix.suite != 'source'
+        uses: actions/upload-artifact@v4
+        with:
+          name: exact-d8f-${{ matrix.suite }}
+          path: ${{ runner.temp }}/audit

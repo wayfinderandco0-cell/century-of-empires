@@ -23,7 +23,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: git diff --exit-code c1b0328d287e6e2d34b3af95d6cee54fee60532d -- public/index.html server.js
+      - run: |
+          test "$(git hash-object server.js)" = "235f282e7c05b20e2b3829ea2a3ffd945d5c0d89"
+          test "$(git hash-object public/index.html)" = "4af1d98e5579d485d5e363385219e66bd443da89"
       - run: timeout 120 npm install --no-save --package-lock=false playwright || timeout 120 npm install --no-save --package-lock=false playwright
       - run: npx playwright install --with-deps ${{ matrix.engine }}
       - run: TARGET_QA_OUT="$RUNNER_TEMP/privacy/land" TARGET_ENGINE=${{ matrix.engine }} TARGET_ORIENTATION=${{ matrix.orientation }} node scripts/direct-formation-target-browser-qa.cjs

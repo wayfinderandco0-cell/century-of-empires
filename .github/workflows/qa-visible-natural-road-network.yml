@@ -1,0 +1,65 @@
+name: Natural road network mobile geometry and visibility QA
+on:
+  push:
+    branches: [dot/visible-natural-road-network]
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - run: npm test
+  mobile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - engine: chromium
+            orientation: landscape
+          - engine: webkit
+            orientation: portrait
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: c6ff409b2861d0f0dae21cbc1a8b2c90b7144275
+          path: baseline
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - working-directory: multiplayer-alpha
+        run: |
+          timeout 120 npm install --no-save --package-lock=false playwright || timeout 120 npm install --no-save --package-lock=false playwright
+          timeout 210 npx playwright install --with-deps ${{ matrix.engine }} || timeout 210 npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Reproduce old hidden roads at actual detailed mobile zoom
+        env:
+          ROAD_BEFORE: '1'
+          ROAD_ENGINE: ${{ matrix.engine }}
+          ROAD_ORIENTATION: ${{ matrix.orientation }}
+          ROAD_QA_OUT: ${{ runner.temp }}/baseline
+          NODE_PATH: ${{ github.workspace }}/multiplayer-alpha/node_modules
+        run: |
+          cp multiplayer-alpha/scripts/visible-natural-road-network-browser-qa.cjs baseline/multiplayer-alpha/scripts/
+          node baseline/multiplayer-alpha/scripts/visible-natural-road-network-browser-qa.cjs
+      - name: Exact actual dry road geometry, detail fade, independent network and real selected routes
+        working-directory: multiplayer-alpha
+        env:
+          ROAD_ENGINE: ${{ matrix.engine }}
+          ROAD_ORIENTATION: ${{ matrix.orientation }}
+          ROAD_QA_OUT: ${{ runner.temp }}/roads
+        run: node scripts/visible-natural-road-network-browser-qa.cjs
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: road-network-${{ matrix.engine }}-${{ matrix.orientation }}
+          path: |
+            ${{ runner.temp }}/baseline
+            ${{ runner.temp }}/roads

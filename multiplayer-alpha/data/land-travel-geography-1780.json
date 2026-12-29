@@ -1,0 +1,103 @@
+{
+  "version": 1,
+  "referenceYear": 1780,
+  "sourceCommit": "c6ff409b2861d0f0dae21cbc1a8b2c90b7144275",
+  "policy": "Movement-only dry geography. Current map ownership, source neighbors, city centers, sea records, fog and economy remain independent.",
+  "blocked": {
+    "constantinople:smolensk": {
+      "kind": "reroute",
+      "via": [
+        "bucharest"
+      ]
+    },
+    "florence:marseille": {
+      "kind": "reroute",
+      "via": [
+        "milan",
+        "turin"
+      ]
+    },
+    "helsinki:stockholm": {
+      "kind": "sea",
+      "sea": [
+        "helsinki",
+        "stockholm"
+      ],
+      "reason": "Historical northern overland route needs separately modeled Uppsala transit."
+    },
+    "helsinki:pskov": {
+      "kind": "reroute",
+      "via": [
+        "st_petersburg"
+      ]
+    },
+    "helsinki:vilnius": {
+      "kind": "reroute",
+      "via": [
+        "st_petersburg",
+        "pskov"
+      ]
+    },
+    "constantinople:izmir": {
+      "kind": "sea",
+      "sea": [
+        "constantinople",
+        "izmir"
+      ]
+    },
+    "ankara:constantinople": {
+      "kind": "sea",
+      "sea": [
+        "constantinople",
+        "izmir"
+      ],
+      "land": [
+        "izmir",
+        "ankara"
+      ],
+      "reason": "European side historic Constantinople requires actual water transport to Anatolia."
+    },
+    "st_petersburg:tver": {
+      "kind": "reroute",
+      "via": [
+        "novgorod"
+      ]
+    },
+    "florence:turin": {
+      "kind": "reroute",
+      "via": [
+        "milan"
+      ]
+    },
+    "falun:stockholm": {
+      "kind": "reroute",
+      "via": [
+        "uppsala"
+      ]
+    }
+  },
+  "landAccessAnchors": {
+    "constantinople": {
+      "x": 1049.47,
+      "y": 749.7
+    }
+  },
+  "waypointOverrides": {
+    "bucharest:constantinople": [
+      {
+        "x": 1006.5,
+        "y": 733
+      }
+    ],
+    "leeuwarden:nijmegen": [
+      {
+        "x": 486.1,
+        "y": 519.35
+      }
+    ]
+  },
+  "sourceNotes": {
+    "constantinople": "Historic European-side generalized access point; original town lat/lon, x/y and offshore approach stay unchanged. UNESCO https://whc.unesco.org/en/list/356; historically overland Balkan post corridor via Bucharest.",
+    "leeuwarden": "Old split waypoint 485.716,519.452 crossed a micro shoreline notch at 484.424,516.707. New coordinate clears 6796 samples at 0.005 and exact intersections with both legal regions; center ETA unchanged."
+  }
+}

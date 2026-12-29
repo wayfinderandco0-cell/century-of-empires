@@ -1,0 +1,18 @@
+name: Exact formal allied sight candidate Git tree
+on:
+  push:
+    branches: [dot/formal-allied-sight-149-tree-audit]
+permissions:
+  contents: read
+jobs:
+  tree:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - run: |
+          git show -s --format='BASE %H %T' ee179dc3b6ac1cac667377cb58309bc86ad8cc41
+          git show -s --format='HEAD %H %T' 55cb9871bea79076a10a6c09997c32b8d20b5884
+          git diff --name-status ee179dc3b6ac1cac667377cb58309bc86ad8cc41 55cb9871bea79076a10a6c09997c32b8d20b5884
+          git diff --exit-code 55cb9871bea79076a10a6c09997c32b8d20b5884 -- multiplayer-alpha

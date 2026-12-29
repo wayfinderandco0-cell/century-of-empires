@@ -28,7 +28,7 @@
   "hydrography": {
     "source": "naturalEarthRivers",
     "sourceSha256": "c607d9d7e7702827a7996fff6dc17b87a338c5ed3b52d12c402e0c9669cc7b56",
-    "note": "24 selected long-established natural rivers; reservoir centerline and canal features omitted; modern generalized river geometry approximate, not exact 1780 channel. Individual higher-detail river sources are identified below. Porto–Viseu bounded Douro reach uses documented 1:10m Natural Earth physical river samples; no canals or synthetic river geometry. Oka and main Moskva River use the pinned 1:10m Natural Earth natural River features; modern Moscow Canal, lake centerlines, separate Siberian Oka and ambiguous northern Moskva-record branch omitted. Indalsälven lower natural river and Kokemäenjoki upstream of Pori use separately identified 1:10m physical river features; no modern canals, reservoir/lake centerlines, altered delta or political changes. Severn uses the pinned British 1:10m Natural Earth natural River feature only; same-name Canadian rivers excluded. Physical geography, not historic administrative boundaries or crossings.",
+    "note": "24 selected long-established natural rivers; reservoir centerline and canal features omitted; modern generalized river geometry approximate, not exact 1780 channel. Individual higher-detail river sources are identified below. Porto–Viseu bounded Douro reach uses documented 1:10m Natural Earth physical river samples; no canals or synthetic river geometry. Oka and main Moskva River use the pinned 1:10m Natural Earth natural River features; modern Moscow Canal, lake centerlines, separate Siberian Oka and ambiguous northern Moskva-record branch omitted. Indalsälven lower natural river and Kokemäenjoki upstream of Pori use separately identified 1:10m physical river features; no modern canals, reservoir/lake centerlines, altered delta or political changes. Severn uses the pinned British 1:10m Natural Earth natural River feature only; same-name Canadian rivers excluded. Physical geography, not historic administrative boundaries or crossings. Saône uses the pinned 1:10m Natural Earth natural lower-river feature, no synthetic Rhône connector or political or crossing changes.",
     "rivers": {
       "Danube": [
         [
@@ -10389,6 +10389,266 @@
             535.97
           ]
         ]
+      ],
+      "Saône": [
+        [
+          [
+            454.48,
+            662.79
+          ],
+          [
+            454.62,
+            662.45
+          ],
+          [
+            454.65,
+            662.28
+          ],
+          [
+            454.67,
+            662.04
+          ],
+          [
+            454.72,
+            661.82
+          ],
+          [
+            454.94,
+            661.55
+          ],
+          [
+            454.99,
+            661.36
+          ],
+          [
+            454.95,
+            661.18
+          ],
+          [
+            454.75,
+            660.9
+          ],
+          [
+            454.67,
+            660.74
+          ],
+          [
+            454.69,
+            660.25
+          ],
+          [
+            454.67,
+            660.06
+          ],
+          [
+            454.22,
+            659.71
+          ],
+          [
+            454.04,
+            659.38
+          ],
+          [
+            453.58,
+            659.21
+          ],
+          [
+            453.48,
+            659.04
+          ],
+          [
+            453.34,
+            658.94
+          ],
+          [
+            452.67,
+            658.81
+          ],
+          [
+            452.45,
+            658.7
+          ],
+          [
+            452.4,
+            658.51
+          ],
+          [
+            452.62,
+            657.89
+          ],
+          [
+            452.58,
+            657.45
+          ],
+          [
+            452.48,
+            657.04
+          ],
+          [
+            452.46,
+            656.66
+          ],
+          [
+            452.7,
+            656.31
+          ],
+          [
+            452.96,
+            655.69
+          ],
+          [
+            453.08,
+            655.49
+          ],
+          [
+            453.48,
+            655.01
+          ],
+          [
+            453.59,
+            654.82
+          ],
+          [
+            453.63,
+            654.67
+          ],
+          [
+            453.66,
+            654.17
+          ],
+          [
+            453.78,
+            653.82
+          ],
+          [
+            453.86,
+            653.27
+          ],
+          [
+            454.03,
+            652.84
+          ],
+          [
+            454.48,
+            652.12
+          ],
+          [
+            455.1,
+            651.55
+          ],
+          [
+            455.39,
+            651.21
+          ],
+          [
+            455.62,
+            650.48
+          ],
+          [
+            455.87,
+            650.19
+          ],
+          [
+            456.15,
+            649.92
+          ],
+          [
+            456.36,
+            649.65
+          ],
+          [
+            456.71,
+            648.33
+          ],
+          [
+            457.19,
+            647.95
+          ],
+          [
+            457.25,
+            647.49
+          ],
+          [
+            457.19,
+            646.98
+          ],
+          [
+            457.05,
+            646.62
+          ],
+          [
+            457.33,
+            646.24
+          ],
+          [
+            457.59,
+            645.74
+          ],
+          [
+            457.79,
+            645.19
+          ],
+          [
+            457.9,
+            644.69
+          ],
+          [
+            457.87,
+            644.18
+          ],
+          [
+            457.67,
+            643.69
+          ],
+          [
+            457.31,
+            643.31
+          ],
+          [
+            456.4,
+            643.03
+          ],
+          [
+            455.83,
+            642.71
+          ],
+          [
+            455.35,
+            642.36
+          ],
+          [
+            455.26,
+            642.12
+          ],
+          [
+            455.55,
+            641.85
+          ],
+          [
+            455.63,
+            641.71
+          ],
+          [
+            455.73,
+            641.65
+          ],
+          [
+            456.41,
+            641.61
+          ],
+          [
+            456.63,
+            641.54
+          ],
+          [
+            457.05,
+            641.36
+          ],
+          [
+            457.47,
+            641.1
+          ]
+        ]
       ]
     },
     "riverSourceOverrides": {
@@ -10449,6 +10709,15 @@
         "sourceSha256": "bb854a900ecbd3b408df46d5e16e3e0f974ba55993f9d8b5c26e855273c0905a",
         "feature": "870River",
         "note": "Physical geography only; generalized modern natural-river alignment, not surveyed 1780 channel or administrative boundary. No dam, reservoir, crossing penalty or ownership change."
+      },
+      "Saône": {
+        "source": "naturalEarthFrenchSaone10m",
+        "sourceSha256": "ded71b01870855ccfe19b51f2ec14c9bb48fae23c0e9f3c11974d426433b5c38",
+        "feature": "1159128935",
+        "sourceParts": [
+          0
+        ],
+        "note": "Physical geography only; source generalized natural lower Saône, no synthetic Rhône connector, canals, reservoir or administrative border; no crossing penalty or movement/ownership change."
       }
     }
   },
@@ -11162,6 +11431,15 @@
       "license": "Public domain per Natural Earth Terms of Use",
       "history": "https://collections.canalrivertrust.org.uk/bw178.20",
       "historyNote": "1775 plan records the River Severn at Framiload; 1777 Taylor survey corroborates its long-established winding course near Gloucester. Not a historic county-border trace."
+    },
+    "naturalEarthFrenchSaone10m": {
+      "title": "Natural Earth 1:10m Rivers Lake Centerlines v5.0.0, natural Saône river",
+      "url": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-rivers-lake-centerlines/",
+      "download": "https://naturalearth.s3.amazonaws.com/10m_physical/ne_10m_rivers_lake_centerlines.zip",
+      "sha256": "ded71b01870855ccfe19b51f2ec14c9bb48fae23c0e9f3c11974d426433b5c38",
+      "license": "Public domain per Natural Earth Terms of Use",
+      "history": "https://fr.wikisource.org/wiki/Dictionnaire_hydrographique_de_la_France/SA%C3%94NE",
+      "historyNote": "Moithey's 1787 hydrographic dictionary records the Saône and Rhône confluence. Natural Earth generalized natural channel, not 1780 survey or political boundary."
     }
   },
   "landmarks": [

@@ -25,12 +25,13 @@ jobs:
           node-version: 22
       - run: |
           test "$(git hash-object server.js)" = "336ce8e92e09e531a92395aa4e8442ea280ef8ca"
-          test "$(git hash-object public/index.html)" = "43035a3e95ce70df4ccbead4557d8289799254ad"
+          test "$(git hash-object public/index.html)" = "0b6fa6f53e7ced42005c68b0d2462106ee4ac4b4"
       - run: timeout 120 npm install --no-save --package-lock=false playwright || timeout 120 npm install --no-save --package-lock=false playwright
       - run: npx playwright install --with-deps ${{ matrix.engine }}
       - run: GROUND_QA_OUT="$RUNNER_TEMP/ground/coastal" GROUND_QA_ENGINE=${{ matrix.engine }} GROUND_QA_ORIENTATION=${{ matrix.orientation }} node scripts/grounded-coastal-formations-browser-qa.cjs
       - run: ALLIED_SIGHT_QA_OUT="$RUNNER_TEMP/ground/allied" ALLIED_SIGHT_ENGINE=${{ matrix.engine }} ALLIED_SIGHT_ORIENTATION=${{ matrix.orientation }} node scripts/formal-allied-sight-browser-qa.cjs
       - run: TARGET_QA_OUT="$RUNNER_TEMP/ground/land" TARGET_ENGINE=${{ matrix.engine }} TARGET_ORIENTATION=${{ matrix.orientation }} node scripts/direct-formation-target-browser-qa.cjs
+      - run: DIRECTED_FIRE_QA_OUT="$RUNNER_TEMP/ground/fire" DIRECTED_FIRE_ENGINE=${{ matrix.engine }} DIRECTED_FIRE_ORIENTATION=${{ matrix.orientation }} node scripts/directed-fire-browser-qa.cjs
       - run: NAVAL_TARGET_QA_OUT="$RUNNER_TEMP/ground/naval" NAVAL_TARGET_ENGINE=${{ matrix.engine }} NAVAL_TARGET_ORIENTATION=${{ matrix.orientation }} node scripts/naval-visible-contact-browser-qa.cjs
       - uses: actions/upload-artifact@v4
         if: always()

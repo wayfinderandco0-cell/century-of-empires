@@ -32,4 +32,5 @@ test('real sea layer remains independent and compact grounded tokens retain nati
  assert.ok(html.includes("data-land-compact-token"));assert.ok(html.includes("formationHeader(token,army.nation,army.troops,-13,army.hasCommander?army.commanderIds:[])"));
  assert.ok(html.includes("data-land-battle-site"));assert.ok(html.includes("data-land-route-geometry-warning"));
  assert.ok(html.includes("function syncStationaryPortMarkers"));assert.ok(html.includes("data-stationary-port"));assert.ok(html.includes("seaRenderPoint(f.location,f.route[0]"));
+ assert.ok(html.includes("marker?.hasAttribute('data-land-site')?'translate('+pos.x+','+pos.y+') scale("));
 });

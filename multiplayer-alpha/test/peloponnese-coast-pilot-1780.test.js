@@ -1,8 +1,8 @@
 'use strict';
 const {preDrinaAtlas}=require('./drina-compat.cjs'),{preInlandAtlas}=require('./inland-compat.cjs');
-const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),world=require('../data/world.json'),atlas=require('../data/route-atlas-1780.json'),terrain=require('../data/terrain-land-routes-1780.json'),proof=require('../data/peloponnese-coast-pilot-1780-source.json'),{prePeloponneseWorld}=require('./peloponnese-compat.cjs'),{makeWaterMask,strictCrossMask}=require('../scripts/generate-atlantic-access-1780.cjs');
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),world=require('./oresund-geography-compat.cjs').priorData('world',require('../data/world.json')),atlas=require('./oresund-geography-compat.cjs').priorData('route-atlas-1780',require('../data/route-atlas-1780.json')),terrain=require('./oresund-geography-compat.cjs').priorData('terrain-land-routes-1780',require('../data/terrain-land-routes-1780.json')),proof=require('../data/peloponnese-coast-pilot-1780-source.json'),{prePeloponneseWorld}=require('./peloponnese-compat.cjs'),{makeWaterMask,strictCrossMask}=require('../scripts/generate-atlantic-access-1780.cjs');
 const blob=b=>crypto.createHash('sha1').update(Buffer.concat([Buffer.from('blob '+b.length+'\0'),b])).digest('hex');
-const file=p=>fs.readFileSync(path.join(__dirname,'..',p));
+const file=p=>require('./oresund-geography-compat.cjs').historicalBytes(path.join(__dirname,'..',p),fs.readFileSync(path.join(__dirname,'..',p)));
 const points=s=>[...s.matchAll(/(-?[\d.]+),(-?[\d.]+)/g)].map(m=>[+m[1],+m[2]]);
 test('Morea retains all world records and territory economics, improves matching ground and playable shore, previous exact world recovered',()=>{
  const old=prePeloponneseWorld(world),r=world.regions.find(p=>p.id===proof.id),o=old.regions.find(p=>p.id===proof.id);

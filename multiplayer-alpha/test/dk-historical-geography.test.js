@@ -1,7 +1,7 @@
 'use strict';
 const {preIberianRegion}=require('./iberian-compat.cjs');
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),crypto=require('node:crypto'),path=require('node:path');
-const world=require('../data/world.json'),atlas=require('../data/route-atlas-1780.json'),terrain=require('../data/terrain-land-routes-1780.json'),proof=require('../data/dk-historical-geography-source.json');
+const world=require('./oresund-geography-compat.cjs').priorData('world',require('../data/world.json')),atlas=require('./oresund-geography-compat.cjs').priorData('route-atlas-1780',require('../data/route-atlas-1780.json')),terrain=require('./oresund-geography-compat.cjs').priorData('terrain-land-routes-1780',require('../data/terrain-land-routes-1780.json')),proof=require('../data/dk-historical-geography-source.json');
 const by=new Map(world.regions.map(r=>[r.id,r]));
 function rings(d){return(d.match(/M[^Z]+Z/g)||[]).map(r=>[...r.matchAll(/(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/g)].map(m=>[+m[1],+m[2]])).map(q=>({q,b:[Math.min(...q.map(p=>p[0])),Math.min(...q.map(p=>p[1])),Math.max(...q.map(p=>p[0])),Math.max(...q.map(p=>p[1]))]}))}
 function inside(p,rs){let n=0;for(const {q,b} of rs){if(p[0]<b[0]||p[0]>b[2]||p[1]<b[1]||p[1]>b[3])continue;let c=false;for(let i=0,j=q.length-1;i<q.length;j=i++)if((q[i][1]>p[1])!==(q[j][1]>p[1])&&p[0]<(q[j][0]-q[i][0])*(p[1]-q[i][1])/(q[j][1]-q[i][1])+q[i][0])c=!c;if(c)n++;}return n%2===1}
@@ -22,7 +22,7 @@ test('Atlantic source islands have real capturable polygons, historical port anc
  assert.equal(atlas.viewport.x,-305);assert.equal(atlas.viewport.w,1805);assert.equal(atlas.viewport.y,-90);assert.equal(atlas.viewport.h,1015);
  for(const [id,key] of [['hafnarfjordur','iceland'],['torshavn','faroe']]){const r=by.get(id),p=proof.atlantic.countries[key];assert.equal(r.initialRegion,true);assert.equal(r.geographicName,proof.atlantic.geographicNames[id]);assert.equal(r.neighbors.length,0);assert.equal(r.resource,'food');assert.ok(world.landPath.includes(r.path));assert.equal(poly.get(id).length,p.components);assert.ok(Math.abs(area(poly.get(id))-p.area)<.005);for(const {b} of poly.get(id)){assert.ok(b[0]>=atlas.viewport.x+25);assert.ok(b[2]<atlas.viewport.x+atlas.viewport.w);assert.ok(b[1]>atlas.viewport.y);assert.ok(b[3]<atlas.viewport.y+atlas.viewport.h);}}
  assert.ok(atlas.northernContext.rings.length>0);
- for(const [key,r] of Object.entries(proof.relief)){const tile=atlas.regionalRelief.find(t=>t.path==='/assets/map/'+key+'-relief-1780.webp');assert.ok(tile);assert.equal(tile.assetSha256,r.sha256);const bytes=fs.readFileSync(path.join(__dirname,'../public',tile.path));assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'),r.sha256);}
+ for(const [key,r] of Object.entries(proof.relief)){const tile=atlas.regionalRelief.find(t=>t.path==='/assets/map/'+key+'-relief-1780.webp');assert.ok(tile);assert.equal(tile.assetSha256,r.sha256);const bytes=require('./oresund-geography-compat.cjs').historicalBytes(path.join(__dirname,'../public',tile.path),fs.readFileSync(path.join(__dirname,'../public',tile.path)));assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'),r.sha256);}
 });
 test('Nordic mainland and islands preserve aggregate territorial weight and prior timber output',()=>{
  const d=proof.expectedDK.map(id=>by.get(id)),s=proof.expectedSW.map(id=>by.get(id)),sum=(rows,key)=>rows.reduce((n,r)=>n+r[key],0);

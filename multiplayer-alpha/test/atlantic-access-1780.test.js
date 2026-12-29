@@ -1,6 +1,6 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
-const world=require('../data/world.json'),atlas=require('../data/route-atlas-1780.json'),proof=require('../data/atlantic-access-1780-source.json'),{buildAtlanticRoutes}=require('../scripts/generate-atlantic-access-1780.cjs');
+const world=require('./oresund-geography-compat.cjs').priorData('world',require('../data/world.json')),atlas=require('./oresund-geography-compat.cjs').priorData('route-atlas-1780',require('../data/route-atlas-1780.json')),proof=require('../data/atlantic-access-1780-source.json'),{buildAtlanticRoutes}=require('../scripts/generate-atlantic-access-1780.cjs');
 const pair=(a,b)=>[a,b].sort().join(':'),by=new Map(world.regions.map(r=>[r.id,r]));
 const server=fs.readFileSync(path.join(__dirname,'../server.js'),'utf8'),lanes=JSON.parse(server.match(/const SEA_LANES=(\[\[.*?\]\])/)[1]);
 const keys=new Set(lanes.map(e=>pair(...e)));

@@ -80,6 +80,10 @@
     "constantinople": {
       "x": 1049.47,
       "y": 749.7
+    },
+    "copenhagen": {
+      "x": 646.06,
+      "y": 444.26
     }
   },
   "waypointOverrides": {
@@ -98,6 +102,7 @@
   },
   "sourceNotes": {
     "constantinople": "Historic European-side generalized access point; original town lat/lon, x/y and offshore approach stay unchanged. UNESCO https://whc.unesco.org/en/list/356; historically overland Balkan post corridor via Bucharest.",
-    "leeuwarden": "Old split waypoint 485.716,519.452 crossed a micro shoreline notch at 484.424,516.707. New coordinate clears 6796 samples at 0.005 and exact intersections with both legal regions; center ETA unchanged."
+    "leeuwarden": "Old split waypoint 485.716,519.452 crossed a micro shoreline notch at 484.424,516.707. New coordinate clears 6796 samples at 0.005 and exact intersections with both legal regions; center ETA unchanged.",
+    "copenhagen": "Dry access in historical Copenhagen; original settlement center retained for journey timing. Natural Earth 1:10m generalized physical coast; not an exact 1780 berth."
   }
 }

@@ -1,0 +1,92 @@
+name: Exact Iberian shoreline and two historical detached-fragment mobile gameplay
+on:
+  push:
+    branches: [dot/iberian-detached-geography]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [lisbon, bilbao, malmo, naples]
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Install browsers
+        timeout-minutes: 12
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium webkit
+      - name: Actual precise territory touch, lawful capture, recolor, donor integrity, fog, save and restart
+        env:
+          IBERIA_DETACHED_CAPTURE_GROUP: ${{ matrix.group }}
+          IBERIA_DETACHED_CAPTURE_QA_OUT: ${{ runner.temp }}/iberia-detached
+        run: node scripts/iberia-detached-capture-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: iberia-detached-${{ matrix.group }}
+          path: ${{ runner.temp }}/iberia-detached
+  routes:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Install browsers
+        timeout-minutes: 12
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium webkit
+      - name: Affected historical ports and real land routes, exact water and ETA
+        run: |
+          ATLANTIC_VOYAGE_GROUP=bilbao ATLANTIC_VOYAGE_QA_OUT="$RUNNER_TEMP/iberia-routes/bilbao" node scripts/atlantic-access-voyage-browser-qa.cjs
+          REGIONAL_NAVAL_VOYAGE_GROUP=barcelona REGIONAL_NAVAL_VOYAGE_QA_OUT="$RUNNER_TEMP/iberia-routes/lisbon" node scripts/regional-naval-voyage-browser-qa.cjs
+          REGIONAL_NAVAL_VOYAGE_GROUP=ragusa REGIONAL_NAVAL_VOYAGE_QA_OUT="$RUNNER_TEMP/iberia-routes/naples" node scripts/regional-naval-voyage-browser-qa.cjs
+          DK_ROAD_GROUP=sweden DK_ROAD_QA_OUT="$RUNNER_TEMP/iberia-routes/malmo" node scripts/dk-mainland-road-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: iberia-detached-routes
+          path: ${{ runner.temp }}/iberia-routes
+  map:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Install browsers
+        timeout-minutes: 12
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium webkit
+      - name: Full 122-region actual camera and moving trail focus
+        env:
+          CAMERA_QA_OUT: ${{ runner.temp }}/iberia-map/camera
+        run: node scripts/full-world-camera-browser-qa.cjs
+      - name: All 122 actual named seats and real territory touch
+        if: always()
+        env:
+          LABEL_QA_OUT: ${{ runner.temp }}/iberia-map/labels
+        run: node scripts/province-label-completeness-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: iberia-detached-map-labels
+          path: ${{ runner.temp }}/iberia-map

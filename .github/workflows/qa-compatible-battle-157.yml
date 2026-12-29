@@ -1,0 +1,103 @@
+name: Compatible land battle exact #157 integration QA
+on:
+  push:
+    branches: ['dot/compatible-battle-157-replay']
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Verify exact integrated runtime and complete regression suite
+        run: |
+          test "$(git hash-object server.js)" = "5d36eb309bf3709be27909d70c532814e9d1be3d"
+          test "$(git hash-object public/index.html)" = "145a02ca5e22232d4c2c0b66f54ef86c435d1928"
+          node --test test/compatible-land-battle-defenders.test.js test/formal-allied-sight.test.js
+          npm test
+  battle-and-contact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - engine: webkit
+            orientation: portrait
+            ordinary: controls
+          - engine: chromium
+            orientation: landscape
+            ordinary: outcome
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - run: |
+          test "$(git hash-object server.js)" = "5d36eb309bf3709be27909d70c532814e9d1be3d"
+          test "$(git hash-object public/index.html)" = "145a02ca5e22232d4c2c0b66f54ef86c435d1928"
+          timeout 120 npm install --no-save --package-lock=false playwright || timeout 120 npm install --no-save --package-lock=false playwright
+          timeout 210 npx playwright install --with-deps ${{ matrix.engine }} || timeout 210 npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Actual compatible multi-country battle and ordinary static battlefield
+        run: |
+          MULTI_BATTLE_QA_OUT="$RUNNER_TEMP/battle/multi" MULTI_BATTLE_ENGINE=${{ matrix.engine }} MULTI_BATTLE_ORIENTATION=${{ matrix.orientation }} node scripts/compatible-land-battle-browser-qa.cjs
+          STATIC_BATTLE_QA_OUT="$RUNNER_TEMP/battle/ordinary" STATIC_BATTLE_GROUP=${{ matrix.ordinary }} node scripts/static-battlefield-browser-qa.cjs
+      - name: Actual formal ally shared sight, directed fire and targeting privacy
+        run: |
+          ALLIED_SIGHT_QA_OUT="$RUNNER_TEMP/battle/allied" ALLIED_SIGHT_ENGINE=${{ matrix.engine }} ALLIED_SIGHT_ORIENTATION=${{ matrix.orientation }} node scripts/formal-allied-sight-browser-qa.cjs
+          DIRECTED_FIRE_QA_OUT="$RUNNER_TEMP/battle/barrage" DIRECTED_FIRE_ENGINE=${{ matrix.engine }} DIRECTED_FIRE_ORIENTATION=${{ matrix.orientation }} node scripts/directed-fire-browser-qa.cjs
+          if [ "${{ matrix.engine }}" = "webkit" ]; then
+            TARGET_QA_OUT="$RUNNER_TEMP/battle/land-contact" TARGET_ENGINE=webkit TARGET_ORIENTATION=portrait node scripts/direct-formation-target-browser-qa.cjs
+          else
+            NAVAL_TARGET_QA_OUT="$RUNNER_TEMP/battle/naval-contact" NAVAL_TARGET_ENGINE=chromium NAVAL_TARGET_ORIENTATION=landscape node scripts/naval-visible-contact-browser-qa.cjs
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: compatible-battle-${{ matrix.engine }}
+          path: ${{ runner.temp }}/battle
+  map-and-route:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - engine: webkit
+            orientation: portrait
+          - engine: chromium
+            orientation: landscape
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - run: |
+          test "$(git hash-object server.js)" = "5d36eb309bf3709be27909d70c532814e9d1be3d"
+          test "$(git hash-object public/index.html)" = "145a02ca5e22232d4c2c0b66f54ef86c435d1928"
+          timeout 120 npm install --no-save --package-lock=false playwright || timeout 120 npm install --no-save --package-lock=false playwright
+          timeout 210 npx playwright install --with-deps ${{ matrix.engine }} || timeout 210 npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Actual map road display, grounded sprites and dry harbor movement
+        run: |
+          ROAD_QA_OUT="$RUNNER_TEMP/map/roads" ROAD_ENGINE=${{ matrix.engine }} ROAD_ORIENTATION=${{ matrix.orientation }} node scripts/visible-natural-road-network-browser-qa.cjs
+          GROUND_QA_OUT="$RUNNER_TEMP/map/ground" GROUND_QA_ENGINE=${{ matrix.engine }} GROUND_QA_ORIENTATION=${{ matrix.orientation }} node scripts/grounded-coastal-formations-browser-qa.cjs
+          DRY_TRAVEL_QA_OUT="$RUNNER_TEMP/map/dry" DRY_TRAVEL_ENGINE=${{ matrix.engine }} DRY_TRAVEL_ORIENTATION=${{ matrix.orientation }} node scripts/dry-land-travel-browser-qa.cjs
+      - name: Actual neutral land and amphibious consent compatibility
+        run: |
+          WAR_QA_OUT="$RUNNER_TEMP/map/war" WAR_ENGINE=${{ matrix.engine }} WAR_ORIENTATION=${{ matrix.orientation }} node scripts/neutral-land-war-consent-browser-qa.cjs
+          LANDING_QA_OUT="$RUNNER_TEMP/map/landing" LANDING_ENGINE=${{ matrix.engine }} LANDING_ORIENTATION=${{ matrix.orientation }} node scripts/amphibious-landing-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: compatible-battle-map-${{ matrix.engine }}
+          path: ${{ runner.temp }}/map

@@ -17,7 +17,8 @@ test('only the source-backed Porto–Viseu–Bragança inland junction changed f
   assert.equal(after.split(proof.newSeams[id]).length,2);assert.equal(after.replace(proof.newSeams[id],proof.oldSeams[id]),before);reversed=reversed.replace(after,before);
   assert.ok(inside(parse(after),p.x,p.y),id+' town anchor');
  }
- assert.equal(gitBlob(reversed),proof.replayBase.worldBlob,'reversed geometry must match exact #157 world blob');
+ const restoredWorld=require('./kaluga-seam-compat.cjs').preKalugaWorld(JSON.parse(reversed));
+ assert.equal(gitBlob(JSON.stringify(restoredWorld,null,2)+'\n'),proof.replayBase.worldBlob,'reverse exact disjoint Kaluga and Douro source paths to exact prior world blob');
  const restoredAtlas=require('./drina-compat.cjs').preDrinaAtlas(require('./inland-compat.cjs').preInlandAtlas(atlas));assert.equal(gitBlob(JSON.stringify(restoredAtlas,null,2)+'\n'),proof.replayBase.atlasBlob,'reversed atlas exact #157 blob after both independent verified refinements');
  assert.equal(world.regions.length,122);assert.equal(byId.get('porto').owner,'PT');assert.equal(byId.get('viseu').owner,'PT');
 });

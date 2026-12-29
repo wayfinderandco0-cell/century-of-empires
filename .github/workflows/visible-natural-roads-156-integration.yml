@@ -14,7 +14,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: {node-version: '22'}
-      - run: npm test
+      - run: git rev-parse HEAD HEAD^{tree} && npm test
   mobile:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
@@ -56,6 +56,18 @@ jobs:
           DRY_TRAVEL_ORIENTATION: ${{ matrix.orientation }}
           DRY_TRAVEL_QA_OUT: ${{ runner.temp }}/dry-travel
         run: node scripts/dry-land-travel-browser-qa.cjs
+      - name: Existing neutral transit and amphibious consent
+        if: always()
+        env:
+          WAR_ENGINE: ${{ matrix.engine }}
+          WAR_ORIENTATION: ${{ matrix.orientation }}
+          WAR_QA_OUT: ${{ runner.temp }}/war
+          LANDING_ENGINE: ${{ matrix.engine }}
+          LANDING_ORIENTATION: ${{ matrix.orientation }}
+          LANDING_QA_OUT: ${{ runner.temp }}/landing
+        run: |
+          node scripts/neutral-land-war-consent-browser-qa.cjs
+          node scripts/amphibious-landing-browser-qa.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -64,4 +76,35 @@ jobs:
             ${{ runner.temp }}/roads
             ${{ runner.temp }}/ground
             ${{ runner.temp }}/dry-travel
+          if-no-files-found: warn
+  realistic-ai:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 14
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Actual AI campaign and purposeful land fixtures, no free resources or neutral bypass
+        env:
+          AI_RUN_FIXTURES: '1'
+          AI_BENCHMARK_OUT: ${{ runner.temp }}/land-ai.json
+        run: node scripts/ai-land-benchmark.cjs 1780 90 GB
+      - name: Verify every accepted AI land route uses actual dry edge records
+        run: |
+          node -e 'const fs=require("node:fs"),a=require("node:assert/strict"),g=require("./data/land-travel-geography-1780.json"),w=require("./data/world.json"),r=JSON.parse(fs.readFileSync(process.argv[1])),blockedSea=JSON.parse(fs.readFileSync("server.js","utf8").match(/const seaOnly=(\[\[.*?\]\]);/)[1].replaceAll(String.fromCharCode(39),String.fromCharCode(34))),pair=(a,b)=>[a,b].sort().join(":"),blocked=new Set([...Object.keys(g.blocked),...blockedSea.map(e=>pair(...e))]),by=new Map(w.regions.map(p=>[p.id,p]));let legs=0;for(const o of r.trace){if(!o.ok)continue;for(const u of o.after.moved||[]){let at=u.location;for(const to of u.route||[]){a.ok(by.get(at)?.neighbors.includes(to)&&!blocked.has(pair(at,to)),JSON.stringify({from:at,to,action:o.action}));at=to;legs++;}}}a.ok(legs>0);console.log("Verified AI dry route legs "+legs)' "$RUNNER_TEMP/land-ai.json"
+      - name: Actual naval planning, landing, paid repairs and reserve behavior
+        env:
+          AI_RUN_NAVAL_FIXTURES: '1'
+          AI_BENCHMARK_OUT: ${{ runner.temp }}/naval-ai.json
+        run: node scripts/ai-naval-benchmark.cjs 1780 60 GB
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dry-travel-ai-proof
+          path: |
+            ${{ runner.temp }}/land-ai.json
+            ${{ runner.temp }}/naval-ai.json
           if-no-files-found: warn

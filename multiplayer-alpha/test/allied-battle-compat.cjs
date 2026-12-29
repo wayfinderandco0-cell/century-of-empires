@@ -78,6 +78,6 @@ const htmlPatches=[
  ]
 ];
 function reverse(content,patches){let text=content.toString();for(const [candidate,prior] of patches){assert.equal(text.split(candidate).length,2,'Approved allied battle delta must occur exactly once');text=text.replace(candidate,prior);}return Buffer.isBuffer(content)?Buffer.from(text):text;}
-const preAlliedServer=s=>{const text=require('./attached-commander-compat.cjs').preAttachedCommanderServer(s.toString());return reverse(Buffer.isBuffer(s)?Buffer.from(text):text,serverPatches);},preAlliedHtml=s=>reverse(require('./naval-course-compat.cjs').preNavalCourseHtml(s),htmlPatches);
+const preAlliedServer=s=>{const text=require('./attached-commander-compat.cjs').preAttachedCommanderServer(require('./moving-course-compat.cjs').preMovingServer(s.toString()));return reverse(Buffer.isBuffer(s)?Buffer.from(text):text,serverPatches);},preAlliedHtml=s=>reverse(require('./naval-course-compat.cjs').preNavalCourseHtml(require('./moving-course-compat.cjs').preMovingHtml(s)),htmlPatches);
 const historicalBytes=(p,s)=>p==='server.js'?preAlliedServer(s):p==='public/index.html'?preAlliedHtml(s):s;
 module.exports={preAlliedServer,preAlliedHtml,historicalBytes};

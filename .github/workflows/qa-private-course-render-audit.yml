@@ -1,0 +1,32 @@
+name: Selected own and allied full course on real browser
+on:
+  push:
+    branches: [dot/private-course-render-audit]
+permissions:
+  contents: read
+jobs:
+  selected:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - run: git diff --exit-code 43cd6c1ab45be309541a7d9cd2e71e9fedf0a85d -- public/index.html server.js
+      - run: |
+          timeout 120 npm install --no-save --package-lock=false playwright || timeout 120 npm install --no-save --package-lock=false playwright
+          timeout 210 npx playwright install --with-deps chromium || timeout 210 npx playwright install --with-deps chromium
+      - env:
+          TARGET_ENGINE: chromium
+          TARGET_ORIENTATION: landscape
+          TARGET_QA_OUT: ${{ runner.temp }}/audit
+        run: node scripts/private-course-render-audit.cjs
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: selected-course-audit
+          path: ${{ runner.temp }}/audit

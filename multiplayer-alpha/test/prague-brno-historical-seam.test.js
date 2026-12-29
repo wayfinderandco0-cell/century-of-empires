@@ -1,6 +1,6 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
-const world=require('../data/world.json'),atlas=require('../data/route-atlas-1780.json'),proof=require('../data/prague-brno-historical-seam-1780-source.json'),{preBohemianWorld,preBohemianAtlas}=require('./bohemian-compat.cjs'),{makeWaterMask}=require('../scripts/generate-atlantic-access-1780.cjs');
+const world=require('./abo-helsinki-compat.cjs').preFinnishWorld(require('../data/world.json')),atlas=require('../data/route-atlas-1780.json'),proof=require('../data/prague-brno-historical-seam-1780-source.json'),{preBohemianWorld,preBohemianAtlas}=require('./bohemian-compat.cjs'),{makeWaterMask}=require('../scripts/generate-atlantic-access-1780.cjs');
 const terrain=require('../data/terrain-land-routes-1780.json'),geo=require('../data/land-travel-geography-1780.json');
 const root=path.resolve(__dirname,'..'),file=p=>fs.readFileSync(path.join(root,p)),blob=b=>crypto.createHash('sha1').update(Buffer.concat([Buffer.from('blob '+b.length+'\0'),b])).digest('hex'),json=v=>Buffer.from(JSON.stringify(v,null,2)+'\n');
 const points=d=>[...d.matchAll(/(-?[\d.]+),(-?[\d.]+)/g)].map(m=>[+m[1],+m[2]]);

@@ -1,0 +1,45 @@
+name: AI land strategic baseline exact engine
+on:
+  push:
+    branches: ['dot/ai-land-baseline-507']
+    paths:
+      - 'multiplayer-alpha/scripts/ai-land-benchmark.cjs'
+      - '.github/workflows/qa-ai-land-baseline.yml'
+permissions:
+  contents: read
+jobs:
+  baseline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - seed: 1780
+            days: 180
+            human: GB
+          - seed: 1781
+            days: 90
+            human: PR
+          - seed: 1790
+            days: 90
+            human: DK
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify unchanged current live source
+        run: test "$(git rev-parse HEAD:multiplayer-alpha/server.js)" = 4aef59de7f9e90ccaf32f556b890ce420849b751
+      - name: Actual virtual-clock land strategy baseline
+        working-directory: multiplayer-alpha
+        env:
+          AI_BENCHMARK_OUT: ${{ runner.temp }}/land-baseline.json
+          AI_RUN_FIXTURES: '0'
+        run: node scripts/ai-land-benchmark.cjs ${{ matrix.seed }} ${{ matrix.days }} ${{ matrix.human }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ai-land-baseline-${{ matrix.seed }}-${{ matrix.human }}
+          path: ${{ runner.temp }}/land-baseline.json
+          if-no-files-found: warn

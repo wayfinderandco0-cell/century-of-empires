@@ -1,0 +1,49 @@
+{
+  "referenceYear": 1780,
+  "policy": "A dry strategic overland route between existing Jutland and continental sectors; no political adjacency, ownership, town anchors, country boundaries or sea-lane changes. Not a surveyed historic road centerline.",
+  "source": [
+    "https://haithabu-danewerk.de/en/being-world-heritage/sections-and-places/ox-road/",
+    "https://www.visitdenmark.com/denmark/plan-your-trip/haervejen-gdk603273"
+  ],
+  "links": {
+    "aarhus:munster": {
+      "from": "aarhus",
+      "to": "munster",
+      "description": "Central Jutland ridge / Schleswig–Hamburg historic land corridor toward the current continental Münster gameplay sector; generalized dry game geometry.",
+      "waypoints": [
+        {
+          "x": 576,
+          "y": 433
+        },
+        {
+          "x": 570,
+          "y": 439
+        },
+        {
+          "x": 565,
+          "y": 448
+        },
+        {
+          "x": 564,
+          "y": 460
+        },
+        {
+          "x": 563,
+          "y": 473
+        },
+        {
+          "x": 560,
+          "y": 489
+        },
+        {
+          "x": 551,
+          "y": 500
+        },
+        {
+          "x": 540,
+          "y": 513
+        }
+      ]
+    }
+  }
+}

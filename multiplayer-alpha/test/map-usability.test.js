@@ -46,7 +46,7 @@ test('compact settlement marks and distinct non-gold friendly routes preserve ma
  assert.ok(html.includes('color:#8b8176">┄</span> Blocked nearby road'));
  assert.ok(html.includes("anchor.setAttribute('data-unit-anchor','true')"));
  assert.ok(html.includes("reserved.push({l:l-pad,r:r+pad,t:t-pad,b:b+pad})"));
- assert.ok(html.includes("provinceLabelMetrics.set(t,cache)"));
+ assert.ok(html.includes("provinceLabelMetrics.set(e.t,e.cache)"));const prepare=html.indexOf("const measurable=[];"),read=html.indexOf("for(const e of measurable){if(e.unit)continue;const bounds=e.t.getBBox()"),place=html.indexOf("for(const e of measurable){const {t,x,y,id,important,capital,fontSize,unit}=e");assert.ok(prepare>=0&&read>prepare&&place>read,"prepare visible labels, read metrics, then place");
  assert.ok(html.includes("updateMapScale(false)"));
 });
 
@@ -61,13 +61,13 @@ test('button zoom keeps intended nation center after a broad portrait camera cla
 });
 
 test('crossing the formation-detail zoom threshold rebuilds display once, without changing camera mechanics',()=>{
- const {c}=setup();c.zoomTo(390,600,600);let rebuilt=0;c.world={};c.state={};c.render=()=>rebuilt++;
- c.zoomTo(390,600,600);assert.equal(rebuilt,0);c.zoomTo(390,600,100);assert.equal(rebuilt,1);c.zoomTo(390,600,70);assert.equal(rebuilt,1);c.zoomTo(390,600,600);assert.equal(rebuilt,2);
+ const {c}=setup();c.zoomTo(390,600,300);let rebuilt=0;c.world={};c.state={};c.render=()=>rebuilt++;
+ c.zoomTo(390,600,300);assert.equal(rebuilt,0);c.zoomTo(390,600,100);assert.equal(rebuilt,1);c.zoomTo(390,600,70);assert.equal(rebuilt,1);c.zoomTo(390,600,300);assert.equal(rebuilt,2);
 });
 
 
-test('full continental zoom fits both map axes in portrait and landscape and disables military LOD',()=>{const {c,attrs}=setup();for(const [w,h] of [[390,844],[844,390],[1024,768]]){c.svg.clientWidth=w;c.svg.clientHeight=h;c.zoomTo(780,150,3000);assert.equal(JSON.stringify(c.cam),JSON.stringify({x:0,y:-90,w:1500,h:1015}));assert.equal(attrs.viewBox,'0 -90 1500 1015');assert.ok(c.mapOnlyOverview());c.pan(500,-500);assert.equal(attrs.viewBox,'0 -90 1500 1015');c.zoomFromAnchor(.72);assert.equal(c.cam.w,1080);assert.ok(!c.mapOnlyOverview());assert.ok(c.cam.x>=0&&c.cam.y>=-90&&c.cam.x+c.cam.w<=1500&&c.cam.y+c.cam.h<=925);}});
-test('entering/exiting map-only overview rebuilds once and excludes stationary-only route alternatives',()=>{const {c}=setup();c.zoomTo(750,462,1000);let n=0;c.world={};c.state={};c.render=()=>n++;c.zoomTo(750,462,1500);assert.equal(n,1);c.zoomTo(750,462,1400);assert.equal(n,1);c.zoomTo(750,462,1000);assert.equal(n,2);assert.ok(html.includes('#atlas.mapOnlyOverview #units'));assert.ok(html.includes("selectedRoadArmy.status==='stationed'"));assert.ok(html.includes("unit.route?.length&&!unit.pausedAt"));});
+test('full continental zoom fits both map axes in portrait and landscape and disables military LOD',()=>{const {c,attrs}=setup();for(const [w,h] of [[390,844],[844,390],[1024,768]]){c.svg.clientWidth=w;c.svg.clientHeight=h;c.zoomTo(780,150,3000);assert.equal(JSON.stringify(c.cam),JSON.stringify({x:0,y:-90,w:1500,h:1015}));assert.equal(attrs.viewBox,'0 -90 1500 1015');assert.ok(c.mapOnlyOverview());c.pan(500,-500);assert.equal(attrs.viewBox,'0 -90 1500 1015');c.zoomFromAnchor(.72);assert.equal(c.cam.w,1080);assert.ok(c.mapOnlyOverview());for(let i=0;i<6&&c.mapOnlyOverview();i++)c.zoomFromAnchor(.72);assert.ok(!c.mapOnlyOverview());assert.ok(c.cam.w<600&&c.cam.h<650);assert.ok(c.cam.x>=0&&c.cam.y>=-90&&c.cam.x+c.cam.w<=1500&&c.cam.y+c.cam.h<=925);}});
+test('entering/exiting map-only overview rebuilds once and excludes stationary-only route alternatives',()=>{const {c}=setup();c.zoomTo(750,462,300);let n=0;c.world={};c.state={};c.render=()=>n++;c.zoomTo(750,462,1500);assert.equal(n,1);c.zoomTo(750,462,1400);assert.equal(n,1);c.zoomTo(750,462,1000);assert.equal(n,1);c.zoomTo(750,462,300);assert.equal(n,2);assert.ok(html.includes('#atlas.mapOnlyOverview #units'));assert.ok(html.includes("selectedRoadArmy.status==='stationed'"));assert.ok(html.includes("unit.route?.length&&!unit.pausedAt"));});
 
 
 test('real territory labels have priority over optional landmarks and close seats are not dropped for overlap',()=>{assert.ok(html.includes('detail=cam.w<=240'));assert.ok(html.includes('(!detail&&!important&&best.conflict>0)'));assert.ok(html.includes("data-province-label-leader"));assert.ok(html.includes("selectedProvinceLabel"));assert.ok(html.includes("data-open-formation-label"));assert.ok(!html.includes("data-combined-formation-badge"));assert.ok(html.includes("data-formation-flag-frame"));assert.ok(html.includes("data-formation-commander-medal"));});
@@ -76,3 +76,5 @@ test('real territory labels have priority over optional landmarks and close seat
 test('repeated minimum/maximum zoom avoids redundant layout without changing visible camera bounds',()=>{const {c,attrs}=setup();let layouts=0;c.updateMapScale=()=>layouts++;c.zoomTo(300,400,35);assert.equal(layouts,1);c.zoomTo(300,400,10);assert.equal(layouts,1);const min=attrs.viewBox;c.zoomTo(300,400,2);assert.equal(attrs.viewBox,min);c.zoomTo(300,400,1500);assert.equal(layouts,2);c.zoomTo(300,400,1800);assert.equal(layouts,2);assert.equal(attrs.viewBox,'0 -90 1500 1015');});
 
  test('one synchronous map paint shares a single SVG scale read and the next paint observes the new scale',()=>{const {c,scale,reads}=setup();scale(.4);let first;const start=reads();c.withMapPixels(()=>{first=c.mapScreenPixels();assert.equal(c.mapScreenPixels(),first);assert.equal(c.mapUnitScale()*first,c.mapUnitScale()*first);});assert.equal(reads()-start,1);scale(.8);assert.equal(c.withMapPixels(()=>c.mapScreenPixels()),.8);assert.equal(reads()-start,2);});
+
+test('portrait tall nation fit and continental landscape hide military until regional detail',()=>{const {c}=setup();for(const [w,h,hidden]of [[513.2,925,true],[708.2,1015,true],[369.5,666,true],[266,479.5,false],[1000,323.5,true],[720,232.9,true],[518.4,167.7,false]]){c.cam.w=w;c.cam.h=h;assert.equal(c.mapOnlyOverview(),hidden,`${w} × ${h}`);}});

@@ -1,0 +1,172 @@
+name: Integrated startup, military zoom, nautical routes and actual static battlefield
+on:
+  push:
+    branches: [dot/mobile-startup-battle-lod-integrated]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  mobile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [webkit, chromium]
+        orientation: [portrait, landscape]
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Install browser
+        timeout-minutes: 12
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Measure exact live baseline startup under local and controlled slow networking
+        env:
+          ENTRY_BEFORE: '1'
+          ENTRY_ENGINE: ${{ matrix.engine }}
+          ENTRY_ORIENTATION: ${{ matrix.orientation }}
+          ENTRY_QA_OUT: ${{ runner.temp }}/combined/before
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/entry-before" 13edcbcd9b3c22894f716050bff1490acb4a55eb
+          ln -s "$PWD/node_modules" "$RUNNER_TEMP/entry-before/multiplayer-alpha/node_modules"
+          cp scripts/mobile-entry-performance-browser-qa.cjs "$RUNNER_TEMP/entry-before/multiplayer-alpha/scripts/"
+          cd "$RUNNER_TEMP/entry-before/multiplayer-alpha"
+          node scripts/mobile-entry-performance-browser-qa.cjs
+      - name: Actual secured paint before entry, optimized startup, first map-only fit and normal join/reload
+        env:
+          ENTRY_ENGINE: ${{ matrix.engine }}
+          ENTRY_ORIENTATION: ${{ matrix.orientation }}
+          ENTRY_QA_OUT: ${{ runner.temp }}/combined/after
+        run: node scripts/mobile-entry-performance-browser-qa.cjs
+      - name: Actual startup fault/retry and duplicate claim prevention
+        env:
+          BOOT_ENGINE: ${{ matrix.engine }}
+          BOOT_ORIENTATION: ${{ matrix.orientation }}
+          BOOT_QA_OUT: ${{ runner.temp }}/combined/faults
+        run: node scripts/campaign-boot-browser-qa.cjs
+      - name: Exact 122 territory labels and selected seats
+        env:
+          LABEL_ENGINE: ${{ matrix.engine }}
+          LABEL_ORIENTATION: ${{ matrix.orientation }}
+          LABEL_QA_OUT: ${{ runner.temp }}/combined/labels
+        run: node scripts/province-label-completeness-browser-qa.cjs
+      - name: Actual overview, natural two tap and pinch, stable fleet route choice and continuous actual voyage
+        env:
+          LOD_ENGINE: ${{ matrix.engine }}
+          LOD_ORIENTATION: ${{ matrix.orientation }}
+          LOD_QA_OUT: ${{ runner.temp }}/combined/lod
+        run: node scripts/zoom-military-lod-browser-qa.cjs
+      - name: Actual stationary fleet repair cooldown and unchanged repair costs
+        if: (matrix.engine == 'webkit' && matrix.orientation == 'portrait') || (matrix.engine == 'chromium' && matrix.orientation == 'landscape')
+        env:
+          FLEET_CLOCK_ENGINE: ${{ matrix.engine }}
+          FLEET_CLOCK_ORIENTATION: ${{ matrix.orientation }}
+          FLEET_CLOCK_QA_OUT: ${{ runner.temp }}/combined/fleet
+        run: node scripts/fleet-repair-clock-browser-qa.cjs
+      - name: Actual infantry-only artillery preference and manual/auto costs with static diagram UI
+        if: (matrix.engine == 'webkit' && matrix.orientation == 'portrait') || (matrix.engine == 'chromium' && matrix.orientation == 'landscape')
+        env:
+          ARTILLERY_HELP_ENGINE: ${{ matrix.engine }}
+          ARTILLERY_HELP_ORIENTATION: ${{ matrix.orientation }}
+          ARTILLERY_HELP_QA_OUT: ${{ runner.temp }}/combined/artillery
+        run: node scripts/tactical-artillery-help-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: combined-mobile-${{ matrix.engine }}-${{ matrix.orientation }}
+          path: ${{ runner.temp }}/combined
+  battlefield:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [controls, outcome]
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Install browsers
+        timeout-minutes: 12
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps webkit chromium
+      - name: Actual battle creation, mobile UI, real orders and outcome
+        env:
+          STATIC_BATTLE_GROUP: ${{ matrix.group }}
+          STATIC_BATTLE_QA_OUT: ${{ runner.temp }}/battlefield
+        run: node scripts/static-battlefield-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: combined-battlefield-${{ matrix.group }}
+          path: ${{ runner.temp }}/battlefield
+  compatibility:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [camera-port, orders, economy, markers-voyages, session, perf]
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Install browsers
+        timeout-minutes: 12
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps webkit chromium
+      - name: Actual compatibility suite
+        env:
+          SUITE: ${{ matrix.suite }}
+        run: |
+          case "$SUITE" in
+          camera-port)
+            CAMERA_QA_OUT="$RUNNER_TEMP/combined-regression/camera" node scripts/full-world-camera-browser-qa.cjs
+            for p in mahon candia; do PORT_MARKER_TARGET="$p" PORT_MARKER_QA_OUT="$RUNNER_TEMP/combined-regression/$p" node scripts/port-stationary-marker-browser-qa.cjs; done
+            ;;
+          orders)
+            ROUTE_PERMISSION_QA_OUT="$RUNNER_TEMP/combined-regression/permissions" node scripts/land-route-permissions-browser-qa.cjs
+            DRAFT_QA_OUT="$RUNNER_TEMP/combined-regression/drafts" node scripts/command-draft-browser-qa.cjs
+            DIPLOMACY_QA_OUT="$RUNNER_TEMP/combined-regression/diplomacy" node scripts/diplomacy-decisions-browser-qa.cjs
+            ;;
+          economy)
+            MARKET_QA_OUT="$RUNNER_TEMP/combined-regression/market" node scripts/market-exchange-browser-qa.cjs
+            PRODUCTION_QA_OUT="$RUNNER_TEMP/combined-regression/production" node scripts/province-production-browser-qa.cjs
+            ;;
+          markers-voyages)
+            MARKER_QA_OUT="$RUNNER_TEMP/combined-regression/markers" node scripts/formation-marker-browser-qa.cjs
+            HERALDRY_QA_OUT="$RUNNER_TEMP/combined-regression/heraldry" node scripts/heraldry-browser-qa.cjs
+            for g in mahon-south cyprus; do EAST_ISLAND_VOYAGE_GROUP="$g" EAST_ISLAND_VOYAGE_QA_OUT="$RUNNER_TEMP/combined-regression/$g" node scripts/med-island-eastern-voyage-browser-qa.cjs; done
+            ;;
+          session)
+            RECONNECT_QA_OUT="$RUNNER_TEMP/combined-regression/reconnect" node scripts/campaign-reconnect-browser-qa.cjs
+            BRIEFING_QA_OUT="$RUNNER_TEMP/combined-regression/report-webkit" BRIEFING_ENGINE=webkit BRIEFING_ORIENTATION=portrait node scripts/national-status-chat-browser-qa.cjs
+            BRIEFING_QA_OUT="$RUNNER_TEMP/combined-regression/report-chromium" BRIEFING_ENGINE=chromium BRIEFING_ORIENTATION=landscape node scripts/national-status-chat-browser-qa.cjs
+            ;;
+          perf)
+            MOBILE_PERF_ENGINE=webkit MOBILE_PERF_ORIENTATION=portrait MOBILE_PERF_OUT="$RUNNER_TEMP/combined-regression/perf-webkit" node scripts/mobile-gameplay-performance-qa.cjs
+            MOBILE_PERF_ENGINE=chromium MOBILE_PERF_ORIENTATION=landscape MOBILE_PERF_OUT="$RUNNER_TEMP/combined-regression/perf-chromium" node scripts/mobile-gameplay-performance-qa.cjs
+            ;;
+          esac
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: combined-regression-${{ matrix.suite }}
+          path: ${{ runner.temp }}/combined-regression

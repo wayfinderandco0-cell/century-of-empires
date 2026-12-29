@@ -103,6 +103,7 @@ test('Real AI daily turn accepts bilateral food first and buys only remaining sh
   g.marketStock={food:600,iron:600,timber:600};
   if(mode==='accepted')assert.equal(s.aiOfferSurplusTrade('GB',5,40,command(s,'GB')),true);
   if(mode==='rejected')s.order({nation:'GB'},{action:'trade_offer',target:'PT',resource:'food',amount:10,price:30});
+  g.aiSurplusTradeDay??={};g.aiSurplusTradeDay.GB=5;g.aiSurplusTradeDay.PT=5; // No second proposal obscures this existing-offer comparison.
   g.elapsedDays=7;g.log=[];s.aiTurn(7);
   const trades=g.log.filter(e=>e.message.includes('traded 10 food with Portugal'));
   const buys=g.log.filter(e=>/Portugal bought (10|20) food/.test(e.message));

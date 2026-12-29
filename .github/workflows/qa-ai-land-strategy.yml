@@ -1,0 +1,68 @@
+name: AI land strategy actual engine and live-order isolation
+on:
+  push:
+    branches: ['dot/ai-land-strategy-p3']
+    paths:
+      - 'multiplayer-alpha/server.js'
+      - 'multiplayer-alpha/ai-land-strategy.cjs'
+      - 'multiplayer-alpha/test/ai-land-strategy.test.js'
+      - 'multiplayer-alpha/scripts/ai-land-benchmark.cjs'
+      - '.github/workflows/qa-ai-land-strategy.yml'
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - seed: 1780
+            days: 180
+            human: GB
+            fixtures: '1'
+          - seed: 1781
+            days: 90
+            human: PR
+            fixtures: '0'
+          - seed: 1790
+            days: 90
+            human: DK
+            fixtures: '0'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Real engine movement, defense, commitments and paid development benchmark
+        working-directory: multiplayer-alpha
+        env:
+          AI_BENCHMARK_OUT: ${{ runner.temp }}/land.json
+          AI_RUN_FIXTURES: ${{ matrix.fixtures }}
+        run: node scripts/ai-land-benchmark.cjs ${{ matrix.seed }} ${{ matrix.days }} ${{ matrix.human }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ai-land-${{ matrix.seed }}-${{ matrix.human }}
+          path: ${{ runner.temp }}/land.json
+          if-no-files-found: warn
+  actual-http:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Actual AI-enabled local campaign with human paid order, lawful route, treaty and restart
+        working-directory: multiplayer-alpha
+        env:
+          AI_HTTP_QA_OUT: ${{ runner.temp }}/actual-http.json
+        run: node scripts/ai-development-http-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ai-land-http
+          path: ${{ runner.temp }}/actual-http.json
+          if-no-files-found: warn

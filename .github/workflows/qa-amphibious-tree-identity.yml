@@ -1,0 +1,18 @@
+name: Exact amphibious candidate Git tree identity
+on:
+  push:
+    branches: [dot/amphibious-tree-audit]
+permissions:
+  contents: read
+jobs:
+  tree:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - run: |
+          git show -s --format='BASE %H %T' 02c43eb7f37252d12b0dbf6acd3190e2cf8ae8dc
+          git show -s --format='HEAD %H %T' 3522fb1c97d82efc9b1db7881c9b5c21e3ca5fac
+          git diff --name-status 02c43eb7f37252d12b0dbf6acd3190e2cf8ae8dc 3522fb1c97d82efc9b1db7881c9b5c21e3ca5fac
+          git diff --exit-code 3522fb1c97d82efc9b1db7881c9b5c21e3ca5fac -- multiplayer-alpha

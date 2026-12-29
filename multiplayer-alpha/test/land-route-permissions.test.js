@@ -13,9 +13,9 @@ test('land route permissions follow authority: trade and non-aggression protecti
  assert.equal(p({},'a','b',true).hostile,true);assert.equal(p().route,null);
 });
 test('path planner preserves server friendly-first BFS, explicit waypoint semantics, 24-leg and 8-waypoint limits',()=>{
- assert.deepEqual(Array.from(p({},'a','b',true).route),['b']);
+ assert.deepEqual(Array.from(p({},'a','b',true).route),['b']);assert.deepEqual(JSON.parse(JSON.stringify(p({},'a','b',true).neutralLegs)),[{province:'b',owner:'GB'}]);
  assert.equal(p({},'a','c',true).route,null); // friendly destination: no hostile route without explicit waypoints
- assert.deepEqual(Array.from(p({},'a','c',true,[]).route),['b','c']);
+ assert.deepEqual(Array.from(p({},'a','c',true,[]).route),['b','c']);assert.deepEqual(JSON.parse(JSON.stringify(p({},'a','c',true,[]).neutralLegs)),[{province:'b',owner:'GB'}]);const atWar={wars:[['FR','PR']]};assert.deepEqual(Array.from(p(atWar,'a','c',true,[]).route),['d','e','c']);assert.equal(p(atWar,'a','c',true,[]).neutralLegs.length,0);
  const viaPassage={treaties:[{from:'FR',to:'PR',type:'passage'}]};assert.deepEqual(Array.from(p(viaPassage,'a','c',true,[]).route),['d','e','c']); // a longer friendly path wins
  assert.match(p({},'a','c',false,['b']).reason,/Via B/);
  assert.match(p({},'a','b',true,Array(9).fill('b')).reason,/eight/);

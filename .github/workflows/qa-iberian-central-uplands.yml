@@ -1,0 +1,77 @@
+name: Measured Central Iberian uplands and local gameplay
+on:
+  push:
+    branches: [dot/iberian-central-uplands]
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - run: node --test test/iberian-central-uplands-relief.test.js test/maghreb-atlas-relief.test.js test/carpathian-danube-relief.test.js test/western-bug-physical-river-1780.test.js test/saone-physical-river-1780.test.js test/pembrokeshire-coast-1780.test.js
+      - run: npm test
+  actual:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - engine: chromium
+            orientation: landscape
+          - engine: webkit
+            orientation: portrait
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: 1cfdd6e2f2a035a00a59dc14b120a3d638e917c2
+          path: before
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - name: Install browser
+        run: |
+          timeout 120 npm install --no-save --package-lock=false playwright || timeout 120 npm install --no-save --package-lock=false playwright
+          timeout 210 npx playwright install --with-deps ${{ matrix.engine }} || timeout 210 npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Exact pre-tile before comparison and legal capture
+        run: IBERIA_BASELINE=1 IBERIA_QA_ROOT="$GITHUB_WORKSPACE/before/multiplayer-alpha" IBERIA_QA_OUT="$RUNNER_TEMP/iberia-before" IBERIA_ENGINE=${{ matrix.engine }} IBERIA_ORIENTATION=${{ matrix.orientation }} node scripts/iberian-central-uplands-browser-qa.cjs
+      - name: Actual after views, optional load, native land capture, restart and zoom
+        run: IBERIA_QA_OUT="$RUNNER_TEMP/iberia-after" IBERIA_ENGINE=${{ matrix.engine }} IBERIA_ORIENTATION=${{ matrix.orientation }} node scripts/iberian-central-uplands-browser-qa.cjs
+      - name: Compare exact paired before/after camera, routes, ETA, yield and successful capture
+        run: |
+          node - <<'NODE'
+          const assert=require('node:assert/strict'),fs=require('node:fs'),p=process.env.RUNNER_TEMP;
+          const a=JSON.parse(fs.readFileSync(p+'/iberia-before/results.json')),b=JSON.parse(fs.readFileSync(p+'/iberia-after/results.json'));
+          for(const k of ['camera','westCamera','eastCamera','touchCamera','from','target','probe','actualTouch','actualCapture','restart','controllerRecolor','fog','production','legalEdges','seaLanes','routeETA','priorYield'])assert.deepEqual(a[k],b[k],k);
+          assert.equal(a.reliefLoaded,false);assert.equal(b.reliefLoaded,true);assert.ok(a.dryMovingSamples>=3&&b.dryMovingSamples>=3);
+          NODE
+      - name: Failed Iberian, Maghreb or old optional/base assets preserve map and no retry
+        run: PERF_ENGINE=${{ matrix.engine }} node scripts/qa-bohemian-relief-optional-failure.cjs
+      - name: Preserve actual Pembrokeshire coast, landing, movement and touch
+        run: PEMBROKE_QA_OUT="$RUNNER_TEMP/pembroke" PEMBROKE_ENGINE=${{ matrix.engine }} PEMBROKE_ORIENTATION=${{ matrix.orientation }} node scripts/pembrokeshire-coast-browser-qa.cjs
+      - name: Preserve actual road network, ground markers and dry-travel
+        run: |
+          ROAD_QA_OUT="$RUNNER_TEMP/roads" ROAD_ENGINE=${{ matrix.engine }} ROAD_ORIENTATION=${{ matrix.orientation }} node scripts/visible-natural-road-network-browser-qa.cjs
+          GROUND_QA_OUT="$RUNNER_TEMP/grounded" GROUND_QA_ENGINE=${{ matrix.engine }} GROUND_QA_ORIENTATION=${{ matrix.orientation }} node scripts/grounded-coastal-formations-browser-qa.cjs
+          DRY_TRAVEL_QA_OUT="$RUNNER_TEMP/dry" DRY_TRAVEL_ENGINE=${{ matrix.engine }} DRY_TRAVEL_ORIENTATION=${{ matrix.orientation }} node scripts/dry-land-travel-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: iberia-${{ matrix.engine }}-${{ matrix.orientation }}
+          path: |
+            ${{ runner.temp }}/iberia-before
+            ${{ runner.temp }}/iberia-after
+            ${{ runner.temp }}/pembroke
+            ${{ runner.temp }}/roads
+            ${{ runner.temp }}/grounded
+            ${{ runner.temp }}/dry

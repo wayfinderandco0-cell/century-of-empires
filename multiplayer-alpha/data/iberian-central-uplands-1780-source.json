@@ -1,0 +1,219 @@
+{
+  "base": {
+    "commit": "1cfdd6e2f2a035a00a59dc14b120a3d638e917c2",
+    "atlas": "df806ef49511ec25c340c10921bc57538b2b8fbc",
+    "world": "f0e59e047b58f283c593856bcb4ee14536ecd7b5",
+    "terrain": "0e5174e9a8931977d699b32f18693943088a8d96",
+    "landTravel": "1b6d84afbd0446957949fb083b0853e785595d5d",
+    "server": "b89174cb2640428348c96b93b55ee76742e183d2",
+    "html": "d8f6fe6dacdacf388487233ba3992aa10d070857"
+  },
+  "source": {
+    "title": "NOAA NCEI ETOPO 2022 15 arc-second surface elevation model N45W015",
+    "url": "https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.ngdc.mgg.dem%3Aetopo_2022",
+    "download": "https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO2022/data/15s/15s_surface_elev_gtif/ETOPO_2022_v1_15s_N45W015_surface.tif",
+    "license": "CC0-1.0",
+    "sha256": "4accf0190b62f20c2adc1bf29bd4ee98ddd1be885745276f2476b0d941e0d195"
+  },
+  "geography": [
+    "https://educativo.ign.es/atlas-didactico/relieve-bach/las_unidades_interiores_de_la_meseta.html",
+    "https://educativo.ign.es/atlas-didactico/relieve-bach/los_rebordes_montaosos_perifricos.html"
+  ],
+  "sourceTile": {
+    "bytes": 29841889,
+    "dimensions": [
+      3600,
+      3600
+    ],
+    "sha256": "4accf0190b62f20c2adc1bf29bd4ee98ddd1be885745276f2476b0d941e0d195"
+  },
+  "tile": {
+    "path": "/assets/map/iberian-central-uplands-1780.webp",
+    "x": 186,
+    "y": 726,
+    "width": 144,
+    "height": 92,
+    "pixelWidth": 432,
+    "pixelHeight": 276,
+    "source": "etopo2022Douro",
+    "assetSha256": "6dea22dba18ce97f77a0a84a902678141047edb467e595a91b2e546cbea20615",
+    "note": "Measured Central System, Iberian uplands, Montes de Toledo and northern Sierra Morena terrain; quiet warm highlights and muted shadows, 12-map-unit feather. Display only, not historic land cover, water channel, political or movement claim."
+  },
+  "assetBytes": 99732,
+  "alpha": {
+    "maximum": 48,
+    "outerEdges": 0,
+    "featherUnits": 12,
+    "quantization": 3,
+    "mean": 11.16815116747182,
+    "seaPixels": 2780,
+    "alphaOnSea": 0
+  },
+  "elevation": [
+    -2680.7860223116213,
+    762.3236588195707,
+    1179.6793941634955,
+    2356.157282773342
+  ],
+  "projectionBounds": [
+    -5.99814826910516,
+    -0.190179621162639,
+    37.38480354871659,
+    42.47536673550789
+  ],
+  "probes": {
+    "madrid": {
+      "x": 251,
+      "y": 761
+    },
+    "zaragoza": {
+      "x": 305,
+      "y": 745
+    }
+  },
+  "verification": {
+    "box": [
+      186,
+      726,
+      330,
+      818
+    ],
+    "anchors": [
+      [
+        "madrid",
+        "ES",
+        242.98,
+        763.98,
+        true
+      ],
+      [
+        "seville",
+        "ES",
+        186.2,
+        817.91,
+        true
+      ],
+      [
+        "valencia",
+        "ES",
+        325.29,
+        781.14,
+        true
+      ],
+      [
+        "zaragoza",
+        "ES",
+        312.64,
+        741.4,
+        true
+      ],
+      [
+        "toledo",
+        "ES",
+        235.05,
+        774.12,
+        true
+      ]
+    ],
+    "hits": [
+      [
+        "bordeaux:zaragoza",
+        223
+      ],
+      [
+        "toulouse:zaragoza",
+        255
+      ],
+      [
+        "madrid:toledo",
+        177
+      ],
+      [
+        "madrid:valencia",
+        1163
+      ],
+      [
+        "madrid:zaragoza",
+        1057
+      ],
+      [
+        "bilbao:madrid",
+        588
+      ],
+      [
+        "granada:madrid",
+        954
+      ],
+      [
+        "braganca:madrid",
+        782
+      ],
+      [
+        "granada:seville",
+        442
+      ],
+      [
+        "seville:toledo",
+        849
+      ],
+      [
+        "seville:viseu",
+        4
+      ],
+      [
+        "evora:seville",
+        3
+      ],
+      [
+        "barcelona:valencia",
+        90
+      ],
+      [
+        "valencia:zaragoza",
+        629
+      ],
+      [
+        "granada:valencia",
+        1166
+      ],
+      [
+        "barcelona:zaragoza",
+        240
+      ],
+      [
+        "bilbao:zaragoza",
+        311
+      ],
+      [
+        "granada:toledo",
+        638
+      ],
+      [
+        "toledo:viseu",
+        676
+      ],
+      [
+        "braganca:toledo",
+        774
+      ]
+    ],
+    "dry": 11021,
+    "wet": 0,
+    "land": 12954,
+    "sea": 294,
+    "gap": 0,
+    "sample": {
+      "madrid": 2948,
+      "toledo": 2237,
+      "seville": 1256,
+      "granada": 1795,
+      "bilbao": 667,
+      "zaragoza": 1956,
+      "valencia": 2095
+    },
+    "regionCount": 122,
+    "landEdges": 205,
+    "seaLanes": 124,
+    "visibleRivers": 31
+  }
+}

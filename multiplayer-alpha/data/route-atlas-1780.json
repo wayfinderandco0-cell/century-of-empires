@@ -85126,6 +85126,18 @@
       "source": "etopo2022MaghrebAtlas",
       "assetSha256": "e3f1925d0f6c69e7f40d4bbce8da7ebb7a442465557b525c91e2eaecc35a95f8",
       "note": "Measured Maghreb Atlas/Rif and northern Algeria–Tunisia relief, joined adjacent NOAA tiles with continuous sampling, quiet warm highlights and muted green-gray shadows, 16-map-unit feather and smooth northern context fade. Display only; no historical land cover, infrastructure, political or movement data."
+    },
+    {
+      "path": "/assets/map/iberian-central-uplands-1780.webp",
+      "x": 186,
+      "y": 726,
+      "width": 144,
+      "height": 92,
+      "pixelWidth": 432,
+      "pixelHeight": 276,
+      "source": "etopo2022Douro",
+      "assetSha256": "6dea22dba18ce97f77a0a84a902678141047edb467e595a91b2e546cbea20615",
+      "note": "Measured Central System, Iberian uplands, Montes de Toledo and northern Sierra Morena terrain; quiet warm highlights and muted shadows, 12-map-unit feather. Display only, not historic land cover, water channel, political or movement claim."
     }
   ],
   "viewport": {

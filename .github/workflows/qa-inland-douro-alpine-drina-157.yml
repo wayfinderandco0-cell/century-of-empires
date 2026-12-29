@@ -58,24 +58,28 @@ jobs:
           INLAND_QA_OUT: ${{ runner.temp }}/inland/after
         run: node scripts/inland-douro-alpine-browser-qa.cjs
       - name: Actual Drina visual source and existing route/capture compatibility
+        working-directory: multiplayer-alpha
         env:
           DRINA_ENGINE: ${{ matrix.engine }}
           DRINA_ORIENTATION: ${{ matrix.orientation }}
           DRINA_QA_OUT: ${{ runner.temp }}/inland/drina
         run: node scripts/drina-geography-browser-qa.cjs
       - name: Exact zoom-sensitive authoritative roads and fog privacy
+        working-directory: multiplayer-alpha
         env:
           ROAD_ENGINE: ${{ matrix.engine }}
           ROAD_ORIENTATION: ${{ matrix.orientation }}
           ROAD_QA_OUT: ${{ runner.temp }}/inland/roads
         run: node scripts/visible-natural-road-network-browser-qa.cjs
       - name: Actual grounded coastal formations
+        working-directory: multiplayer-alpha
         env:
           GROUND_QA_ENGINE: ${{ matrix.engine }}
           GROUND_QA_ORIENTATION: ${{ matrix.orientation }}
           GROUND_QA_OUT: ${{ runner.temp }}/inland/ground
         run: node scripts/grounded-coastal-formations-browser-qa.cjs
       - name: Existing dry routes, city capture, fleet and neutral warning
+        working-directory: multiplayer-alpha
         env:
           DRY_TRAVEL_ENGINE: ${{ matrix.engine }}
           DRY_TRAVEL_ORIENTATION: ${{ matrix.orientation }}

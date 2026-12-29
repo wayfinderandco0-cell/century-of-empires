@@ -1,0 +1,12 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),vm=require('node:vm');
+const {preCameraPriorityHtml}=require('./camera-relief-compat.cjs'),html=fs.readFileSync(path.join(__dirname,'../public/index.html')),src=html.toString();
+const blob=b=>crypto.createHash('sha1').update(Buffer.concat([Buffer.from('blob '+b.length+'\0'),b])).digest('hex');
+test('camera-priority relief reverses exactly to prior approved renderer; no unrelated renderer bytes changed',()=>{assert.equal(blob(html),'53e253c5ca444cfc8d82f7f39753e6b2bd08a11f');assert.equal(blob(preCameraPriorityHtml(html)),'d8f6fe6dacdacf388487233ba3992aa10d070857');});
+test('camera requests current and near tiles once, never offscreen, all when full overview and stale batch ignored',()=>{
+ const block=src.slice(src.indexOf('function loadVisibleOptionalRelief'),src.indexOf('function scheduleOptionalRelief'));assert.ok(block.includes('tile.x+tile.width<cam.x-px'));
+ const paths=[],world={},state={player:{nation:'GB'}},observer={disconnects:0,disconnect(){this.disconnects++;}},make=(x,y,w,h,id)=>({tile:{x,y,width:w,height:h},path:id,requested:false,node:{isConnected:true,addEventListener(){},setAttribute(k,v){if(k==='href')paths.push(v);}}});
+ const a=make(100,100,30,30,'visible'),b=make(245,105,12,12,'near'),c=make(700,500,50,50,'far'),batch={world,started:true,nodes:[a,b,c],observer},ctx={world,state,mapReady:true,cam:{x:50,y:50,w:180,h:180},optionalReliefBatch:batch,requestAnimationFrame:f=>f(),setTimeout:f=>f(),document:{hidden:false}};
+ vm.createContext(ctx);vm.runInContext(block+';this.load=loadVisibleOptionalRelief;this.queue=queueVisibleOptionalRelief;',ctx);ctx.load();assert.deepEqual(paths,['visible','near']);assert.equal(c.requested,false);ctx.queue();assert.deepEqual(paths,['visible','near']);assert.equal(observer.disconnects,0);ctx.cam={x:650,y:450,w:160,h:150};ctx.queue();assert.deepEqual(paths,['visible','near','far']);assert.equal(observer.disconnects,1);ctx.queue();assert.deepEqual(paths,['visible','near','far']);
+ const d=make(300,300,30,30,'all');const newBatch={world,started:true,nodes:[d],observer:{disconnect(){}}};ctx.optionalReliefBatch=newBatch;ctx.cam={x:-320,y:-90,w:1820,h:1015};ctx.load(batch);assert.equal(d.requested,false);ctx.load();assert.equal(d.requested,true);assert.deepEqual(paths,['visible','near','far','all']);
+});

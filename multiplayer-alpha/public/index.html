@@ -368,17 +368,28 @@ function renderNorthernContext(){const layer=$('northernContext'),context=world?
 // Existing overview-critical island relief remains eager. New regional detail is optional.
 const IMMEDIATE_REGIONAL_RELIEF=new Set(['/assets/map/scotland-relief-pilot.webp','/assets/map/iceland-relief-1780.webp','/assets/map/faroe-relief-1780.webp']);
 let optionalReliefBatch=null;
+// Regional texture requests follow the actual viewport, with a small prefetch margin.
+// Already requested tiles remain mounted; panning never resets, cancels or retries them.
+function loadVisibleOptionalRelief(b=optionalReliefBatch){
+ if(!b||!b.started||b!==optionalReliefBatch||world!==b.world||!mapReady||!state?.player)return;
+ const px=Math.min(80,cam.w*.1),py=Math.min(80,cam.h*.1);
+ for(const entry of b.nodes){const {node,path,tile}=entry;if(entry.requested||!node.isConnected||tile.x+tile.width<cam.x-px||tile.x>cam.x+cam.w+px||tile.y+tile.height<cam.y-py||tile.y>cam.y+cam.h+py)continue;
+  entry.requested=true;node.addEventListener('load',()=>{if(node.isConnected)requestAnimationFrame(()=>{node.setAttribute('data-relief-loaded','true');node.addEventListener('transitionend',()=>node.setAttribute('data-relief-faded','true'),{once:true});setTimeout(()=>node.setAttribute('data-relief-faded','true'),600);});},{once:true});node.setAttribute('href',path);
+ }
+ if(b.nodes.every(e=>e.requested))b.observer?.disconnect();
+}
+function queueVisibleOptionalRelief(){const b=optionalReliefBatch;if(!b||!b.started||b.cameraQueued||b.nodes.every(e=>e.requested))return;b.cameraQueued=true;const run=()=>{b.cameraQueued=false;loadVisibleOptionalRelief(b);};if(document.hidden)setTimeout(run,0);else requestAnimationFrame(run);}
 function scheduleOptionalRelief(){
- const b=optionalReliefBatch;if(!b||b.started||b.scheduled||!b.nodes.length||!mapReady||!state?.player)return;b.scheduled=true;let painted=false;
- const begin=()=>{if(b.started||b!==optionalReliefBatch||world!==b.world)return;if(!mapReady||!state?.player){b.scheduled=false;return;}b.started=true;clearTimeout(b.timer);b.afterBase=null;for(const {node,path} of b.nodes){if(!node.isConnected)continue;node.addEventListener('load',()=>{if(node.isConnected)requestAnimationFrame(()=>{node.setAttribute('data-relief-loaded','true');node.addEventListener('transitionend',()=>node.setAttribute('data-relief-faded','true'),{once:true});setTimeout(()=>node.setAttribute('data-relief-faded','true'),600);});},{once:true});node.setAttribute('href',path);}};
+ const b=optionalReliefBatch;if(!b||!b.nodes.length||!mapReady||!state?.player)return;if(b.started){queueVisibleOptionalRelief();return;}if(b.scheduled)return;b.scheduled=true;let painted=false;
+ const begin=()=>{if(b.started||b!==optionalReliefBatch||world!==b.world)return;if(!mapReady||!state?.player){b.scheduled=false;return;}b.started=true;clearTimeout(b.timer);b.afterBase=null;b.observer=new MutationObserver(()=>queueVisibleOptionalRelief());b.observer.observe(svg,{attributes:true,attributeFilter:['viewBox']});loadVisibleOptionalRelief(b);};
  const afterPaint=()=>{if(painted)return;painted=true;if(b!==optionalReliefBatch)return;if(b.baseSettled)begin();else{b.afterBase=begin;b.timer=setTimeout(begin,4000);}};
  if(document.hidden)setTimeout(afterPaint,120);else{requestAnimationFrame(()=>requestAnimationFrame(afterPaint));setTimeout(afterPaint,350);}
 }
 function renderAtlasGeography(geo){
- const atlas=world?.routeAtlas,riverLayer=$('rivers');riverLayer.replaceChildren();optionalReliefBatch=null;if(!atlas)return;
+ const atlas=world?.routeAtlas,riverLayer=$('rivers');riverLayer.replaceChildren();optionalReliefBatch?.observer?.disconnect();clearTimeout(optionalReliefBatch?.timer);optionalReliefBatch=null;if(!atlas)return;
  const b={world,nodes:[],baseSettled:!atlas.terrain?.path,started:false,scheduled:false,afterBase:null,timer:null};optionalReliefBatch=b;
  if(atlas.terrain?.path){const base=el('image',{x:0,y:0,width:1500,height:925,preserveAspectRatio:'none','pointer-events':'none','data-atlas-relief':'true','aria-hidden':'true'},geo);const settled=()=>{b.baseSettled=true;b.afterBase?.();};base.addEventListener('load',settled,{once:true});base.addEventListener('error',settled,{once:true});base.setAttribute('href',atlas.terrain.path);}
- for(const tile of atlas.regionalRelief||[]){const node=el('image',{x:tile.x,y:tile.y,width:tile.width,height:tile.height,preserveAspectRatio:'none','pointer-events':'none','data-regional-relief':'true','aria-hidden':'true'},geo);if(IMMEDIATE_REGIONAL_RELIEF.has(tile.path))node.setAttribute('href',tile.path);else{node.setAttribute('data-optional-relief','true');b.nodes.push({node,path:tile.path});}}
+ for(const tile of atlas.regionalRelief||[]){const node=el('image',{x:tile.x,y:tile.y,width:tile.width,height:tile.height,preserveAspectRatio:'none','pointer-events':'none','data-regional-relief':'true','aria-hidden':'true'},geo);if(IMMEDIATE_REGIONAL_RELIEF.has(tile.path))node.setAttribute('href',tile.path);else{node.setAttribute('data-optional-relief','true');b.nodes.push({node,path:tile.path,tile,requested:false});}}
  el('rect',{x:0,y:0,width:1500,height:925,fill:'url(#atlasPaperGrain)','pointer-events':'none'},geo);
  for(const [name,parts] of Object.entries(atlas.hydrography?.rivers||{})){const d=parts.map(part=>part.map((p,i)=>(i?'L':'M')+p.join(',')).join(' ')).join(' ');if(!d)continue;const major=['Danube','Rhine','Volga','Dnieper','Loire','Seine'].includes(name);el('path',{d,fill:'none',stroke:'#4a7888','stroke-width':major?1.2:.8,'stroke-opacity':major?.9:.75,'stroke-linejoin':'round','stroke-linecap':'round','vector-effect':'non-scaling-stroke','pointer-events':'none','data-atlas-river':name,'aria-hidden':'true'},riverLayer);}
 }

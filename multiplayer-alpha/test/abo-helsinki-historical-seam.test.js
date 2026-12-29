@@ -8,7 +8,7 @@ const area=r=>rings(r.path).reduce((s,p)=>s+Math.abs(p.reduce((a,q,i)=>a+p[(i+p.
 const o=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]),crosses=(a,b,c,d)=>o(a,b,c)*o(a,b,d)<-1e-9&&o(c,d,a)*o(c,d,b)<-1e-9;
 test('source-pinned local Åbo–Helsinki boundary exactly reverses to #166, preserving all other atlas/world/mechanics',()=>{
  assert.equal(blob(json(old)),proof.base.world);assert.equal(blob(json(preNordicHydroAtlas(require('./carpathian-relief-compat.cjs').preCarpathianAtlas(atlas)))),proof.base.atlas);
- for(const [f,h] of [['data/terrain-land-routes-1780.json',proof.base.terrain],['data/land-travel-geography-1780.json',proof.base.landTravel],['public/index.html',proof.base.html]])assert.equal(blob(file(f)),h);
+ for(const [f,h] of [['data/terrain-land-routes-1780.json',proof.base.terrain],['data/land-travel-geography-1780.json',proof.base.landTravel],['public/index.html',proof.base.html]])assert.equal(blob(f==='public/index.html'?require('./camera-relief-compat.cjs').preCameraPriorityHtml(file(f)):file(f)),h);
  assert.equal(world.regions.length,122);for(const id of proof.regions){const a=by.get(id),b=ob.get(id);assert.equal(a.path,proof.newPaths[id]);assert.equal(b.path,proof.oldPaths[id]);assert.equal(a.owner,'SW');assert.deepEqual({...a,path:null},{...b,path:null});assert.ok(!makeWaterMask(a.path)(a.x,a.y));}
  assert.deepEqual(world.regions.filter(r=>!proof.regions.includes(r.id)),old.regions.filter(r=>!proof.regions.includes(r.id)));
 });

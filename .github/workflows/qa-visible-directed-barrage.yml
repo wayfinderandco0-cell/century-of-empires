@@ -1,0 +1,64 @@
+name: Actual visible directed fire game QA
+on:
+  push:
+    branches: ['dot/visible-directed-barrage']
+    paths:
+      - 'multiplayer-alpha/server.js'
+      - 'multiplayer-alpha/public/index.html'
+      - 'multiplayer-alpha/scripts/directed-fire-browser-qa.cjs'
+      - '.github/workflows/qa-visible-directed-barrage.yml'
+permissions:
+  contents: read
+jobs:
+  actual:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - run: |
+          timeout 120 npm install --no-save --package-lock=false playwright || timeout 120 npm install --no-save --package-lock=false playwright
+          timeout 180 npx playwright install --with-deps ${{ matrix.engine }} || timeout 180 npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Actual server fog, range, selected damage, shared daily resources and mobile touch
+        env:
+          DIRECTED_FIRE_ENGINE: ${{ matrix.engine }}
+          DIRECTED_FIRE_ORIENTATION: portrait
+          DIRECTED_FIRE_QA_OUT: ${{ runner.temp }}/directed-fire
+        run: node scripts/directed-fire-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: directed-fire-${{ matrix.engine }}
+          path: ${{ runner.temp }}/directed-fire
+  compatibility:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - run: |
+          timeout 120 npm install --no-save --package-lock=false playwright || timeout 120 npm install --no-save --package-lock=false playwright
+          timeout 180 npx playwright install --with-deps webkit || timeout 180 npx playwright install --with-deps webkit
+      - name: Existing game regressions
+        run: npm test
+      - name: Existing actual naval pursuit, cargo42 and London consolidation
+        run: NAVAL_TARGET_ENGINE=webkit NAVAL_TARGET_ORIENTATION=portrait NAVAL_TARGET_QA_OUT="$RUNNER_TEMP/compat/naval" node scripts/naval-visible-contact-browser-qa.cjs
+      - name: Existing actual land direct orders and moving contact privacy
+        run: TARGET_ENGINE=webkit TARGET_ORIENTATION=portrait TARGET_QA_OUT="$RUNNER_TEMP/compat/land" node scripts/direct-formation-target-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: directed-fire-compatibility
+          path: ${{ runner.temp }}/compat

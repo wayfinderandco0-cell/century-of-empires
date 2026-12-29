@@ -1,0 +1,101 @@
+name: Integrated formal allied sight, #149 AI and directed fire QA
+on:
+  push:
+    branches: [dot/formal-allied-sight-149-integrated]
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - run: npm test
+  mobile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - engine: chromium
+            orientation: landscape
+          - engine: webkit
+            orientation: portrait
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - run: |
+          timeout 120 npm install --no-save --package-lock=false playwright || timeout 120 npm install --no-save --package-lock=false playwright
+          timeout 210 npx playwright install --with-deps ${{ matrix.engine }} || timeout 210 npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Actual mutual allied map, contact, fog, range and privacy
+        env:
+          ALLIED_SIGHT_ENGINE: ${{ matrix.engine }}
+          ALLIED_SIGHT_ORIENTATION: ${{ matrix.orientation }}
+          ALLIED_SIGHT_QA_OUT: ${{ runner.temp }}/allied
+        run: node scripts/formal-allied-sight-browser-qa.cjs
+      - name: Existing #149 actual mobile directed fire and authoritative range, costs, damage and fog
+        env:
+          DIRECTED_FIRE_ENGINE: ${{ matrix.engine }}
+          DIRECTED_FIRE_ORIENTATION: ${{ matrix.orientation }}
+          DIRECTED_FIRE_QA_OUT: ${{ runner.temp }}/fire
+        run: node scripts/directed-fire-browser-qa.cjs
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: integrated-allied-sight-${{ matrix.engine }}-${{ matrix.orientation }}
+          path: |
+            ${{ runner.temp }}/allied
+            ${{ runner.temp }}/fire
+  contact-compatibility:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - run: |
+          timeout 120 npm install --no-save --package-lock=false playwright || timeout 120 npm install --no-save --package-lock=false playwright
+          timeout 210 npx playwright install --with-deps webkit || timeout 210 npx playwright install --with-deps webkit
+      - name: Existing real direct land and naval targeting, route privacy, grouping and cargo
+        run: |
+          TARGET_ENGINE=webkit TARGET_ORIENTATION=portrait TARGET_QA_OUT="$RUNNER_TEMP/compat/land" node scripts/direct-formation-target-browser-qa.cjs
+          NAVAL_TARGET_ENGINE=webkit NAVAL_TARGET_ORIENTATION=portrait NAVAL_TARGET_QA_OUT="$RUNNER_TEMP/compat/naval" node scripts/naval-visible-contact-browser-qa.cjs
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: contact-compat
+          path: ${{ runner.temp }}/compat
+  ai:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Actual AI observer, paid economy, diplomacy and persistence
+        run: |
+          mkdir -p "$RUNNER_TEMP/ai"
+          AI_HTTP_QA_OUT="$RUNNER_TEMP/ai/http.json" node scripts/ai-development-http-qa.cjs
+          AI_RUN_NAVAL_FIXTURES=1 AI_BENCHMARK_OUT="$RUNNER_TEMP/ai/benchmark.json" node scripts/ai-naval-benchmark.cjs 1780 30 GB
+          node -e 'const x=require(process.argv[1]),a=require("node:assert/strict");a.equal(x.summary.actualDays,30);a.equal(x.summary.navalProof.neutralUnloads,0);a.equal(x.summary.navalProof.capitalLoadsBelow12,0);console.log("AI_OBSERVER_INTEGRATION "+JSON.stringify(x.summary.navalProof))' "$RUNNER_TEMP/ai/benchmark.json"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: allied-ai
+          path: ${{ runner.temp }}/ai

@@ -1,0 +1,121 @@
+name: Indexed exact coast fill and mobile startup latency
+on:
+  push:
+    branches: [dot/mobile-open-latency-v2]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  startup:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [webkit, chromium]
+        orientation: [portrait, landscape]
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Install actual browser
+        run: |
+          timeout 120 npm install --no-save --package-lock=false playwright || timeout 120 npm install --no-save --package-lock=false playwright
+          timeout 240 npx playwright install --with-deps ${{ matrix.engine }} || timeout 240 npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Actual exact live startup baseline
+        env:
+          ENTRY_ENGINE: ${{ matrix.engine }}
+          ENTRY_ORIENTATION: ${{ matrix.orientation }}
+          ENTRY_QA_OUT: ${{ runner.temp }}/comparison/before
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/live-before" 5072285247c0cdbfbf434f0562d1874ca8b646f6
+          ln -s "$PWD/node_modules" "$RUNNER_TEMP/live-before/multiplayer-alpha/node_modules"
+          cp scripts/mobile-open-latency-browser-qa.cjs "$RUNNER_TEMP/live-before/multiplayer-alpha/scripts/"
+          cd "$RUNNER_TEMP/live-before/multiplayer-alpha"
+          node scripts/mobile-open-latency-browser-qa.cjs
+      - name: Actual exact indexed startup with equal AI and network
+        env:
+          ENTRY_ENGINE: ${{ matrix.engine }}
+          ENTRY_ORIENTATION: ${{ matrix.orientation }}
+          ENTRY_QA_OUT: ${{ runner.temp }}/comparison/after
+        run: node scripts/mobile-open-latency-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: open-latency-${{ matrix.engine }}-${{ matrix.orientation }}
+          path: ${{ runner.temp }}/comparison
+  parity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [webkit, chromium]
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Install browser
+        run: |
+          timeout 120 npm install --no-save --package-lock=false playwright || timeout 120 npm install --no-save --package-lock=false playwright
+          timeout 240 npx playwright install --with-deps ${{ matrix.engine }} || timeout 240 npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Exact current native SVG coast, 124 routes and port geometry
+        env:
+          GEOMETRY_ENGINE: ${{ matrix.engine }}
+          GEOMETRY_QA_OUT: ${{ runner.temp }}/parity
+        run: node scripts/startup-geometry-parity-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: coast-parity-${{ matrix.engine }}
+          path: ${{ runner.temp }}/parity
+  compatibility:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {engine: webkit, orientation: portrait}
+          - {engine: chromium, orientation: landscape}
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Install browser
+        run: |
+          timeout 120 npm install --no-save --package-lock=false playwright || timeout 120 npm install --no-save --package-lock=false playwright
+          timeout 240 npx playwright install --with-deps ${{ matrix.engine }} || timeout 240 npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Actual startup retry and secure session
+        env:
+          BOOT_ENGINE: ${{ matrix.engine }}
+          BOOT_ORIENTATION: ${{ matrix.orientation }}
+          BOOT_QA_OUT: ${{ runner.temp }}/compat/boot
+        run: node scripts/campaign-boot-browser-qa.cjs
+      - name: Complete 122 territory labels
+        env:
+          LABEL_ENGINE: ${{ matrix.engine }}
+          LABEL_ORIENTATION: ${{ matrix.orientation }}
+          LABEL_QA_OUT: ${{ runner.temp }}/compat/labels
+        run: node scripts/province-label-completeness-browser-qa.cjs
+      - name: Actual mobile overview/selection/voyage and sparse navigation
+        env:
+          LOD_ENGINE: ${{ matrix.engine }}
+          LOD_ORIENTATION: ${{ matrix.orientation }}
+          LOD_QA_OUT: ${{ runner.temp }}/compat/lod
+        run: node scripts/zoom-military-lod-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: coast-compat-${{ matrix.engine }}-${{ matrix.orientation }}
+          path: ${{ runner.temp }}/compat

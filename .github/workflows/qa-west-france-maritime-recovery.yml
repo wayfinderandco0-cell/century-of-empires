@@ -1,0 +1,101 @@
+name: Exact western coast and Atlantic stationary Iceland recovery
+on:
+  push:
+    branches: [dot/west-france-maritime-recovery]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  atlantic-departure:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Install browsers
+        timeout-minutes: 12
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps webkit chromium
+      - name: Actual north routes and negative-west Iceland stationary touch and sail
+        run: |
+          for v in copenhagen bergen plymouth cork; do ATLANTIC_VOYAGE_GROUP="$v" ATLANTIC_VOYAGE_QA_OUT="$RUNNER_TEMP/west-recovery/$v" node scripts/atlantic-access-voyage-browser-qa.cjs; done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: west-exact-iceland-departure
+          path: ${{ runner.temp }}/west-recovery
+  atlantic-multihop:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Install browsers
+        timeout-minutes: 12
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps webkit chromium
+      - name: Actual Iceland to France Spain and Africa via historic connected ports
+        run: |
+          for v in france spain africa; do ATLANTIC_VOYAGE_GROUP="$v" ATLANTIC_VOYAGE_QA_OUT="$RUNNER_TEMP/west-recovery/$v" node scripts/atlantic-access-voyage-browser-qa.cjs; done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: west-exact-atlantic-multihop
+          path: ${{ runner.temp }}/west-recovery
+  corrected-source-voyages:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Install browsers
+        timeout-minutes: 12
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps webkit chromium
+      - name: Actual corrected Bordeaux and Bristol route geometry water and ETA
+        run: |
+          WEST_FRANCE_VOYAGE_GROUP=plymouth WEST_FRANCE_VOYAGE_QA_OUT="$RUNNER_TEMP/west-recovery/bordeaux" node scripts/west-france-voyage-browser-qa.cjs
+          for v in bristoldublin bristolplymouth; do REGIONAL_NAVAL_VOYAGE_GROUP="$v" REGIONAL_NAVAL_VOYAGE_QA_OUT="$RUNNER_TEMP/west-recovery/$v" node scripts/regional-naval-voyage-browser-qa.cjs; done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: west-exact-corrected-segment-voyages
+          path: ${{ runner.temp }}/west-recovery
+  port-visual:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Install browsers
+        timeout-minutes: 12
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps webkit chromium
+      - name: Existing small-port stationary marker separation and actual touch
+        run: |
+          for v in mahon candia; do PORT_MARKER_TARGET="$v" PORT_MARKER_QA_OUT="$RUNNER_TEMP/west-recovery/$v" node scripts/port-stationary-marker-browser-qa.cjs; done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: west-exact-port-marker-compatibility
+          path: ${{ runner.temp }}/west-recovery

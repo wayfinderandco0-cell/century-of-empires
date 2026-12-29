@@ -1,0 +1,129 @@
+name: Combined neutral border authorization and complete 124-route geographic atlas
+on:
+  push:
+    branches: [dot/geography-after-neutral-safety]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  safety:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - engine: webkit
+            orientation: portrait
+          - engine: chromium
+            orientation: landscape
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Install browser
+        timeout-minutes: 12
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Actual Warsaw lawful reroute, neutral warning and deliberate consent, revoked passage
+        env:
+          WAR_ENGINE: ${{ matrix.engine }}
+          WAR_ORIENTATION: ${{ matrix.orientation }}
+          WAR_QA_OUT: ${{ runner.temp }}/geo-safety/war
+        run: node scripts/neutral-land-war-consent-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: geo-safety-${{ matrix.engine }}-${{ matrix.orientation }}
+          path: ${{ runner.temp }}/geo-safety
+  map:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Install browsers
+        timeout-minutes: 12
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium webkit
+      - name: Actual full 122-region mobile overview and active movement
+        env:
+          CAMERA_QA_OUT: ${{ runner.temp }}/geo-safety/camera
+        run: node scripts/full-world-camera-browser-qa.cjs
+      - name: All 122 actual named seats and selected touch
+        if: always()
+        env:
+          LABEL_QA_OUT: ${{ runner.temp }}/geo-safety/labels
+        run: node scripts/province-label-completeness-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: geo-safety-map-labels
+          path: ${{ runner.temp }}/geo-safety
+  maritime:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Install browsers
+        timeout-minutes: 12
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium webkit
+      - name: Actual negative-west Iceland stationary touch and sailing, Bristol source route
+        run: |
+          ATLANTIC_VOYAGE_GROUP=plymouth ATLANTIC_VOYAGE_QA_OUT="$RUNNER_TEMP/geo-safety/iceland" node scripts/atlantic-access-voyage-browser-qa.cjs
+          REGIONAL_NAVAL_VOYAGE_GROUP=bristolplymouth REGIONAL_NAVAL_VOYAGE_QA_OUT="$RUNNER_TEMP/geo-safety/bristol" node scripts/regional-naval-voyage-browser-qa.cjs
+          WEST_FRANCE_VOYAGE_GROUP=plymouth WEST_FRANCE_VOYAGE_QA_OUT="$RUNNER_TEMP/geo-safety/france" node scripts/west-france-voyage-browser-qa.cjs
+      - name: Prior small-port stationary marker separation and touch
+        if: always()
+        run: |
+          for v in mahon candia; do PORT_MARKER_TARGET="$v" PORT_MARKER_QA_OUT="$RUNNER_TEMP/geo-safety/$v" node scripts/port-stationary-marker-browser-qa.cjs; done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: geo-safety-maritime-ports
+          path: ${{ runner.temp }}/geo-safety
+  secure-diplomacy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Install browsers
+        timeout-minutes: 12
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium webkit
+      - name: Actual secured startup and saved session fault recovery
+        run: |
+          ENTRY_ENGINE=webkit ENTRY_ORIENTATION=portrait ENTRY_QA_OUT="$RUNNER_TEMP/geo-safety/entry" node scripts/mobile-entry-performance-browser-qa.cjs
+          BOOT_ENGINE=webkit BOOT_ORIENTATION=portrait BOOT_QA_OUT="$RUNNER_TEMP/geo-safety/boot" node scripts/campaign-boot-browser-qa.cjs
+      - name: Fresh and restored polity labels and Savoy historical court
+        if: always()
+        run: |
+          DIP_LABEL_ENGINE=webkit DIP_LABEL_QA_OUT="$RUNNER_TEMP/geo-safety/diplomacy-labels" node scripts/diplomacy-polity-labels-browser-qa.cjs
+          SAVOY_DYNASTY_QA_OUT="$RUNNER_TEMP/geo-safety/savoy" node scripts/savoy-dynasty-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: geo-safety-secure-diplomacy
+          path: ${{ runner.temp }}/geo-safety

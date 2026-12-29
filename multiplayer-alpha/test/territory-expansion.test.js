@@ -1,7 +1,8 @@
 'use strict';
+const {preWesternRegion,preWesternLand}=require('./western-compat.cjs');
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const world=require('../data/world.json'),{migrateTerritoryState,weightedTerritoryCount,baseProvinceYield}=require('../territory-expansion');
-const byId=new Map(world.regions.map(r=>[r.id,r])),original={"london":{"id":"london","name":"London","owner":"GB","lat":51.51,"lon":-0.12,"x":331.74,"y":541.95,"path":"M301.50,560.12 L315.19,558.18 L348.36,558.38 L364.26,550.16 L325.48,496.05 L300.74,525.08 L301.50,560.12Z","terrain":"plains","resource":"food","neighbors":["bristol","manchester","norwich"]},"paris":{"id":"paris","name":"Paris","owner":"FR","lat":48.86,"lon":2.35,"x":392.98,"y":599.28,"path":"M398.55,655.60 L414.40,640.16 L435.55,595.98 L385.54,572.78 L358.33,641.49 L366.43,648.72 L398.55,655.60Z","terrain":"plains","resource":"food","neighbors":["lyon","bordeaux","toulouse","lille","dijon","rouen"]}};
+const byId=new Map(world.regions.map(r=>[r.id,preWesternRegion(r)])),original={"london":{"id":"london","name":"London","owner":"GB","lat":51.51,"lon":-0.12,"x":331.74,"y":541.95,"path":"M301.50,560.12 L315.19,558.18 L348.36,558.38 L364.26,550.16 L325.48,496.05 L300.74,525.08 L301.50,560.12Z","terrain":"plains","resource":"food","neighbors":["bristol","manchester","norwich"]},"paris":{"id":"paris","name":"Paris","owner":"FR","lat":48.86,"lon":2.35,"x":392.98,"y":599.28,"path":"M398.55,655.60 L414.40,640.16 L435.55,595.98 L385.54,572.78 L358.33,641.49 L366.43,648.72 L398.55,655.60Z","terrain":"plains","resource":"food","neighbors":["lyon","bordeaux","toulouse","lille","dijon","rouen"]}};
 const points=p=>p.split('Z').filter(Boolean).map(line=>[...line.matchAll(/(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/g)].map(q=>[+q[1],+q[2]]));
 const area=poly=>Math.abs(poly.reduce((sum,p,i)=>{const q=poly[(i+1)%poly.length];return sum+p[0]*q[1]-p[1]*q[0]},0)/2);
 const key=p=>p.map(x=>x.toFixed(2)).join(',');
@@ -50,7 +51,7 @@ test('new territorial boundaries recolor according to independent controller, no
 });
 
 test('every new legal route remains on land and inside only its adjacent strategic cells',()=>{
- const land=points(world.landPath);
+ const land=points(preWesternLand(world.landPath));
  assert.ok(!byId.get('oxford').neighbors.includes('norwich'));assert.ok(byId.get('oxford').neighbors.includes('london'));assert.ok(byId.get('london').neighbors.includes('norwich'));
  for(const id of ['oxford','orleans'])for(const next of byId.get(id).neighbors){
   const a=byId.get(id),b=byId.get(next),pair=[id,next].sort().join(':'),via=world.splitRouteWaypoints?.[pair]||[],rs=[a,...(id===pair.split(':')[0]?via:[...via].reverse()),b];

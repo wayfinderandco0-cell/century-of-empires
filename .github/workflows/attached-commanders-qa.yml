@@ -1,0 +1,34 @@
+name: Attached commander actual mobile QA
+on:
+  push:
+    branches: [dot/attached-commander-effects]
+permissions:
+  contents: read
+concurrency:
+  group: attached-commanders-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  actual:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Exact source
+        run: git rev-parse HEAD HEAD^{tree} && npm test
+      - name: Install browser
+        run: |
+          timeout 120 npm install --no-save --package-lock=false playwright || timeout 120 npm install --no-save --package-lock=false playwright
+          timeout 210 npx playwright install --with-deps ${{ matrix.engine }} || timeout 210 npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Real mobile command manager and naval fight
+        env:
+          COMMANDER_ENGINE: ${{ matrix.engine }}
+        run: node scripts/attached-commanders-browser-qa.cjs

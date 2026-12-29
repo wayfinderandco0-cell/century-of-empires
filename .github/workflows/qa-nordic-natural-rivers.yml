@@ -1,0 +1,70 @@
+name: Integrated Nordic rivers and historical Finnish seam proof
+on:
+  push:
+    branches: [dot/nordic-natural-rivers]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm test
+  mobile:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - engine: webkit
+            orientation: portrait
+          - engine: chromium
+            orientation: landscape
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install browser
+        run: |
+          timeout 120 npm install --no-save --package-lock=false playwright || timeout 120 npm install --no-save --package-lock=false playwright
+          timeout 210 npx playwright install --with-deps ${{ matrix.engine }} || timeout 210 npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Actual Nordic before-after, touch-through, dry movement, capture and restart
+        env:
+          NORDIC_ENGINE: ${{ matrix.engine }}
+          NORDIC_ORIENTATION: ${{ matrix.orientation }}
+          NORDIC_HYDRO_QA_OUT: ${{ runner.temp }}/nordic
+        run: node scripts/nordic-natural-rivers-browser-qa.cjs
+      - name: Actual Finnish seam before and after; opposite captures, touch, dry travel and restart
+        env:
+          NORDIC_ENGINE: ${{ matrix.engine }}
+          NORDIC_ORIENTATION: ${{ matrix.orientation }}
+          FINNISH_SEAM_QA_OUT: ${{ runner.temp }}/finnish-seam
+        run: node scripts/abo-helsinki-historical-seam-browser-qa.cjs
+      - name: Preserve actual optional Bohemian relief failure isolation
+        env:
+          PERF_ENGINE: ${{ matrix.engine }}
+        run: node scripts/qa-bohemian-relief-optional-failure.cjs
+      - name: Preserve actual grounded coastal formations and dry travel
+        run: |
+          GROUND_QA_OUT="$RUNNER_TEMP/grounded" GROUND_QA_ENGINE=${{ matrix.engine }} GROUND_QA_ORIENTATION=${{ matrix.orientation }} node scripts/grounded-coastal-formations-browser-qa.cjs
+          DRY_TRAVEL_QA_OUT="$RUNNER_TEMP/dry" DRY_TRAVEL_ENGINE=${{ matrix.engine }} DRY_TRAVEL_ORIENTATION=${{ matrix.orientation }} node scripts/dry-land-travel-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nordic-rivers-${{ matrix.engine }}-${{ matrix.orientation }}
+          path: |
+            ${{ runner.temp }}/nordic
+            ${{ runner.temp }}/finnish-seam
+            ${{ runner.temp }}/grounded
+            ${{ runner.temp }}/dry

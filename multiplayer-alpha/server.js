@@ -231,9 +231,16 @@ function reconcileCommanders(){
  }
  for(const nation of playableNations){if(game.eliminated?.includes(nation)||activeCommanders(nation).length)continue;const location=Object.keys(game.provinces).find(id=>game.provinces[id].controller===nation);if(!location)continue;game.commanders??={};const roster=HISTORICAL_COMMANDERS[nation]||[];const year=Number(dateLabel().slice(0,4));let candidate=roster.find(([id,name,start])=>commanderEligible(id,start)&&(!game.commanders[id]||game.commanders[id].status==='relieved'));if(!candidate){let serial=1;while(game.commanders['reserve_'+nation+'_'+serial])serial++;candidate=['reserve_'+nation+'_'+serial,'Reserve Staff Officer '+serial,year,'defense',.05];}if(candidate){const [id,name,start,specialty,bonus]=candidate;game.commanders[id]={id,name,nation,specialty,bonus,location,army:null,status:'available',...(id.startsWith('reserve_')?{retireYear:year+25}:{})};event(name+' has assumed emergency command for '+NAMES[nation]+'.');}}
 }
+// Bonuses belong only to the single active formation the commander actually leads.
+// A flagship uses hull, not troop count, and its admiral remains aboard while sailing.
+function attachedCommander(a){
+ const l=game.commanders?.[a?.commander];if(!l||l.status!=='assigned'||l.army!==a.id||l.nation!==a.nation||l.travel||commanderExit(l.id))return null;
+ if(a.shipType?!(SHIPS[a.shipType]&&(a.hp??SHIPS[a.shipType].hp)>0):!(a.troops>0))return null;
+ return l;
+}
 function formationBonus(a,context){
  const type=a.unitType||(a.shipType?'naval':'infantry');
- const active=Object.values(game.commanders||{}).filter(l=>{if(l.nation!==a.nation)return false;if(l.status==='available')return l.location===a.location&&!l.travel&&a.status!=='marching';if(l.status!=='assigned')return false;const host=game.armies[l.army]||game.fleets?.[l.army];return host&&host.commander===l.id&&host.nation===a.nation&&host.location===a.location&&host.troops>0&&host.status!=='marching'&&host.status!=='routed'&&(a.status!=='marching'||host.id===a.id);}).sort((l,r)=>commanderCombatMultiplier(r,type,context)-commanderCombatMultiplier(l,type,context))[0]||null;
+ const active=attachedCommander(a);
  const traits=NATIONAL_TRAITS[a.nation]||{};
  return (a.transferUntil>Date.now()?.75:1)*commanderCombatMultiplier(active,type,context)*(traits[type]||1)*(context==='defense'&&type!=='defense'?(traits.defense||1):1);
 }
@@ -342,8 +349,8 @@ function occupation(army,province,attackers=[army],resolve=false){const owner=ga
  return true;
 }
 function formationSpeed(army){if(!army.groupId)return unitStats(army).speed;return Math.min(unitStats(army).speed,...Object.values(game.armies).filter(a=>a.nation===army.nation&&a.groupId===army.groupId).map(a=>unitStats(a).speed));}
-function commanderLoyaltyMultiplier(army){const leader=game.commanders?.[army.commander];if(!leader||leader.status!=='assigned'||leader.army!==army.id||leader.nation!==army.nation||commanderExit(leader.id))return 1;const profile=commanderProfilesById.get(leader.id);return 1+attributeModifier(profile?.attribute_rating_status==='approved'?profile.attributes?.loyalty:null,.10);}
-function commanderLogisticsMultiplier(army){const leader=game.commanders?.[army.commander];if(!leader||leader.status!=='assigned'||leader.army!==army.id||leader.nation!==army.nation)return 1;const profile=commanderProfilesById.get(leader.id);return 1+attributeModifier(profile?.attribute_rating_status==='approved'?profile.attributes?.logistics:null,.10);}
+function commanderLoyaltyMultiplier(army){const leader=attachedCommander(army);if(!leader)return 1;const profile=commanderProfilesById.get(leader.id);return 1+attributeModifier(profile?.attribute_rating_status==='approved'?profile.attributes?.loyalty:null,.10);}
+function commanderLogisticsMultiplier(army){const leader=attachedCommander(army);if(!leader)return 1;const profile=commanderProfilesById.get(leader.id);return 1+attributeModifier(profile?.attribute_rating_status==='approved'?profile.attributes?.logistics:null,.10);}
 function marchLegMs(army,from,to){return legTime(from,to)*1000/formationSpeed(army)/commanderLogisticsMultiplier(army)/(NATIONAL_TRAITS[army.nation]?.march||1)*(1-0.1*Math.min(3,game.provinces[from]?.roads||0,game.provinces[to]?.roads||0))*(game.supplyShortages?.[army.nation]?1.35:1);}
 function marchEta(army){if(army.status!=='marching'||!army.route?.length)return null;let eta=army.arriveAt;for(let i=1;i<army.route.length;i++)eta+=marchLegMs(army,army.route[i-1],army.route[i]);return eta;}
 function humanControlsNation(n){return Object.values(game.players||{}).some(p=>p.nation===n);}

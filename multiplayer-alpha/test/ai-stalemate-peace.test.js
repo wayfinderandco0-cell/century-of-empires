@@ -10,7 +10,7 @@ function setup(s,{human='GB',wars=[['AT','RU']]}={}){const g=s.fresh();g.elapsed
 function send(s,n,orders=[]){return msg=>{orders.push(msg);try{s.order({nation:n},msg);return true}catch{return false}}}
 function observe(s,g,d){g.elapsedDays=d;s.reviewAiWarStalls(d);}
 test('War review starts when observed, not on a made-up historical date; normal stale offer, retry limit, saved memory',()=>{
- let s=loadServer(),g=setup(s);observe(s,g,20);
+ let s=loadServer(),g=setup(s);delete g.aiWarReviews;delete g.aiPeaceCooldown;observe(s,g,20);
  assert.equal(s.aiStalemateReady('AT','RU',49),false);observe(s,g,55);assert.equal(s.aiStalemateReady('AT','RU',55),true);
  const orders=[];assert.equal(s.aiOfferStalematePeace('AT','RU',55,send(s,'AT',orders)),true);assert.deepEqual(orders,[{action:'offer_peace',target:'RU'}]);assert.equal(g.peaceOffers.length,1);assert.equal(s.nationWars('AT','RU'),true,'offer never auto-ends war');
  s.order({nation:'RU'},{action:'reject_peace',target:'AT'});g.elapsedDays=68;assert.equal(s.aiOfferStalematePeace('RU','AT',68,send(s,'RU')),false);s.save();s=loadServer();g=s.get();observe(s,g,69);assert.equal(s.aiOfferStalematePeace('RU','AT',69,send(s,'RU')),true);assert.equal(g.aiWarReviews['AT:RU'].firstDay,20);
@@ -37,9 +37,10 @@ test('Actual daily AI accepts a neutral white-peace proposal after a long stall,
  s.aiTurn(35);assert.equal(s.nationWars('AT','RU'),false);assert.equal(JSON.stringify(Object.fromEntries(Object.entries(g.provinces).map(([id,p])=>[id,[p.owner,p.controller]]))),owners);assert.ok(g.log.some(x=>x.message==='Peace agreed between Austria and Russia.'));assert.equal(g.aiWarReviews['AT:RU'],undefined);assert.equal(s.aiPeaceCooling('AT','RU',55),true);assert.equal(s.aiPeaceCooling('AT','RU',56),false);
 });
 test('Human remains in command: AI makes offer but never accepts for human or locks out their legal redeclaration',()=>{
- const s=loadServer();const g=setup(s,{human:'RU'});observe(s,g,0);observe(s,g,35);assert.equal(s.aiOfferStalematePeace('AT','RU',35,send(s,'AT')),true);assert.equal(s.aiOfferStalematePeace('RU','AT',35,send(s,'RU')),false);
+ let s=loadServer(),g=setup(s,{human:'RU'});observe(s,g,0);observe(s,g,35);assert.equal(s.aiOfferStalematePeace('AT','RU',35,send(s,'AT')),true);assert.equal(s.aiOfferStalematePeace('RU','AT',35,send(s,'RU')),false);
  s.aiTurn(35);assert.equal(s.nationWars('AT','RU'),true);assert.ok(g.peaceOffers.some(o=>o.to==='RU'&&o.from==='AT'));
  s.order(g.players.qa,{action:'accept_peace',target:'AT'});assert.equal(s.nationWars('AT','RU'),false);assert.equal(s.aiPeaceCooling('AT','RU',35),true);
+ s.save();s=loadServer();g=s.get();assert.equal(s.aiPeaceCooling('AT','RU',35),true,'cooling survives save/restart');assert.equal(g.aiWarReviews['AT:RU'],undefined,'old war review cleared on peace before restart');
  s.order(g.players.qa,{action:'declare_war',target:'AT'});assert.equal(s.nationWars('AT','RU'),true);observe(s,g,36);assert.equal(g.aiWarReviews['AT:RU'].firstDay,36);
 });
 test('Autonomous aggression respects negotiated pair cooling but resumes normal rules after it expires',()=>{

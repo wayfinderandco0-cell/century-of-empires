@@ -685,9 +685,16 @@ function reviewAiWarStalls(day){
  for(const [key,until] of Object.entries(game.aiPeaceCooldown||{}))if(until<=day){delete game.aiPeaceCooldown[key];changed=true;}
  if(changed)dirty();
 }
+function aiStalemateObligations(a,b){
+ // Do not split a linked allied/protectorate front or override an outstanding claimed settlement.
+ // War relations, alliances, protectorates and bilateral offers are already public or party-owned.
+ const linked=(n,e)=>nations.some(t=>t!==n&&t!==e&&nationWars(t,e)&&(allied(n,t)||(game.protectorates||[]).some(p=>p.subject===n&&p.overlord===t||p.overlord===n&&p.subject===t)));
+ return linked(a,b)||linked(b,a)||(game.surrenderSettlements||[]).some(s=>[a,b].includes(s.winner)&&[a,b].includes(s.defeated))||
+ (game.peaceOffers||[]).some(o=>[a,b].includes(o.from)&&[a,b].includes(o.to)&&!aiWhitePeace(o));
+}
 function aiStalemateReady(nation,enemy,day){
  const review=game.aiWarReviews?.[aiWarKey(nation,enemy)];
- if(!review||!nationWars(nation,enemy)||game.eliminated?.includes(enemy)||aiBilateralOccupation(nation,enemy)||aiWarContact(nation,enemy))return false;
+ if(!review||!nationWars(nation,enemy)||game.eliminated?.includes(enemy)||aiBilateralOccupation(nation,enemy)||aiWarContact(nation,enemy)||aiStalemateObligations(nation,enemy))return false;
  // Multiple wars or own supply/cash pressure make a fruitless front less valuable.
  const strained=game.wars.filter(w=>w.includes(nation)).length>1||game.supplyShortages?.[nation]||game.treasury[nation]<50;
  const wait=(strained?28:35)+(relation(nation,enemy)<=-90?7:0);

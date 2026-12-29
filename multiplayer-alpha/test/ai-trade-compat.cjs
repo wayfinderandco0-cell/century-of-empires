@@ -20,5 +20,5 @@ const patches=[
     ""
   ]
 ];
-function preAiTradeServer(content){const buffer=Buffer.isBuffer(content);let text=content.toString();if(!text.includes('// Public potential, not secret stock, infrastructure, troop strength or production.'))return content;for(const [next,prior] of patches){assert.equal(text.split(next).length,2,'Exact AI commerce delta must occur once');text=text.replace(next,prior);}return buffer?Buffer.from(text):text;}
+function preAiTradeServer(content){content=require('./ai-stalemate-compat.cjs').preAiStalemateServer(content);const buffer=Buffer.isBuffer(content);let text=content.toString();if(!text.includes('// Public potential, not secret stock, infrastructure, troop strength or production.'))return content;for(const [next,prior] of patches){assert.equal(text.split(next).length,2,'Exact AI commerce delta must occur once');text=text.replace(next,prior);}return buffer?Buffer.from(text):text;}
 module.exports={preAiTradeServer};

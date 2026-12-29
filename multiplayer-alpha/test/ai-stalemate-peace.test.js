@@ -51,3 +51,10 @@ test('Autonomous aggression respects negotiated pair cooling but resumes normal 
  g.elapsedDays=40;s.aiTurn(40);assert.equal(s.aiPeaceCooling('PR','AT',40),false);assert.equal(s.nationWars('AT','PR'),true,'ordinary strategic declaration resumes after cooling');
 });
 test('Exact AI peace delta restores #194 production server Git blob for all prior historical proofs',()=>{const p=require('./ai-stalemate-compat.cjs').preAiStalemateServer(Buffer.from(source));assert.equal(crypto.createHash('sha1').update(Buffer.concat([Buffer.from('blob '+p.length+'\0'),p])).digest('hex'),'ac32c128e92815b4ff40b3136c1abf59a6d61f8e');});
+
+test('Never use white-peace stall heuristic to split a linked allied or protectorate war, abandon claims, or interrupt surrender terms',()=>{const s=loadServer();const g=setup(s,{wars:[['AT','RU'],['FR','RU']]});observe(s,g,0);observe(s,g,70);
+ g.alliances=[['AT','FR']];assert.equal(s.aiStalemateReady('AT','RU',70),false);assert.equal(s.aiStalemateReady('RU','AT',70),false);
+ g.alliances=[];g.protectorates=[{subject:'AT',overlord:'FR'}];assert.equal(s.aiStalemateReady('AT','RU',70),false);g.protectorates=[];
+ g.peaceOffers=[{from:'AT',to:'RU',reparations:{treasury:1}}];assert.equal(s.aiStalemateReady('AT','RU',70),false);g.peaceOffers=[];
+ g.surrenderSettlements=[{winner:'AT',defeated:'RU',provinces:[]}];assert.equal(s.aiStalemateReady('AT','RU',70),false);g.surrenderSettlements=[];
+ assert.equal(s.aiStalemateReady('AT','RU',70),true,'unlinked independent conflicts do not constitute allied obligation');});

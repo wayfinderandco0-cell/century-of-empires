@@ -1,0 +1,7181 @@
+{
+  "referenceYear": 1780,
+  "base": {
+    "commit": "6c2b12acd74d87551b1e79c53e1389ae7dcf268c",
+    "tree": "104fb0e7da995420deb29965333c41930b2ad0cc",
+    "world": "40d08a60f80ed7bca714fc41e9819f5e9ed0c8d6",
+    "atlas": "96fbc2925e0be57e4fe29eac87e4ae2f6379b30f",
+    "server": "d9d10a56a8a74a95b39ad8380c7f64e691ff4028",
+    "terrain": "fdcaede91579299ad13ed9f9c624f3bdf67eff5f"
+  },
+  "source": {
+    "coast": {
+      "title": "Natural Earth 1:10m physical land vector",
+      "url": "https://naturalearth.s3.amazonaws.com/10m_physical/ne_10m_land.zip",
+      "sha256": "e547d749445eaa0964aba76738090ec88f5e63c4585122170f98c67a7ea922dc",
+      "license": "Public domain",
+      "note": "Topology-preserving 93-point source Bristol Channel coastal arc, historic channel context from charts. Generalized real physical coastline, not exact tidal 1780 estuary or surveyed berth."
+    },
+    "chart1775": {
+      "title": "Murdock Mackenzie, General chart of the St George and Bristol Channels, 1775",
+      "url": "https://www.library.wales/catalogues-searching/about-our-collections/maps/the-librarys-antiquarian-chart-collection",
+      "note": "Period source confirms actual navigable Bristol Channel / Severn estuary, no invented harbor."
+    },
+    "kingRoad": {
+      "title": "A draught of the Bristol Channel from the Holmes to King Road, eighteenth-century Holliday chart",
+      "url": "https://www.davidrumsey.com/luna/servlet/detail/RUMSEY~8~1~374094~90140755%3AA-draught-of-the-Bristol-Channel-fr",
+      "note": "Historic King Road approach to River Avon; factual navigation context, no image reused."
+    }
+  },
+  "bristol": {
+    "oldGroundRing": "M250.05,543.82 L227.85,548.61 L191.49,571.56 L204.67,575.87 L222.09,567.62 L245.02,570.08 L261.41,559.89 L272.98,564.18 L315.19,558.18 L348.36,558.38 L370.66,546.85 L360.76,535.33 L373.39,528.74 L376.40,514.22 L346.36,509.85 L339.30,500.74 L324.04,473.96 L307.07,470.13 L283.02,438.89 L257.38,437.31 L279.67,414.87 L280.51,413.74 L280.17,412.87 L280.49,411.96 L283.91,408.54 L283.36,408.12 L283.43,407.12 L285.62,403.42 L288.85,401.49 L291.10,399.45 L290.55,399.27 L291.05,398.84 L290.09,398.10 L289.36,395.84 L286.80,394.06 L285.79,394.24 L285.19,393.53 L282.45,393.47 L279.92,394.24 L277.80,393.71 L276.97,394.27 L275.26,394.43 L272.78,394.06 L272.08,394.42 L266.33,393.53 L262.42,393.53 L260.47,394.24 L258.97,393.87 L233.71,397.41 L260.21,369.06 L230.29,371.29 L210.50,369.19 L210.35,371.06 L208.13,372.49 L208.13,372.97 L210.86,374.32 L209.50,373.86 L208.13,374.32 L208.64,374.52 L208.32,374.89 L209.33,374.70 L209.42,375.11 L210.35,375.60 L209.31,375.62 L207.20,374.89 L206.71,375.96 L206.95,376.50 L206.45,376.50 L207.37,377.77 L209.50,378.98 L210.50,378.68 L212.56,378.86 L211.19,379.21 L212.39,379.95 L210.69,379.21 L209.07,379.21 L207.54,378.68 L206.45,379.21 L205.39,378.94 L203.46,379.48 L201.03,378.94 L201.01,379.38 L202.15,380.37 L202.72,380.47 L202.53,381.03 L203.54,381.70 L204.75,381.92 L203.38,382.26 L203.89,382.46 L203.54,382.64 L203.89,383.53 L203.29,383.96 L202.21,383.82 L201.67,384.07 L201.08,383.38 L200.13,383.23 L199.66,383.59 L200.49,384.43 L200.15,384.98 L201.65,385.04 L202.02,385.34 L201.84,385.50 L202.47,385.57 L203.49,386.30 L205.68,386.84 L205.94,387.47 L205.25,387.85 L208.34,389.16 L208.99,390.14 L207.77,389.24 L205.82,388.46 L204.39,388.01 L203.38,388.19 L201.67,387.28 L201.53,387.60 L201.01,387.48 L201.01,387.93 L202.80,388.44 L205.25,389.79 L200.46,388.19 L199.91,388.47 L199.31,389.43 L199.47,389.61 L198.67,389.55 L196.96,388.72 L197.10,388.01 L196.19,388.01 L195.56,387.65 L194.54,388.54 L194.88,388.72 L194.62,388.98 L196.24,390.19 L196.25,391.40 L195.24,391.21 L195.73,391.77 L194.94,391.68 L194.37,391.21 L194.03,389.43 L193.43,389.21 L191.50,389.24 L190.63,390.14 L190.82,392.46 L192.88,392.74 L194.03,393.35 L193.58,393.83 L192.54,393.40 L191.14,393.71 L191.28,394.13 L190.78,394.45 L190.77,395.09 L191.84,395.31 L193.04,396.64 L193.87,396.73 L193.53,397.06 L194.37,397.62 L196.16,397.20 L198.04,397.70 L194.54,397.96 L194.88,398.49 L190.82,396.67 L189.94,396.73 L190.13,397.25 L189.75,397.25 L189.11,398.93 L189.45,399.99 L190.63,400.26 L190.29,400.60 L190.63,401.31 L190.30,401.49 L190.72,402.50 L193.21,402.38 L195.38,400.92 L195.70,401.62 L194.88,402.01 L196.78,402.29 L199.22,400.73 L199.64,400.79 L199.43,401.51 L198.32,402.09 L195.54,402.83 L194.97,402.89 L194.52,402.53 L193.34,403.08 L192.66,403.96 L192.88,404.31 L194.46,404.13 L196.41,404.48 L198.20,403.96 L199.22,403.27 L199.82,403.42 L198.30,404.48 L199.39,405.28 L200.65,405.70 L199.68,405.88 L197.27,404.66 L196.41,404.76 L194.78,405.62 L195.24,406.06 L193.87,407.55 L196.25,408.16 L197.34,408.86 L200.33,408.50 L200.82,408.86 L196.91,409.01 L194.73,408.27 L193.00,408.51 L191.13,410.06 L192.34,410.60 L193.34,410.43 L193.89,410.65 L193.75,411.33 L195.16,411.78 L197.77,411.64 L194.42,412.09 L192.66,410.96 L192.02,410.89 L190.13,411.64 L189.36,413.25 L188.93,413.55 L189.62,414.10 L187.91,414.26 L192.51,414.26 L191.31,415.12 L192.29,415.27 L193.59,414.73 L194.37,414.79 L192.55,415.51 L189.64,415.91 L190.13,416.50 L191.99,417.02 L188.77,417.02 L189.47,417.44 L189.62,417.98 L186.82,417.02 L185.28,417.56 L181.48,417.79 L180.09,418.69 L180.43,419.28 L181.94,419.72 L183.51,419.24 L188.51,419.79 L192.15,418.80 L194.97,419.45 L197.27,419.28 L194.70,419.64 L191.91,419.15 L189.28,420.14 L190.13,420.83 L189.94,421.02 L187.60,420.31 L185.75,420.62 L185.87,421.21 L189.56,422.93 L191.06,423.11 L192.17,422.39 L191.65,423.25 L194.03,424.28 L195.88,423.47 L199.98,420.61 L201.13,420.30 L203.07,419.00 L204.09,418.84 L204.96,417.63 L207.78,416.18 L205.08,418.25 L204.84,418.75 L206.77,419.27 L210.86,418.76 L206.95,419.64 L205.32,419.45 L202.87,420.14 L203.35,420.52 L201.80,421.53 L200.49,423.08 L201.51,423.44 L204.75,422.56 L201.90,423.70 L200.15,423.25 L199.13,424.81 L199.47,424.96 L200.57,424.11 L200.97,425.06 L201.37,425.23 L202.07,424.88 L205.76,425.15 L209.15,422.56 L207.81,424.00 L205.57,425.53 L202.74,425.33 L199.42,425.68 L198.79,426.17 L198.90,426.38 L198.11,426.69 L197.42,427.71 L199.64,427.71 L197.27,427.88 L196.55,428.50 L195.98,429.95 L196.07,430.45 L198.04,429.93 L198.53,430.19 L196.88,430.96 L197.10,431.29 L196.21,432.16 L195.73,433.19 L197.36,432.11 L198.11,431.98 L196.90,433.42 L197.57,434.52 L196.43,434.26 L193.48,437.10 L193.21,438.08 L193.62,438.20 L194.03,437.76 L194.01,437.21 L195.09,436.51 L195.24,436.05 L196.59,435.73 L193.48,438.74 L193.69,439.30 L194.09,439.46 L196.59,438.28 L194.03,440.47 L194.37,441.67 L195.88,442.48 L199.47,440.47 L198.24,441.86 L196.34,442.64 L195.21,444.05 L193.87,444.69 L194.15,445.03 L194.05,445.52 L192.85,447.38 L193.20,447.90 L192.85,448.62 L193.00,450.24 L191.13,451.44 L191.00,451.91 L191.60,453.81 L196.21,453.57 L209.55,442.00 L217.71,448.76 L208.70,459.63 L214.61,466.15 L244.71,470.37 L261.69,485.32 L258.05,498.89 L221.16,496.79 L216.45,511.92 L230.02,524.19 L204.12,531.19 L211.13,540.10 L250.05,543.82Z ",
+    "newGroundRing": "M227.85,548.61 L191.49,571.56 L204.67,575.87 L222.09,567.62 L245.02,570.08 L261.41,559.89 L272.98,564.18 L315.19,558.18 L348.36,558.38 L370.66,546.85 L360.76,535.33 L373.39,528.74 L376.40,514.22 L346.36,509.85 L339.30,500.74 L324.04,473.96 L307.07,470.13 L283.02,438.89 L257.38,437.31 L279.67,414.87 L280.51,413.74 L280.17,412.87 L280.49,411.96 L283.91,408.54 L283.36,408.12 L283.43,407.12 L285.62,403.42 L288.85,401.49 L291.10,399.45 L290.55,399.27 L291.05,398.84 L290.09,398.10 L289.36,395.84 L286.80,394.06 L285.79,394.24 L285.19,393.53 L282.45,393.47 L279.92,394.24 L277.80,393.71 L276.97,394.27 L275.26,394.43 L272.78,394.06 L272.08,394.42 L266.33,393.53 L262.42,393.53 L260.47,394.24 L258.97,393.87 L233.71,397.41 L260.21,369.06 L230.29,371.29 L210.50,369.19 L210.35,371.06 L208.13,372.49 L208.13,372.97 L210.86,374.32 L209.50,373.86 L208.13,374.32 L208.64,374.52 L208.32,374.89 L209.33,374.70 L209.42,375.11 L210.35,375.60 L209.31,375.62 L207.20,374.89 L206.71,375.96 L206.95,376.50 L206.45,376.50 L207.37,377.77 L209.50,378.98 L210.50,378.68 L212.56,378.86 L211.19,379.21 L212.39,379.95 L210.69,379.21 L209.07,379.21 L207.54,378.68 L206.45,379.21 L205.39,378.94 L203.46,379.48 L201.03,378.94 L201.01,379.38 L202.15,380.37 L202.72,380.47 L202.53,381.03 L203.54,381.70 L204.75,381.92 L203.38,382.26 L203.89,382.46 L203.54,382.64 L203.89,383.53 L203.29,383.96 L202.21,383.82 L201.67,384.07 L201.08,383.38 L200.13,383.23 L199.66,383.59 L200.49,384.43 L200.15,384.98 L201.65,385.04 L202.02,385.34 L201.84,385.50 L202.47,385.57 L203.49,386.30 L205.68,386.84 L205.94,387.47 L205.25,387.85 L208.34,389.16 L208.99,390.14 L207.77,389.24 L205.82,388.46 L204.39,388.01 L203.38,388.19 L201.67,387.28 L201.53,387.60 L201.01,387.48 L201.01,387.93 L202.80,388.44 L205.25,389.79 L200.46,388.19 L199.91,388.47 L199.31,389.43 L199.47,389.61 L198.67,389.55 L196.96,388.72 L197.10,388.01 L196.19,388.01 L195.56,387.65 L194.54,388.54 L194.88,388.72 L194.62,388.98 L196.24,390.19 L196.25,391.40 L195.24,391.21 L195.73,391.77 L194.94,391.68 L194.37,391.21 L194.03,389.43 L193.43,389.21 L191.50,389.24 L190.63,390.14 L190.82,392.46 L192.88,392.74 L194.03,393.35 L193.58,393.83 L192.54,393.40 L191.14,393.71 L191.28,394.13 L190.78,394.45 L190.77,395.09 L191.84,395.31 L193.04,396.64 L193.87,396.73 L193.53,397.06 L194.37,397.62 L196.16,397.20 L198.04,397.70 L194.54,397.96 L194.88,398.49 L190.82,396.67 L189.94,396.73 L190.13,397.25 L189.75,397.25 L189.11,398.93 L189.45,399.99 L190.63,400.26 L190.29,400.60 L190.63,401.31 L190.30,401.49 L190.72,402.50 L193.21,402.38 L195.38,400.92 L195.70,401.62 L194.88,402.01 L196.78,402.29 L199.22,400.73 L199.64,400.79 L199.43,401.51 L198.32,402.09 L195.54,402.83 L194.97,402.89 L194.52,402.53 L193.34,403.08 L192.66,403.96 L192.88,404.31 L194.46,404.13 L196.41,404.48 L198.20,403.96 L199.22,403.27 L199.82,403.42 L198.30,404.48 L199.39,405.28 L200.65,405.70 L199.68,405.88 L197.27,404.66 L196.41,404.76 L194.78,405.62 L195.24,406.06 L193.87,407.55 L196.25,408.16 L197.34,408.86 L200.33,408.50 L200.82,408.86 L196.91,409.01 L194.73,408.27 L193.00,408.51 L191.13,410.06 L192.34,410.60 L193.34,410.43 L193.89,410.65 L193.75,411.33 L195.16,411.78 L197.77,411.64 L194.42,412.09 L192.66,410.96 L192.02,410.89 L190.13,411.64 L189.36,413.25 L188.93,413.55 L189.62,414.10 L187.91,414.26 L192.51,414.26 L191.31,415.12 L192.29,415.27 L193.59,414.73 L194.37,414.79 L192.55,415.51 L189.64,415.91 L190.13,416.50 L191.99,417.02 L188.77,417.02 L189.47,417.44 L189.62,417.98 L186.82,417.02 L185.28,417.56 L181.48,417.79 L180.09,418.69 L180.43,419.28 L181.94,419.72 L183.51,419.24 L188.51,419.79 L192.15,418.80 L194.97,419.45 L197.27,419.28 L194.70,419.64 L191.91,419.15 L189.28,420.14 L190.13,420.83 L189.94,421.02 L187.60,420.31 L185.75,420.62 L185.87,421.21 L189.56,422.93 L191.06,423.11 L192.17,422.39 L191.65,423.25 L194.03,424.28 L195.88,423.47 L199.98,420.61 L201.13,420.30 L203.07,419.00 L204.09,418.84 L204.96,417.63 L207.78,416.18 L205.08,418.25 L204.84,418.75 L206.77,419.27 L210.86,418.76 L206.95,419.64 L205.32,419.45 L202.87,420.14 L203.35,420.52 L201.80,421.53 L200.49,423.08 L201.51,423.44 L204.75,422.56 L201.90,423.70 L200.15,423.25 L199.13,424.81 L199.47,424.96 L200.57,424.11 L200.97,425.06 L201.37,425.23 L202.07,424.88 L205.76,425.15 L209.15,422.56 L207.81,424.00 L205.57,425.53 L202.74,425.33 L199.42,425.68 L198.79,426.17 L198.90,426.38 L198.11,426.69 L197.42,427.71 L199.64,427.71 L197.27,427.88 L196.55,428.50 L195.98,429.95 L196.07,430.45 L198.04,429.93 L198.53,430.19 L196.88,430.96 L197.10,431.29 L196.21,432.16 L195.73,433.19 L197.36,432.11 L198.11,431.98 L196.90,433.42 L197.57,434.52 L196.43,434.26 L193.48,437.10 L193.21,438.08 L193.62,438.20 L194.03,437.76 L194.01,437.21 L195.09,436.51 L195.24,436.05 L196.59,435.73 L193.48,438.74 L193.69,439.30 L194.09,439.46 L196.59,438.28 L194.03,440.47 L194.37,441.67 L195.88,442.48 L199.47,440.47 L198.24,441.86 L196.34,442.64 L195.21,444.05 L193.87,444.69 L194.15,445.03 L194.05,445.52 L192.85,447.38 L193.20,447.90 L192.85,448.62 L193.00,450.24 L191.13,451.44 L191.00,451.91 L191.60,453.81 L196.21,453.57 L209.55,442.00 L217.71,448.76 L208.70,459.63 L214.61,466.15 L244.71,470.37 L261.69,485.32 L258.05,498.89 L221.16,496.79 L216.45,511.92 L230.02,524.19 L204.12,531.19 L211.13,540.10 L212.433664,539.967272 L214.131561,538.961692 L216.718255,538.942623 L217.319530,538.623854 L217.880451,538.828205 L218.674417,537.876941 L218.725868,537.324125 L219.540011,536.995747 L224.117168,536.913864 L224.966621,536.656342 L224.488425,536.075539 L225.644568,536.335940 L226.488977,535.722160 L226.664517,536.078271 L226.322516,536.488872 L226.552534,536.755536 L227.843864,536.960265 L226.137897,537.113102 L227.723810,538.216846 L230.568770,538.029640 L232.892154,538.512125 L233.792049,538.250467 L233.277535,539.056121 L230.061318,539.413782 L229.721335,538.942623 L229.199759,539.413782 L228.353333,539.566249 L228.640856,540.431607 L228.168714,540.631061 L228.353333,540.935605 L230.568770,541.309816 L230.662593,541.073345 L231.415196,541.225563 L232.524932,540.703580 L233.800120,540.935605 L234.389289,540.649191 L234.883626,540.970042 L236.170920,540.770655 L235.543414,540.148678 L235.789574,539.800350 L239.138959,539.413782 L241.240396,540.763404 L242.046468,542.375513 L243.092647,542.806182 L243.891656,542.701246 L246.513660,544.281375 L253.158962,544.744642 L254.908309,544.332860 L255.752718,544.447561 L256.366099,543.687759 L256.052346,543.214967 L260.962424,540.770655 L261.739240,541.225563 L263.837650,541.145833 L267.447319,540.243904 L270.705907,538.122338 L272.182865,537.571475 L273.175575,536.755536 L274.704993,536.526191 L275.150905,536.292241 L275.258852,535.877007 L275.623047,536.075539 L275.494923,536.586263 L273.599292,537.134934 L271.333413,538.623854 L270.737182,539.529949 L270.058225,539.781297 L267.868009,541.891244 L265.328731,542.559203 L262.293099,544.518002 L261.501151,544.427693 L260.962424,544.744642 L261.336708,544.965816 L260.637574,545.577630 L260.528618,546.125964 L259.793166,546.106128 L260.071609,546.368471 L260.345008,548.089602 L259.793166,548.990885 L259.453183,548.839828 L259.793166,548.524152 L259.608546,548.373026 L258.908404,548.643779 L250.789171,549.128436 L249.569470,548.607802 L241.264608,547.769193 L231.764259,548.567327 L229.875690,548.990885 L230.338752,549.424153 L230.029035,549.934488 L229.199759,549.894964 L227.850000,548.610000Z ",
+    "sourceRingIndex": 2,
+    "sourceVertexIndices": [
+      1444,
+      1178
+    ],
+    "sourceRawVertices": 267,
+    "sourceSimplifiedVertices": 93,
+    "simplification": "GEOS topology-preserving .18 map units, previous outer endpoints exact, natural Severn and Bristol Channel context.",
+    "oldHomeRows": [
+      {
+        "id": "bristol",
+        "name": "Bristol",
+        "owner": "GB",
+        "lat": 51.45,
+        "lon": -2.59,
+        "x": 270.5,
+        "y": 543.29,
+        "path": "M227.58,516.28 L244.08,543.25 L250.05,543.82 L245.08,544.89 L256.22,563.11 L261.41,559.89 L272.98,564.18 L301.50,560.12 L300.74,525.08 L229.73,511.74 L227.58,516.28Z M297.81,584.14 L286.77,579.82 L289.01,586.66 L297.81,584.14Z",
+        "terrain": "plains",
+        "resource": "food",
+        "neighbors": [
+          "manchester",
+          "plymouth",
+          "dublin",
+          "nantes",
+          "oxford"
+        ]
+      },
+      {
+        "id": "plymouth",
+        "name": "Plymouth",
+        "owner": "GB",
+        "lat": 50.38,
+        "lon": -4.14,
+        "x": 232.07,
+        "y": 566.79,
+        "path": "M264.32,599.88 L253.00,598.41 L220.85,602.98 L223.35,618.16 L241.47,621.95 L264.32,599.88Z M245.08,544.89 L227.85,548.61 L191.49,571.56 L204.67,575.87 L222.09,567.62 L245.02,570.08 L256.22,563.11 L245.08,544.89Z M227.58,516.28 L224.21,518.94 L230.02,524.19 L211.06,529.31 L205.87,533.41 L211.13,540.10 L244.08,543.25 L227.58,516.28Z",
+        "terrain": "plains",
+        "resource": "food",
+        "neighbors": [
+          "bristol",
+          "dublin",
+          "nantes"
+        ],
+        "territoryWeight": 0.75,
+        "baseYield": 2
+      }
+    ],
+    "newHomePaths": {
+      "bristol": "M243.891656,542.701246 L244.937162,543.331311 L244.938203,543.331939 L246.51366,544.281375 L247.566166,544.354749 L253.158962,544.744642 L254.908309,544.33286 L255.752718,544.447561 L256.366099,543.687759 L256.052346,543.214967 L260.962424,540.770655 L261.73924,541.225563 L263.83765,541.145833 L267.447319,540.243904 L270.705907,538.122338 L272.182865,537.571475 L273.175575,536.755536 L274.704993,536.526191 L275.150905,536.292241 L275.258852,535.877007 L275.623047,536.075539 L275.494923,536.586263 L273.599292,537.134934 L271.333413,538.623854 L270.737182,539.529949 L270.058225,539.781297 L267.868009,541.891244 L265.328731,542.559203 L262.293099,544.518002 L261.501151,544.427693 L260.962424,544.744642 L261.336708,544.965816 L260.637574,545.57763 L260.528618,546.125964 L259.793166,546.106128 L260.071609,546.368471 L260.345008,548.089602 L259.793166,548.990885 L259.453183,548.839828 L259.793166,548.524152 L259.608546,548.373026 L258.908404,548.643779 L250.789171,549.128436 L249.56947,548.607802 L247.207283,548.369273 L256.22,563.11 L261.41,559.89 L272.98,564.18 L301.5,560.12 L300.74,525.08 L229.73,511.74 L227.58,516.28 L243.755238,542.719162Z",
+      "plymouth": "M231.764259,548.567327 L229.87569,548.990885 L230.338752,549.424153 L230.029035,549.934488 L229.199759,549.894964 L227.85,548.61 L191.49,571.56 L204.67,575.87 L222.09,567.62 L245.02,570.08 L256.22,563.11 L247.207283,548.369273 L241.264608,547.769193Z M230.02,524.19 L211.051679,529.316573 L205.87,533.41 L211.13,540.1 L212.433664,539.967272 L214.131561,538.961692 L216.718255,538.942623 L217.31953,538.623854 L217.880451,538.828205 L218.674417,537.876941 L218.725868,537.324125 L219.540011,536.995747 L224.117168,536.913864 L224.966621,536.656342 L224.488425,536.075539 L225.644568,536.33594 L226.488977,535.72216 L226.664517,536.078271 L226.322516,536.488872 L226.552534,536.755536 L227.843864,536.960265 L226.137897,537.113102 L227.72381,538.216846 L230.56877,538.02964 L232.892154,538.512125 L233.792049,538.250467 L233.277535,539.056121 L230.061318,539.413782 L229.721335,538.942623 L229.199759,539.413782 L228.353333,539.566249 L228.640856,540.431607 L228.168714,540.631061 L228.353333,540.935605 L230.56877,541.309816 L230.662593,541.073345 L231.415196,541.225563 L232.524932,540.70358 L233.80012,540.935605 L234.389289,540.649191 L234.883626,540.970042 L236.17092,540.770655 L235.543414,540.148678 L235.789574,539.80035 L239.138959,539.413782 L241.240396,540.763404 L242.046468,542.375513 L243.092647,542.806182 L243.755238,542.719162 L227.58,516.28 L224.21201,518.938413Z"
+    },
+    "stats": {
+      "bristol": {
+        "area": 2477.2691223683587,
+        "components": 1,
+        "valid": true
+      },
+      "plymouth": {
+        "area": 1311.1193793402324,
+        "components": 2,
+        "valid": true
+      }
+    },
+    "oldUnion": 3997.410049999999,
+    "newUnion": 3788.3884972519186,
+    "adjacentSliverAssignedBristol": 2.4147401722623716,
+    "overlap": 0,
+    "gap": 0,
+    "extra": 0,
+    "approach": {
+      "x": 267,
+      "y": 542,
+      "validFromYear": 1780,
+      "referenceYear": 1780,
+      "sources": [
+        "bristolChannelMackenzie1775",
+        "bristolKingRoad1728",
+        "bristolPhysicalLand10m"
+      ],
+      "note": "Source-water outer Severn/King Road strategic offshore approach near historical Avon entrance; 3.73 map units from Bristol settlement, not an exact inner harbor berth or artificial canal."
+    },
+    "approachLongitude": -2.731165904637492,
+    "approachLatitude": 51.50775271444392,
+    "approachAnchorDistance": 3.7301608544404496,
+    "channelPath": {
+      "rawCount": 237,
+      "gridDistance": 60.44974746830582,
+      "simple": [
+        {
+          "x": 267,
+          "y": 542
+        },
+        {
+          "x": 255.5,
+          "y": 544.5
+        },
+        {
+          "x": 253.25,
+          "y": 544.75
+        },
+        {
+          "x": 208,
+          "y": 544
+        }
+      ],
+      "step": 0.25,
+      "bounds": {
+        "x0": 205,
+        "y0": 532,
+        "W": 281,
+        "H": 85
+      },
+      "start": {
+        "x": 267,
+        "y": 542
+      },
+      "end": {
+        "x": 208,
+        "y": 544
+      },
+      "dublinPrefix": {
+        "key": "dublin:plymouth",
+        "last": 20
+      },
+      "localWaterDetours": [
+        {
+          "from": {
+            "x": 255.7653,
+            "y": 544.4411
+          },
+          "to": {
+            "x": 255.6987,
+            "y": 544.4541
+          },
+          "via": {
+            "x": 255.742,
+            "y": 544.48
+          },
+          "reference": "Source coastline vertex 255.752718,544.447561: exact closed-ring intersection detected between dense sample points; keep explicit safe side clearance."
+        }
+      ]
+    },
+    "limitations": "Generalized source physical coastline, historically corroborated natural channel; existing port is strategic outer King Road, not exact Avon berth. No new ownership, no new port ID, no resource changes; French phantom regions handled separately in already approved Western France correction. Both British home cells remain same owners/anchors."
+  },
+  "plans": {
+    "barcelona:lisbon": {
+      "from": "barcelona",
+      "to": "lisbon",
+      "startPrefix": null,
+      "endPrefix": null,
+      "entryPoint": null,
+      "controls": [
+        {
+          "name": "Gibraltar historic water corridor source vertex 116",
+          "x": 295.948,
+          "y": 835.366,
+          "round": true
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 117",
+          "x": 294.973,
+          "y": 835.589,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 118",
+          "x": 293.999,
+          "y": 835.813,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 119",
+          "x": 293.025,
+          "y": 836.036,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 120",
+          "x": 292.05,
+          "y": 836.259,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 121",
+          "x": 291.076,
+          "y": 836.483,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 122",
+          "x": 290.102,
+          "y": 836.706,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 123",
+          "x": 289.128,
+          "y": 836.929,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 124",
+          "x": 288.153,
+          "y": 837.152,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 125",
+          "x": 287.179,
+          "y": 837.376,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 126",
+          "x": 286.205,
+          "y": 837.599,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 127",
+          "x": 285.23,
+          "y": 837.822,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 128",
+          "x": 284.256,
+          "y": 838.045,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 129",
+          "x": 283.282,
+          "y": 838.269,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 130",
+          "x": 282.308,
+          "y": 838.492,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 131",
+          "x": 281.333,
+          "y": 838.715,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 132",
+          "x": 280.359,
+          "y": 838.939,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 133",
+          "x": 279.385,
+          "y": 839.162,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 134",
+          "x": 278.41,
+          "y": 839.385,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 135",
+          "x": 277.436,
+          "y": 839.608,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 136",
+          "x": 276.462,
+          "y": 839.831,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 137",
+          "x": 275.486,
+          "y": 840.05,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 138",
+          "x": 274.511,
+          "y": 840.266,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 139",
+          "x": 273.533,
+          "y": 840.475,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 140",
+          "x": 272.555,
+          "y": 840.68,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 141",
+          "x": 271.575,
+          "y": 840.878,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 142",
+          "x": 270.594,
+          "y": 841.07,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 143",
+          "x": 269.612,
+          "y": 841.256,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 144",
+          "x": 268.628,
+          "y": 841.431,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 145",
+          "x": 267.643,
+          "y": 841.6,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 146",
+          "x": 266.656,
+          "y": 841.759,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 147",
+          "x": 265.667,
+          "y": 841.905,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 148",
+          "x": 264.677,
+          "y": 842.041,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 149",
+          "x": 263.685,
+          "y": 842.166,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 150",
+          "x": 262.691,
+          "y": 842.271,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 151",
+          "x": 261.696,
+          "y": 842.359,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 152",
+          "x": 260.699,
+          "y": 842.435,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 153",
+          "x": 259.702,
+          "y": 842.503,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 154",
+          "x": 258.705,
+          "y": 842.572,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 155",
+          "x": 257.707,
+          "y": 842.641,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 156",
+          "x": 256.71,
+          "y": 842.71,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 157",
+          "x": 255.713,
+          "y": 842.778,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 158",
+          "x": 254.716,
+          "y": 842.847,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 159",
+          "x": 253.719,
+          "y": 842.916,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 160",
+          "x": 252.722,
+          "y": 842.985,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 161",
+          "x": 251.724,
+          "y": 843.053,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 162",
+          "x": 250.727,
+          "y": 843.122,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 163",
+          "x": 249.73,
+          "y": 843.191,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 164",
+          "x": 248.733,
+          "y": 843.26,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 165",
+          "x": 247.736,
+          "y": 843.329,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 166",
+          "x": 246.738,
+          "y": 843.397,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 167",
+          "x": 245.741,
+          "y": 843.466,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 168",
+          "x": 244.744,
+          "y": 843.535,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 169",
+          "x": 243.747,
+          "y": 843.604,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 170",
+          "x": 242.75,
+          "y": 843.67,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 171",
+          "x": 241.752,
+          "y": 843.731,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 172",
+          "x": 240.754,
+          "y": 843.787,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 173",
+          "x": 239.756,
+          "y": 843.838,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 174",
+          "x": 238.757,
+          "y": 843.883,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 175",
+          "x": 237.758,
+          "y": 843.921,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 176",
+          "x": 236.759,
+          "y": 843.953,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 177",
+          "x": 235.76,
+          "y": 843.977,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 178",
+          "x": 234.761,
+          "y": 843.993,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 179",
+          "x": 233.761,
+          "y": 843.999,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 180",
+          "x": 232.762,
+          "y": 844,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 181",
+          "x": 231.762,
+          "y": 844,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 182",
+          "x": 230.762,
+          "y": 844,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 183",
+          "x": 229.763,
+          "y": 844,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 184",
+          "x": 228.763,
+          "y": 844,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 185",
+          "x": 227.764,
+          "y": 844,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 186",
+          "x": 226.764,
+          "y": 844,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 187",
+          "x": 225.765,
+          "y": 844,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 188",
+          "x": 224.765,
+          "y": 844,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 189",
+          "x": 223.766,
+          "y": 844,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 190",
+          "x": 222.766,
+          "y": 844,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 191",
+          "x": 221.767,
+          "y": 844,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 192",
+          "x": 220.767,
+          "y": 844,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 193",
+          "x": 219.767,
+          "y": 844,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 194",
+          "x": 218.768,
+          "y": 844,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 195",
+          "x": 217.768,
+          "y": 844,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 196",
+          "x": 216.769,
+          "y": 844,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 197",
+          "x": 215.769,
+          "y": 844,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 198",
+          "x": 214.77,
+          "y": 844,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 199",
+          "x": 213.77,
+          "y": 844,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 200",
+          "x": 212.771,
+          "y": 844,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 201",
+          "x": 211.771,
+          "y": 844,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 202",
+          "x": 210.772,
+          "y": 844,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 203",
+          "x": 209.772,
+          "y": 844,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 204",
+          "x": 208.772,
+          "y": 844,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 205",
+          "x": 207.773,
+          "y": 844,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 206",
+          "x": 206.773,
+          "y": 844,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 207",
+          "x": 205.774,
+          "y": 844,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 208",
+          "x": 204.774,
+          "y": 844,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 209",
+          "x": 203.775,
+          "y": 844,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 210",
+          "x": 202.775,
+          "y": 844,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 211",
+          "x": 201.776,
+          "y": 844,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 212",
+          "x": 200.776,
+          "y": 844,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 213",
+          "x": 199.777,
+          "y": 844,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 214",
+          "x": 198.777,
+          "y": 844,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 215",
+          "x": 197.777,
+          "y": 844,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 216",
+          "x": 196.778,
+          "y": 844,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 217",
+          "x": 195.778,
+          "y": 844,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 218",
+          "x": 194.779,
+          "y": 844,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 219",
+          "x": 193.779,
+          "y": 844,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 220",
+          "x": 192.78,
+          "y": 844,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 221",
+          "x": 191.78,
+          "y": 844,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 222",
+          "x": 190.781,
+          "y": 844,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 223",
+          "x": 189.781,
+          "y": 844,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 224",
+          "x": 188.782,
+          "y": 844,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 225",
+          "x": 187.782,
+          "y": 844,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 226",
+          "x": 186.782,
+          "y": 844,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 227",
+          "x": 185.783,
+          "y": 844,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 228",
+          "x": 184.783,
+          "y": 844,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 229",
+          "x": 183.784,
+          "y": 844,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 230",
+          "x": 182.784,
+          "y": 844.005,
+          "round": true
+        },
+        {
+          "name": "Atlantic Iberian corridor source vertex 40",
+          "x": 119.619,
+          "y": 835.073,
+          "round": true
+        },
+        {
+          "name": "Atlantic Iberian corridor source vertex 39",
+          "x": 118.768,
+          "y": 834.55,
+          "round": false
+        },
+        {
+          "name": "Atlantic Iberian corridor source vertex 38",
+          "x": 117.918,
+          "y": 834.026,
+          "round": false
+        },
+        {
+          "name": "Atlantic Iberian corridor source vertex 37",
+          "x": 117.068,
+          "y": 833.503,
+          "round": false
+        },
+        {
+          "name": "Atlantic Iberian corridor source vertex 36",
+          "x": 116.217,
+          "y": 832.98,
+          "round": false
+        },
+        {
+          "name": "Atlantic Iberian corridor source vertex 35",
+          "x": 115.367,
+          "y": 832.455,
+          "round": false
+        },
+        {
+          "name": "Atlantic Iberian corridor source vertex 34",
+          "x": 114.525,
+          "y": 831.919,
+          "round": false
+        },
+        {
+          "name": "Atlantic Iberian corridor source vertex 33",
+          "x": 113.696,
+          "y": 831.363,
+          "round": false
+        },
+        {
+          "name": "Atlantic Iberian corridor source vertex 32",
+          "x": 112.883,
+          "y": 830.783,
+          "round": false
+        },
+        {
+          "name": "Atlantic Iberian corridor source vertex 31",
+          "x": 112.09,
+          "y": 830.176,
+          "round": false
+        },
+        {
+          "name": "Atlantic Iberian corridor source vertex 30",
+          "x": 111.325,
+          "y": 829.534,
+          "round": false
+        },
+        {
+          "name": "Atlantic Iberian corridor source vertex 29",
+          "x": 110.573,
+          "y": 828.877,
+          "round": false
+        },
+        {
+          "name": "Atlantic Iberian corridor source vertex 28",
+          "x": 109.822,
+          "y": 828.219,
+          "round": false
+        },
+        {
+          "name": "Atlantic Iberian corridor source vertex 27",
+          "x": 109.07,
+          "y": 827.562,
+          "round": false
+        },
+        {
+          "name": "Atlantic Iberian corridor source vertex 26",
+          "x": 108.319,
+          "y": 826.904,
+          "round": false
+        },
+        {
+          "name": "Atlantic Iberian corridor source vertex 25",
+          "x": 107.567,
+          "y": 826.246,
+          "round": false
+        },
+        {
+          "name": "Atlantic Iberian corridor source vertex 24",
+          "x": 106.816,
+          "y": 825.589,
+          "round": false
+        },
+        {
+          "name": "Atlantic Iberian corridor source vertex 23",
+          "x": 106.091,
+          "y": 824.903,
+          "round": false
+        },
+        {
+          "name": "Atlantic Iberian corridor source vertex 22",
+          "x": 105.472,
+          "y": 824.121,
+          "round": false
+        },
+        {
+          "name": "Atlantic Iberian corridor source vertex 21",
+          "x": 104.994,
+          "y": 823.246,
+          "round": false
+        },
+        {
+          "name": "Atlantic Iberian corridor source vertex 20",
+          "x": 104.671,
+          "y": 822.303,
+          "round": false
+        },
+        {
+          "name": "Atlantic Iberian corridor source vertex 19",
+          "x": 104.465,
+          "y": 821.326,
+          "round": false
+        },
+        {
+          "name": "Atlantic Iberian corridor source vertex 18",
+          "x": 104.269,
+          "y": 820.346,
+          "round": false
+        },
+        {
+          "name": "Atlantic Iberian corridor source vertex 17",
+          "x": 104.073,
+          "y": 819.367,
+          "round": false
+        },
+        {
+          "name": "Atlantic Iberian corridor source vertex 16",
+          "x": 103.878,
+          "y": 818.388,
+          "round": false
+        },
+        {
+          "name": "Atlantic Iberian corridor source vertex 15",
+          "x": 103.682,
+          "y": 817.409,
+          "round": false
+        },
+        {
+          "name": "Atlantic Iberian corridor source vertex 14",
+          "x": 103.486,
+          "y": 816.43,
+          "round": false
+        },
+        {
+          "name": "Atlantic Iberian corridor source vertex 13",
+          "x": 103.297,
+          "y": 815.449,
+          "round": false
+        },
+        {
+          "name": "Atlantic Iberian corridor source vertex 12",
+          "x": 103.143,
+          "y": 814.463,
+          "round": false
+        },
+        {
+          "name": "Atlantic Iberian corridor source vertex 11",
+          "x": 103.026,
+          "y": 813.471,
+          "round": false
+        },
+        {
+          "name": "Atlantic Iberian corridor source vertex 10",
+          "x": 102.944,
+          "y": 812.476,
+          "round": false
+        },
+        {
+          "name": "Atlantic Iberian corridor source vertex 9",
+          "x": 102.89,
+          "y": 811.479,
+          "round": false
+        },
+        {
+          "name": "Atlantic Iberian corridor source vertex 8",
+          "x": 102.847,
+          "y": 810.481,
+          "round": false
+        },
+        {
+          "name": "Atlantic Iberian corridor source vertex 7",
+          "x": 102.804,
+          "y": 809.483,
+          "round": false
+        },
+        {
+          "name": "Atlantic Iberian corridor source vertex 6",
+          "x": 102.76,
+          "y": 808.486,
+          "round": false
+        },
+        {
+          "name": "Atlantic Iberian corridor source vertex 5",
+          "x": 102.717,
+          "y": 807.488,
+          "round": false
+        },
+        {
+          "name": "Atlantic Iberian corridor source vertex 4",
+          "x": 102.674,
+          "y": 806.491,
+          "round": false
+        },
+        {
+          "name": "Atlantic Iberian corridor source vertex 3",
+          "x": 102.63,
+          "y": 805.493,
+          "round": false
+        },
+        {
+          "name": "Atlantic Iberian corridor source vertex 2",
+          "x": 102.587,
+          "y": 804.495,
+          "round": false
+        },
+        {
+          "name": "Atlantic Iberian corridor source vertex 1",
+          "x": 102.543,
+          "y": 803.498,
+          "round": true
+        }
+      ],
+      "sourceSlices": [
+        {
+          "key": "algiers:rabat",
+          "fromIndex": 116,
+          "toIndex": 230
+        },
+        {
+          "key": "lisbon:rabat",
+          "fromIndex": 40,
+          "toIndex": 1
+        }
+      ],
+      "trims": {
+        "1": 0.240042,
+        "115": 0.240003,
+        "116": 0.239727,
+        "155": 0.239513
+      },
+      "sources": [
+        "iberia1773",
+        "med1745",
+        "med1764",
+        "atlantic1731"
+      ]
+    },
+    "seville:valencia": {
+      "from": "seville",
+      "to": "valencia",
+      "startPrefix": null,
+      "endPrefix": null,
+      "entryPoint": null,
+      "controls": [
+        {
+          "name": "Gibraltar historic water corridor source vertex 225",
+          "x": 187.782,
+          "y": 844,
+          "round": true
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 224",
+          "x": 188.782,
+          "y": 844,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 223",
+          "x": 189.781,
+          "y": 844,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 222",
+          "x": 190.781,
+          "y": 844,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 221",
+          "x": 191.78,
+          "y": 844,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 220",
+          "x": 192.78,
+          "y": 844,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 219",
+          "x": 193.779,
+          "y": 844,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 218",
+          "x": 194.779,
+          "y": 844,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 217",
+          "x": 195.778,
+          "y": 844,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 216",
+          "x": 196.778,
+          "y": 844,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 215",
+          "x": 197.777,
+          "y": 844,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 214",
+          "x": 198.777,
+          "y": 844,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 213",
+          "x": 199.777,
+          "y": 844,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 212",
+          "x": 200.776,
+          "y": 844,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 211",
+          "x": 201.776,
+          "y": 844,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 210",
+          "x": 202.775,
+          "y": 844,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 209",
+          "x": 203.775,
+          "y": 844,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 208",
+          "x": 204.774,
+          "y": 844,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 207",
+          "x": 205.774,
+          "y": 844,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 206",
+          "x": 206.773,
+          "y": 844,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 205",
+          "x": 207.773,
+          "y": 844,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 204",
+          "x": 208.772,
+          "y": 844,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 203",
+          "x": 209.772,
+          "y": 844,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 202",
+          "x": 210.772,
+          "y": 844,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 201",
+          "x": 211.771,
+          "y": 844,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 200",
+          "x": 212.771,
+          "y": 844,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 199",
+          "x": 213.77,
+          "y": 844,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 198",
+          "x": 214.77,
+          "y": 844,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 197",
+          "x": 215.769,
+          "y": 844,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 196",
+          "x": 216.769,
+          "y": 844,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 195",
+          "x": 217.768,
+          "y": 844,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 194",
+          "x": 218.768,
+          "y": 844,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 193",
+          "x": 219.767,
+          "y": 844,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 192",
+          "x": 220.767,
+          "y": 844,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 191",
+          "x": 221.767,
+          "y": 844,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 190",
+          "x": 222.766,
+          "y": 844,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 189",
+          "x": 223.766,
+          "y": 844,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 188",
+          "x": 224.765,
+          "y": 844,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 187",
+          "x": 225.765,
+          "y": 844,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 186",
+          "x": 226.764,
+          "y": 844,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 185",
+          "x": 227.764,
+          "y": 844,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 184",
+          "x": 228.763,
+          "y": 844,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 183",
+          "x": 229.763,
+          "y": 844,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 182",
+          "x": 230.762,
+          "y": 844,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 181",
+          "x": 231.762,
+          "y": 844,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 180",
+          "x": 232.762,
+          "y": 844,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 179",
+          "x": 233.761,
+          "y": 843.999,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 178",
+          "x": 234.761,
+          "y": 843.993,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 177",
+          "x": 235.76,
+          "y": 843.977,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 176",
+          "x": 236.759,
+          "y": 843.953,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 175",
+          "x": 237.758,
+          "y": 843.921,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 174",
+          "x": 238.757,
+          "y": 843.883,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 173",
+          "x": 239.756,
+          "y": 843.838,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 172",
+          "x": 240.754,
+          "y": 843.787,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 171",
+          "x": 241.752,
+          "y": 843.731,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 170",
+          "x": 242.75,
+          "y": 843.67,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 169",
+          "x": 243.747,
+          "y": 843.604,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 168",
+          "x": 244.744,
+          "y": 843.535,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 167",
+          "x": 245.741,
+          "y": 843.466,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 166",
+          "x": 246.738,
+          "y": 843.397,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 165",
+          "x": 247.736,
+          "y": 843.329,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 164",
+          "x": 248.733,
+          "y": 843.26,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 163",
+          "x": 249.73,
+          "y": 843.191,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 162",
+          "x": 250.727,
+          "y": 843.122,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 161",
+          "x": 251.724,
+          "y": 843.053,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 160",
+          "x": 252.722,
+          "y": 842.985,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 159",
+          "x": 253.719,
+          "y": 842.916,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 158",
+          "x": 254.716,
+          "y": 842.847,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 157",
+          "x": 255.713,
+          "y": 842.778,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 156",
+          "x": 256.71,
+          "y": 842.71,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 155",
+          "x": 257.707,
+          "y": 842.641,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 154",
+          "x": 258.705,
+          "y": 842.572,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 153",
+          "x": 259.702,
+          "y": 842.503,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 152",
+          "x": 260.699,
+          "y": 842.435,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 151",
+          "x": 261.696,
+          "y": 842.359,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 150",
+          "x": 262.691,
+          "y": 842.271,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 149",
+          "x": 263.685,
+          "y": 842.166,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 148",
+          "x": 264.677,
+          "y": 842.041,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 147",
+          "x": 265.667,
+          "y": 841.905,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 146",
+          "x": 266.656,
+          "y": 841.759,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 145",
+          "x": 267.643,
+          "y": 841.6,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 144",
+          "x": 268.628,
+          "y": 841.431,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 143",
+          "x": 269.612,
+          "y": 841.256,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 142",
+          "x": 270.594,
+          "y": 841.07,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 141",
+          "x": 271.575,
+          "y": 840.878,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 140",
+          "x": 272.555,
+          "y": 840.68,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 139",
+          "x": 273.533,
+          "y": 840.475,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 138",
+          "x": 274.511,
+          "y": 840.266,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 137",
+          "x": 275.486,
+          "y": 840.05,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 136",
+          "x": 276.462,
+          "y": 839.831,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 135",
+          "x": 277.436,
+          "y": 839.608,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 134",
+          "x": 278.41,
+          "y": 839.385,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 133",
+          "x": 279.385,
+          "y": 839.162,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 132",
+          "x": 280.359,
+          "y": 838.939,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 131",
+          "x": 281.333,
+          "y": 838.715,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 130",
+          "x": 282.308,
+          "y": 838.492,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 129",
+          "x": 283.282,
+          "y": 838.269,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 128",
+          "x": 284.256,
+          "y": 838.045,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 127",
+          "x": 285.23,
+          "y": 837.822,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 126",
+          "x": 286.205,
+          "y": 837.599,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 125",
+          "x": 287.179,
+          "y": 837.376,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 124",
+          "x": 288.153,
+          "y": 837.152,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 123",
+          "x": 289.128,
+          "y": 836.929,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 122",
+          "x": 290.102,
+          "y": 836.706,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 121",
+          "x": 291.076,
+          "y": 836.483,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 120",
+          "x": 292.05,
+          "y": 836.259,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 119",
+          "x": 293.025,
+          "y": 836.036,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 118",
+          "x": 293.999,
+          "y": 835.813,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 117",
+          "x": 294.973,
+          "y": 835.589,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 116",
+          "x": 295.948,
+          "y": 835.366,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 115",
+          "x": 296.922,
+          "y": 835.143,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 114",
+          "x": 297.896,
+          "y": 834.92,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 113",
+          "x": 298.871,
+          "y": 834.696,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 112",
+          "x": 299.845,
+          "y": 834.473,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 111",
+          "x": 300.819,
+          "y": 834.25,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 110",
+          "x": 301.793,
+          "y": 834.027,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 109",
+          "x": 302.768,
+          "y": 833.803,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 108",
+          "x": 303.742,
+          "y": 833.58,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 107",
+          "x": 304.716,
+          "y": 833.357,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 106",
+          "x": 305.691,
+          "y": 833.135,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 105",
+          "x": 306.666,
+          "y": 832.917,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 104",
+          "x": 307.643,
+          "y": 832.703,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 103",
+          "x": 308.62,
+          "y": 832.495,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 102",
+          "x": 309.599,
+          "y": 832.291,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 101",
+          "x": 310.579,
+          "y": 832.094,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 100",
+          "x": 311.559,
+          "y": 831.9,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 99",
+          "x": 312.541,
+          "y": 831.713,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 98",
+          "x": 313.524,
+          "y": 831.528,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 97",
+          "x": 314.507,
+          "y": 831.352,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 96",
+          "x": 315.491,
+          "y": 831.176,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 95",
+          "x": 316.477,
+          "y": 831.009,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 94",
+          "x": 317.462,
+          "y": 830.842,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 93",
+          "x": 318.449,
+          "y": 830.684,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 92",
+          "x": 319.436,
+          "y": 830.526,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 91",
+          "x": 320.425,
+          "y": 830.377,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 90",
+          "x": 321.413,
+          "y": 830.228,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 89",
+          "x": 322.403,
+          "y": 830.087,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 88",
+          "x": 323.392,
+          "y": 829.947,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 87",
+          "x": 324.383,
+          "y": 829.813,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 86",
+          "x": 325.374,
+          "y": 829.682,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 85",
+          "x": 326.365,
+          "y": 829.554,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 84",
+          "x": 327.357,
+          "y": 829.427,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 83",
+          "x": 328.348,
+          "y": 829.301,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 82",
+          "x": 329.34,
+          "y": 829.175,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 81",
+          "x": 330.331,
+          "y": 829.049,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 80",
+          "x": 331.323,
+          "y": 828.923,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 79",
+          "x": 332.314,
+          "y": 828.796,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 78",
+          "x": 333.306,
+          "y": 828.67,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 77",
+          "x": 334.297,
+          "y": 828.544,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 76",
+          "x": 335.289,
+          "y": 828.418,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 75",
+          "x": 336.281,
+          "y": 828.292,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 74",
+          "x": 337.272,
+          "y": 828.165,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 73",
+          "x": 338.264,
+          "y": 828.039,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 72",
+          "x": 339.255,
+          "y": 827.913,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 71",
+          "x": 340.247,
+          "y": 827.787,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 70",
+          "x": 341.238,
+          "y": 827.661,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 69",
+          "x": 342.23,
+          "y": 827.534,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 68",
+          "x": 343.221,
+          "y": 827.408,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 67",
+          "x": 344.213,
+          "y": 827.282,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 66",
+          "x": 345.204,
+          "y": 827.156,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 65",
+          "x": 346.196,
+          "y": 827.03,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 64",
+          "x": 347.188,
+          "y": 826.903,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 63",
+          "x": 348.179,
+          "y": 826.777,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 62",
+          "x": 349.171,
+          "y": 826.651,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 61",
+          "x": 350.162,
+          "y": 826.525,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 60",
+          "x": 351.154,
+          "y": 826.399,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 59",
+          "x": 352.145,
+          "y": 826.272,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 58",
+          "x": 353.137,
+          "y": 826.146,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 57",
+          "x": 354.128,
+          "y": 826.02,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 56",
+          "x": 355.12,
+          "y": 825.894,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 55",
+          "x": 356.112,
+          "y": 825.768,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 54",
+          "x": 357.103,
+          "y": 825.641,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 53",
+          "x": 358.095,
+          "y": 825.515,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 52",
+          "x": 359.086,
+          "y": 825.389,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 51",
+          "x": 360.078,
+          "y": 825.268,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 50",
+          "x": 361.07,
+          "y": 825.146,
+          "round": false
+        },
+        {
+          "name": "Gibraltar historic water corridor source vertex 49",
+          "x": 362.064,
+          "y": 825.034,
+          "round": true
+        }
+      ],
+      "sourceSlices": [
+        {
+          "key": "algiers:rabat",
+          "fromIndex": 225,
+          "toIndex": 49
+        }
+      ],
+      "trims": {
+        "1": 0.24,
+        "177": 0.24007
+      },
+      "sources": [
+        "iberia1773",
+        "med1745",
+        "med1764",
+        "bonne1780"
+      ]
+    },
+    "naples:venice": {
+      "from": "naples",
+      "to": "venice",
+      "startPrefix": {
+        "key": "naples:salonika",
+        "last": 36
+      },
+      "endPrefix": null,
+      "entryPoint": null,
+      "controls": [
+        {
+          "name": "Otranto Adriatic historic water corridor source vertex 112",
+          "x": 798.144,
+          "y": 771.147,
+          "round": true
+        },
+        {
+          "name": "Otranto Adriatic historic water corridor source vertex 113",
+          "x": 796.646,
+          "y": 769.822,
+          "round": false
+        },
+        {
+          "name": "Otranto Adriatic historic water corridor source vertex 114",
+          "x": 795.148,
+          "y": 768.497,
+          "round": false
+        },
+        {
+          "name": "Otranto Adriatic historic water corridor source vertex 115",
+          "x": 793.65,
+          "y": 767.172,
+          "round": false
+        },
+        {
+          "name": "Otranto Adriatic historic water corridor source vertex 116",
+          "x": 792.153,
+          "y": 765.847,
+          "round": false
+        },
+        {
+          "name": "Otranto Adriatic historic water corridor source vertex 117",
+          "x": 790.655,
+          "y": 764.522,
+          "round": false
+        },
+        {
+          "name": "Otranto Adriatic historic water corridor source vertex 118",
+          "x": 789.157,
+          "y": 763.197,
+          "round": false
+        },
+        {
+          "name": "Otranto Adriatic historic water corridor source vertex 119",
+          "x": 787.659,
+          "y": 761.872,
+          "round": false
+        },
+        {
+          "name": "Otranto Adriatic historic water corridor source vertex 120",
+          "x": 786.161,
+          "y": 760.547,
+          "round": false
+        },
+        {
+          "name": "Otranto Adriatic historic water corridor source vertex 121",
+          "x": 784.663,
+          "y": 759.222,
+          "round": false
+        },
+        {
+          "name": "Otranto Adriatic historic water corridor source vertex 122",
+          "x": 783.166,
+          "y": 757.897,
+          "round": false
+        },
+        {
+          "name": "Otranto Adriatic historic water corridor source vertex 123",
+          "x": 781.668,
+          "y": 756.572,
+          "round": false
+        },
+        {
+          "name": "Otranto Adriatic historic water corridor source vertex 124",
+          "x": 780.17,
+          "y": 755.247,
+          "round": false
+        },
+        {
+          "name": "Otranto Adriatic historic water corridor source vertex 125",
+          "x": 778.672,
+          "y": 753.922,
+          "round": false
+        },
+        {
+          "name": "Otranto Adriatic historic water corridor source vertex 126",
+          "x": 777.174,
+          "y": 752.597,
+          "round": false
+        },
+        {
+          "name": "Otranto Adriatic historic water corridor source vertex 127",
+          "x": 775.676,
+          "y": 751.272,
+          "round": false
+        },
+        {
+          "name": "Otranto Adriatic historic water corridor source vertex 128",
+          "x": 774.179,
+          "y": 749.947,
+          "round": false
+        },
+        {
+          "name": "Otranto Adriatic historic water corridor source vertex 129",
+          "x": 772.681,
+          "y": 748.622,
+          "round": false
+        },
+        {
+          "name": "Otranto Adriatic historic water corridor source vertex 130",
+          "x": 771.183,
+          "y": 747.297,
+          "round": false
+        },
+        {
+          "name": "Otranto Adriatic historic water corridor source vertex 131",
+          "x": 769.685,
+          "y": 745.972,
+          "round": false
+        },
+        {
+          "name": "Otranto Adriatic historic water corridor source vertex 132",
+          "x": 768.187,
+          "y": 744.646,
+          "round": false
+        },
+        {
+          "name": "Otranto Adriatic historic water corridor source vertex 133",
+          "x": 766.69,
+          "y": 743.321,
+          "round": false
+        },
+        {
+          "name": "Otranto Adriatic historic water corridor source vertex 134",
+          "x": 765.192,
+          "y": 741.996,
+          "round": false
+        },
+        {
+          "name": "Otranto Adriatic historic water corridor source vertex 135",
+          "x": 763.694,
+          "y": 740.671,
+          "round": false
+        },
+        {
+          "name": "Otranto Adriatic historic water corridor source vertex 136",
+          "x": 762.196,
+          "y": 739.346,
+          "round": false
+        },
+        {
+          "name": "Otranto Adriatic historic water corridor source vertex 137",
+          "x": 760.698,
+          "y": 738.021,
+          "round": false
+        },
+        {
+          "name": "Otranto Adriatic historic water corridor source vertex 138",
+          "x": 759.2,
+          "y": 736.696,
+          "round": false
+        },
+        {
+          "name": "Otranto Adriatic historic water corridor source vertex 139",
+          "x": 757.703,
+          "y": 735.371,
+          "round": false
+        },
+        {
+          "name": "Otranto Adriatic historic water corridor source vertex 140",
+          "x": 756.205,
+          "y": 734.046,
+          "round": false
+        },
+        {
+          "name": "Otranto Adriatic historic water corridor source vertex 141",
+          "x": 754.707,
+          "y": 732.721,
+          "round": false
+        },
+        {
+          "name": "Otranto Adriatic historic water corridor source vertex 142",
+          "x": 753.209,
+          "y": 731.396,
+          "round": false
+        },
+        {
+          "name": "Otranto Adriatic historic water corridor source vertex 143",
+          "x": 751.711,
+          "y": 730.071,
+          "round": false
+        },
+        {
+          "name": "Otranto Adriatic historic water corridor source vertex 144",
+          "x": 750.213,
+          "y": 728.746,
+          "round": false
+        },
+        {
+          "name": "Otranto Adriatic historic water corridor source vertex 145",
+          "x": 748.716,
+          "y": 727.421,
+          "round": false
+        },
+        {
+          "name": "Otranto Adriatic historic water corridor source vertex 146",
+          "x": 747.218,
+          "y": 726.096,
+          "round": false
+        },
+        {
+          "name": "Otranto Adriatic historic water corridor source vertex 147",
+          "x": 745.72,
+          "y": 724.771,
+          "round": false
+        },
+        {
+          "name": "Otranto Adriatic historic water corridor source vertex 148",
+          "x": 744.222,
+          "y": 723.446,
+          "round": false
+        },
+        {
+          "name": "Otranto Adriatic historic water corridor source vertex 149",
+          "x": 742.716,
+          "y": 722.131,
+          "round": false
+        },
+        {
+          "name": "Otranto Adriatic historic water corridor source vertex 150",
+          "x": 741.173,
+          "y": 720.858,
+          "round": false
+        },
+        {
+          "name": "Otranto Adriatic historic water corridor source vertex 151",
+          "x": 739.584,
+          "y": 719.645,
+          "round": false
+        },
+        {
+          "name": "Otranto Adriatic historic water corridor source vertex 152",
+          "x": 737.955,
+          "y": 718.485,
+          "round": false
+        },
+        {
+          "name": "Otranto Adriatic historic water corridor source vertex 153",
+          "x": 736.284,
+          "y": 717.387,
+          "round": false
+        },
+        {
+          "name": "Otranto Adriatic historic water corridor source vertex 154",
+          "x": 734.575,
+          "y": 716.349,
+          "round": false
+        },
+        {
+          "name": "Otranto Adriatic historic water corridor source vertex 155",
+          "x": 732.832,
+          "y": 715.369,
+          "round": false
+        },
+        {
+          "name": "Otranto Adriatic historic water corridor source vertex 156",
+          "x": 731.052,
+          "y": 714.458,
+          "round": false
+        },
+        {
+          "name": "Otranto Adriatic historic water corridor source vertex 157",
+          "x": 729.249,
+          "y": 713.592,
+          "round": false
+        },
+        {
+          "name": "Otranto Adriatic historic water corridor source vertex 158",
+          "x": 727.442,
+          "y": 712.736,
+          "round": false
+        },
+        {
+          "name": "Otranto Adriatic historic water corridor source vertex 159",
+          "x": 725.635,
+          "y": 711.88,
+          "round": false
+        },
+        {
+          "name": "Otranto Adriatic historic water corridor source vertex 160",
+          "x": 723.828,
+          "y": 711.024,
+          "round": false
+        },
+        {
+          "name": "Otranto Adriatic historic water corridor source vertex 161",
+          "x": 722.02,
+          "y": 710.168,
+          "round": false
+        },
+        {
+          "name": "Otranto Adriatic historic water corridor source vertex 162",
+          "x": 720.213,
+          "y": 709.311,
+          "round": false
+        },
+        {
+          "name": "Otranto Adriatic historic water corridor source vertex 163",
+          "x": 718.406,
+          "y": 708.455,
+          "round": false
+        },
+        {
+          "name": "Otranto Adriatic historic water corridor source vertex 164",
+          "x": 716.598,
+          "y": 707.599,
+          "round": false
+        },
+        {
+          "name": "Otranto Adriatic historic water corridor source vertex 165",
+          "x": 714.791,
+          "y": 706.743,
+          "round": false
+        },
+        {
+          "name": "Otranto Adriatic historic water corridor source vertex 166",
+          "x": 712.984,
+          "y": 705.887,
+          "round": false
+        },
+        {
+          "name": "Otranto Adriatic historic water corridor source vertex 167",
+          "x": 711.177,
+          "y": 705.031,
+          "round": false
+        },
+        {
+          "name": "Otranto Adriatic historic water corridor source vertex 168",
+          "x": 709.369,
+          "y": 704.175,
+          "round": false
+        },
+        {
+          "name": "Otranto Adriatic historic water corridor source vertex 169",
+          "x": 707.562,
+          "y": 703.319,
+          "round": false
+        },
+        {
+          "name": "Otranto Adriatic historic water corridor source vertex 170",
+          "x": 705.755,
+          "y": 702.463,
+          "round": false
+        },
+        {
+          "name": "Otranto Adriatic historic water corridor source vertex 171",
+          "x": 703.948,
+          "y": 701.607,
+          "round": false
+        },
+        {
+          "name": "Otranto Adriatic historic water corridor source vertex 172",
+          "x": 702.14,
+          "y": 700.751,
+          "round": false
+        },
+        {
+          "name": "Otranto Adriatic historic water corridor source vertex 173",
+          "x": 700.333,
+          "y": 699.895,
+          "round": false
+        },
+        {
+          "name": "Otranto Adriatic historic water corridor source vertex 174",
+          "x": 698.526,
+          "y": 699.038,
+          "round": false
+        },
+        {
+          "name": "Otranto Adriatic historic water corridor source vertex 175",
+          "x": 696.718,
+          "y": 698.182,
+          "round": false
+        },
+        {
+          "name": "Otranto Adriatic historic water corridor source vertex 176",
+          "x": 694.911,
+          "y": 697.326,
+          "round": false
+        },
+        {
+          "name": "Otranto Adriatic historic water corridor source vertex 177",
+          "x": 693.104,
+          "y": 696.47,
+          "round": false
+        },
+        {
+          "name": "Otranto Adriatic historic water corridor source vertex 178",
+          "x": 691.297,
+          "y": 695.614,
+          "round": false
+        },
+        {
+          "name": "Otranto Adriatic historic water corridor source vertex 179",
+          "x": 689.489,
+          "y": 694.758,
+          "round": false
+        },
+        {
+          "name": "Otranto Adriatic historic water corridor source vertex 180",
+          "x": 687.682,
+          "y": 693.902,
+          "round": false
+        },
+        {
+          "name": "Otranto Adriatic historic water corridor source vertex 181",
+          "x": 685.875,
+          "y": 693.046,
+          "round": false
+        },
+        {
+          "name": "Otranto Adriatic historic water corridor source vertex 182",
+          "x": 684.067,
+          "y": 692.19,
+          "round": false
+        },
+        {
+          "name": "Otranto Adriatic historic water corridor source vertex 183",
+          "x": 682.26,
+          "y": 691.334,
+          "round": false
+        },
+        {
+          "name": "Otranto Adriatic historic water corridor source vertex 184",
+          "x": 680.453,
+          "y": 690.478,
+          "round": false
+        },
+        {
+          "name": "Otranto Adriatic historic water corridor source vertex 185",
+          "x": 678.646,
+          "y": 689.622,
+          "round": false
+        },
+        {
+          "name": "Otranto Adriatic historic water corridor source vertex 186",
+          "x": 676.838,
+          "y": 688.766,
+          "round": false
+        },
+        {
+          "name": "Otranto Adriatic historic water corridor source vertex 187",
+          "x": 675.031,
+          "y": 687.909,
+          "round": false
+        },
+        {
+          "name": "Otranto Adriatic historic water corridor source vertex 188",
+          "x": 673.224,
+          "y": 687.053,
+          "round": false
+        },
+        {
+          "name": "Otranto Adriatic historic water corridor source vertex 189",
+          "x": 671.416,
+          "y": 686.197,
+          "round": false
+        },
+        {
+          "name": "Otranto Adriatic historic water corridor source vertex 190",
+          "x": 669.609,
+          "y": 685.341,
+          "round": false
+        },
+        {
+          "name": "Otranto Adriatic historic water corridor source vertex 191",
+          "x": 667.802,
+          "y": 684.485,
+          "round": false
+        },
+        {
+          "name": "Otranto Adriatic historic water corridor source vertex 192",
+          "x": 665.995,
+          "y": 683.629,
+          "round": false
+        },
+        {
+          "name": "Otranto Adriatic historic water corridor source vertex 193",
+          "x": 664.187,
+          "y": 682.773,
+          "round": false
+        },
+        {
+          "name": "Otranto Adriatic historic water corridor source vertex 194",
+          "x": 662.38,
+          "y": 681.917,
+          "round": false
+        },
+        {
+          "name": "Otranto Adriatic historic water corridor source vertex 195",
+          "x": 660.573,
+          "y": 681.061,
+          "round": false
+        },
+        {
+          "name": "Otranto Adriatic historic water corridor source vertex 196",
+          "x": 658.766,
+          "y": 680.205,
+          "round": false
+        },
+        {
+          "name": "Otranto Adriatic historic water corridor source vertex 197",
+          "x": 656.958,
+          "y": 679.349,
+          "round": false
+        },
+        {
+          "name": "Otranto Adriatic historic water corridor source vertex 198",
+          "x": 655.151,
+          "y": 678.493,
+          "round": false
+        },
+        {
+          "name": "Otranto Adriatic historic water corridor source vertex 199",
+          "x": 653.344,
+          "y": 677.636,
+          "round": false
+        },
+        {
+          "name": "Otranto Adriatic historic water corridor source vertex 200",
+          "x": 651.536,
+          "y": 676.78,
+          "round": false
+        },
+        {
+          "name": "Otranto Adriatic historic water corridor source vertex 201",
+          "x": 649.729,
+          "y": 675.924,
+          "round": false
+        },
+        {
+          "name": "Otranto Adriatic historic water corridor source vertex 202",
+          "x": 647.922,
+          "y": 675.068,
+          "round": false
+        },
+        {
+          "name": "Otranto Adriatic historic water corridor source vertex 203",
+          "x": 646.115,
+          "y": 674.212,
+          "round": false
+        },
+        {
+          "name": "Otranto Adriatic historic water corridor source vertex 204",
+          "x": 644.307,
+          "y": 673.356,
+          "round": true
+        }
+      ],
+      "sourceSlices": [
+        {
+          "key": "naples:salonika",
+          "fromIndex": 0,
+          "toIndex": 36
+        },
+        {
+          "key": "salonika:venice",
+          "fromIndex": 112,
+          "toIndex": 204
+        }
+      ],
+      "trims": {
+        "37": 0.479978,
+        "129": 0.479879
+      },
+      "sources": [
+        "med1745",
+        "med1764",
+        "ragusaBellin1764"
+      ]
+    },
+    "bristol:dublin": {
+      "from": "bristol",
+      "to": "dublin",
+      "startPrefix": null,
+      "endPrefix": {
+        "key": "dublin:plymouth",
+        "last": 20
+      },
+      "entryPoint": null,
+      "controls": [
+        {
+          "name": "Natural Severn estuary channel",
+          "x": 255.5,
+          "y": 544.5,
+          "round": true
+        },
+        {
+          "name": "Natural Bristol Channel fairway",
+          "x": 253.25,
+          "y": 544.75,
+          "round": true
+        },
+        {
+          "name": "Western Bristol Channel offshore",
+          "x": 208,
+          "y": 544,
+          "round": true
+        }
+      ],
+      "sourceSlices": [
+        {
+          "key": "dublin:plymouth",
+          "fromIndex": 20,
+          "toIndex": 0
+        }
+      ],
+      "trims": {
+        "1": 0.407492,
+        "2": 0.271662,
+        "3": 4.94676
+      },
+      "sources": [
+        "bristolChannelMackenzie1775",
+        "bristolKingRoad1728",
+        "bristolPhysicalLand10m",
+        "channel1770",
+        "dublin1800"
+      ],
+      "localWaterDetours": [
+        {
+          "from": {
+            "x": 255.7653,
+            "y": 544.4411
+          },
+          "to": {
+            "x": 255.6987,
+            "y": 544.4541
+          },
+          "via": {
+            "x": 255.742,
+            "y": 544.48
+          },
+          "reference": "Source coastline vertex 255.752718,544.447561: exact closed-ring intersection detected between dense sample points; keep explicit safe side clearance."
+        }
+      ]
+    }
+  },
+  "oldLegalCount": 123,
+  "newLegalCount": 123,
+  "oldMappedCount": 119,
+  "newMappedCount": 123,
+  "priorMappedKeys": [
+    "nantes:plymouth",
+    "london:plymouth",
+    "plymouth:rouen",
+    "london:rouen",
+    "amsterdam:london",
+    "dublin:plymouth",
+    "copenhagen:stockholm",
+    "stettin:stockholm",
+    "copenhagen:gothenburg",
+    "helsinki:stockholm",
+    "marseille:naples",
+    "marseille:palermo",
+    "naples:palermo",
+    "barcelona:marseille",
+    "lisbon:seville",
+    "lisbon:plymouth",
+    "bordeaux:plymouth",
+    "bilbao:bordeaux",
+    "bilbao:porto",
+    "lisbon:porto",
+    "copenhagen:oslo",
+    "copenhagen:stettin",
+    "copenhagen:koenigsberg",
+    "koenigsberg:stettin",
+    "helsinki:koenigsberg",
+    "helsinki:st_petersburg",
+    "st_petersburg:stockholm",
+    "constantinople:izmir",
+    "constantinople:salonika",
+    "izmir:salonika",
+    "constantinople:naples",
+    "izmir:palermo",
+    "barcelona:valencia",
+    "edinburgh:oslo",
+    "london:norwich",
+    "edinburgh:norwich",
+    "dublin:glasgow",
+    "london:rotterdam",
+    "gothenburg:oslo",
+    "naples:salonika",
+    "edinburgh:gothenburg",
+    "amsterdam:gothenburg",
+    "koenigsberg:stockholm",
+    "helsinki:stettin",
+    "amsterdam:bordeaux",
+    "amsterdam:lisbon",
+    "amsterdam:koenigsberg",
+    "glasgow:plymouth",
+    "dublin:lisbon",
+    "rotterdam:rouen",
+    "plymouth:porto",
+    "edinburgh:rotterdam",
+    "palermo:salonika",
+    "koenigsberg:st_petersburg",
+    "gothenburg:stockholm",
+    "palermo:valencia",
+    "marseille:valencia",
+    "izmir:naples",
+    "salonika:venice",
+    "bordeaux:nantes",
+    "algiers:barcelona",
+    "algiers:marseille",
+    "algiers:tunis",
+    "palermo:tunis",
+    "tripoli:tunis",
+    "palermo:tripoli",
+    "izmir:tripoli",
+    "amsterdam:rotterdam",
+    "amsterdam:copenhagen",
+    "sinop:varna",
+    "sinop:taganrog",
+    "taganrog:varna",
+    "constantinople:varna",
+    "lisbon:rabat",
+    "rabat:seville",
+    "algiers:rabat",
+    "palermo:valletta",
+    "tunis:valletta",
+    "tripoli:valletta",
+    "ajaccio:marseille",
+    "ajaccio:naples",
+    "ajaccio:cagliari",
+    "cagliari:palermo",
+    "cagliari:tunis",
+    "cork:plymouth",
+    "cork:lisbon",
+    "ragusa:venice",
+    "barcelona:mahon",
+    "mahon:marseille",
+    "algiers:mahon",
+    "candia:izmir",
+    "candia:naples",
+    "candia:larnaca",
+    "izmir:larnaca",
+    "bergen:torshavn",
+    "hafnarfjordur:torshavn",
+    "copenhagen:torshavn",
+    "aarhus:copenhagen",
+    "aalborg:aarhus",
+    "bergen:oslo",
+    "bergen:trondheim",
+    "abo:stockholm",
+    "copenhagen:malmo",
+    "copenhagen:hafnarfjordur",
+    "bergen:hafnarfjordur",
+    "hafnarfjordur:plymouth",
+    "cork:hafnarfjordur",
+    "edinburgh:torshavn",
+    "bergen:edinburgh",
+    "aalborg:gothenburg",
+    "malmo:stockholm",
+    "bordeaux:cork",
+    "bilbao:cork",
+    "bordeaux:rabat",
+    "porto:rabat",
+    "torshavn:trondheim",
+    "abo:helsinki",
+    "naples:ragusa",
+    "constantinople:sinop"
+  ],
+  "priorMappedPreserved": 119,
+  "newMappedKeys": [
+    "barcelona:lisbon",
+    "seville:valencia",
+    "naples:venice",
+    "bristol:dublin"
+  ],
+  "validation": {
+    "newRoutes": {
+      "barcelona:lisbon": {
+        "samples": 9060,
+        "points": 285,
+        "length": 348.21
+      },
+      "seville:valencia": {
+        "samples": 6528,
+        "points": 233,
+        "length": 250.037
+      },
+      "naples:venice": {
+        "samples": 8767,
+        "points": 189,
+        "length": 341.568
+      },
+      "bristol:dublin": {
+        "samples": 3109,
+        "points": 88,
+        "length": 119.279
+      }
+    },
+    "allLiveSamples": 659614,
+    "allLiveHits": 0,
+    "allWestCombinedSamples": 659973,
+    "allWestCombinedHits": 0,
+    "selectedGeneratorReproduced": 74,
+    "selectedNoDrift": true,
+    "strictProperIntersections": 0
+  },
+  "westernFrance": {
+    "sourceCommit": "25622aee60cad7372405e263bca2e48119cf33f0",
+    "oldGroundArc": "L310.18,588.98 L286.77,579.82 L294.63,603.81 L253.00,598.41 L220.85,602.98 L223.35,618.16 L261.24,626.09 L279.53,636.42 L305.11,657.55",
+    "newGroundArc": "L310.180000,588.980000 L311.398921,588.016289 L308.130244,587.920192 L307.284827,588.288949 L307.357464,588.936122 L305.409373,588.783882 L305.565745,587.527921 L302.328342,584.482593 L304.274416,583.072715 L303.399742,581.545076 L299.768887,581.200940 L297.240706,582.250419 L294.879995,582.517627 L289.678359,581.627826 L289.109367,581.119027 L286.626585,581.096369 L286.476266,581.920448 L288.363826,582.268699 L289.107350,583.164910 L289.002429,584.188953 L287.987525,585.062680 L289.605722,586.743803 L289.678359,588.198070 L290.880910,588.198070 L292.200487,589.159252 L292.587886,588.790803 L292.588894,589.690076 L293.602790,590.242227 L293.263816,590.400301 L294.434083,591.689917 L294.627782,591.288701 L296.324670,591.558783 L294.787181,591.762378 L295.309766,593.294970 L295.802085,593.294970 L294.853765,594.158544 L295.204845,595.716861 L295.554916,596.051099 L296.292386,595.489106 L297.327468,595.618030 L296.390245,595.688502 L295.961483,597.223959 L296.463891,597.694966 L294.972809,599.504113 L295.869678,600.075948 L296.195537,601.652880 L298.931541,603.421984 L300.138127,603.307663 L301.081402,603.832246 L290.185811,604.405151 L288.575685,603.882558 L289.002429,602.387521 L286.476266,602.672697 L284.416192,603.832246 L286.294673,605.261373 L285.616725,604.975191 L286.631629,606.119455 L285.616725,606.546535 L285.106247,604.975191 L283.830050,603.688971 L281.536932,603.974649 L282.045393,604.547477 L281.135409,604.465663 L280.812577,605.095295 L280.352541,604.405151 L279.829956,605.118292 L278.905848,603.688971 L276.938589,604.117885 L278.137104,603.259030 L277.291687,602.672697 L275.552428,603.688971 L273.042406,603.688971 L273.734478,603.974649 L269.755570,605.918618 L268.364364,605.989256 L268.210010,606.641796 L266.917672,606.119455 L267.425124,605.560249 L264.971598,604.768172 L264.624553,603.532881 L261.656514,601.945089 L261.993470,601.227238 L259.283696,600.796293 L260.132140,600.091353 L258.710669,600.038292 L257.223623,601.383669 L258.424155,599.947569 L258.067022,599.042480 L256.730294,599.230069 L254.866947,600.665436 L255.198859,599.376520 L254.638946,599.021920 L250.476427,600.388272 L247.558830,599.659943 L245.916420,600.739847 L247.235998,601.813520 L245.942651,601.945089 L245.835712,603.003029 L240.248696,601.945089 L239.570748,603.259030 L239.064304,602.959503 L239.217650,604.117885 L237.863772,603.389566 L238.218887,603.102877 L236.663239,603.532881 L236.186053,601.953632 L234.139094,602.387521 L233.953465,602.959503 L231.229568,602.828913 L230.260062,603.456108 L230.737248,603.688971 L227.941722,603.868061 L228.124324,603.404922 L227.030730,603.085809 L224.966621,603.532881 L225.459949,603.832246 L221.566793,604.117885 L222.397077,604.702564 L220.473198,604.675298 L221.228828,605.404435 L217.640345,605.404435 L216.585086,606.407880 L216.334891,607.012552 L216.964414,607.402727 L216.080661,608.163112 L216.580042,609.384533 L216.118997,609.409982 L216.272343,609.843370 L216.822166,610.127393 L218.420186,609.694970 L220.681021,609.956989 L228.353333,608.259077 L225.708126,609.173283 L224.291699,610.264715 L228.861794,609.694970 L227.490766,610.549473 L230.892611,610.845167 L222.759255,611.088270 L222.073236,610.904466 L222.397077,610.135023 L221.986475,610.026510 L221.280279,611.209377 L220.012153,611.271195 L220.012153,611.697899 L221.974368,611.988197 L221.719129,613.555114 L223.504795,612.195504 L226.137897,612.408692 L228.044625,613.157050 L228.705422,614.252002 L228.465316,614.837879 L218.165956,615.679831 L217.488008,616.387972 L221.358969,617.105750 L222.319395,616.683735 L224.764850,617.732148 L226.929845,620.061076 L226.322516,621.211058 L230.949107,621.083530 L231.754170,620.493514 L231.077231,620.493514 L230.939018,619.824211 L231.754170,620.223996 L232.784207,619.930051 L232.002347,619.047733 L232.263640,618.802235 L232.899216,619.706599 L234.631413,620.223996 L235.492972,619.930051 L234.817042,620.223996 L235.320458,620.302087 L236.055911,619.646948 L235.831946,619.224255 L236.487699,619.296536 L238.371224,620.223996 L239.217650,621.338571 L242.403601,621.083530 L247.235998,621.773008 L249.265806,623.324808 L251.297632,623.039251 L250.834569,622.656435 L253.327440,621.620388 L251.451986,623.039251 L253.327440,623.601081 L252.340784,623.398488 L251.451986,623.473837 L254.776150,624.315712 L255.544894,623.753419 L255.192805,623.473837 L256.390312,623.192507 L255.544894,622.463719 L257.408242,622.757807 L257.577729,623.333181 L255.714381,623.817864 L255.361284,624.661142 L256.834206,625.514621 L257.069268,627.972629 L258.238527,627.972629 L257.278100,627.136952 L257.278100,625.499580 L258.503854,625.957394 L259.945503,625.859665 L260.042352,625.327432 L260.250176,625.912289 L260.471114,625.566426 L261.823983,626.279751 L260.962424,624.163454 L262.332444,625.566426 L265.903777,624.723859 L265.562785,624.596748 L266.624096,624.779047 L266.917672,625.017328 L265.903777,624.876874 L267.559301,625.427716 L267.610752,624.596748 L268.054647,625.384260 L266.745158,626.473453 L262.584657,626.328180 L264.868695,627.542362 L268.250364,627.439773 L268.627674,626.839054 L269.811056,626.979252 L269.303604,626.700508 L270.826969,626.420022 L270.268066,626.929184 L269.458967,627.119431 L276.105278,627.399735 L272.861822,627.706651 L273.006088,628.362723 L275.334516,629.226595 L271.333413,629.916695 L272.364458,630.291112 L272.689308,631.196663 L273.211893,630.639619 L274.313559,631.474247 L271.690546,631.615504 L274.010903,632.299926 L275.919649,631.894641 L278.225883,632.711700 L281.456224,631.347930 L284.877237,631.214949 L287.467967,631.741790 L291.895814,633.438561 L288.157012,632.729960 L286.918143,631.897133 L281.962667,631.887166 L280.988117,632.450209 L281.032506,634.312472 L279.149990,634.829520 L282.892827,635.385238 L285.034618,636.303907 L285.358459,637.007693 L281.935428,639.887544 L282.002012,641.059425 L287.362037,643.966366 L289.525014,645.931189 L290.200944,647.941593 L290.355298,647.168672 L291.050397,647.992338 L294.216171,648.750774 L294.409870,649.216047 L297.985238,649.677038 L298.796355,650.977227 L300.742428,650.760908 L303.968734,652.163366 L304.635584,652.266093 L304.607336,651.633269 L305.527409,651.323248 L307.175871,651.793956 L307.175871,652.664683 L305.468895,653.260260 L304.722345,654.526925 L307.020508,655.284924 L306.722897,655.533681 L308.714369,657.193062 L308.112085,657.695338 L305.110000,657.550000",
+    "oldSea": {
+      "bordeaux:plymouth": {
+        "from": "bordeaux",
+        "to": "plymouth",
+        "validFromYear": 1780,
+        "referenceYear": 1780,
+        "sourceYears": [
+          1760,
+          1731,
+          1770
+        ],
+        "sources": [
+          "biscay1760",
+          "atlantic1731",
+          "channel1770"
+        ],
+        "confidence": "Period chart-informed existing strategic lane; computed schematic coast geometry, not a documented or georeferenced historical track.",
+        "notes": "Smoothed water-only navigation through historical offshore approaches on the simplified game coastline. Existing legal lane and center-distance gameplay ETA retained; no modern canal added.",
+        "referenceControlPoints": [
+          {
+            "x": 302.5,
+            "y": 677.5
+          },
+          {
+            "x": 232.5,
+            "y": 572.5
+          }
+        ],
+        "availabilityNote": "Existing strategic connection, no additional port or legal topology introduced.",
+        "sampleStep": 2,
+        "points": [
+          {
+            "x": 302.5,
+            "y": 677.5
+          },
+          {
+            "x": 300.882,
+            "y": 676.358
+          },
+          {
+            "x": 299.264,
+            "y": 675.216
+          },
+          {
+            "x": 297.645,
+            "y": 674.073
+          },
+          {
+            "x": 296.027,
+            "y": 672.931
+          },
+          {
+            "x": 294.409,
+            "y": 671.789
+          },
+          {
+            "x": 292.791,
+            "y": 670.647
+          },
+          {
+            "x": 291.173,
+            "y": 669.504
+          },
+          {
+            "x": 289.555,
+            "y": 668.362
+          },
+          {
+            "x": 287.936,
+            "y": 667.22
+          },
+          {
+            "x": 286.318,
+            "y": 666.078
+          },
+          {
+            "x": 284.7,
+            "y": 664.935
+          },
+          {
+            "x": 283.082,
+            "y": 663.793
+          },
+          {
+            "x": 281.464,
+            "y": 662.651
+          },
+          {
+            "x": 279.845,
+            "y": 661.509
+          },
+          {
+            "x": 278.227,
+            "y": 660.366
+          },
+          {
+            "x": 276.609,
+            "y": 659.224
+          },
+          {
+            "x": 274.991,
+            "y": 658.082
+          },
+          {
+            "x": 273.373,
+            "y": 656.94
+          },
+          {
+            "x": 271.755,
+            "y": 655.797
+          },
+          {
+            "x": 270.136,
+            "y": 654.655
+          },
+          {
+            "x": 268.518,
+            "y": 653.513
+          },
+          {
+            "x": 266.9,
+            "y": 652.371
+          },
+          {
+            "x": 265.282,
+            "y": 651.228
+          },
+          {
+            "x": 263.664,
+            "y": 650.086
+          },
+          {
+            "x": 262.046,
+            "y": 648.944
+          },
+          {
+            "x": 260.427,
+            "y": 647.802
+          },
+          {
+            "x": 258.809,
+            "y": 646.659
+          },
+          {
+            "x": 257.191,
+            "y": 645.517
+          },
+          {
+            "x": 255.573,
+            "y": 644.375
+          },
+          {
+            "x": 253.955,
+            "y": 643.233
+          },
+          {
+            "x": 252.336,
+            "y": 642.09
+          },
+          {
+            "x": 250.718,
+            "y": 640.948
+          },
+          {
+            "x": 249.1,
+            "y": 639.806
+          },
+          {
+            "x": 247.482,
+            "y": 638.664
+          },
+          {
+            "x": 245.864,
+            "y": 637.521
+          },
+          {
+            "x": 244.246,
+            "y": 636.379
+          },
+          {
+            "x": 242.627,
+            "y": 635.237
+          },
+          {
+            "x": 241.009,
+            "y": 634.095
+          },
+          {
+            "x": 239.391,
+            "y": 632.952
+          },
+          {
+            "x": 237.773,
+            "y": 631.81
+          },
+          {
+            "x": 236.155,
+            "y": 630.668
+          },
+          {
+            "x": 234.536,
+            "y": 629.526
+          },
+          {
+            "x": 232.918,
+            "y": 628.383
+          },
+          {
+            "x": 231.3,
+            "y": 627.241
+          },
+          {
+            "x": 229.682,
+            "y": 626.099
+          },
+          {
+            "x": 228.064,
+            "y": 624.957
+          },
+          {
+            "x": 226.446,
+            "y": 623.815
+          },
+          {
+            "x": 224.827,
+            "y": 622.672
+          },
+          {
+            "x": 223.209,
+            "y": 621.53
+          },
+          {
+            "x": 221.621,
+            "y": 620.348
+          },
+          {
+            "x": 220.242,
+            "y": 618.93
+          },
+          {
+            "x": 219.209,
+            "y": 617.244
+          },
+          {
+            "x": 218.621,
+            "y": 615.359
+          },
+          {
+            "x": 218.482,
+            "y": 613.388
+          },
+          {
+            "x": 218.715,
+            "y": 611.423
+          },
+          {
+            "x": 219.104,
+            "y": 609.481
+          },
+          {
+            "x": 219.492,
+            "y": 607.539
+          },
+          {
+            "x": 219.881,
+            "y": 605.596
+          },
+          {
+            "x": 220.269,
+            "y": 603.654
+          },
+          {
+            "x": 220.658,
+            "y": 601.712
+          },
+          {
+            "x": 221.046,
+            "y": 599.77
+          },
+          {
+            "x": 221.435,
+            "y": 597.827
+          },
+          {
+            "x": 221.868,
+            "y": 595.895
+          },
+          {
+            "x": 222.395,
+            "y": 593.986
+          },
+          {
+            "x": 223.017,
+            "y": 592.105
+          },
+          {
+            "x": 223.731,
+            "y": 590.258
+          },
+          {
+            "x": 224.537,
+            "y": 588.449
+          },
+          {
+            "x": 225.414,
+            "y": 586.673
+          },
+          {
+            "x": 226.299,
+            "y": 584.901
+          },
+          {
+            "x": 227.185,
+            "y": 583.13
+          },
+          {
+            "x": 228.071,
+            "y": 581.358
+          },
+          {
+            "x": 228.957,
+            "y": 579.586
+          },
+          {
+            "x": 229.843,
+            "y": 577.815
+          },
+          {
+            "x": 230.728,
+            "y": 576.043
+          },
+          {
+            "x": 231.614,
+            "y": 574.272
+          },
+          {
+            "x": 232.5,
+            "y": 572.5
+          }
+        ]
+      },
+      "amsterdam:bordeaux": {
+        "from": "amsterdam",
+        "to": "bordeaux",
+        "referenceYear": 1780,
+        "sourceYears": [
+          1682,
+          1760,
+          1777,
+          1781,
+          1796
+        ],
+        "sources": [
+          "northSea1777",
+          "channel1781",
+          "biscay1760",
+          "frieslandTrade",
+          "zuider1682",
+          "zuiderWaddenChart",
+          "rceHistoricalWater",
+          "noordHolland1796"
+        ],
+        "confidence": "Period chart-informed strategic lane; computed schematic coast geometry, not a documented or georeferenced historical track.",
+        "notes": "Actual pre-modern Amsterdam approach through source-derived Zuiderzee/Marsdiep water. Open-sea portion computed on historical coast mask, no modern canal. Arc-length progression on this variable-density route; unchanged center-distance ETA.",
+        "points": [
+          {
+            "x": 458,
+            "y": 522.75
+          },
+          {
+            "x": 458.1982,
+            "y": 522.7252
+          },
+          {
+            "x": 458.3964,
+            "y": 522.7004
+          },
+          {
+            "x": 458.5946,
+            "y": 522.6757
+          },
+          {
+            "x": 458.7928,
+            "y": 522.6509
+          },
+          {
+            "x": 458.991,
+            "y": 522.6261
+          },
+          {
+            "x": 459.1892,
+            "y": 522.6013
+          },
+          {
+            "x": 459.3874,
+            "y": 522.5766
+          },
+          {
+            "x": 459.5856,
+            "y": 522.5518
+          },
+          {
+            "x": 459.7838,
+            "y": 522.527
+          },
+          {
+            "x": 459.982,
+            "y": 522.5022
+          },
+          {
+            "x": 460.1802,
+            "y": 522.4775
+          },
+          {
+            "x": 460.3784,
+            "y": 522.4527
+          },
+          {
+            "x": 460.5766,
+            "y": 522.4279
+          },
+          {
+            "x": 460.7748,
+            "y": 522.4031
+          },
+          {
+            "x": 460.973,
+            "y": 522.3784
+          },
+          {
+            "x": 461.1712,
+            "y": 522.3536
+          },
+          {
+            "x": 461.3694,
+            "y": 522.3288
+          },
+          {
+            "x": 461.5664,
+            "y": 522.2962
+          },
+          {
+            "x": 461.7597,
+            "y": 522.2468
+          },
+          {
+            "x": 461.9465,
+            "y": 522.1768
+          },
+          {
+            "x": 462.1234,
+            "y": 522.0848
+          },
+          {
+            "x": 462.2872,
+            "y": 521.9709
+          },
+          {
+            "x": 462.4347,
+            "y": 521.8367
+          },
+          {
+            "x": 462.5642,
+            "y": 521.685
+          },
+          {
+            "x": 462.675,
+            "y": 521.5191
+          },
+          {
+            "x": 462.768,
+            "y": 521.3425
+          },
+          {
+            "x": 462.8504,
+            "y": 521.1606
+          },
+          {
+            "x": 462.9298,
+            "y": 520.9774
+          },
+          {
+            "x": 463.0092,
+            "y": 520.7941
+          },
+          {
+            "x": 463.0886,
+            "y": 520.6108
+          },
+          {
+            "x": 463.1681,
+            "y": 520.4275
+          },
+          {
+            "x": 463.2475,
+            "y": 520.2443
+          },
+          {
+            "x": 463.3269,
+            "y": 520.061
+          },
+          {
+            "x": 463.4063,
+            "y": 519.8777
+          },
+          {
+            "x": 463.4857,
+            "y": 519.6944
+          },
+          {
+            "x": 463.5652,
+            "y": 519.5112
+          },
+          {
+            "x": 463.6446,
+            "y": 519.3279
+          },
+          {
+            "x": 463.724,
+            "y": 519.1446
+          },
+          {
+            "x": 463.8034,
+            "y": 518.9613
+          },
+          {
+            "x": 463.8828,
+            "y": 518.7781
+          },
+          {
+            "x": 463.9623,
+            "y": 518.5948
+          },
+          {
+            "x": 464.0417,
+            "y": 518.4115
+          },
+          {
+            "x": 464.1211,
+            "y": 518.2282
+          },
+          {
+            "x": 464.2005,
+            "y": 518.045
+          },
+          {
+            "x": 464.2799,
+            "y": 517.8617
+          },
+          {
+            "x": 464.3594,
+            "y": 517.6784
+          },
+          {
+            "x": 464.4388,
+            "y": 517.4951
+          },
+          {
+            "x": 464.5182,
+            "y": 517.3119
+          },
+          {
+            "x": 464.5976,
+            "y": 517.1286
+          },
+          {
+            "x": 464.677,
+            "y": 516.9453
+          },
+          {
+            "x": 464.7565,
+            "y": 516.762
+          },
+          {
+            "x": 464.8398,
+            "y": 516.5805
+          },
+          {
+            "x": 464.9342,
+            "y": 516.4046
+          },
+          {
+            "x": 465.0406,
+            "y": 516.2356
+          },
+          {
+            "x": 465.1577,
+            "y": 516.0738
+          },
+          {
+            "x": 465.2862,
+            "y": 515.921
+          },
+          {
+            "x": 465.4238,
+            "y": 515.7762
+          },
+          {
+            "x": 465.565,
+            "y": 515.635
+          },
+          {
+            "x": 465.7062,
+            "y": 515.4938
+          },
+          {
+            "x": 465.8475,
+            "y": 515.3525
+          },
+          {
+            "x": 465.9887,
+            "y": 515.2113
+          },
+          {
+            "x": 466.0975,
+            "y": 515.0458
+          },
+          {
+            "x": 466.1089,
+            "y": 514.8492
+          },
+          {
+            "x": 466.0326,
+            "y": 514.6652
+          },
+          {
+            "x": 465.9433,
+            "y": 514.4866
+          },
+          {
+            "x": 465.8539,
+            "y": 514.3079
+          },
+          {
+            "x": 465.7362,
+            "y": 514.1483
+          },
+          {
+            "x": 465.5819,
+            "y": 514.0215
+          },
+          {
+            "x": 465.4273,
+            "y": 513.8951
+          },
+          {
+            "x": 465.2727,
+            "y": 513.7686
+          },
+          {
+            "x": 465.1181,
+            "y": 513.6421
+          },
+          {
+            "x": 464.9635,
+            "y": 513.5156
+          },
+          {
+            "x": 464.8089,
+            "y": 513.3891
+          },
+          {
+            "x": 464.6543,
+            "y": 513.2626
+          },
+          {
+            "x": 464.4997,
+            "y": 513.1362
+          },
+          {
+            "x": 464.3451,
+            "y": 513.0097
+          },
+          {
+            "x": 464.1906,
+            "y": 512.8832
+          },
+          {
+            "x": 464.036,
+            "y": 512.7567
+          },
+          {
+            "x": 463.8814,
+            "y": 512.6302
+          },
+          {
+            "x": 463.7268,
+            "y": 512.5037
+          },
+          {
+            "x": 463.5722,
+            "y": 512.3772
+          },
+          {
+            "x": 463.4176,
+            "y": 512.2508
+          },
+          {
+            "x": 463.263,
+            "y": 512.1243
+          },
+          {
+            "x": 463.1084,
+            "y": 511.9978
+          },
+          {
+            "x": 462.9538,
+            "y": 511.8713
+          },
+          {
+            "x": 462.7992,
+            "y": 511.7448
+          },
+          {
+            "x": 462.6446,
+            "y": 511.6183
+          },
+          {
+            "x": 462.49,
+            "y": 511.4919
+          },
+          {
+            "x": 462.3354,
+            "y": 511.3654
+          },
+          {
+            "x": 462.1809,
+            "y": 511.2389
+          },
+          {
+            "x": 462.0261,
+            "y": 511.1126
+          },
+          {
+            "x": 461.8697,
+            "y": 510.9884
+          },
+          {
+            "x": 461.7106,
+            "y": 510.8677
+          },
+          {
+            "x": 461.5488,
+            "y": 510.7505
+          },
+          {
+            "x": 461.3845,
+            "y": 510.637
+          },
+          {
+            "x": 461.2176,
+            "y": 510.5272
+          },
+          {
+            "x": 461.0484,
+            "y": 510.4211
+          },
+          {
+            "x": 460.8769,
+            "y": 510.3188
+          },
+          {
+            "x": 460.7031,
+            "y": 510.2203
+          },
+          {
+            "x": 460.5279,
+            "y": 510.1243
+          },
+          {
+            "x": 460.3526,
+            "y": 510.0287
+          },
+          {
+            "x": 460.1772,
+            "y": 509.933
+          },
+          {
+            "x": 460.0019,
+            "y": 509.8374
+          },
+          {
+            "x": 459.8258,
+            "y": 509.7431
+          },
+          {
+            "x": 459.6475,
+            "y": 509.653
+          },
+          {
+            "x": 459.4668,
+            "y": 509.568
+          },
+          {
+            "x": 459.2837,
+            "y": 509.4882
+          },
+          {
+            "x": 459.0984,
+            "y": 509.4136
+          },
+          {
+            "x": 458.9109,
+            "y": 509.3448
+          },
+          {
+            "x": 458.7215,
+            "y": 509.2814
+          },
+          {
+            "x": 458.5304,
+            "y": 509.2234
+          },
+          {
+            "x": 458.3379,
+            "y": 509.1701
+          },
+          {
+            "x": 458.1449,
+            "y": 509.1186
+          },
+          {
+            "x": 457.9519,
+            "y": 509.0672
+          },
+          {
+            "x": 457.7589,
+            "y": 509.0157
+          },
+          {
+            "x": 457.5659,
+            "y": 508.9642
+          },
+          {
+            "x": 456.675,
+            "y": 508.725
+          },
+          {
+            "x": 455.9,
+            "y": 508.575
+          },
+          {
+            "x": 454.2421,
+            "y": 508.8166
+          },
+          {
+            "x": 454.0434,
+            "y": 508.8375
+          },
+          {
+            "x": 453.8448,
+            "y": 508.8584
+          },
+          {
+            "x": 453.6461,
+            "y": 508.8794
+          },
+          {
+            "x": 453.4475,
+            "y": 508.9003
+          },
+          {
+            "x": 453.2488,
+            "y": 508.9212
+          },
+          {
+            "x": 453.0502,
+            "y": 508.9421
+          },
+          {
+            "x": 452.8516,
+            "y": 508.963
+          },
+          {
+            "x": 452.6529,
+            "y": 508.9839
+          },
+          {
+            "x": 452.4543,
+            "y": 509.0048
+          },
+          {
+            "x": 452.2556,
+            "y": 509.0257
+          },
+          {
+            "x": 452.057,
+            "y": 509.0466
+          },
+          {
+            "x": 451.8583,
+            "y": 509.0675
+          },
+          {
+            "x": 451.6597,
+            "y": 509.0885
+          },
+          {
+            "x": 451.4616,
+            "y": 509.1141
+          },
+          {
+            "x": 451.2654,
+            "y": 509.1505
+          },
+          {
+            "x": 451.0722,
+            "y": 509.2006
+          },
+          {
+            "x": 450.8831,
+            "y": 509.2646
+          },
+          {
+            "x": 450.6995,
+            "y": 509.3428
+          },
+          {
+            "x": 450.5223,
+            "y": 509.4347
+          },
+          {
+            "x": 450.3525,
+            "y": 509.5397
+          },
+          {
+            "x": 450.191,
+            "y": 509.657
+          },
+          {
+            "x": 450.0381,
+            "y": 509.7855
+          },
+          {
+            "x": 449.8938,
+            "y": 509.9236
+          },
+          {
+            "x": 449.7543,
+            "y": 510.0665
+          },
+          {
+            "x": 449.6148,
+            "y": 510.2095
+          },
+          {
+            "x": 449.4753,
+            "y": 510.3524
+          },
+          {
+            "x": 449.3358,
+            "y": 510.4954
+          },
+          {
+            "x": 449.1963,
+            "y": 510.6383
+          },
+          {
+            "x": 449.0568,
+            "y": 510.7813
+          },
+          {
+            "x": 448.9173,
+            "y": 510.9242
+          },
+          {
+            "x": 448.7778,
+            "y": 511.0672
+          },
+          {
+            "x": 448.6383,
+            "y": 511.2101
+          },
+          {
+            "x": 448.4988,
+            "y": 511.3531
+          },
+          {
+            "x": 448.3593,
+            "y": 511.496
+          },
+          {
+            "x": 448.2198,
+            "y": 511.639
+          },
+          {
+            "x": 448.0803,
+            "y": 511.782
+          },
+          {
+            "x": 447.9408,
+            "y": 511.9249
+          },
+          {
+            "x": 447.8013,
+            "y": 512.0679
+          },
+          {
+            "x": 447.6617,
+            "y": 512.2108
+          },
+          {
+            "x": 447.5222,
+            "y": 512.3538
+          },
+          {
+            "x": 447.3827,
+            "y": 512.4967
+          },
+          {
+            "x": 447.2432,
+            "y": 512.6397
+          },
+          {
+            "x": 447.1037,
+            "y": 512.7826
+          },
+          {
+            "x": 446.9642,
+            "y": 512.9256
+          },
+          {
+            "x": 446.8247,
+            "y": 513.0685
+          },
+          {
+            "x": 446.6852,
+            "y": 513.2115
+          },
+          {
+            "x": 446.5457,
+            "y": 513.3544
+          },
+          {
+            "x": 446.4062,
+            "y": 513.4974
+          },
+          {
+            "x": 446.2667,
+            "y": 513.6403
+          },
+          {
+            "x": 446.1272,
+            "y": 513.7833
+          },
+          {
+            "x": 445.9877,
+            "y": 513.9262
+          },
+          {
+            "x": 445.8482,
+            "y": 514.0692
+          },
+          {
+            "x": 445.7087,
+            "y": 514.2121
+          },
+          {
+            "x": 445.5691,
+            "y": 514.3551
+          },
+          {
+            "x": 445.4296,
+            "y": 514.498
+          },
+          {
+            "x": 445.2901,
+            "y": 514.641
+          },
+          {
+            "x": 445.1506,
+            "y": 514.7839
+          },
+          {
+            "x": 445.0111,
+            "y": 514.9269
+          },
+          {
+            "x": 444.8716,
+            "y": 515.0698
+          },
+          {
+            "x": 444.7321,
+            "y": 515.2128
+          },
+          {
+            "x": 444.5926,
+            "y": 515.3557
+          },
+          {
+            "x": 444.4531,
+            "y": 515.4987
+          },
+          {
+            "x": 444.3136,
+            "y": 515.6416
+          },
+          {
+            "x": 444.1741,
+            "y": 515.7846
+          },
+          {
+            "x": 444.0346,
+            "y": 515.9275
+          },
+          {
+            "x": 443.8951,
+            "y": 516.0705
+          },
+          {
+            "x": 443.7556,
+            "y": 516.2134
+          },
+          {
+            "x": 443.6161,
+            "y": 516.3564
+          },
+          {
+            "x": 443.4765,
+            "y": 516.4993
+          },
+          {
+            "x": 443.337,
+            "y": 516.6423
+          },
+          {
+            "x": 443.1975,
+            "y": 516.7852
+          },
+          {
+            "x": 443.058,
+            "y": 516.9282
+          },
+          {
+            "x": 442.9185,
+            "y": 517.0711
+          },
+          {
+            "x": 442.779,
+            "y": 517.2141
+          },
+          {
+            "x": 442.6395,
+            "y": 517.357
+          },
+          {
+            "x": 442.5,
+            "y": 517.5
+          },
+          {
+            "x": 440.67,
+            "y": 518.305
+          },
+          {
+            "x": 438.841,
+            "y": 519.11
+          },
+          {
+            "x": 437.011,
+            "y": 519.915
+          },
+          {
+            "x": 435.181,
+            "y": 520.72
+          },
+          {
+            "x": 433.352,
+            "y": 521.525
+          },
+          {
+            "x": 431.522,
+            "y": 522.33
+          },
+          {
+            "x": 429.692,
+            "y": 523.135
+          },
+          {
+            "x": 427.863,
+            "y": 523.94
+          },
+          {
+            "x": 426.033,
+            "y": 524.745
+          },
+          {
+            "x": 424.203,
+            "y": 525.551
+          },
+          {
+            "x": 422.374,
+            "y": 526.356
+          },
+          {
+            "x": 420.544,
+            "y": 527.161
+          },
+          {
+            "x": 418.714,
+            "y": 527.966
+          },
+          {
+            "x": 416.885,
+            "y": 528.771
+          },
+          {
+            "x": 415.055,
+            "y": 529.576
+          },
+          {
+            "x": 413.225,
+            "y": 530.381
+          },
+          {
+            "x": 411.396,
+            "y": 531.186
+          },
+          {
+            "x": 409.566,
+            "y": 531.991
+          },
+          {
+            "x": 407.736,
+            "y": 532.796
+          },
+          {
+            "x": 405.907,
+            "y": 533.601
+          },
+          {
+            "x": 404.077,
+            "y": 534.406
+          },
+          {
+            "x": 402.247,
+            "y": 535.211
+          },
+          {
+            "x": 400.418,
+            "y": 536.016
+          },
+          {
+            "x": 398.588,
+            "y": 536.821
+          },
+          {
+            "x": 396.758,
+            "y": 537.626
+          },
+          {
+            "x": 394.929,
+            "y": 538.431
+          },
+          {
+            "x": 393.099,
+            "y": 539.236
+          },
+          {
+            "x": 391.269,
+            "y": 540.041
+          },
+          {
+            "x": 389.44,
+            "y": 540.847
+          },
+          {
+            "x": 387.61,
+            "y": 541.652
+          },
+          {
+            "x": 385.78,
+            "y": 542.457
+          },
+          {
+            "x": 383.951,
+            "y": 543.262
+          },
+          {
+            "x": 382.121,
+            "y": 544.067
+          },
+          {
+            "x": 380.291,
+            "y": 544.872
+          },
+          {
+            "x": 378.462,
+            "y": 545.677
+          },
+          {
+            "x": 376.632,
+            "y": 546.482
+          },
+          {
+            "x": 374.802,
+            "y": 547.287
+          },
+          {
+            "x": 372.973,
+            "y": 548.092
+          },
+          {
+            "x": 371.143,
+            "y": 548.897
+          },
+          {
+            "x": 369.313,
+            "y": 549.702
+          },
+          {
+            "x": 367.484,
+            "y": 550.507
+          },
+          {
+            "x": 365.654,
+            "y": 551.312
+          },
+          {
+            "x": 363.824,
+            "y": 552.117
+          },
+          {
+            "x": 361.995,
+            "y": 552.922
+          },
+          {
+            "x": 360.165,
+            "y": 553.727
+          },
+          {
+            "x": 358.335,
+            "y": 554.532
+          },
+          {
+            "x": 356.506,
+            "y": 555.337
+          },
+          {
+            "x": 354.676,
+            "y": 556.143
+          },
+          {
+            "x": 352.846,
+            "y": 556.948
+          },
+          {
+            "x": 351.017,
+            "y": 557.753
+          },
+          {
+            "x": 349.187,
+            "y": 558.558
+          },
+          {
+            "x": 347.357,
+            "y": 559.363
+          },
+          {
+            "x": 345.528,
+            "y": 560.168
+          },
+          {
+            "x": 343.698,
+            "y": 560.973
+          },
+          {
+            "x": 341.868,
+            "y": 561.778
+          },
+          {
+            "x": 340.039,
+            "y": 562.583
+          },
+          {
+            "x": 338.209,
+            "y": 563.388
+          },
+          {
+            "x": 336.379,
+            "y": 564.193
+          },
+          {
+            "x": 334.55,
+            "y": 564.998
+          },
+          {
+            "x": 332.72,
+            "y": 565.803
+          },
+          {
+            "x": 330.89,
+            "y": 566.608
+          },
+          {
+            "x": 329.061,
+            "y": 567.413
+          },
+          {
+            "x": 327.231,
+            "y": 568.218
+          },
+          {
+            "x": 325.401,
+            "y": 569.023
+          },
+          {
+            "x": 323.567,
+            "y": 569.817
+          },
+          {
+            "x": 321.714,
+            "y": 570.567
+          },
+          {
+            "x": 319.844,
+            "y": 571.273
+          },
+          {
+            "x": 317.958,
+            "y": 571.935
+          },
+          {
+            "x": 316.055,
+            "y": 572.546
+          },
+          {
+            "x": 314.138,
+            "y": 573.114
+          },
+          {
+            "x": 312.208,
+            "y": 573.632
+          },
+          {
+            "x": 310.265,
+            "y": 574.102
+          },
+          {
+            "x": 308.315,
+            "y": 574.541
+          },
+          {
+            "x": 306.363,
+            "y": 574.975
+          },
+          {
+            "x": 304.412,
+            "y": 575.408
+          },
+          {
+            "x": 302.461,
+            "y": 575.842
+          },
+          {
+            "x": 300.509,
+            "y": 576.276
+          },
+          {
+            "x": 298.558,
+            "y": 576.709
+          },
+          {
+            "x": 296.607,
+            "y": 577.143
+          },
+          {
+            "x": 294.655,
+            "y": 577.577
+          },
+          {
+            "x": 292.704,
+            "y": 578.01
+          },
+          {
+            "x": 290.753,
+            "y": 578.444
+          },
+          {
+            "x": 288.801,
+            "y": 578.877
+          },
+          {
+            "x": 286.85,
+            "y": 579.311
+          },
+          {
+            "x": 284.899,
+            "y": 579.745
+          },
+          {
+            "x": 282.947,
+            "y": 580.178
+          },
+          {
+            "x": 280.996,
+            "y": 580.612
+          },
+          {
+            "x": 279.045,
+            "y": 581.046
+          },
+          {
+            "x": 277.093,
+            "y": 581.479
+          },
+          {
+            "x": 275.142,
+            "y": 581.913
+          },
+          {
+            "x": 273.191,
+            "y": 582.347
+          },
+          {
+            "x": 271.239,
+            "y": 582.78
+          },
+          {
+            "x": 269.288,
+            "y": 583.214
+          },
+          {
+            "x": 267.337,
+            "y": 583.647
+          },
+          {
+            "x": 265.385,
+            "y": 584.081
+          },
+          {
+            "x": 263.434,
+            "y": 584.515
+          },
+          {
+            "x": 261.483,
+            "y": 584.948
+          },
+          {
+            "x": 259.531,
+            "y": 585.382
+          },
+          {
+            "x": 257.58,
+            "y": 585.816
+          },
+          {
+            "x": 255.629,
+            "y": 586.249
+          },
+          {
+            "x": 253.677,
+            "y": 586.683
+          },
+          {
+            "x": 251.726,
+            "y": 587.116
+          },
+          {
+            "x": 249.774,
+            "y": 587.55
+          },
+          {
+            "x": 247.823,
+            "y": 587.984
+          },
+          {
+            "x": 245.872,
+            "y": 588.417
+          },
+          {
+            "x": 243.92,
+            "y": 588.851
+          },
+          {
+            "x": 241.969,
+            "y": 589.285
+          },
+          {
+            "x": 240.018,
+            "y": 589.718
+          },
+          {
+            "x": 238.066,
+            "y": 590.152
+          },
+          {
+            "x": 236.115,
+            "y": 590.586
+          },
+          {
+            "x": 234.164,
+            "y": 591.019
+          },
+          {
+            "x": 232.212,
+            "y": 591.453
+          },
+          {
+            "x": 230.285,
+            "y": 591.978
+          },
+          {
+            "x": 228.483,
+            "y": 592.835
+          },
+          {
+            "x": 226.881,
+            "y": 594.024
+          },
+          {
+            "x": 225.532,
+            "y": 595.495
+          },
+          {
+            "x": 224.404,
+            "y": 597.144
+          },
+          {
+            "x": 223.295,
+            "y": 598.808
+          },
+          {
+            "x": 222.186,
+            "y": 600.471
+          },
+          {
+            "x": 221.077,
+            "y": 602.134
+          },
+          {
+            "x": 219.968,
+            "y": 603.797
+          },
+          {
+            "x": 219.038,
+            "y": 605.561
+          },
+          {
+            "x": 218.597,
+            "y": 607.501
+          },
+          {
+            "x": 218.753,
+            "y": 609.485
+          },
+          {
+            "x": 219.431,
+            "y": 611.361
+          },
+          {
+            "x": 220.324,
+            "y": 613.149
+          },
+          {
+            "x": 221.218,
+            "y": 614.937
+          },
+          {
+            "x": 222.112,
+            "y": 616.725
+          },
+          {
+            "x": 223.006,
+            "y": 618.513
+          },
+          {
+            "x": 223.9,
+            "y": 620.3
+          },
+          {
+            "x": 224.794,
+            "y": 622.088
+          },
+          {
+            "x": 225.729,
+            "y": 623.855
+          },
+          {
+            "x": 226.815,
+            "y": 625.531
+          },
+          {
+            "x": 228.064,
+            "y": 627.09
+          },
+          {
+            "x": 229.466,
+            "y": 628.514
+          },
+          {
+            "x": 231.002,
+            "y": 629.791
+          },
+          {
+            "x": 232.645,
+            "y": 630.93
+          },
+          {
+            "x": 234.308,
+            "y": 632.039
+          },
+          {
+            "x": 235.971,
+            "y": 633.147
+          },
+          {
+            "x": 237.634,
+            "y": 634.256
+          },
+          {
+            "x": 239.298,
+            "y": 635.365
+          },
+          {
+            "x": 240.961,
+            "y": 636.474
+          },
+          {
+            "x": 242.624,
+            "y": 637.583
+          },
+          {
+            "x": 244.287,
+            "y": 638.691
+          },
+          {
+            "x": 245.95,
+            "y": 639.8
+          },
+          {
+            "x": 247.614,
+            "y": 640.909
+          },
+          {
+            "x": 249.277,
+            "y": 642.018
+          },
+          {
+            "x": 250.94,
+            "y": 643.127
+          },
+          {
+            "x": 252.603,
+            "y": 644.236
+          },
+          {
+            "x": 254.267,
+            "y": 645.344
+          },
+          {
+            "x": 255.93,
+            "y": 646.453
+          },
+          {
+            "x": 257.593,
+            "y": 647.562
+          },
+          {
+            "x": 259.256,
+            "y": 648.671
+          },
+          {
+            "x": 260.919,
+            "y": 649.78
+          },
+          {
+            "x": 262.583,
+            "y": 650.888
+          },
+          {
+            "x": 264.246,
+            "y": 651.997
+          },
+          {
+            "x": 265.909,
+            "y": 653.106
+          },
+          {
+            "x": 267.572,
+            "y": 654.215
+          },
+          {
+            "x": 269.236,
+            "y": 655.324
+          },
+          {
+            "x": 270.899,
+            "y": 656.433
+          },
+          {
+            "x": 272.562,
+            "y": 657.541
+          },
+          {
+            "x": 274.225,
+            "y": 658.65
+          },
+          {
+            "x": 275.888,
+            "y": 659.759
+          },
+          {
+            "x": 277.552,
+            "y": 660.868
+          },
+          {
+            "x": 279.215,
+            "y": 661.977
+          },
+          {
+            "x": 280.878,
+            "y": 663.085
+          },
+          {
+            "x": 282.541,
+            "y": 664.194
+          },
+          {
+            "x": 284.205,
+            "y": 665.303
+          },
+          {
+            "x": 285.868,
+            "y": 666.412
+          },
+          {
+            "x": 287.531,
+            "y": 667.521
+          },
+          {
+            "x": 289.194,
+            "y": 668.629
+          },
+          {
+            "x": 290.857,
+            "y": 669.738
+          },
+          {
+            "x": 292.521,
+            "y": 670.847
+          },
+          {
+            "x": 294.184,
+            "y": 671.956
+          },
+          {
+            "x": 295.847,
+            "y": 673.065
+          },
+          {
+            "x": 297.51,
+            "y": 674.174
+          },
+          {
+            "x": 299.174,
+            "y": 675.282
+          },
+          {
+            "x": 300.837,
+            "y": 676.391
+          },
+          {
+            "x": 302.5,
+            "y": 677.5
+          }
+        ],
+        "validFromYear": 1780,
+        "availabilityNote": "Playable from campaign start; source charts document natural historical approaches, not a recorded direct voyage.",
+        "sampleStep": 2,
+        "arcLengthProgress": true,
+        "gatewayPointCount": 196
+      }
+    },
+    "newSea": {
+      "bordeaux:plymouth": {
+        "from": "bordeaux",
+        "to": "plymouth",
+        "validFromYear": 1780,
+        "referenceYear": 1780,
+        "sourceYears": [
+          1760,
+          1731,
+          1770
+        ],
+        "sources": [
+          "biscay1760",
+          "atlantic1731",
+          "channel1770"
+        ],
+        "confidence": "Period chart-informed existing strategic lane; computed schematic coast geometry, not a documented or georeferenced historical track.",
+        "notes": "Smoothed water-only navigation through historical offshore approaches on the simplified game coastline. Existing legal lane and center-distance gameplay ETA retained; no modern canal added. | Source coastline pilot: only affected western France route geometry regenerated; prior approach endpoints and naval ETA rules unchanged. Local Brittany coast corner clearance independently pin-validated after exact proper-segment shoreline audit.",
+        "referenceControlPoints": [
+          {
+            "x": 302.5,
+            "y": 677.5
+          },
+          {
+            "x": 232.5,
+            "y": 572.5
+          }
+        ],
+        "availabilityNote": "Existing strategic connection, no additional port or legal topology introduced.",
+        "sampleStep": 2,
+        "points": [
+          {
+            "x": 302.5,
+            "y": 677.5
+          },
+          {
+            "x": 300.875,
+            "y": 676.353
+          },
+          {
+            "x": 299.25,
+            "y": 675.206
+          },
+          {
+            "x": 297.625,
+            "y": 674.059
+          },
+          {
+            "x": 296,
+            "y": 672.912
+          },
+          {
+            "x": 294.375,
+            "y": 671.765
+          },
+          {
+            "x": 292.75,
+            "y": 670.618
+          },
+          {
+            "x": 291.125,
+            "y": 669.471
+          },
+          {
+            "x": 289.5,
+            "y": 668.324
+          },
+          {
+            "x": 287.875,
+            "y": 667.176
+          },
+          {
+            "x": 286.25,
+            "y": 666.029
+          },
+          {
+            "x": 284.625,
+            "y": 664.882
+          },
+          {
+            "x": 283,
+            "y": 663.735
+          },
+          {
+            "x": 281.375,
+            "y": 662.588
+          },
+          {
+            "x": 279.75,
+            "y": 661.441
+          },
+          {
+            "x": 278.125,
+            "y": 660.294
+          },
+          {
+            "x": 276.5,
+            "y": 659.147
+          },
+          {
+            "x": 274.875,
+            "y": 658
+          },
+          {
+            "x": 273.25,
+            "y": 656.853
+          },
+          {
+            "x": 271.625,
+            "y": 655.706
+          },
+          {
+            "x": 270,
+            "y": 654.559
+          },
+          {
+            "x": 268.375,
+            "y": 653.412
+          },
+          {
+            "x": 266.75,
+            "y": 652.265
+          },
+          {
+            "x": 265.125,
+            "y": 651.118
+          },
+          {
+            "x": 263.5,
+            "y": 649.971
+          },
+          {
+            "x": 261.875,
+            "y": 648.823
+          },
+          {
+            "x": 260.25,
+            "y": 647.676
+          },
+          {
+            "x": 258.625,
+            "y": 646.529
+          },
+          {
+            "x": 257,
+            "y": 645.382
+          },
+          {
+            "x": 255.375,
+            "y": 644.235
+          },
+          {
+            "x": 253.75,
+            "y": 643.088
+          },
+          {
+            "x": 252.125,
+            "y": 641.941
+          },
+          {
+            "x": 250.5,
+            "y": 640.794
+          },
+          {
+            "x": 248.875,
+            "y": 639.647
+          },
+          {
+            "x": 247.25,
+            "y": 638.5
+          },
+          {
+            "x": 245.625,
+            "y": 637.353
+          },
+          {
+            "x": 244,
+            "y": 636.206
+          },
+          {
+            "x": 242.375,
+            "y": 635.059
+          },
+          {
+            "x": 240.75,
+            "y": 633.912
+          },
+          {
+            "x": 239.125,
+            "y": 632.765
+          },
+          {
+            "x": 237.5,
+            "y": 631.618
+          },
+          {
+            "x": 235.875,
+            "y": 630.471
+          },
+          {
+            "x": 234.25,
+            "y": 629.323
+          },
+          {
+            "x": 232.625,
+            "y": 628.176
+          },
+          {
+            "x": 231,
+            "y": 627.029
+          },
+          {
+            "x": 229.375,
+            "y": 625.882
+          },
+          {
+            "x": 227.75,
+            "y": 624.735
+          },
+          {
+            "x": 226.125,
+            "y": 623.588
+          },
+          {
+            "x": 224.5,
+            "y": 622.441
+          },
+          {
+            "x": 222.875,
+            "y": 621.294
+          },
+          {
+            "x": 221.25,
+            "y": 620.147
+          },
+          {
+            "x": 219.662,
+            "y": 618.951
+          },
+          {
+            "x": 218.276,
+            "y": 617.528
+          },
+          {
+            "x": 217.45,
+            "y": 616.5
+          },
+          {
+            "x": 217.166,
+            "y": 615.881
+          },
+          {
+            "x": 216.36,
+            "y": 614.066
+          },
+          {
+            "x": 215.727,
+            "y": 612.18
+          },
+          {
+            "x": 215.098,
+            "y": 610.293
+          },
+          {
+            "x": 214.469,
+            "y": 608.406
+          },
+          {
+            "x": 213.84,
+            "y": 606.519
+          },
+          {
+            "x": 213.346,
+            "y": 604.596
+          },
+          {
+            "x": 213.333,
+            "y": 602.615
+          },
+          {
+            "x": 213.865,
+            "y": 600.706
+          },
+          {
+            "x": 214.847,
+            "y": 598.98
+          },
+          {
+            "x": 215.95,
+            "y": 597.325
+          },
+          {
+            "x": 217.053,
+            "y": 595.67
+          },
+          {
+            "x": 218.157,
+            "y": 594.015
+          },
+          {
+            "x": 219.26,
+            "y": 592.36
+          },
+          {
+            "x": 220.363,
+            "y": 590.705
+          },
+          {
+            "x": 221.467,
+            "y": 589.05
+          },
+          {
+            "x": 222.57,
+            "y": 587.395
+          },
+          {
+            "x": 223.673,
+            "y": 585.74
+          },
+          {
+            "x": 224.777,
+            "y": 584.085
+          },
+          {
+            "x": 225.88,
+            "y": 582.43
+          },
+          {
+            "x": 226.983,
+            "y": 580.775
+          },
+          {
+            "x": 228.087,
+            "y": 579.12
+          },
+          {
+            "x": 229.19,
+            "y": 577.465
+          },
+          {
+            "x": 230.293,
+            "y": 575.81
+          },
+          {
+            "x": 231.397,
+            "y": 574.155
+          },
+          {
+            "x": 232.5,
+            "y": 572.5
+          }
+        ]
+      },
+      "amsterdam:bordeaux": {
+        "from": "amsterdam",
+        "to": "bordeaux",
+        "referenceYear": 1780,
+        "sourceYears": [
+          1682,
+          1760,
+          1777,
+          1781,
+          1796
+        ],
+        "sources": [
+          "northSea1777",
+          "channel1781",
+          "biscay1760",
+          "frieslandTrade",
+          "zuider1682",
+          "zuiderWaddenChart",
+          "rceHistoricalWater",
+          "noordHolland1796"
+        ],
+        "confidence": "Period chart-informed strategic lane; computed schematic coast geometry, not a documented or georeferenced historical track.",
+        "notes": "Actual pre-modern Amsterdam approach through source-derived Zuiderzee/Marsdiep water. Open-sea portion computed on historical coast mask, no modern canal. Arc-length progression on this variable-density route; unchanged center-distance ETA. | Source coastline pilot: only affected western France route geometry regenerated; prior approach endpoints and naval ETA rules unchanged.",
+        "points": [
+          {
+            "x": 458,
+            "y": 522.75
+          },
+          {
+            "x": 458.1982,
+            "y": 522.7252
+          },
+          {
+            "x": 458.3964,
+            "y": 522.7004
+          },
+          {
+            "x": 458.5946,
+            "y": 522.6757
+          },
+          {
+            "x": 458.7928,
+            "y": 522.6509
+          },
+          {
+            "x": 458.991,
+            "y": 522.6261
+          },
+          {
+            "x": 459.1892,
+            "y": 522.6013
+          },
+          {
+            "x": 459.3874,
+            "y": 522.5766
+          },
+          {
+            "x": 459.5856,
+            "y": 522.5518
+          },
+          {
+            "x": 459.7838,
+            "y": 522.527
+          },
+          {
+            "x": 459.982,
+            "y": 522.5022
+          },
+          {
+            "x": 460.1802,
+            "y": 522.4775
+          },
+          {
+            "x": 460.3784,
+            "y": 522.4527
+          },
+          {
+            "x": 460.5766,
+            "y": 522.4279
+          },
+          {
+            "x": 460.7748,
+            "y": 522.4031
+          },
+          {
+            "x": 460.973,
+            "y": 522.3784
+          },
+          {
+            "x": 461.1712,
+            "y": 522.3536
+          },
+          {
+            "x": 461.3694,
+            "y": 522.3288
+          },
+          {
+            "x": 461.5664,
+            "y": 522.2962
+          },
+          {
+            "x": 461.7597,
+            "y": 522.2468
+          },
+          {
+            "x": 461.9465,
+            "y": 522.1768
+          },
+          {
+            "x": 462.1234,
+            "y": 522.0848
+          },
+          {
+            "x": 462.2872,
+            "y": 521.9709
+          },
+          {
+            "x": 462.4347,
+            "y": 521.8367
+          },
+          {
+            "x": 462.5642,
+            "y": 521.685
+          },
+          {
+            "x": 462.675,
+            "y": 521.5191
+          },
+          {
+            "x": 462.768,
+            "y": 521.3425
+          },
+          {
+            "x": 462.8504,
+            "y": 521.1606
+          },
+          {
+            "x": 462.9298,
+            "y": 520.9774
+          },
+          {
+            "x": 463.0092,
+            "y": 520.7941
+          },
+          {
+            "x": 463.0886,
+            "y": 520.6108
+          },
+          {
+            "x": 463.1681,
+            "y": 520.4275
+          },
+          {
+            "x": 463.2475,
+            "y": 520.2443
+          },
+          {
+            "x": 463.3269,
+            "y": 520.061
+          },
+          {
+            "x": 463.4063,
+            "y": 519.8777
+          },
+          {
+            "x": 463.4857,
+            "y": 519.6944
+          },
+          {
+            "x": 463.5652,
+            "y": 519.5112
+          },
+          {
+            "x": 463.6446,
+            "y": 519.3279
+          },
+          {
+            "x": 463.724,
+            "y": 519.1446
+          },
+          {
+            "x": 463.8034,
+            "y": 518.9613
+          },
+          {
+            "x": 463.8828,
+            "y": 518.7781
+          },
+          {
+            "x": 463.9623,
+            "y": 518.5948
+          },
+          {
+            "x": 464.0417,
+            "y": 518.4115
+          },
+          {
+            "x": 464.1211,
+            "y": 518.2282
+          },
+          {
+            "x": 464.2005,
+            "y": 518.045
+          },
+          {
+            "x": 464.2799,
+            "y": 517.8617
+          },
+          {
+            "x": 464.3594,
+            "y": 517.6784
+          },
+          {
+            "x": 464.4388,
+            "y": 517.4951
+          },
+          {
+            "x": 464.5182,
+            "y": 517.3119
+          },
+          {
+            "x": 464.5976,
+            "y": 517.1286
+          },
+          {
+            "x": 464.677,
+            "y": 516.9453
+          },
+          {
+            "x": 464.7565,
+            "y": 516.762
+          },
+          {
+            "x": 464.8398,
+            "y": 516.5805
+          },
+          {
+            "x": 464.9342,
+            "y": 516.4046
+          },
+          {
+            "x": 465.0406,
+            "y": 516.2356
+          },
+          {
+            "x": 465.1577,
+            "y": 516.0738
+          },
+          {
+            "x": 465.2862,
+            "y": 515.921
+          },
+          {
+            "x": 465.4238,
+            "y": 515.7762
+          },
+          {
+            "x": 465.565,
+            "y": 515.635
+          },
+          {
+            "x": 465.7062,
+            "y": 515.4938
+          },
+          {
+            "x": 465.8475,
+            "y": 515.3525
+          },
+          {
+            "x": 465.9887,
+            "y": 515.2113
+          },
+          {
+            "x": 466.0975,
+            "y": 515.0458
+          },
+          {
+            "x": 466.1089,
+            "y": 514.8492
+          },
+          {
+            "x": 466.0326,
+            "y": 514.6652
+          },
+          {
+            "x": 465.9433,
+            "y": 514.4866
+          },
+          {
+            "x": 465.8539,
+            "y": 514.3079
+          },
+          {
+            "x": 465.7362,
+            "y": 514.1483
+          },
+          {
+            "x": 465.5819,
+            "y": 514.0215
+          },
+          {
+            "x": 465.4273,
+            "y": 513.8951
+          },
+          {
+            "x": 465.2727,
+            "y": 513.7686
+          },
+          {
+            "x": 465.1181,
+            "y": 513.6421
+          },
+          {
+            "x": 464.9635,
+            "y": 513.5156
+          },
+          {
+            "x": 464.8089,
+            "y": 513.3891
+          },
+          {
+            "x": 464.6543,
+            "y": 513.2626
+          },
+          {
+            "x": 464.4997,
+            "y": 513.1362
+          },
+          {
+            "x": 464.3451,
+            "y": 513.0097
+          },
+          {
+            "x": 464.1906,
+            "y": 512.8832
+          },
+          {
+            "x": 464.036,
+            "y": 512.7567
+          },
+          {
+            "x": 463.8814,
+            "y": 512.6302
+          },
+          {
+            "x": 463.7268,
+            "y": 512.5037
+          },
+          {
+            "x": 463.5722,
+            "y": 512.3772
+          },
+          {
+            "x": 463.4176,
+            "y": 512.2508
+          },
+          {
+            "x": 463.263,
+            "y": 512.1243
+          },
+          {
+            "x": 463.1084,
+            "y": 511.9978
+          },
+          {
+            "x": 462.9538,
+            "y": 511.8713
+          },
+          {
+            "x": 462.7992,
+            "y": 511.7448
+          },
+          {
+            "x": 462.6446,
+            "y": 511.6183
+          },
+          {
+            "x": 462.49,
+            "y": 511.4919
+          },
+          {
+            "x": 462.3354,
+            "y": 511.3654
+          },
+          {
+            "x": 462.1809,
+            "y": 511.2389
+          },
+          {
+            "x": 462.0261,
+            "y": 511.1126
+          },
+          {
+            "x": 461.8697,
+            "y": 510.9884
+          },
+          {
+            "x": 461.7106,
+            "y": 510.8677
+          },
+          {
+            "x": 461.5488,
+            "y": 510.7505
+          },
+          {
+            "x": 461.3845,
+            "y": 510.637
+          },
+          {
+            "x": 461.2176,
+            "y": 510.5272
+          },
+          {
+            "x": 461.0484,
+            "y": 510.4211
+          },
+          {
+            "x": 460.8769,
+            "y": 510.3188
+          },
+          {
+            "x": 460.7031,
+            "y": 510.2203
+          },
+          {
+            "x": 460.5279,
+            "y": 510.1243
+          },
+          {
+            "x": 460.3526,
+            "y": 510.0287
+          },
+          {
+            "x": 460.1772,
+            "y": 509.933
+          },
+          {
+            "x": 460.0019,
+            "y": 509.8374
+          },
+          {
+            "x": 459.8258,
+            "y": 509.7431
+          },
+          {
+            "x": 459.6475,
+            "y": 509.653
+          },
+          {
+            "x": 459.4668,
+            "y": 509.568
+          },
+          {
+            "x": 459.2837,
+            "y": 509.4882
+          },
+          {
+            "x": 459.0984,
+            "y": 509.4136
+          },
+          {
+            "x": 458.9109,
+            "y": 509.3448
+          },
+          {
+            "x": 458.7215,
+            "y": 509.2814
+          },
+          {
+            "x": 458.5304,
+            "y": 509.2234
+          },
+          {
+            "x": 458.3379,
+            "y": 509.1701
+          },
+          {
+            "x": 458.1449,
+            "y": 509.1186
+          },
+          {
+            "x": 457.9519,
+            "y": 509.0672
+          },
+          {
+            "x": 457.7589,
+            "y": 509.0157
+          },
+          {
+            "x": 457.5659,
+            "y": 508.9642
+          },
+          {
+            "x": 456.675,
+            "y": 508.725
+          },
+          {
+            "x": 455.9,
+            "y": 508.575
+          },
+          {
+            "x": 454.2421,
+            "y": 508.8166
+          },
+          {
+            "x": 454.0434,
+            "y": 508.8375
+          },
+          {
+            "x": 453.8448,
+            "y": 508.8584
+          },
+          {
+            "x": 453.6461,
+            "y": 508.8794
+          },
+          {
+            "x": 453.4475,
+            "y": 508.9003
+          },
+          {
+            "x": 453.2488,
+            "y": 508.9212
+          },
+          {
+            "x": 453.0502,
+            "y": 508.9421
+          },
+          {
+            "x": 452.8516,
+            "y": 508.963
+          },
+          {
+            "x": 452.6529,
+            "y": 508.9839
+          },
+          {
+            "x": 452.4543,
+            "y": 509.0048
+          },
+          {
+            "x": 452.2556,
+            "y": 509.0257
+          },
+          {
+            "x": 452.057,
+            "y": 509.0466
+          },
+          {
+            "x": 451.8583,
+            "y": 509.0675
+          },
+          {
+            "x": 451.6597,
+            "y": 509.0885
+          },
+          {
+            "x": 451.4616,
+            "y": 509.1141
+          },
+          {
+            "x": 451.2654,
+            "y": 509.1505
+          },
+          {
+            "x": 451.0722,
+            "y": 509.2006
+          },
+          {
+            "x": 450.8831,
+            "y": 509.2646
+          },
+          {
+            "x": 450.6995,
+            "y": 509.3428
+          },
+          {
+            "x": 450.5223,
+            "y": 509.4347
+          },
+          {
+            "x": 450.3525,
+            "y": 509.5397
+          },
+          {
+            "x": 450.191,
+            "y": 509.657
+          },
+          {
+            "x": 450.0381,
+            "y": 509.7855
+          },
+          {
+            "x": 449.8938,
+            "y": 509.9236
+          },
+          {
+            "x": 449.7543,
+            "y": 510.0665
+          },
+          {
+            "x": 449.6148,
+            "y": 510.2095
+          },
+          {
+            "x": 449.4753,
+            "y": 510.3524
+          },
+          {
+            "x": 449.3358,
+            "y": 510.4954
+          },
+          {
+            "x": 449.1963,
+            "y": 510.6383
+          },
+          {
+            "x": 449.0568,
+            "y": 510.7813
+          },
+          {
+            "x": 448.9173,
+            "y": 510.9242
+          },
+          {
+            "x": 448.7778,
+            "y": 511.0672
+          },
+          {
+            "x": 448.6383,
+            "y": 511.2101
+          },
+          {
+            "x": 448.4988,
+            "y": 511.3531
+          },
+          {
+            "x": 448.3593,
+            "y": 511.496
+          },
+          {
+            "x": 448.2198,
+            "y": 511.639
+          },
+          {
+            "x": 448.0803,
+            "y": 511.782
+          },
+          {
+            "x": 447.9408,
+            "y": 511.9249
+          },
+          {
+            "x": 447.8013,
+            "y": 512.0679
+          },
+          {
+            "x": 447.6617,
+            "y": 512.2108
+          },
+          {
+            "x": 447.5222,
+            "y": 512.3538
+          },
+          {
+            "x": 447.3827,
+            "y": 512.4967
+          },
+          {
+            "x": 447.2432,
+            "y": 512.6397
+          },
+          {
+            "x": 447.1037,
+            "y": 512.7826
+          },
+          {
+            "x": 446.9642,
+            "y": 512.9256
+          },
+          {
+            "x": 446.8247,
+            "y": 513.0685
+          },
+          {
+            "x": 446.6852,
+            "y": 513.2115
+          },
+          {
+            "x": 446.5457,
+            "y": 513.3544
+          },
+          {
+            "x": 446.4062,
+            "y": 513.4974
+          },
+          {
+            "x": 446.2667,
+            "y": 513.6403
+          },
+          {
+            "x": 446.1272,
+            "y": 513.7833
+          },
+          {
+            "x": 445.9877,
+            "y": 513.9262
+          },
+          {
+            "x": 445.8482,
+            "y": 514.0692
+          },
+          {
+            "x": 445.7087,
+            "y": 514.2121
+          },
+          {
+            "x": 445.5691,
+            "y": 514.3551
+          },
+          {
+            "x": 445.4296,
+            "y": 514.498
+          },
+          {
+            "x": 445.2901,
+            "y": 514.641
+          },
+          {
+            "x": 445.1506,
+            "y": 514.7839
+          },
+          {
+            "x": 445.0111,
+            "y": 514.9269
+          },
+          {
+            "x": 444.8716,
+            "y": 515.0698
+          },
+          {
+            "x": 444.7321,
+            "y": 515.2128
+          },
+          {
+            "x": 444.5926,
+            "y": 515.3557
+          },
+          {
+            "x": 444.4531,
+            "y": 515.4987
+          },
+          {
+            "x": 444.3136,
+            "y": 515.6416
+          },
+          {
+            "x": 444.1741,
+            "y": 515.7846
+          },
+          {
+            "x": 444.0346,
+            "y": 515.9275
+          },
+          {
+            "x": 443.8951,
+            "y": 516.0705
+          },
+          {
+            "x": 443.7556,
+            "y": 516.2134
+          },
+          {
+            "x": 443.6161,
+            "y": 516.3564
+          },
+          {
+            "x": 443.4765,
+            "y": 516.4993
+          },
+          {
+            "x": 443.337,
+            "y": 516.6423
+          },
+          {
+            "x": 443.1975,
+            "y": 516.7852
+          },
+          {
+            "x": 443.058,
+            "y": 516.9282
+          },
+          {
+            "x": 442.9185,
+            "y": 517.0711
+          },
+          {
+            "x": 442.779,
+            "y": 517.2141
+          },
+          {
+            "x": 442.6395,
+            "y": 517.357
+          },
+          {
+            "x": 442.5,
+            "y": 517.5
+          },
+          {
+            "x": 440.675,
+            "y": 518.303
+          },
+          {
+            "x": 438.851,
+            "y": 519.106
+          },
+          {
+            "x": 437.026,
+            "y": 519.909
+          },
+          {
+            "x": 435.201,
+            "y": 520.711
+          },
+          {
+            "x": 433.377,
+            "y": 521.514
+          },
+          {
+            "x": 431.552,
+            "y": 522.317
+          },
+          {
+            "x": 429.727,
+            "y": 523.12
+          },
+          {
+            "x": 427.902,
+            "y": 523.923
+          },
+          {
+            "x": 426.078,
+            "y": 524.726
+          },
+          {
+            "x": 424.253,
+            "y": 525.529
+          },
+          {
+            "x": 422.428,
+            "y": 526.332
+          },
+          {
+            "x": 420.604,
+            "y": 527.134
+          },
+          {
+            "x": 418.779,
+            "y": 527.937
+          },
+          {
+            "x": 416.954,
+            "y": 528.74
+          },
+          {
+            "x": 415.13,
+            "y": 529.543
+          },
+          {
+            "x": 413.305,
+            "y": 530.346
+          },
+          {
+            "x": 411.48,
+            "y": 531.149
+          },
+          {
+            "x": 409.656,
+            "y": 531.952
+          },
+          {
+            "x": 407.831,
+            "y": 532.754
+          },
+          {
+            "x": 406.006,
+            "y": 533.557
+          },
+          {
+            "x": 404.181,
+            "y": 534.36
+          },
+          {
+            "x": 402.357,
+            "y": 535.163
+          },
+          {
+            "x": 400.532,
+            "y": 535.966
+          },
+          {
+            "x": 398.707,
+            "y": 536.769
+          },
+          {
+            "x": 396.883,
+            "y": 537.572
+          },
+          {
+            "x": 395.058,
+            "y": 538.374
+          },
+          {
+            "x": 393.233,
+            "y": 539.177
+          },
+          {
+            "x": 391.409,
+            "y": 539.98
+          },
+          {
+            "x": 389.584,
+            "y": 540.783
+          },
+          {
+            "x": 387.759,
+            "y": 541.586
+          },
+          {
+            "x": 385.934,
+            "y": 542.389
+          },
+          {
+            "x": 384.11,
+            "y": 543.192
+          },
+          {
+            "x": 382.285,
+            "y": 543.995
+          },
+          {
+            "x": 380.46,
+            "y": 544.797
+          },
+          {
+            "x": 378.636,
+            "y": 545.6
+          },
+          {
+            "x": 376.811,
+            "y": 546.403
+          },
+          {
+            "x": 374.986,
+            "y": 547.206
+          },
+          {
+            "x": 373.162,
+            "y": 548.009
+          },
+          {
+            "x": 371.337,
+            "y": 548.812
+          },
+          {
+            "x": 369.512,
+            "y": 549.615
+          },
+          {
+            "x": 367.688,
+            "y": 550.417
+          },
+          {
+            "x": 365.863,
+            "y": 551.22
+          },
+          {
+            "x": 364.038,
+            "y": 552.023
+          },
+          {
+            "x": 362.213,
+            "y": 552.826
+          },
+          {
+            "x": 360.389,
+            "y": 553.629
+          },
+          {
+            "x": 358.564,
+            "y": 554.432
+          },
+          {
+            "x": 356.739,
+            "y": 555.235
+          },
+          {
+            "x": 354.915,
+            "y": 556.038
+          },
+          {
+            "x": 353.09,
+            "y": 556.84
+          },
+          {
+            "x": 351.265,
+            "y": 557.643
+          },
+          {
+            "x": 349.441,
+            "y": 558.446
+          },
+          {
+            "x": 347.616,
+            "y": 559.249
+          },
+          {
+            "x": 345.791,
+            "y": 560.052
+          },
+          {
+            "x": 343.967,
+            "y": 560.855
+          },
+          {
+            "x": 342.142,
+            "y": 561.658
+          },
+          {
+            "x": 340.317,
+            "y": 562.46
+          },
+          {
+            "x": 338.492,
+            "y": 563.263
+          },
+          {
+            "x": 336.668,
+            "y": 564.066
+          },
+          {
+            "x": 334.843,
+            "y": 564.869
+          },
+          {
+            "x": 333.018,
+            "y": 565.672
+          },
+          {
+            "x": 331.194,
+            "y": 566.475
+          },
+          {
+            "x": 329.369,
+            "y": 567.278
+          },
+          {
+            "x": 327.544,
+            "y": 568.081
+          },
+          {
+            "x": 325.72,
+            "y": 568.883
+          },
+          {
+            "x": 323.892,
+            "y": 569.679
+          },
+          {
+            "x": 322.051,
+            "y": 570.445
+          },
+          {
+            "x": 320.193,
+            "y": 571.167
+          },
+          {
+            "x": 318.322,
+            "y": 571.854
+          },
+          {
+            "x": 316.436,
+            "y": 572.499
+          },
+          {
+            "x": 314.536,
+            "y": 573.103
+          },
+          {
+            "x": 312.625,
+            "y": 573.67
+          },
+          {
+            "x": 310.701,
+            "y": 574.192
+          },
+          {
+            "x": 308.769,
+            "y": 574.683
+          },
+          {
+            "x": 306.835,
+            "y": 575.166
+          },
+          {
+            "x": 304.901,
+            "y": 575.65
+          },
+          {
+            "x": 302.967,
+            "y": 576.133
+          },
+          {
+            "x": 301.033,
+            "y": 576.617
+          },
+          {
+            "x": 299.099,
+            "y": 577.1
+          },
+          {
+            "x": 297.165,
+            "y": 577.584
+          },
+          {
+            "x": 295.231,
+            "y": 578.067
+          },
+          {
+            "x": 293.297,
+            "y": 578.551
+          },
+          {
+            "x": 291.363,
+            "y": 579.034
+          },
+          {
+            "x": 289.429,
+            "y": 579.518
+          },
+          {
+            "x": 287.495,
+            "y": 580.001
+          },
+          {
+            "x": 285.561,
+            "y": 580.485
+          },
+          {
+            "x": 283.627,
+            "y": 580.968
+          },
+          {
+            "x": 281.693,
+            "y": 581.452
+          },
+          {
+            "x": 279.759,
+            "y": 581.935
+          },
+          {
+            "x": 277.825,
+            "y": 582.419
+          },
+          {
+            "x": 275.891,
+            "y": 582.902
+          },
+          {
+            "x": 273.957,
+            "y": 583.386
+          },
+          {
+            "x": 272.023,
+            "y": 583.869
+          },
+          {
+            "x": 270.089,
+            "y": 584.353
+          },
+          {
+            "x": 268.155,
+            "y": 584.836
+          },
+          {
+            "x": 266.221,
+            "y": 585.32
+          },
+          {
+            "x": 264.287,
+            "y": 585.803
+          },
+          {
+            "x": 262.353,
+            "y": 586.287
+          },
+          {
+            "x": 260.419,
+            "y": 586.77
+          },
+          {
+            "x": 258.485,
+            "y": 587.254
+          },
+          {
+            "x": 256.551,
+            "y": 587.737
+          },
+          {
+            "x": 254.617,
+            "y": 588.221
+          },
+          {
+            "x": 252.683,
+            "y": 588.704
+          },
+          {
+            "x": 250.749,
+            "y": 589.188
+          },
+          {
+            "x": 248.815,
+            "y": 589.671
+          },
+          {
+            "x": 246.881,
+            "y": 590.155
+          },
+          {
+            "x": 244.947,
+            "y": 590.638
+          },
+          {
+            "x": 243.013,
+            "y": 591.122
+          },
+          {
+            "x": 241.079,
+            "y": 591.605
+          },
+          {
+            "x": 239.145,
+            "y": 592.089
+          },
+          {
+            "x": 237.211,
+            "y": 592.572
+          },
+          {
+            "x": 235.277,
+            "y": 593.056
+          },
+          {
+            "x": 233.343,
+            "y": 593.539
+          },
+          {
+            "x": 231.409,
+            "y": 594.023
+          },
+          {
+            "x": 229.475,
+            "y": 594.506
+          },
+          {
+            "x": 227.541,
+            "y": 594.99
+          },
+          {
+            "x": 225.607,
+            "y": 595.473
+          },
+          {
+            "x": 223.673,
+            "y": 595.957
+          },
+          {
+            "x": 221.739,
+            "y": 596.44
+          },
+          {
+            "x": 219.843,
+            "y": 597.043
+          },
+          {
+            "x": 218.179,
+            "y": 598.126
+          },
+          {
+            "x": 216.939,
+            "y": 599.674
+          },
+          {
+            "x": 216.165,
+            "y": 601.506
+          },
+          {
+            "x": 215.534,
+            "y": 603.398
+          },
+          {
+            "x": 214.904,
+            "y": 605.289
+          },
+          {
+            "x": 214.273,
+            "y": 607.18
+          },
+          {
+            "x": 213.65,
+            "y": 609.074
+          },
+          {
+            "x": 213.363,
+            "y": 611.036
+          },
+          {
+            "x": 213.835,
+            "y": 612.955
+          },
+          {
+            "x": 215.038,
+            "y": 614.531
+          },
+          {
+            "x": 216.57,
+            "y": 615.807
+          },
+          {
+            "x": 218.117,
+            "y": 617.064
+          },
+          {
+            "x": 219.664,
+            "y": 618.321
+          },
+          {
+            "x": 221.211,
+            "y": 619.578
+          },
+          {
+            "x": 222.759,
+            "y": 620.835
+          },
+          {
+            "x": 224.306,
+            "y": 622.092
+          },
+          {
+            "x": 225.853,
+            "y": 623.349
+          },
+          {
+            "x": 227.4,
+            "y": 624.606
+          },
+          {
+            "x": 228.947,
+            "y": 625.863
+          },
+          {
+            "x": 230.495,
+            "y": 627.121
+          },
+          {
+            "x": 232.042,
+            "y": 628.378
+          },
+          {
+            "x": 233.589,
+            "y": 629.635
+          },
+          {
+            "x": 235.136,
+            "y": 630.892
+          },
+          {
+            "x": 236.683,
+            "y": 632.149
+          },
+          {
+            "x": 238.231,
+            "y": 633.406
+          },
+          {
+            "x": 239.778,
+            "y": 634.663
+          },
+          {
+            "x": 241.325,
+            "y": 635.92
+          },
+          {
+            "x": 242.872,
+            "y": 637.177
+          },
+          {
+            "x": 244.419,
+            "y": 638.434
+          },
+          {
+            "x": 245.966,
+            "y": 639.692
+          },
+          {
+            "x": 247.514,
+            "y": 640.949
+          },
+          {
+            "x": 249.061,
+            "y": 642.206
+          },
+          {
+            "x": 250.608,
+            "y": 643.463
+          },
+          {
+            "x": 252.155,
+            "y": 644.72
+          },
+          {
+            "x": 253.702,
+            "y": 645.977
+          },
+          {
+            "x": 255.25,
+            "y": 647.234
+          },
+          {
+            "x": 256.797,
+            "y": 648.491
+          },
+          {
+            "x": 258.344,
+            "y": 649.748
+          },
+          {
+            "x": 259.891,
+            "y": 651.005
+          },
+          {
+            "x": 261.438,
+            "y": 652.262
+          },
+          {
+            "x": 262.986,
+            "y": 653.52
+          },
+          {
+            "x": 264.533,
+            "y": 654.777
+          },
+          {
+            "x": 266.08,
+            "y": 656.034
+          },
+          {
+            "x": 267.627,
+            "y": 657.291
+          },
+          {
+            "x": 269.174,
+            "y": 658.548
+          },
+          {
+            "x": 270.722,
+            "y": 659.805
+          },
+          {
+            "x": 272.269,
+            "y": 661.062
+          },
+          {
+            "x": 273.816,
+            "y": 662.319
+          },
+          {
+            "x": 275.363,
+            "y": 663.576
+          },
+          {
+            "x": 276.91,
+            "y": 664.833
+          },
+          {
+            "x": 278.458,
+            "y": 666.091
+          },
+          {
+            "x": 280.005,
+            "y": 667.348
+          },
+          {
+            "x": 281.552,
+            "y": 668.605
+          },
+          {
+            "x": 283.099,
+            "y": 669.862
+          },
+          {
+            "x": 284.646,
+            "y": 671.119
+          },
+          {
+            "x": 286.194,
+            "y": 672.376
+          },
+          {
+            "x": 287.741,
+            "y": 673.633
+          },
+          {
+            "x": 289.288,
+            "y": 674.89
+          },
+          {
+            "x": 290.84,
+            "y": 676.141
+          },
+          {
+            "x": 292.579,
+            "y": 677.099
+          },
+          {
+            "x": 294.526,
+            "y": 677.489
+          },
+          {
+            "x": 296.519,
+            "y": 677.5
+          },
+          {
+            "x": 298.513,
+            "y": 677.5
+          },
+          {
+            "x": 300.506,
+            "y": 677.5
+          },
+          {
+            "x": 302.5,
+            "y": 677.5
+          }
+        ],
+        "validFromYear": 1780,
+        "availabilityNote": "Playable from campaign start; source charts document natural historical approaches, not a recorded direct voyage.",
+        "sampleStep": 2,
+        "arcLengthProgress": true,
+        "gatewayPointCount": 196
+      }
+    },
+    "futureTerrainExact": true
+  },
+  "terrain": {
+    "legal": 215,
+    "authored": 36,
+    "inferred": 170,
+    "mapped": 206,
+    "deferred": 9,
+    "changed": [
+      "bristol:manchester",
+      "bristol:plymouth"
+    ],
+    "oldRecords": {
+      "bristol:manchester": {
+        "from": "bristol",
+        "to": "manchester",
+        "validFromYear": 1780,
+        "source": "etopo2022-regional-grid",
+        "confidence": "Terrain-guided strategic path within existing adjacent territories; inferred, not surveyed historical road",
+        "waypoints": [
+          {
+            "x": 271.8,
+            "y": 541.151
+          },
+          {
+            "x": 272.106,
+            "y": 540.563
+          },
+          {
+            "x": 272.325,
+            "y": 539.951
+          },
+          {
+            "x": 272.456,
+            "y": 539.314
+          },
+          {
+            "x": 272.5,
+            "y": 538.652
+          },
+          {
+            "x": 272.5,
+            "y": 536.75
+          },
+          {
+            "x": 272.561,
+            "y": 535.893
+          },
+          {
+            "x": 272.743,
+            "y": 535.073
+          },
+          {
+            "x": 273.046,
+            "y": 534.29
+          },
+          {
+            "x": 273.471,
+            "y": 533.544
+          },
+          {
+            "x": 276.529,
+            "y": 528.956
+          },
+          {
+            "x": 276.954,
+            "y": 528.21
+          },
+          {
+            "x": 277.257,
+            "y": 527.427
+          },
+          {
+            "x": 277.439,
+            "y": 526.607
+          },
+          {
+            "x": 277.5,
+            "y": 525.75
+          },
+          {
+            "x": 277.5,
+            "y": 523.737
+          },
+          {
+            "x": 277.555,
+            "y": 523.141
+          },
+          {
+            "x": 277.719,
+            "y": 522.591
+          },
+          {
+            "x": 277.992,
+            "y": 522.085
+          },
+          {
+            "x": 278.375,
+            "y": 521.625
+          },
+          {
+            "x": 279.125,
+            "y": 520.875
+          },
+          {
+            "x": 279.505,
+            "y": 520.415
+          },
+          {
+            "x": 279.77,
+            "y": 519.91
+          },
+          {
+            "x": 279.92,
+            "y": 519.359
+          },
+          {
+            "x": 279.955,
+            "y": 518.763
+          }
+        ],
+        "length": 48.73,
+        "direct": 46.96
+      },
+      "bristol:plymouth": {
+        "from": "bristol",
+        "to": "plymouth",
+        "validFromYear": 1780,
+        "source": "etopo2022-regional-grid",
+        "confidence": "Terrain-guided strategic path within existing adjacent territories; inferred, not surveyed historical road",
+        "waypoints": [
+          {
+            "x": 266.925,
+            "y": 542.776
+          },
+          {
+            "x": 265.997,
+            "y": 542.741
+          },
+          {
+            "x": 265.137,
+            "y": 542.913
+          },
+          {
+            "x": 264.347,
+            "y": 543.291
+          },
+          {
+            "x": 263.625,
+            "y": 543.875
+          },
+          {
+            "x": 241.97,
+            "y": 565.53
+          },
+          {
+            "x": 240.935,
+            "y": 566.376
+          },
+          {
+            "x": 239.799,
+            "y": 566.945
+          },
+          {
+            "x": 238.562,
+            "y": 567.237
+          },
+          {
+            "x": 237.225,
+            "y": 567.251
+          }
+        ],
+        "length": 48.24,
+        "direct": 45.05
+      }
+    },
+    "newRecords": {
+      "bristol:manchester": {
+        "from": "bristol",
+        "to": "manchester",
+        "validFromYear": 1780,
+        "source": "etopo2022-regional-grid",
+        "confidence": "Terrain-guided strategic path within existing adjacent territories; inferred, not surveyed historical road",
+        "waypoints": [
+          {
+            "x": 275.565,
+            "y": 537.292
+          },
+          {
+            "x": 276.411,
+            "y": 536.102
+          },
+          {
+            "x": 277.016,
+            "y": 534.823
+          },
+          {
+            "x": 277.379,
+            "y": 533.456
+          },
+          {
+            "x": 277.5,
+            "y": 532
+          },
+          {
+            "x": 277.5,
+            "y": 523.737
+          },
+          {
+            "x": 277.555,
+            "y": 523.141
+          },
+          {
+            "x": 277.719,
+            "y": 522.591
+          },
+          {
+            "x": 277.992,
+            "y": 522.085
+          },
+          {
+            "x": 278.375,
+            "y": 521.625
+          },
+          {
+            "x": 279.125,
+            "y": 520.875
+          },
+          {
+            "x": 279.505,
+            "y": 520.415
+          },
+          {
+            "x": 279.77,
+            "y": 519.91
+          },
+          {
+            "x": 279.92,
+            "y": 519.359
+          },
+          {
+            "x": 279.955,
+            "y": 518.763
+          }
+        ],
+        "length": 49.24,
+        "direct": 46.96
+      },
+      "bristol:plymouth": {
+        "from": "bristol",
+        "to": "plymouth",
+        "validFromYear": 1780,
+        "source": "etopo2022-regional-grid",
+        "confidence": "Terrain-guided strategic path within existing adjacent territories; inferred, not surveyed historical road",
+        "waypoints": [
+          {
+            "x": 268.55,
+            "y": 542.776
+          },
+          {
+            "x": 268.043,
+            "y": 542.704
+          },
+          {
+            "x": 267.571,
+            "y": 542.761
+          },
+          {
+            "x": 267.134,
+            "y": 542.949
+          },
+          {
+            "x": 266.732,
+            "y": 543.268
+          },
+          {
+            "x": 260.619,
+            "y": 549.381
+          },
+          {
+            "x": 260.293,
+            "y": 549.652
+          },
+          {
+            "x": 259.936,
+            "y": 549.845
+          },
+          {
+            "x": 259.546,
+            "y": 549.961
+          },
+          {
+            "x": 259.125,
+            "y": 550
+          },
+          {
+            "x": 258.375,
+            "y": 550
+          },
+          {
+            "x": 257.954,
+            "y": 550.039
+          },
+          {
+            "x": 257.564,
+            "y": 550.155
+          },
+          {
+            "x": 257.207,
+            "y": 550.348
+          },
+          {
+            "x": 256.881,
+            "y": 550.619
+          },
+          {
+            "x": 241.97,
+            "y": 565.53
+          },
+          {
+            "x": 240.935,
+            "y": 566.376
+          },
+          {
+            "x": 239.799,
+            "y": 566.945
+          },
+          {
+            "x": 238.562,
+            "y": 567.237
+          },
+          {
+            "x": 237.225,
+            "y": 567.251
+          }
+        ],
+        "length": 48.19,
+        "direct": 45.05
+      }
+    },
+    "combinedFranceChanged": [
+      "bristol:manchester",
+      "bristol:plymouth",
+      "bordeaux:nantes"
+    ],
+    "allDeferralsSame": true
+  },
+  "constraints": "No change to SEA_LANES or server, no additional legal topology, no owner, resources, region IDs, settlement anchors, rules, speed or ETA changes. All formerly unmapped legal lanes now source-water geometry."
+}

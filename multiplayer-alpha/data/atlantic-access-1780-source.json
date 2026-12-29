@@ -1,0 +1,2154 @@
+{
+  "referenceYear": 1780,
+  "base": {
+    "commit": "13edcbcd9b3c22894f716050bff1490acb4a55eb",
+    "tree": "b1c54ae422d89e7d94edd911c48614182c0b68d8",
+    "world": "40d08a60f80ed7bca714fc41e9819f5e9ed0c8d6",
+    "atlas": "194466638977dd07c660c23c76bd49a2c69e10df",
+    "server": "5cd0337d4a844ec65bfe62cbfe77f8a59363c55b"
+  },
+  "secondaryCoast": {
+    "sourceCommit": "25622aee60cad7372405e263bca2e48119cf33f0",
+    "worldBlob": "e12208e88e1d33d42cef78177a4e68276b06c47f",
+    "oldGroundArc": "L310.18,588.98 L286.77,579.82 L294.63,603.81 L253.00,598.41 L220.85,602.98 L223.35,618.16 L261.24,626.09 L279.53,636.42 L305.11,657.55",
+    "newGroundArc": "L310.180000,588.980000 L311.398921,588.016289 L308.130244,587.920192 L307.284827,588.288949 L307.357464,588.936122 L305.409373,588.783882 L305.565745,587.527921 L302.328342,584.482593 L304.274416,583.072715 L303.399742,581.545076 L299.768887,581.200940 L297.240706,582.250419 L294.879995,582.517627 L289.678359,581.627826 L289.109367,581.119027 L286.626585,581.096369 L286.476266,581.920448 L288.363826,582.268699 L289.107350,583.164910 L289.002429,584.188953 L287.987525,585.062680 L289.605722,586.743803 L289.678359,588.198070 L290.880910,588.198070 L292.200487,589.159252 L292.587886,588.790803 L292.588894,589.690076 L293.602790,590.242227 L293.263816,590.400301 L294.434083,591.689917 L294.627782,591.288701 L296.324670,591.558783 L294.787181,591.762378 L295.309766,593.294970 L295.802085,593.294970 L294.853765,594.158544 L295.204845,595.716861 L295.554916,596.051099 L296.292386,595.489106 L297.327468,595.618030 L296.390245,595.688502 L295.961483,597.223959 L296.463891,597.694966 L294.972809,599.504113 L295.869678,600.075948 L296.195537,601.652880 L298.931541,603.421984 L300.138127,603.307663 L301.081402,603.832246 L290.185811,604.405151 L288.575685,603.882558 L289.002429,602.387521 L286.476266,602.672697 L284.416192,603.832246 L286.294673,605.261373 L285.616725,604.975191 L286.631629,606.119455 L285.616725,606.546535 L285.106247,604.975191 L283.830050,603.688971 L281.536932,603.974649 L282.045393,604.547477 L281.135409,604.465663 L280.812577,605.095295 L280.352541,604.405151 L279.829956,605.118292 L278.905848,603.688971 L276.938589,604.117885 L278.137104,603.259030 L277.291687,602.672697 L275.552428,603.688971 L273.042406,603.688971 L273.734478,603.974649 L269.755570,605.918618 L268.364364,605.989256 L268.210010,606.641796 L266.917672,606.119455 L267.425124,605.560249 L264.971598,604.768172 L264.624553,603.532881 L261.656514,601.945089 L261.993470,601.227238 L259.283696,600.796293 L260.132140,600.091353 L258.710669,600.038292 L257.223623,601.383669 L258.424155,599.947569 L258.067022,599.042480 L256.730294,599.230069 L254.866947,600.665436 L255.198859,599.376520 L254.638946,599.021920 L250.476427,600.388272 L247.558830,599.659943 L245.916420,600.739847 L247.235998,601.813520 L245.942651,601.945089 L245.835712,603.003029 L240.248696,601.945089 L239.570748,603.259030 L239.064304,602.959503 L239.217650,604.117885 L237.863772,603.389566 L238.218887,603.102877 L236.663239,603.532881 L236.186053,601.953632 L234.139094,602.387521 L233.953465,602.959503 L231.229568,602.828913 L230.260062,603.456108 L230.737248,603.688971 L227.941722,603.868061 L228.124324,603.404922 L227.030730,603.085809 L224.966621,603.532881 L225.459949,603.832246 L221.566793,604.117885 L222.397077,604.702564 L220.473198,604.675298 L221.228828,605.404435 L217.640345,605.404435 L216.585086,606.407880 L216.334891,607.012552 L216.964414,607.402727 L216.080661,608.163112 L216.580042,609.384533 L216.118997,609.409982 L216.272343,609.843370 L216.822166,610.127393 L218.420186,609.694970 L220.681021,609.956989 L228.353333,608.259077 L225.708126,609.173283 L224.291699,610.264715 L228.861794,609.694970 L227.490766,610.549473 L230.892611,610.845167 L222.759255,611.088270 L222.073236,610.904466 L222.397077,610.135023 L221.986475,610.026510 L221.280279,611.209377 L220.012153,611.271195 L220.012153,611.697899 L221.974368,611.988197 L221.719129,613.555114 L223.504795,612.195504 L226.137897,612.408692 L228.044625,613.157050 L228.705422,614.252002 L228.465316,614.837879 L218.165956,615.679831 L217.488008,616.387972 L221.358969,617.105750 L222.319395,616.683735 L224.764850,617.732148 L226.929845,620.061076 L226.322516,621.211058 L230.949107,621.083530 L231.754170,620.493514 L231.077231,620.493514 L230.939018,619.824211 L231.754170,620.223996 L232.784207,619.930051 L232.002347,619.047733 L232.263640,618.802235 L232.899216,619.706599 L234.631413,620.223996 L235.492972,619.930051 L234.817042,620.223996 L235.320458,620.302087 L236.055911,619.646948 L235.831946,619.224255 L236.487699,619.296536 L238.371224,620.223996 L239.217650,621.338571 L242.403601,621.083530 L247.235998,621.773008 L249.265806,623.324808 L251.297632,623.039251 L250.834569,622.656435 L253.327440,621.620388 L251.451986,623.039251 L253.327440,623.601081 L252.340784,623.398488 L251.451986,623.473837 L254.776150,624.315712 L255.544894,623.753419 L255.192805,623.473837 L256.390312,623.192507 L255.544894,622.463719 L257.408242,622.757807 L257.577729,623.333181 L255.714381,623.817864 L255.361284,624.661142 L256.834206,625.514621 L257.069268,627.972629 L258.238527,627.972629 L257.278100,627.136952 L257.278100,625.499580 L258.503854,625.957394 L259.945503,625.859665 L260.042352,625.327432 L260.250176,625.912289 L260.471114,625.566426 L261.823983,626.279751 L260.962424,624.163454 L262.332444,625.566426 L265.903777,624.723859 L265.562785,624.596748 L266.624096,624.779047 L266.917672,625.017328 L265.903777,624.876874 L267.559301,625.427716 L267.610752,624.596748 L268.054647,625.384260 L266.745158,626.473453 L262.584657,626.328180 L264.868695,627.542362 L268.250364,627.439773 L268.627674,626.839054 L269.811056,626.979252 L269.303604,626.700508 L270.826969,626.420022 L270.268066,626.929184 L269.458967,627.119431 L276.105278,627.399735 L272.861822,627.706651 L273.006088,628.362723 L275.334516,629.226595 L271.333413,629.916695 L272.364458,630.291112 L272.689308,631.196663 L273.211893,630.639619 L274.313559,631.474247 L271.690546,631.615504 L274.010903,632.299926 L275.919649,631.894641 L278.225883,632.711700 L281.456224,631.347930 L284.877237,631.214949 L287.467967,631.741790 L291.895814,633.438561 L288.157012,632.729960 L286.918143,631.897133 L281.962667,631.887166 L280.988117,632.450209 L281.032506,634.312472 L279.149990,634.829520 L282.892827,635.385238 L285.034618,636.303907 L285.358459,637.007693 L281.935428,639.887544 L282.002012,641.059425 L287.362037,643.966366 L289.525014,645.931189 L290.200944,647.941593 L290.355298,647.168672 L291.050397,647.992338 L294.216171,648.750774 L294.409870,649.216047 L297.985238,649.677038 L298.796355,650.977227 L300.742428,650.760908 L303.968734,652.163366 L304.635584,652.266093 L304.607336,651.633269 L305.527409,651.323248 L307.175871,651.793956 L307.175871,652.664683 L305.468895,653.260260 L304.722345,654.526925 L307.020508,655.284924 L306.722897,655.533681 L308.714369,657.193062 L308.112085,657.695338 L305.110000,657.550000"
+  },
+  "priorLegalLanes": [
+    [
+      "plymouth",
+      "nantes"
+    ],
+    [
+      "bristol",
+      "dublin"
+    ],
+    [
+      "naples",
+      "palermo"
+    ],
+    [
+      "marseille",
+      "palermo"
+    ],
+    [
+      "stettin",
+      "stockholm"
+    ],
+    [
+      "stockholm",
+      "helsinki"
+    ],
+    [
+      "gothenburg",
+      "copenhagen"
+    ],
+    [
+      "stettin",
+      "copenhagen"
+    ],
+    [
+      "izmir",
+      "salonika"
+    ],
+    [
+      "constantinople",
+      "izmir"
+    ],
+    [
+      "london",
+      "amsterdam"
+    ],
+    [
+      "london",
+      "plymouth"
+    ],
+    [
+      "plymouth",
+      "dublin"
+    ],
+    [
+      "plymouth",
+      "lisbon"
+    ],
+    [
+      "amsterdam",
+      "copenhagen"
+    ],
+    [
+      "copenhagen",
+      "stockholm"
+    ],
+    [
+      "copenhagen",
+      "oslo"
+    ],
+    [
+      "lisbon",
+      "barcelona"
+    ],
+    [
+      "barcelona",
+      "marseille"
+    ],
+    [
+      "marseille",
+      "naples"
+    ],
+    [
+      "naples",
+      "venice"
+    ],
+    [
+      "naples",
+      "constantinople"
+    ],
+    [
+      "plymouth",
+      "bordeaux"
+    ],
+    [
+      "bordeaux",
+      "bilbao"
+    ],
+    [
+      "bilbao",
+      "porto"
+    ],
+    [
+      "porto",
+      "lisbon"
+    ],
+    [
+      "lisbon",
+      "seville"
+    ],
+    [
+      "seville",
+      "valencia"
+    ],
+    [
+      "valencia",
+      "barcelona"
+    ],
+    [
+      "nantes",
+      "bordeaux"
+    ],
+    [
+      "plymouth",
+      "rouen"
+    ],
+    [
+      "rouen",
+      "london"
+    ],
+    [
+      "london",
+      "norwich"
+    ],
+    [
+      "norwich",
+      "edinburgh"
+    ],
+    [
+      "edinburgh",
+      "oslo"
+    ],
+    [
+      "dublin",
+      "glasgow"
+    ],
+    [
+      "amsterdam",
+      "rotterdam"
+    ],
+    [
+      "rotterdam",
+      "london"
+    ],
+    [
+      "oslo",
+      "gothenburg"
+    ],
+    [
+      "copenhagen",
+      "koenigsberg"
+    ],
+    [
+      "stettin",
+      "koenigsberg"
+    ],
+    [
+      "koenigsberg",
+      "helsinki"
+    ],
+    [
+      "helsinki",
+      "st_petersburg"
+    ],
+    [
+      "stockholm",
+      "st_petersburg"
+    ],
+    [
+      "naples",
+      "salonika"
+    ],
+    [
+      "salonika",
+      "constantinople"
+    ],
+    [
+      "palermo",
+      "izmir"
+    ],
+    [
+      "gothenburg",
+      "edinburgh"
+    ],
+    [
+      "gothenburg",
+      "amsterdam"
+    ],
+    [
+      "stockholm",
+      "koenigsberg"
+    ],
+    [
+      "helsinki",
+      "stettin"
+    ],
+    [
+      "amsterdam",
+      "bordeaux"
+    ],
+    [
+      "amsterdam",
+      "lisbon"
+    ],
+    [
+      "amsterdam",
+      "koenigsberg"
+    ],
+    [
+      "glasgow",
+      "plymouth"
+    ],
+    [
+      "dublin",
+      "lisbon"
+    ],
+    [
+      "rotterdam",
+      "rouen"
+    ],
+    [
+      "plymouth",
+      "porto"
+    ],
+    [
+      "edinburgh",
+      "rotterdam"
+    ],
+    [
+      "palermo",
+      "salonika"
+    ],
+    [
+      "st_petersburg",
+      "koenigsberg"
+    ],
+    [
+      "stockholm",
+      "gothenburg"
+    ],
+    [
+      "valencia",
+      "palermo"
+    ],
+    [
+      "marseille",
+      "valencia"
+    ],
+    [
+      "izmir",
+      "naples"
+    ],
+    [
+      "venice",
+      "salonika"
+    ],
+    [
+      "algiers",
+      "barcelona"
+    ],
+    [
+      "algiers",
+      "marseille"
+    ],
+    [
+      "algiers",
+      "tunis"
+    ],
+    [
+      "palermo",
+      "tunis"
+    ],
+    [
+      "tripoli",
+      "tunis"
+    ],
+    [
+      "palermo",
+      "tripoli"
+    ],
+    [
+      "izmir",
+      "tripoli"
+    ],
+    [
+      "varna",
+      "sinop"
+    ],
+    [
+      "sinop",
+      "taganrog"
+    ],
+    [
+      "varna",
+      "taganrog"
+    ],
+    [
+      "constantinople",
+      "varna"
+    ],
+    [
+      "lisbon",
+      "rabat"
+    ],
+    [
+      "rabat",
+      "seville"
+    ],
+    [
+      "algiers",
+      "rabat"
+    ],
+    [
+      "palermo",
+      "valletta"
+    ],
+    [
+      "tunis",
+      "valletta"
+    ],
+    [
+      "tripoli",
+      "valletta"
+    ],
+    [
+      "ajaccio",
+      "marseille"
+    ],
+    [
+      "ajaccio",
+      "naples"
+    ],
+    [
+      "ajaccio",
+      "cagliari"
+    ],
+    [
+      "cagliari",
+      "palermo"
+    ],
+    [
+      "cagliari",
+      "tunis"
+    ],
+    [
+      "cork",
+      "plymouth"
+    ],
+    [
+      "cork",
+      "lisbon"
+    ],
+    [
+      "ragusa",
+      "venice"
+    ],
+    [
+      "mahon",
+      "barcelona"
+    ],
+    [
+      "mahon",
+      "marseille"
+    ],
+    [
+      "mahon",
+      "algiers"
+    ],
+    [
+      "candia",
+      "izmir"
+    ],
+    [
+      "candia",
+      "naples"
+    ],
+    [
+      "larnaca",
+      "candia"
+    ],
+    [
+      "larnaca",
+      "izmir"
+    ],
+    [
+      "bergen",
+      "torshavn"
+    ],
+    [
+      "hafnarfjordur",
+      "torshavn"
+    ],
+    [
+      "copenhagen",
+      "torshavn"
+    ],
+    [
+      "aarhus",
+      "copenhagen"
+    ],
+    [
+      "aalborg",
+      "aarhus"
+    ],
+    [
+      "bergen",
+      "oslo"
+    ],
+    [
+      "bergen",
+      "trondheim"
+    ],
+    [
+      "abo",
+      "stockholm"
+    ],
+    [
+      "copenhagen",
+      "malmo"
+    ]
+  ],
+  "newLegalLanes": [
+    [
+      "copenhagen",
+      "hafnarfjordur"
+    ],
+    [
+      "bergen",
+      "hafnarfjordur"
+    ],
+    [
+      "hafnarfjordur",
+      "plymouth"
+    ],
+    [
+      "cork",
+      "hafnarfjordur"
+    ],
+    [
+      "edinburgh",
+      "torshavn"
+    ],
+    [
+      "bergen",
+      "edinburgh"
+    ],
+    [
+      "aalborg",
+      "gothenburg"
+    ],
+    [
+      "malmo",
+      "stockholm"
+    ],
+    [
+      "bordeaux",
+      "cork"
+    ],
+    [
+      "bilbao",
+      "cork"
+    ],
+    [
+      "bordeaux",
+      "rabat"
+    ],
+    [
+      "porto",
+      "rabat"
+    ],
+    [
+      "torshavn",
+      "trondheim"
+    ]
+  ],
+  "priorMappedKeys": [
+    "nantes:plymouth",
+    "london:plymouth",
+    "plymouth:rouen",
+    "london:rouen",
+    "amsterdam:london",
+    "dublin:plymouth",
+    "copenhagen:stockholm",
+    "stettin:stockholm",
+    "copenhagen:gothenburg",
+    "helsinki:stockholm",
+    "marseille:naples",
+    "marseille:palermo",
+    "naples:palermo",
+    "barcelona:marseille",
+    "lisbon:seville",
+    "lisbon:plymouth",
+    "bordeaux:plymouth",
+    "bilbao:bordeaux",
+    "bilbao:porto",
+    "lisbon:porto",
+    "copenhagen:oslo",
+    "copenhagen:stettin",
+    "copenhagen:koenigsberg",
+    "koenigsberg:stettin",
+    "helsinki:koenigsberg",
+    "helsinki:st_petersburg",
+    "st_petersburg:stockholm",
+    "constantinople:izmir",
+    "constantinople:salonika",
+    "izmir:salonika",
+    "constantinople:naples",
+    "izmir:palermo",
+    "barcelona:valencia",
+    "edinburgh:oslo",
+    "london:norwich",
+    "edinburgh:norwich",
+    "dublin:glasgow",
+    "london:rotterdam",
+    "gothenburg:oslo",
+    "naples:salonika",
+    "edinburgh:gothenburg",
+    "amsterdam:gothenburg",
+    "koenigsberg:stockholm",
+    "helsinki:stettin",
+    "amsterdam:bordeaux",
+    "amsterdam:lisbon",
+    "amsterdam:koenigsberg",
+    "glasgow:plymouth",
+    "dublin:lisbon",
+    "rotterdam:rouen",
+    "plymouth:porto",
+    "edinburgh:rotterdam",
+    "palermo:salonika",
+    "koenigsberg:st_petersburg",
+    "gothenburg:stockholm",
+    "palermo:valencia",
+    "marseille:valencia",
+    "izmir:naples",
+    "salonika:venice",
+    "bordeaux:nantes",
+    "algiers:barcelona",
+    "algiers:marseille",
+    "algiers:tunis",
+    "palermo:tunis",
+    "tripoli:tunis",
+    "palermo:tripoli",
+    "izmir:tripoli",
+    "amsterdam:rotterdam",
+    "amsterdam:copenhagen",
+    "sinop:varna",
+    "sinop:taganrog",
+    "taganrog:varna",
+    "constantinople:varna",
+    "lisbon:rabat",
+    "rabat:seville",
+    "algiers:rabat",
+    "palermo:valletta",
+    "tunis:valletta",
+    "tripoli:valletta",
+    "ajaccio:marseille",
+    "ajaccio:naples",
+    "ajaccio:cagliari",
+    "cagliari:palermo",
+    "cagliari:tunis",
+    "cork:plymouth",
+    "cork:lisbon",
+    "ragusa:venice",
+    "barcelona:mahon",
+    "mahon:marseille",
+    "algiers:mahon",
+    "candia:izmir",
+    "candia:naples",
+    "candia:larnaca",
+    "izmir:larnaca",
+    "bergen:torshavn",
+    "hafnarfjordur:torshavn",
+    "copenhagen:torshavn",
+    "aarhus:copenhagen",
+    "aalborg:aarhus",
+    "bergen:oslo",
+    "bergen:trondheim",
+    "abo:stockholm",
+    "copenhagen:malmo"
+  ],
+  "plans": {
+    "copenhagen:hafnarfjordur": {
+      "from": "copenhagen",
+      "to": "hafnarfjordur",
+      "controls": [
+        {
+          "name": "Skagerrak western approach",
+          "lon": 8.5,
+          "lat": 57.7,
+          "x": 545.46,
+          "y": 393.602
+        },
+        {
+          "name": "North Sea north of Scottish coast",
+          "lon": 3,
+          "lat": 58.8,
+          "x": 409.096,
+          "y": 364.652
+        },
+        {
+          "name": "North Sea south-east of Shetland",
+          "lon": -1,
+          "lat": 59.6,
+          "x": 309.922,
+          "y": 343.015
+        },
+        {
+          "name": "Open sea south of Faroes",
+          "lon": -8,
+          "lat": 60.2,
+          "x": 136.367,
+          "y": 326.448
+        },
+        {
+          "name": "North Atlantic",
+          "lon": -15,
+          "lat": 61.3,
+          "x": -37.188,
+          "y": 295.27
+        },
+        {
+          "name": "South-west Iceland offshore",
+          "lon": -23.6,
+          "lat": 63.4,
+          "x": -250.412,
+          "y": 232.577
+        }
+      ],
+      "startPrefix": {
+        "key": "copenhagen:torshavn",
+        "last": 80
+      },
+      "endPrefix": {
+        "key": "hafnarfjordur:torshavn",
+        "last": 20
+      },
+      "entryPoint": null,
+      "trims": {
+        "81": 12.399974,
+        "82": 18,
+        "83": 18,
+        "84": 18,
+        "85": 18,
+        "86": 8.209168
+      },
+      "sources": [
+        "nAtlanticBellin1767",
+        "northSea1777",
+        "hafnarfjordurRoyalTrade1774",
+        "copenhagenShipping18c"
+      ]
+    },
+    "bergen:hafnarfjordur": {
+      "from": "bergen",
+      "to": "hafnarfjordur",
+      "controls": [
+        {
+          "name": "Norwegian Sea",
+          "lon": 0.5,
+          "lat": 60.4,
+          "x": 347.112,
+          "y": 320.858
+        },
+        {
+          "name": "North of Faroe archipelago",
+          "lon": -7,
+          "lat": 62.9,
+          "x": 161.161,
+          "y": 247.908
+        },
+        {
+          "name": "North Atlantic",
+          "lon": -14.5,
+          "lat": 62.6,
+          "x": -24.791,
+          "y": 256.981
+        },
+        {
+          "name": "South-west Iceland offshore",
+          "lon": -23.5,
+          "lat": 63.4,
+          "x": -247.933,
+          "y": 232.577
+        }
+      ],
+      "startPrefix": null,
+      "endPrefix": {
+        "key": "hafnarfjordur:torshavn",
+        "last": 21
+      },
+      "entryPoint": null,
+      "trims": {
+        "1": 18,
+        "2": 18,
+        "3": 18,
+        "4": 7.582289
+      },
+      "sources": [
+        "nAtlanticBellin1767",
+        "northSea1777",
+        "norwayStifts1761",
+        "icelandMonopoly"
+      ]
+    },
+    "hafnarfjordur:plymouth": {
+      "from": "hafnarfjordur",
+      "to": "plymouth",
+      "controls": [
+        {
+          "name": "South-west Iceland offshore",
+          "lon": -23.6,
+          "lat": 63.4,
+          "x": -250.412,
+          "y": 232.577
+        },
+        {
+          "name": "North Atlantic west of Hebrides",
+          "lon": -15.5,
+          "lat": 59.8,
+          "x": -49.584,
+          "y": 337.526
+        },
+        {
+          "name": "Atlantic west of Ireland",
+          "lon": -12.5,
+          "lat": 54.7,
+          "x": 24.796,
+          "y": 468.326
+        },
+        {
+          "name": "Celtic Sea south-west",
+          "lon": -9,
+          "lat": 49.6,
+          "x": 111.574,
+          "y": 583.588
+        },
+        {
+          "name": "Western Channel approach",
+          "lon": -5.7,
+          "lat": 49.7,
+          "x": 193.392,
+          "y": 581.449
+        }
+      ],
+      "startPrefix": {
+        "key": "hafnarfjordur:torshavn",
+        "last": 20
+      },
+      "endPrefix": null,
+      "entryPoint": null,
+      "trims": {
+        "21": 8.209168,
+        "22": 18,
+        "23": 18,
+        "24": 18,
+        "25": 9.628518
+      },
+      "sources": [
+        "nAtlanticBellin1767",
+        "atlantic1731",
+        "channel1770",
+        "icelandMonopoly"
+      ]
+    },
+    "cork:hafnarfjordur": {
+      "from": "cork",
+      "to": "hafnarfjordur",
+      "controls": [
+        {
+          "name": "Celtic Sea south-west",
+          "lon": -10.5,
+          "lat": 50.7,
+          "x": 74.383,
+          "y": 559.814
+        },
+        {
+          "name": "Atlantic west of Ireland",
+          "lon": -13.5,
+          "lat": 55,
+          "x": 0.003,
+          "y": 461.11
+        },
+        {
+          "name": "North Atlantic west of Hebrides",
+          "lon": -16,
+          "lat": 60,
+          "x": -61.981,
+          "y": 332.004
+        },
+        {
+          "name": "South-west Iceland offshore",
+          "lon": -23.6,
+          "lat": 63.4,
+          "x": -250.412,
+          "y": 232.577
+        }
+      ],
+      "startPrefix": null,
+      "endPrefix": {
+        "key": "hafnarfjordur:torshavn",
+        "last": 20
+      },
+      "entryPoint": null,
+      "trims": {
+        "1": 14.940844,
+        "2": 18,
+        "3": 18,
+        "4": 8.209168
+      },
+      "sources": [
+        "nAtlanticBellin1767",
+        "atlantic1731",
+        "corkHarbour1780",
+        "icelandMonopoly",
+        "corkMerchantTrade"
+      ]
+    },
+    "edinburgh:torshavn": {
+      "from": "edinburgh",
+      "to": "torshavn",
+      "controls": [
+        {
+          "name": "Forth offshore",
+          "lon": -1.7,
+          "lat": 56.1,
+          "x": 292.566,
+          "y": 434.181
+        },
+        {
+          "name": "North Sea east of Scotland",
+          "lon": -1,
+          "lat": 58.4,
+          "x": 309.922,
+          "y": 375.283
+        },
+        {
+          "name": "Westward beyond Scotland",
+          "lon": -5,
+          "lat": 59.8,
+          "x": 210.748,
+          "y": 337.526
+        }
+      ],
+      "startPrefix": null,
+      "endPrefix": null,
+      "entryPoint": null,
+      "trims": {
+        "1": 7.259673,
+        "2": 14.736479,
+        "3": 18
+      },
+      "sources": [
+        "nAtlanticBellin1767",
+        "northSea1777",
+        "faroeRoyalTrade1709"
+      ]
+    },
+    "bergen:edinburgh": {
+      "from": "bergen",
+      "to": "edinburgh",
+      "controls": [
+        {
+          "name": "North Sea",
+          "lon": 2,
+          "lat": 58.7,
+          "x": 384.302,
+          "y": 367.321
+        },
+        {
+          "name": "East of Scotland",
+          "lon": -0.6,
+          "lat": 56.8,
+          "x": 319.839,
+          "y": 416.641
+        },
+        {
+          "name": "Forth offshore",
+          "lon": -1.7,
+          "lat": 56.1,
+          "x": 292.566,
+          "y": 434.181
+        }
+      ],
+      "startPrefix": null,
+      "endPrefix": null,
+      "entryPoint": null,
+      "trims": {
+        "1": 18,
+        "2": 7.782324,
+        "3": 7.259673
+      },
+      "sources": [
+        "northSea1777",
+        "norwayStifts1761",
+        "copenhagenShipping18c"
+      ]
+    },
+    "aalborg:gothenburg": {
+      "from": "aalborg",
+      "to": "gothenburg",
+      "controls": [
+        {
+          "name": "East Kattegat",
+          "lon": 11.1,
+          "lat": 57.4,
+          "x": 609.923,
+          "y": 401.344
+        },
+        {
+          "name": "Swedish Kattegat approach",
+          "lon": 11.6,
+          "lat": 57.5,
+          "x": 622.32,
+          "y": 398.77
+        }
+      ],
+      "startPrefix": null,
+      "endPrefix": null,
+      "entryPoint": null,
+      "trims": {
+        "1": 3.038736,
+        "2": 1.50542
+      },
+      "sources": [
+        "northSea1777",
+        "baltic1779",
+        "jutlandHomann1710"
+      ]
+    },
+    "malmo:stockholm": {
+      "from": "malmo",
+      "to": "stockholm",
+      "controls": [
+        {
+          "name": "Southern Baltic east of Falsterbo",
+          "lon": 13.4,
+          "lat": 55.1,
+          "x": 666.948,
+          "y": 458.693
+        },
+        {
+          "name": "Southern Baltic",
+          "lon": 15,
+          "lat": 55.5,
+          "x": 706.618,
+          "y": 448.963
+        },
+        {
+          "name": "Baltic west of Gotland",
+          "lon": 17.5,
+          "lat": 57,
+          "x": 768.602,
+          "y": 411.569
+        },
+        {
+          "name": "Stockholm seaward approach",
+          "lon": 18.1,
+          "lat": 58.5,
+          "x": 783.478,
+          "y": 372.637
+        }
+      ],
+      "startPrefix": null,
+      "endPrefix": null,
+      "entryPoint": {
+        "key": "copenhagen:stockholm",
+        "index": 6
+      },
+      "trims": {
+        "1": 1.457131,
+        "2": 3.437275,
+        "3": 9.802999,
+        "4": 10.002548,
+        "5": 4.928336
+      },
+      "sources": [
+        "baltic1779",
+        "northSea1777"
+      ]
+    },
+    "bordeaux:cork": {
+      "from": "bordeaux",
+      "to": "cork",
+      "controls": [
+        {
+          "name": "Bay of Biscay",
+          "lon": -3.7,
+          "lat": 46,
+          "x": 242.979,
+          "y": 657.844
+        },
+        {
+          "name": "West of Brittany",
+          "lon": -7,
+          "lat": 47.2,
+          "x": 161.161,
+          "y": 633.658
+        },
+        {
+          "name": "Celtic Sea",
+          "lon": -8.5,
+          "lat": 49.6,
+          "x": 123.97,
+          "y": 583.588
+        }
+      ],
+      "startPrefix": null,
+      "endPrefix": null,
+      "entryPoint": null,
+      "trims": {
+        "1": 15.043823,
+        "2": 14.969105,
+        "3": 11.248973
+      },
+      "sources": [
+        "biscay1760",
+        "atlantic1731",
+        "corkMerchantTrade",
+        "corkHarbour1780"
+      ]
+    },
+    "bilbao:cork": {
+      "from": "bilbao",
+      "to": "cork",
+      "controls": [
+        {
+          "name": "Bay of Biscay west of Basque coast",
+          "lon": -5,
+          "lat": 44.4,
+          "x": 210.748,
+          "y": 689.291
+        },
+        {
+          "name": "Outer Biscay",
+          "lon": -8,
+          "lat": 46.9,
+          "x": 136.367,
+          "y": 639.755
+        },
+        {
+          "name": "Celtic Sea",
+          "lon": -9,
+          "lat": 49.7,
+          "x": 111.574,
+          "y": 581.449
+        }
+      ],
+      "startPrefix": null,
+      "endPrefix": null,
+      "entryPoint": null,
+      "trims": {
+        "1": 13.166876,
+        "2": 15.206008,
+        "3": 11.682386
+      },
+      "sources": [
+        "biscay1760",
+        "atlantic1731",
+        "corkMerchantTrade",
+        "corkBiscayTrade1823"
+      ]
+    },
+    "bordeaux:rabat": {
+      "from": "bordeaux",
+      "to": "rabat",
+      "controls": [
+        {
+          "name": "Bay of Biscay",
+          "lon": -5,
+          "lat": 45.6,
+          "x": 210.748,
+          "y": 665.79
+        },
+        {
+          "name": "West of Cape Finisterre",
+          "lon": -11,
+          "lat": 43,
+          "x": 61.986,
+          "y": 716.108
+        },
+        {
+          "name": "Atlantic west of Portugal",
+          "lon": -10.3,
+          "lat": 39,
+          "x": 79.342,
+          "y": 789.539
+        },
+        {
+          "name": "Atlantic north of Morocco",
+          "lon": -8.9,
+          "lat": 35.4,
+          "x": 114.053,
+          "y": 852.147
+        }
+      ],
+      "startPrefix": null,
+      "endPrefix": null,
+      "entryPoint": null,
+      "trims": {
+        "1": 18,
+        "2": 18,
+        "3": 17.18074,
+        "4": 10.72074
+      },
+      "sources": [
+        "atlantic1731",
+        "biscay1760",
+        "iberia1773",
+        "bonne1780",
+        "marocFrenchTreaty1767"
+      ]
+    },
+    "porto:rabat": {
+      "from": "porto",
+      "to": "rabat",
+      "controls": [
+        {
+          "name": "Atlantic west of Portugal",
+          "lon": -10.1,
+          "lat": 39,
+          "x": 84.301,
+          "y": 789.539
+        },
+        {
+          "name": "Atlantic north of Morocco",
+          "lon": -8.9,
+          "lat": 35.4,
+          "x": 114.053,
+          "y": 852.147
+        }
+      ],
+      "startPrefix": null,
+      "endPrefix": null,
+      "entryPoint": null,
+      "trims": {
+        "1": 11.172435,
+        "2": 10.72074
+      },
+      "sources": [
+        "iberia1773",
+        "bonne1780",
+        "rabatPortHistory",
+        "atlantic1731"
+      ]
+    },
+    "torshavn:trondheim": {
+      "from": "torshavn",
+      "to": "trondheim",
+      "startPrefix": null,
+      "endPrefix": null,
+      "entryPoint": null,
+      "controls": [
+        {
+          "name": "Norwegian Sea east of Faroes",
+          "lon": -1,
+          "lat": 62.8,
+          "x": 309.922,
+          "y": 250.942
+        },
+        {
+          "name": "Norwegian Sea western approach to Trondheim",
+          "lon": 6,
+          "lat": 63.9,
+          "x": 483.476,
+          "y": 216.978
+        }
+      ],
+      "trims": {
+        "1": 18,
+        "2": 18
+      },
+      "sources": [
+        "nAtlanticBellin1767",
+        "northSea1777",
+        "norwayStifts1761",
+        "faroeRoyalTrade1709"
+      ]
+    }
+  },
+  "sourceRecords": {
+    "copenhagen:hafnarfjordur": {
+      "sources": [
+        "nAtlanticBellin1767",
+        "northSea1777",
+        "hafnarfjordurRoyalTrade1774",
+        "copenhagenShipping18c"
+      ],
+      "notes": "Reuses existing source-validated port approaches and historical regional water corridors, with smooth geographic waypoints. Movement ETA remains the existing center-distance formula. Iceland's trade remained a Danish crown monopoly in 1780: strategic navigability only, no claim of lawful foreign commercial service.",
+      "approaches": [
+        {
+          "x": 647.5,
+          "y": 442.5,
+          "validFromYear": 1780,
+          "sources": [
+            "baltic1779",
+            "northSea1777"
+          ],
+          "note": "Schematic offshore approach to historical port, not exact river channel or berth."
+        },
+        {
+          "x": -211.627,
+          "y": 211.702,
+          "validFromYear": 1780,
+          "referenceYear": 1780,
+          "sources": [
+            "nAtlanticBellin1767",
+            "hafnarfjordurRoyalTrade1774"
+          ],
+          "note": "Water-only offshore approach to historic port, not exact berth."
+        }
+      ]
+    },
+    "bergen:hafnarfjordur": {
+      "sources": [
+        "nAtlanticBellin1767",
+        "northSea1777",
+        "norwayStifts1761",
+        "icelandMonopoly"
+      ],
+      "notes": "Reuses existing source-validated port approaches and historical regional water corridors, with smooth geographic waypoints. Movement ETA remains the existing center-distance formula. Iceland's trade remained a Danish crown monopoly in 1780: strategic navigability only, no claim of lawful foreign commercial service.",
+      "approaches": [
+        {
+          "x": 462.67,
+          "y": 321.1,
+          "validFromYear": 1780,
+          "referenceYear": 1780,
+          "sources": [
+            "northSea1777",
+            "norwayStifts1761"
+          ],
+          "note": "Water-only offshore approach to historic port, not exact berth."
+        },
+        {
+          "x": -211.627,
+          "y": 211.702,
+          "validFromYear": 1780,
+          "referenceYear": 1780,
+          "sources": [
+            "nAtlanticBellin1767",
+            "hafnarfjordurRoyalTrade1774"
+          ],
+          "note": "Water-only offshore approach to historic port, not exact berth."
+        }
+      ]
+    },
+    "hafnarfjordur:plymouth": {
+      "sources": [
+        "nAtlanticBellin1767",
+        "atlantic1731",
+        "channel1770",
+        "icelandMonopoly"
+      ],
+      "notes": "Reuses existing source-validated port approaches and historical regional water corridors, with smooth geographic waypoints. Movement ETA remains the existing center-distance formula. Iceland's trade remained a Danish crown monopoly in 1780: strategic navigability only, no claim of lawful foreign commercial service.",
+      "approaches": [
+        {
+          "x": -211.627,
+          "y": 211.702,
+          "validFromYear": 1780,
+          "referenceYear": 1780,
+          "sources": [
+            "nAtlanticBellin1767",
+            "hafnarfjordurRoyalTrade1774"
+          ],
+          "note": "Water-only offshore approach to historic port, not exact berth."
+        },
+        {
+          "x": 232.5,
+          "y": 572.5,
+          "validFromYear": 1780,
+          "sources": [
+            "channel1770",
+            "channel1781",
+            "thames1781",
+            "seine1788",
+            "dublin1800"
+          ],
+          "note": "Schematic offshore approach to historical port, not exact river channel or berth."
+        }
+      ]
+    },
+    "cork:hafnarfjordur": {
+      "sources": [
+        "nAtlanticBellin1767",
+        "atlantic1731",
+        "corkHarbour1780",
+        "icelandMonopoly",
+        "corkMerchantTrade"
+      ],
+      "notes": "Reuses existing source-validated port approaches and historical regional water corridors, with smooth geographic waypoints. Movement ETA remains the existing center-distance formula. Iceland's trade remained a Danish crown monopoly in 1780: strategic navigability only, no claim of lawful foreign commercial service.",
+      "approaches": [
+        {
+          "x": 132.5,
+          "y": 537.5,
+          "referenceYear": 1780,
+          "validFromYear": 1780,
+          "sources": [
+            "corkHarbour1780",
+            "corkTrade1778"
+          ],
+          "note": "Strategic offshore approach southeast of Cork Harbour mouth near Roches Point, avoiding invented inner river berth."
+        },
+        {
+          "x": -211.627,
+          "y": 211.702,
+          "validFromYear": 1780,
+          "referenceYear": 1780,
+          "sources": [
+            "nAtlanticBellin1767",
+            "hafnarfjordurRoyalTrade1774"
+          ],
+          "note": "Water-only offshore approach to historic port, not exact berth."
+        }
+      ]
+    },
+    "edinburgh:torshavn": {
+      "sources": [
+        "nAtlanticBellin1767",
+        "northSea1777",
+        "faroeRoyalTrade1709"
+      ],
+      "notes": "Reuses existing source-validated port approaches and historical regional water corridors, with smooth geographic waypoints. Movement ETA remains the existing center-distance formula.",
+      "approaches": [
+        {
+          "x": 262.5,
+          "y": 437.5,
+          "validFromYear": 1780,
+          "sources": [
+            "northSea1777"
+          ],
+          "note": "Schematic Forth offshore approach, not exact historical berth."
+        },
+        {
+          "x": 168.823,
+          "y": 274.622,
+          "validFromYear": 1780,
+          "referenceYear": 1780,
+          "sources": [
+            "nAtlanticBellin1767",
+            "faroeRoyalTrade1709"
+          ],
+          "note": "Water-only offshore approach to historic port, not exact berth."
+        }
+      ]
+    },
+    "bergen:edinburgh": {
+      "sources": [
+        "northSea1777",
+        "norwayStifts1761",
+        "copenhagenShipping18c"
+      ],
+      "notes": "Reuses existing source-validated port approaches and historical regional water corridors, with smooth geographic waypoints. Movement ETA remains the existing center-distance formula.",
+      "approaches": [
+        {
+          "x": 462.67,
+          "y": 321.1,
+          "validFromYear": 1780,
+          "referenceYear": 1780,
+          "sources": [
+            "northSea1777",
+            "norwayStifts1761"
+          ],
+          "note": "Water-only offshore approach to historic port, not exact berth."
+        },
+        {
+          "x": 262.5,
+          "y": 437.5,
+          "validFromYear": 1780,
+          "sources": [
+            "northSea1777"
+          ],
+          "note": "Schematic Forth offshore approach, not exact historical berth."
+        }
+      ]
+    },
+    "aalborg:gothenburg": {
+      "sources": [
+        "northSea1777",
+        "baltic1779",
+        "jutlandHomann1710"
+      ],
+      "notes": "Reuses existing source-validated port approaches and historical regional water corridors, with smooth geographic waypoints. Movement ETA remains the existing center-distance formula. East Kattegat approach; no modern western Limfjord opening.",
+      "approaches": [
+        {
+          "x": 589.71,
+          "y": 414.33,
+          "validFromYear": 1780,
+          "referenceYear": 1780,
+          "sources": [
+            "northSea1777",
+            "jutlandHomann1710"
+          ],
+          "note": "East Kattegat approach to historical Limfjord port; schematic coast omits east fjord channel, no modern west Limfjord cut."
+        },
+        {
+          "x": 622.5,
+          "y": 392.5,
+          "validFromYear": 1780,
+          "sources": [
+            "baltic1779",
+            "northSea1777"
+          ],
+          "note": "Schematic offshore approach to historical port, not exact river channel or berth."
+        }
+      ]
+    },
+    "malmo:stockholm": {
+      "sources": [
+        "baltic1779",
+        "northSea1777"
+      ],
+      "notes": "Reuses existing source-validated port approaches and historical regional water corridors, with smooth geographic waypoints. Movement ETA remains the existing center-distance formula. Southern Baltic route around Falsterbo, no modern canal.",
+      "approaches": [
+        {
+          "x": 653.13,
+          "y": 446.39,
+          "validFromYear": 1780,
+          "referenceYear": 1780,
+          "sources": [
+            "baltic1779"
+          ],
+          "note": "Water-only offshore approach to historic port, not exact berth."
+        },
+        {
+          "x": 787.5,
+          "y": 352.5,
+          "validFromYear": 1780,
+          "sources": [
+            "baltic1779"
+          ],
+          "note": "Schematic offshore approach to historical port, not exact river channel or berth."
+        }
+      ]
+    },
+    "bordeaux:cork": {
+      "sources": [
+        "biscay1760",
+        "atlantic1731",
+        "corkMerchantTrade",
+        "corkHarbour1780"
+      ],
+      "notes": "Reuses existing source-validated port approaches and historical regional water corridors, with smooth geographic waypoints. Movement ETA remains the existing center-distance formula.",
+      "approaches": [
+        {
+          "x": 302.5,
+          "y": 677.5,
+          "validFromYear": 1780,
+          "referenceYear": 1780,
+          "sources": [
+            "biscay1760",
+            "atlantic1731",
+            "channel1770"
+          ],
+          "note": "Offshore approach on schematic map; no exact historical port entrance location claimed."
+        },
+        {
+          "x": 132.5,
+          "y": 537.5,
+          "referenceYear": 1780,
+          "validFromYear": 1780,
+          "sources": [
+            "corkHarbour1780",
+            "corkTrade1778"
+          ],
+          "note": "Strategic offshore approach southeast of Cork Harbour mouth near Roches Point, avoiding invented inner river berth."
+        }
+      ]
+    },
+    "bilbao:cork": {
+      "sources": [
+        "biscay1760",
+        "atlantic1731",
+        "corkMerchantTrade",
+        "corkBiscayTrade1823"
+      ],
+      "notes": "Reuses existing source-validated port approaches and historical regional water corridors, with smooth geographic waypoints. Movement ETA remains the existing center-distance formula.",
+      "approaches": [
+        {
+          "x": 262.5,
+          "y": 707.5,
+          "validFromYear": 1780,
+          "referenceYear": 1780,
+          "sources": [
+            "biscay1760",
+            "atlantic1731",
+            "channel1770"
+          ],
+          "note": "Offshore approach on schematic map; no exact historical port entrance location claimed."
+        },
+        {
+          "x": 132.5,
+          "y": 537.5,
+          "referenceYear": 1780,
+          "validFromYear": 1780,
+          "sources": [
+            "corkHarbour1780",
+            "corkTrade1778"
+          ],
+          "note": "Strategic offshore approach southeast of Cork Harbour mouth near Roches Point, avoiding invented inner river berth."
+        }
+      ]
+    },
+    "bordeaux:rabat": {
+      "sources": [
+        "atlantic1731",
+        "biscay1760",
+        "iberia1773",
+        "bonne1780",
+        "marocFrenchTreaty1767"
+      ],
+      "notes": "Reuses existing source-validated port approaches and historical regional water corridors, with smooth geographic waypoints. Movement ETA remains the existing center-distance formula.",
+      "approaches": [
+        {
+          "x": 302.5,
+          "y": 677.5,
+          "validFromYear": 1780,
+          "referenceYear": 1780,
+          "sources": [
+            "biscay1760",
+            "atlantic1731",
+            "channel1770"
+          ],
+          "note": "Offshore approach on schematic map; no exact historical port entrance location claimed."
+        },
+        {
+          "x": 155,
+          "y": 870,
+          "validFromYear": 1780,
+          "sources": [
+            "bonne1780",
+            "rabatPortHistory"
+          ],
+          "note": "Schematic offshore approach to historic port, no exact berth/harbor route claim."
+        }
+      ]
+    },
+    "porto:rabat": {
+      "sources": [
+        "iberia1773",
+        "bonne1780",
+        "rabatPortHistory",
+        "atlantic1731"
+      ],
+      "notes": "Reuses existing source-validated port approaches and historical regional water corridors, with smooth geographic waypoints. Movement ETA remains the existing center-distance formula.",
+      "approaches": [
+        {
+          "x": 112.5,
+          "y": 752.5,
+          "validFromYear": 1780,
+          "referenceYear": 1780,
+          "sources": [
+            "biscay1760",
+            "atlantic1731",
+            "channel1770"
+          ],
+          "note": "Offshore approach on schematic map; no exact historical port entrance location claimed."
+        },
+        {
+          "x": 155,
+          "y": 870,
+          "validFromYear": 1780,
+          "sources": [
+            "bonne1780",
+            "rabatPortHistory"
+          ],
+          "note": "Schematic offshore approach to historic port, no exact berth/harbor route claim."
+        }
+      ]
+    },
+    "torshavn:trondheim": {
+      "sources": [
+        "nAtlanticBellin1767",
+        "northSea1777",
+        "norwayStifts1761",
+        "faroeRoyalTrade1709"
+      ],
+      "notes": "Reuses existing source-validated port approaches and historical regional water corridors, with smooth geographic waypoints. Movement ETA remains the existing center-distance formula. Existing Trondheim offshore approximation, not a surveyed Trondheimsfjord berth.",
+      "approaches": [
+        {
+          "x": 168.823,
+          "y": 274.622,
+          "validFromYear": 1780,
+          "referenceYear": 1780,
+          "sources": [
+            "nAtlanticBellin1767",
+            "faroeRoyalTrade1709"
+          ],
+          "note": "Water-only offshore approach to historic port, not exact berth."
+        },
+        {
+          "x": 576.45,
+          "y": 210.63,
+          "validFromYear": 1780,
+          "referenceYear": 1780,
+          "sources": [
+            "northSea1777",
+            "norwayStifts1761"
+          ],
+          "note": "Schematic offshore approach to Trondheimsfjord; current simplified mainland coast omits deep fjord, 26 map units from city; not actual harbor berth."
+        }
+      ]
+    }
+  },
+  "validation": {
+    "sum": 135414,
+    "matched": true,
+    "per": {
+      "copenhagen:hafnarfjordur": {
+        "samples": 25284,
+        "length": 980.552,
+        "points": 522
+      },
+      "bergen:hafnarfjordur": {
+        "samples": 19727,
+        "length": 767.804,
+        "points": 373
+      },
+      "hafnarfjordur:plymouth": {
+        "samples": 17574,
+        "length": 684.033,
+        "points": 342
+      },
+      "cork:hafnarfjordur": {
+        "samples": 14943,
+        "length": 581.327,
+        "points": 287
+      },
+      "edinburgh:torshavn": {
+        "samples": 6830,
+        "length": 265.548,
+        "points": 131
+      },
+      "bergen:edinburgh": {
+        "samples": 6032,
+        "length": 234.515,
+        "points": 122
+      },
+      "aalborg:gothenburg": {
+        "samples": 1122,
+        "length": 42.468,
+        "points": 40
+      },
+      "malmo:stockholm": {
+        "samples": 5025,
+        "length": 194.454,
+        "points": 120
+      },
+      "bordeaux:cork": {
+        "samples": 6571,
+        "length": 254.973,
+        "points": 130
+      },
+      "bilbao:cork": {
+        "samples": 6510,
+        "length": 253.911,
+        "points": 125
+      },
+      "bordeaux:rabat": {
+        "samples": 11179,
+        "length": 433.587,
+        "points": 213
+      },
+      "porto:rabat": {
+        "samples": 4046,
+        "length": 157.489,
+        "points": 75
+      },
+      "torshavn:trondheim": {
+        "samples": 10571,
+        "length": 413.06,
+        "points": 193
+      }
+    }
+  },
+  "graph": {
+    "beforeLegal": 107,
+    "afterLegal": 120,
+    "ports": 56,
+    "reachableBefore": 56,
+    "reachableAfter": 56,
+    "oldDegree": {
+      "oslo": 4,
+      "copenhagen": 9,
+      "bergen": 3,
+      "trondheim": 1,
+      "aarhus": 2,
+      "aalborg": 1,
+      "malmo": 1,
+      "hafnarfjordur": 1,
+      "torshavn": 3
+    },
+    "newDegree": {
+      "oslo": 4,
+      "copenhagen": 10,
+      "bergen": 5,
+      "trondheim": 2,
+      "aarhus": 2,
+      "aalborg": 2,
+      "malmo": 2,
+      "hafnarfjordur": 5,
+      "torshavn": 5
+    },
+    "destinations": {
+      "copenhagen": {
+        "before": {
+          "path": [
+            "hafnarfjordur",
+            "torshavn",
+            "copenhagen"
+          ],
+          "cost": 890.43
+        },
+        "after": {
+          "path": [
+            "hafnarfjordur",
+            "copenhagen"
+          ],
+          "cost": 887.09
+        },
+        "alternative": {
+          "path": [
+            "hafnarfjordur",
+            "torshavn",
+            "copenhagen"
+          ],
+          "cost": 890.43
+        },
+        "excludedFirst": "copenhagen:hafnarfjordur"
+      },
+      "gothenburg": {
+        "before": {
+          "path": [
+            "hafnarfjordur",
+            "torshavn",
+            "bergen",
+            "oslo",
+            "gothenburg"
+          ],
+          "cost": 886.5
+        },
+        "after": {
+          "path": [
+            "hafnarfjordur",
+            "bergen",
+            "oslo",
+            "gothenburg"
+          ],
+          "cost": 886.49
+        },
+        "alternative": {
+          "path": [
+            "hafnarfjordur",
+            "torshavn",
+            "bergen",
+            "oslo",
+            "gothenburg"
+          ],
+          "cost": 886.5
+        },
+        "excludedFirst": "bergen:hafnarfjordur"
+      },
+      "stockholm": {
+        "before": {
+          "path": [
+            "hafnarfjordur",
+            "torshavn",
+            "bergen",
+            "oslo",
+            "gothenburg",
+            "stockholm"
+          ],
+          "cost": 1043.73
+        },
+        "after": {
+          "path": [
+            "hafnarfjordur",
+            "bergen",
+            "oslo",
+            "gothenburg",
+            "stockholm"
+          ],
+          "cost": 1043.72
+        },
+        "alternative": {
+          "path": [
+            "hafnarfjordur",
+            "torshavn",
+            "bergen",
+            "oslo",
+            "gothenburg",
+            "stockholm"
+          ],
+          "cost": 1043.73
+        },
+        "excludedFirst": "bergen:hafnarfjordur"
+      },
+      "plymouth": {
+        "before": {
+          "path": [
+            "hafnarfjordur",
+            "torshavn",
+            "copenhagen",
+            "amsterdam",
+            "london",
+            "plymouth"
+          ],
+          "cost": 1324.66
+        },
+        "after": {
+          "path": [
+            "hafnarfjordur",
+            "plymouth"
+          ],
+          "cost": 566.73
+        },
+        "alternative": {
+          "path": [
+            "hafnarfjordur",
+            "cork",
+            "plymouth"
+          ],
+          "cost": 576.38
+        },
+        "excludedFirst": "hafnarfjordur:plymouth"
+      },
+      "edinburgh": {
+        "before": {
+          "path": [
+            "hafnarfjordur",
+            "torshavn",
+            "bergen",
+            "oslo",
+            "edinburgh"
+          ],
+          "cost": 1181.09
+        },
+        "after": {
+          "path": [
+            "hafnarfjordur",
+            "torshavn",
+            "edinburgh"
+          ],
+          "cost": 567.53
+        },
+        "alternative": {
+          "path": [
+            "hafnarfjordur",
+            "plymouth",
+            "london",
+            "norwich",
+            "edinburgh"
+          ],
+          "cost": 849.16
+        },
+        "excludedFirst": "hafnarfjordur:torshavn"
+      },
+      "bordeaux": {
+        "before": {
+          "path": [
+            "hafnarfjordur",
+            "torshavn",
+            "copenhagen",
+            "amsterdam",
+            "bordeaux"
+          ],
+          "cost": 1304.45
+        },
+        "after": {
+          "path": [
+            "hafnarfjordur",
+            "cork",
+            "bordeaux"
+          ],
+          "cost": 708.87
+        },
+        "alternative": {
+          "path": [
+            "hafnarfjordur",
+            "plymouth",
+            "bordeaux"
+          ],
+          "cost": 710.86
+        },
+        "excludedFirst": "cork:hafnarfjordur"
+      },
+      "nantes": {
+        "before": {
+          "path": [
+            "hafnarfjordur",
+            "torshavn",
+            "copenhagen",
+            "amsterdam",
+            "bordeaux",
+            "nantes"
+          ],
+          "cost": 1357.67
+        },
+        "after": {
+          "path": [
+            "hafnarfjordur",
+            "plymouth",
+            "nantes"
+          ],
+          "cost": 659.14
+        },
+        "alternative": {
+          "path": [
+            "hafnarfjordur",
+            "cork",
+            "plymouth",
+            "nantes"
+          ],
+          "cost": 668.8
+        },
+        "excludedFirst": "hafnarfjordur:plymouth"
+      },
+      "bilbao": {
+        "before": {
+          "path": [
+            "hafnarfjordur",
+            "torshavn",
+            "copenhagen",
+            "amsterdam",
+            "bordeaux",
+            "bilbao"
+          ],
+          "cost": 1370.19
+        },
+        "after": {
+          "path": [
+            "hafnarfjordur",
+            "cork",
+            "bilbao"
+          ],
+          "cost": 688.63
+        },
+        "alternative": {
+          "path": [
+            "hafnarfjordur",
+            "plymouth",
+            "bordeaux",
+            "bilbao"
+          ],
+          "cost": 776.59
+        },
+        "excludedFirst": "cork:hafnarfjordur"
+      },
+      "seville": {
+        "before": {
+          "path": [
+            "hafnarfjordur",
+            "torshavn",
+            "copenhagen",
+            "amsterdam",
+            "lisbon",
+            "seville"
+          ],
+          "cost": 1619.22
+        },
+        "after": {
+          "path": [
+            "hafnarfjordur",
+            "cork",
+            "lisbon",
+            "seville"
+          ],
+          "cost": 807.09
+        },
+        "alternative": {
+          "path": [
+            "hafnarfjordur",
+            "plymouth",
+            "lisbon",
+            "seville"
+          ],
+          "cost": 907.54
+        },
+        "excludedFirst": "cork:hafnarfjordur"
+      },
+      "rabat": {
+        "before": {
+          "path": [
+            "hafnarfjordur",
+            "torshavn",
+            "copenhagen",
+            "amsterdam",
+            "lisbon",
+            "rabat"
+          ],
+          "cost": 1636.65
+        },
+        "after": {
+          "path": [
+            "hafnarfjordur",
+            "cork",
+            "lisbon",
+            "rabat"
+          ],
+          "cost": 824.52
+        },
+        "alternative": {
+          "path": [
+            "hafnarfjordur",
+            "plymouth",
+            "porto",
+            "rabat"
+          ],
+          "cost": 913.66
+        },
+        "excludedFirst": "cork:hafnarfjordur"
+      },
+      "algiers": {
+        "before": {
+          "path": [
+            "hafnarfjordur",
+            "torshavn",
+            "copenhagen",
+            "amsterdam",
+            "lisbon",
+            "rabat",
+            "algiers"
+          ],
+          "cost": 1886.43
+        },
+        "after": {
+          "path": [
+            "hafnarfjordur",
+            "cork",
+            "lisbon",
+            "rabat",
+            "algiers"
+          ],
+          "cost": 1074.3
+        },
+        "alternative": {
+          "path": [
+            "hafnarfjordur",
+            "plymouth",
+            "porto",
+            "rabat",
+            "algiers"
+          ],
+          "cost": 1163.44
+        },
+        "excludedFirst": "cork:hafnarfjordur"
+      }
+    },
+    "allNewDistances": {
+      "copenhagen:hafnarfjordur": {
+        "centerDistance": 887.094,
+        "pathLength": 980.552,
+        "ratio": 1.105,
+        "samples": 25284
+      },
+      "bergen:hafnarfjordur": {
+        "centerDistance": 685.088,
+        "pathLength": 767.804,
+        "ratio": 1.121,
+        "samples": 19727
+      },
+      "hafnarfjordur:plymouth": {
+        "centerDistance": 566.73,
+        "pathLength": 684.033,
+        "ratio": 1.207,
+        "samples": 17574
+      },
+      "cork:hafnarfjordur": {
+        "centerDistance": 463.789,
+        "pathLength": 581.327,
+        "ratio": 1.253,
+        "samples": 14943
+      },
+      "edinburgh:torshavn": {
+        "centerDistance": 185.861,
+        "pathLength": 265.548,
+        "ratio": 1.429,
+        "samples": 6830
+      },
+      "bergen:edinburgh": {
+        "centerDistance": 241.214,
+        "pathLength": 234.515,
+        "ratio": 0.972,
+        "samples": 6032
+      },
+      "aalborg:gothenburg": {
+        "centerDistance": 53.544,
+        "pathLength": 42.468,
+        "ratio": 0.793,
+        "samples": 1122
+      },
+      "malmo:stockholm": {
+        "centerDistance": 158.093,
+        "pathLength": 194.454,
+        "ratio": 1.23,
+        "samples": 5025
+      },
+      "bordeaux:cork": {
+        "centerDistance": 245.077,
+        "pathLength": 254.973,
+        "ratio": 1.04,
+        "samples": 6571
+      },
+      "bilbao:cork": {
+        "centerDistance": 224.845,
+        "pathLength": 253.911,
+        "ratio": 1.129,
+        "samples": 6510
+      },
+      "bordeaux:rabat": {
+        "centerDistance": 248.965,
+        "pathLength": 433.587,
+        "ratio": 1.742,
+        "samples": 11179
+      },
+      "porto:rabat": {
+        "centerDistance": 132.264,
+        "pathLength": 157.489,
+        "ratio": 1.191,
+        "samples": 4046
+      },
+      "torshavn:trondheim": {
+        "centerDistance": 427.792,
+        "pathLength": 413.06,
+        "ratio": 0.966,
+        "samples": 10571
+      }
+    }
+  },
+  "constraints": "122 provinces, 13 human majors, 18 simulation polities; no ownership, province, existing port or existing route changes. 13 new legal and mapped routes; all existing 107 legal and 103 mapped records retained byte-for-byte. New lanes are strategic maritime navigation, not exact itineraries or new trading permissions. ETA function unchanged (center-distance /120 *30000*REALTIME_SCALE /speed; minimum1000ms). Epoch1780, no modern canal.",
+  "sourceGenerator": "scripts/generate-atlantic-access-1780.cjs"
+}

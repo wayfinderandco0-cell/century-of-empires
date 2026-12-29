@@ -1,0 +1,329 @@
+name: Western France and full European maritime atlas actual QA
+on:
+  push:
+    branches: [dot/west-france-maritime-atlas]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  atlantic-north:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Install browsers
+        timeout-minutes: 12
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps webkit chromium
+      - name: Actual historically sourced route and gameplay
+        run: |
+          for v in copenhagen bergen plymouth cork; do ATLANTIC_VOYAGE_GROUP="$v" ATLANTIC_VOYAGE_QA_OUT="$RUNNER_TEMP/geo-qa/$v" node scripts/atlantic-access-voyage-browser-qa.cjs; done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: geo-atlantic-north-mobile-evidence
+          path: ${{ runner.temp }}/geo-qa
+  atlantic-ports:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Install browsers
+        timeout-minutes: 12
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps webkit chromium
+      - name: Actual historically sourced route and gameplay
+        run: |
+          for v in faroe bergenbritain aalborg malmo trondheim; do ATLANTIC_VOYAGE_GROUP="$v" ATLANTIC_VOYAGE_QA_OUT="$RUNNER_TEMP/geo-qa/$v" node scripts/atlantic-access-voyage-browser-qa.cjs; done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: geo-atlantic-ports-mobile-evidence
+          path: ${{ runner.temp }}/geo-qa
+  atlantic-west:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Install browsers
+        timeout-minutes: 12
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps webkit chromium
+      - name: Actual historically sourced route and gameplay
+        run: |
+          for v in bordeaux bilbao rabat porto; do ATLANTIC_VOYAGE_GROUP="$v" ATLANTIC_VOYAGE_QA_OUT="$RUNNER_TEMP/geo-qa/$v" node scripts/atlantic-access-voyage-browser-qa.cjs; done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: geo-atlantic-west-mobile-evidence
+          path: ${{ runner.temp }}/geo-qa
+  atlantic-multihop:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Install browsers
+        timeout-minutes: 12
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps webkit chromium
+      - name: Actual historically sourced route and gameplay
+        run: |
+          for v in africa france spain; do ATLANTIC_VOYAGE_GROUP="$v" ATLANTIC_VOYAGE_QA_OUT="$RUNNER_TEMP/geo-qa/$v" node scripts/atlantic-access-voyage-browser-qa.cjs; done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: geo-atlantic-multihop-mobile-evidence
+          path: ${{ runner.temp }}/geo-qa
+  regional-and-bristol:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Install browsers
+        timeout-minutes: 12
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps webkit chromium
+      - name: Actual historically sourced route and gameplay
+        run: |
+          for v in abo ragusa sinop bristolplymouth; do REGIONAL_NAVAL_VOYAGE_GROUP="$v" REGIONAL_NAVAL_VOYAGE_QA_OUT="$RUNNER_TEMP/geo-qa/$v" node scripts/regional-naval-voyage-browser-qa.cjs; done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: geo-regional-and-bristol-mobile-evidence
+          path: ${{ runner.temp }}/geo-qa
+  previous-deferred:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Install browsers
+        timeout-minutes: 12
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps webkit chromium
+      - name: Actual historically sourced route and gameplay
+        run: |
+          for v in bristoldublin barcelona seville venice; do REGIONAL_NAVAL_VOYAGE_GROUP="$v" REGIONAL_NAVAL_VOYAGE_QA_OUT="$RUNNER_TEMP/geo-qa/$v" node scripts/regional-naval-voyage-browser-qa.cjs; done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: geo-previous-deferred-mobile-evidence
+          path: ${{ runner.temp }}/geo-qa
+  france-capture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Install browsers
+        timeout-minutes: 12
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps webkit chromium
+      - name: Actual historically sourced route and gameplay
+        run: |
+          for v in nantes rouen; do WEST_FRANCE_CAPTURE_GROUP="$v" WEST_FRANCE_CAPTURE_QA_OUT="$RUNNER_TEMP/geo-qa/$v" node scripts/west-france-capture-browser-qa.cjs; done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: geo-france-capture-mobile-evidence
+          path: ${{ runner.temp }}/geo-qa
+  france-voyage:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Install browsers
+        timeout-minutes: 12
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps webkit chromium
+      - name: Actual historically sourced route and gameplay
+        run: |
+          for v in plymouth amsterdam lisbon; do WEST_FRANCE_VOYAGE_GROUP="$v" WEST_FRANCE_VOYAGE_QA_OUT="$RUNNER_TEMP/geo-qa/$v" node scripts/west-france-voyage-browser-qa.cjs; done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: geo-france-voyage-mobile-evidence
+          path: ${{ runner.temp }}/geo-qa
+  western-roads:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Install browsers
+        timeout-minutes: 12
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps webkit chromium
+      - name: Actual historically sourced route and gameplay
+        run: |
+          for v in bristolmanchester bristolplymouth bordeauxnantes; do WESTERN_ROAD_GROUP="$v" WESTERN_ROAD_QA_OUT="$RUNNER_TEMP/geo-qa/$v" node scripts/western-mainland-road-browser-qa.cjs; done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: geo-western-roads-mobile-evidence
+          path: ${{ runner.temp }}/geo-qa
+  prior-map:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Install browsers
+        timeout-minutes: 12
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps webkit chromium
+      - name: Prior actual full-world-camera-browser-qa.cjs
+        if: always()
+        run: CAMERA_QA_OUT="$RUNNER_TEMP/geo-qa/camera_qa_out" node scripts/full-world-camera-browser-qa.cjs
+      - name: Prior actual province-label-completeness-browser-qa.cjs
+        if: always()
+        run: LABEL_QA_OUT="$RUNNER_TEMP/geo-qa/label_qa_out" node scripts/province-label-completeness-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: geo-prior-map
+          path: ${{ runner.temp }}/geo-qa
+  prior-session:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Install browsers
+        timeout-minutes: 12
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps webkit chromium
+      - name: Prior actual dk-major-browser-qa.cjs
+        if: always()
+        run: DK_MAJOR_QA_OUT="$RUNNER_TEMP/geo-qa/dk_major_qa_out" node scripts/dk-major-browser-qa.cjs
+      - name: Prior actual campaign-boot-browser-qa.cjs
+        if: always()
+        run: BOOT_QA_OUT="$RUNNER_TEMP/geo-qa/boot_qa_out" BOOT_ENGINE=webkit BOOT_ORIENTATION=portrait node scripts/campaign-boot-browser-qa.cjs
+      - name: Prior actual campaign-reconnect-browser-qa.cjs
+        if: always()
+        run: RECONNECT_QA_OUT="$RUNNER_TEMP/geo-qa/reconnect_qa_out" node scripts/campaign-reconnect-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: geo-prior-session
+          path: ${{ runner.temp }}/geo-qa
+  prior-heritage:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Install browsers
+        timeout-minutes: 12
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps webkit chromium
+      - name: Prior actual heraldry-browser-qa.cjs
+        if: always()
+        run: HERALDRY_QA_OUT="$RUNNER_TEMP/geo-qa/heraldry_qa_out" node scripts/heraldry-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: geo-prior-heritage
+          path: ${{ runner.temp }}/geo-qa
+  prior-diplomacy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Install browsers
+        timeout-minutes: 12
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps webkit chromium
+      - name: Prior actual savoy-dynasty-browser-qa.cjs
+        if: always()
+        run: SAVOY_DYNASTY_QA_OUT="$RUNNER_TEMP/geo-qa/savoy_dynasty_qa_out" node scripts/savoy-dynasty-browser-qa.cjs
+      - name: Prior actual diplomacy-decisions-browser-qa.cjs
+        if: always()
+        run: DIPLOMACY_QA_OUT="$RUNNER_TEMP/geo-qa/diplomacy_qa_out" node scripts/diplomacy-decisions-browser-qa.cjs
+      - name: Prior actual ai-minor-polities-browser-qa.cjs
+        if: always()
+        run: MINOR_QA_OUT="$RUNNER_TEMP/geo-qa/minor_qa_out" node scripts/ai-minor-polities-browser-qa.cjs
+      - name: Prior actual ch-rg-minor-polities-browser-qa.cjs
+        if: always()
+        run: CH_RG_QA_OUT="$RUNNER_TEMP/geo-qa/ch_rg_qa_out" node scripts/ch-rg-minor-polities-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: geo-prior-diplomacy
+          path: ${{ runner.temp }}/geo-qa

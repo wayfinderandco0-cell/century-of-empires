@@ -1,0 +1,24 @@
+/* Disposable actual command-manager assignment and naval combat damage comparison. */
+const {chromium,webkit}=require('playwright'),{spawn}=require('node:child_process'),{once}=require('node:events'),fs=require('node:fs'),os=require('node:os'),path=require('node:path'),assert=require('node:assert/strict');
+const root=path.join(__dirname,'..'),dir=fs.mkdtempSync(path.join(os.tmpdir(),'coe-commander-')),save=path.join(dir,'campaign.json'),base='http://127.0.0.1:18791',kind=process.env.COMMANDER_ENGINE||'chromium';let srv,browser;const tokens={};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));async function until(fn,label,ms=25000){const start=Date.now();while(Date.now()-start<ms){let v=await fn();if(v)return v;await sleep(100)}throw Error(label);}
+async function http(p,body,n){const r=await fetch(base+p,{method:body?'POST':'GET',headers:{...(body?{'content-type':'application/json'}:{}),...(n?{authorization:'Bearer '+tokens[n]}:{})},...(body?{body:JSON.stringify(body)}:{})});return {ok:r.ok,data:await r.json()};}
+async function boot(){srv=spawn(process.execPath,['server.js'],{cwd:root,env:{...process.env,PORT:'18791',DAY_SEC:'86400',REALTIME_SCALE:'1',AI_ENABLED:'0',SAVE_FILE:save,UPSTASH_REDIS_REST_URL:'',UPSTASH_REDIS_REST_TOKEN:''},stdio:'inherit'});await until(async()=>{try{return(await http('/health')).ok}catch{return false}},'boot');}
+async function stop(){if(srv&&srv.exitCode===null){const e=once(srv,'exit');srv.kill('SIGTERM');await e;}}
+const state=async n=>(await http('/api/state',null,n)).data;
+async function main(){
+ await boot();for(const n of ['GB','FR']){const j=await http('/api/join',{nation:n,name:'Isolated commander '+n});assert.ok(j.ok,JSON.stringify(j));tokens[n]=j.data.token;}await stop();
+ const g=JSON.parse(fs.readFileSync(save,'utf8'));g.wars=[];g.alliances=[];g.treaties=[];g.coalitions=[];g.protectorates=[];g.navalBattles=[];g.battles={};g.roadEngagements={};
+ const ship=(id,nation,location)=>({id,nation,location,shipType:'frigate',hp:100,route:[],arriveAt:0});g.fleets={GB_led:ship('GB_led','GB','london'),GB_plain:ship('GB_plain','GB','edinburgh'),FR_target_led:ship('FR_target_led','FR','london'),FR_target_plain:ship('FR_target_plain','FR','edinburgh')};
+ assert.ok(g.armies.GB_1);g.armies.GB_1.commander='rodney';g.armies.GB_1.location='london';g.armies.GB_1.status='stationed';g.armies.GB_1.route=[];g.commanders.rodney={id:'rodney',name:'George Brydges Rodney',nation:'GB',specialty:'naval',bonus:.15,status:'assigned',army:'GB_1',location:'london'};
+ for(const id of ['london','edinburgh']){g.provinces[id].controller='GB';g.provinces[id].fort=0;}fs.writeFileSync(save,JSON.stringify(g));await boot();
+ browser=await(kind==='webkit'?webkit:chromium).launch({headless:true});const ctx=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});await ctx.addInitScript(t=>localStorage.setItem('coe_alpha_token',t),tokens.GB);const page=await ctx.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto(base,{waitUntil:'domcontentloaded'});await page.locator('#lobby').waitFor({state:'hidden',timeout:30000});
+ // Use the same command management entry point and touch assignment as a player.
+ await page.locator('#navLeaders').tap();const card=page.locator('section').filter({has:page.getByRole('heading',{name:'George Brydges Rodney',exact:true})});await card.getByRole('button',{name:/Assign to\s+frigate/}).tap();
+ const assigned=await until(async()=>{const s=await state('GB');return s.fleets.GB_led?.commanderIds?.includes('rodney')&&s},'commander assigned via actual mobile UI');assert.ok(!assigned.armies.GB_1.commander);assert.equal(assigned.commanders.find(l=>l.id==='rodney').army,'GB_led');assert.ok(!assigned.fleets.GB_plain.commanderIds.length);
+ const war=await http('/api/order',{action:'declare_war',target:'FR'},'GB');assert.ok(war.ok,JSON.stringify(war));const result=await until(async()=>{const s=await state('FR');return s.fleets.FR_target_led?.hp<100&&s.fleets.FR_target_plain?.hp<100&&s},'actual naval round');
+ const led=result.fleets.FR_target_led.hp,plain=result.fleets.FR_target_plain.hp;
+ assert.ok(Math.abs(led-(100-18*1.15*1.20))<.001,JSON.stringify({led,plain}));assert.ok(Math.abs(plain-(100-18*1.15))<.001,JSON.stringify({led,plain}));assert.ok(led<plain);assert.deepEqual(errors,[]);console.log(JSON.stringify({kind,assigned:assigned.commanders.find(l=>l.id==='rodney').army,ledHull:led,plainHull:plain,extraDamage:plain-led}));
+ await stop();await boot();const restarted=await state('GB');assert.equal(restarted.commanders.find(l=>l.id==='rodney').army,'GB_led');assert.ok(restarted.fleets.GB_led.commanderIds.includes('rodney'));assert.ok(!restarted.armies.GB_1.commander);console.log('Assignment survived restart.');
+}
+main().catch(e=>{console.error(e);process.exitCode=1;}).finally(async()=>{await browser?.close();await stop();fs.rmSync(dir,{recursive:true,force:true});});

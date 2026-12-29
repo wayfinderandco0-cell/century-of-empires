@@ -1,0 +1,67 @@
+name: Integrated allied battle and attached commander mobile QA
+on:
+  push:
+    branches: [dot/attached-commanders-integrated]
+permissions:
+  contents: read
+concurrency:
+  group: integrated-commander-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  source:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Exact integrated runtime and full regressions
+        run: |
+          git rev-parse HEAD HEAD^{tree}
+          test "$(git hash-object server.js)" = "9bcb9dc2e3c837405093b48570f082f389f17c4c"
+          test "$(git hash-object public/index.html)" = "15e5eb8cb77a800a3af1ab2d8df8b335c45c7f8e"
+          node --check server.js
+          node --test test/attached-commander-effects.test.js test/allied-battle-join.test.js test/compatible-land-battle-defenders.test.js
+          npm test
+  actual:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - engine: webkit
+            orientation: portrait
+          - engine: chromium
+            orientation: landscape
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Exact source and browser install
+        run: |
+          git rev-parse HEAD HEAD^{tree}
+          test "$(git hash-object server.js)" = "9bcb9dc2e3c837405093b48570f082f389f17c4c"
+          test "$(git hash-object public/index.html)" = "15e5eb8cb77a800a3af1ab2d8df8b335c45c7f8e"
+          timeout 120 npm install --no-save --package-lock=false playwright || timeout 120 npm install --no-save --package-lock=false playwright
+          timeout 210 npx playwright install --with-deps ${{ matrix.engine }} || timeout 210 npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Actual allied attack reinforcement and compatible defense
+        run: |
+          MULTI_BATTLE_QA_OUT="$RUNNER_TEMP/QA/offense" MULTI_BATTLE_ENGINE=${{ matrix.engine }} MULTI_BATTLE_ORIENTATION=${{ matrix.orientation }} node scripts/allied-battle-join-browser-qa.cjs
+          MULTI_BATTLE_QA_OUT="$RUNNER_TEMP/QA/defense" MULTI_BATTLE_ENGINE=${{ matrix.engine }} MULTI_BATTLE_ORIENTATION=${{ matrix.orientation }} node scripts/compatible-land-battle-browser-qa.cjs
+      - name: Real mobile commander transfer and paired naval combat
+        if: always()
+        env:
+          COMMANDER_ENGINE: ${{ matrix.engine }}
+        run: node scripts/attached-commanders-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: allied-commander-${{ matrix.engine }}
+          path: ${{ runner.temp }}/QA

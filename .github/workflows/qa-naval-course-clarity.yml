@@ -1,0 +1,53 @@
+name: Dutch coast course clarity mobile QA
+on:
+  push:
+    branches: [dot/naval-course-clarity]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  mobile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - engine: webkit
+            orientation: portrait
+          - engine: chromium
+            orientation: landscape
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Before actual Dutch voyage
+        env:
+          LOD_ENGINE: ${{ matrix.engine }}
+          LOD_ORIENTATION: ${{ matrix.orientation }}
+          LOD_BASELINE: '1'
+          LOD_QA_OUT: ${{ runner.temp }}/naval-course/before
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/course-before" a862d6288d07d7bf814285e46eb899b7990793e8
+          ln -s "$PWD/node_modules" "$RUNNER_TEMP/course-before/multiplayer-alpha/node_modules"
+          cp scripts/naval-course-clarity-browser-qa.cjs "$RUNNER_TEMP/course-before/multiplayer-alpha/scripts/"
+          cd "$RUNNER_TEMP/course-before/multiplayer-alpha"
+          node scripts/naval-course-clarity-browser-qa.cjs
+      - name: After actual Dutch voyage
+        env:
+          LOD_ENGINE: ${{ matrix.engine }}
+          LOD_ORIENTATION: ${{ matrix.orientation }}
+          LOD_QA_OUT: ${{ runner.temp }}/naval-course/after
+        run: node scripts/naval-course-clarity-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: naval-course-${{ matrix.engine }}-${{ matrix.orientation }}
+          path: ${{ runner.temp }}/naval-course

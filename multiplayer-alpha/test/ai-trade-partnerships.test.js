@@ -77,3 +77,5 @@ test('AI-only treaty cap does not decline an otherwise valid human offer; an add
  g.treatyOffers=[{type:'trade',from:'RU',to:'AT'},{type:'trade',from:'FR',to:'AT'}];
  s.aiTurn(5);assert.ok(!g.treaties.some(t=>pair('AT','RU',t)));assert.ok(g.treaties.some(t=>pair('AT','FR',t)));assert.equal(s.aiTradePactCount('AT',5),3);
 });
+
+test('Exact new AI runtime delta reverses to #191 production server Git blob without disturbing prior proof chain',()=>{const crypto=require('node:crypto'),prior=require('./ai-trade-compat.cjs').preAiTradeServer(Buffer.from(source));assert.equal(crypto.createHash('sha1').update(Buffer.concat([Buffer.from('blob '+prior.length+'\0'),prior])).digest('hex'),'70def00668d81a40254e5c33b9f67197f791c135');});

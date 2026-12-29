@@ -44,4 +44,4 @@ const preSingleMapHtml=s=>reverse(s,singleMapPatches);
 const preMapContextHtml=s=>reverse(preSingleMapHtml(s),mapContextPatches);
 const preMovingServer=s=>reverse(s,serverPatches),preMovingHtml=s=>reverse(preMapContextHtml(s),htmlPatches);
 const historicalBytes=(p,s)=>p==='server.js'?preMovingServer(s):p==='public/index.html'?preMovingHtml(s):s;
-module.exports={preMovingServer,preMovingHtml,historicalBytes};
+module.exports={preMovingServer,preMovingHtml,preSingleMapHtml,historicalBytes};

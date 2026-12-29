@@ -1,0 +1,125 @@
+name: Naval contact visibility and actual fleet pursuit QA
+on:
+  push:
+    branches: [dot/naval-visible-fleet-pursuit]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  actual:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+        orientation: [portrait, landscape]
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - run: |
+          timeout 120 npm install --no-save --package-lock=false playwright || timeout 120 npm install --no-save --package-lock=false playwright
+          timeout 180 npx playwright install --with-deps ${{ matrix.engine }} || timeout 180 npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Actual fog, fleet sprite selection, physical combat, group escape/retreat and persistence
+        env:
+          NAVAL_TARGET_ENGINE: ${{ matrix.engine }}
+          NAVAL_TARGET_ORIENTATION: ${{ matrix.orientation }}
+          NAVAL_TARGET_QA_OUT: ${{ runner.temp }}/naval-target
+        run: node scripts/naval-visible-contact-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: naval-target-${{ matrix.engine }}-${{ matrix.orientation }}
+          path: ${{ runner.temp }}/naval-target
+  compatibility:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [fleet-port, land-orders]
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - run: |
+          timeout 120 npm install --no-save --package-lock=false playwright || timeout 120 npm install --no-save --package-lock=false playwright
+          timeout 240 npx playwright install --with-deps chromium webkit || timeout 240 npx playwright install --with-deps chromium webkit
+      - name: Existing actual voyages, stationary fleet marker, repair and direct land order safety
+        env:
+          SUITE: ${{ matrix.suite }}
+        run: |
+          if [ "$SUITE" = fleet-port ]; then
+            PORT_MARKER_TARGET=mahon PORT_MARKER_QA_OUT="$RUNNER_TEMP/compat/port" node scripts/port-stationary-marker-browser-qa.cjs
+            FLEET_CLOCK_ENGINE=webkit FLEET_CLOCK_ORIENTATION=portrait FLEET_CLOCK_QA_OUT="$RUNNER_TEMP/compat/repair" node scripts/fleet-repair-clock-browser-qa.cjs
+            REGIONAL_NAVAL_VOYAGE_GROUP=barcelona REGIONAL_NAVAL_VOYAGE_QA_OUT="$RUNNER_TEMP/compat/voyage" node scripts/regional-naval-voyage-browser-qa.cjs
+            FORMATION_MARKER_QA_OUT="$RUNNER_TEMP/compat/markers" MARKER_QA_OUT="$RUNNER_TEMP/compat/markers" node scripts/formation-marker-browser-qa.cjs
+          else
+            TARGET_ENGINE=webkit TARGET_ORIENTATION=portrait TARGET_QA_OUT="$RUNNER_TEMP/compat/direct" node scripts/direct-formation-target-browser-qa.cjs
+            TARGET_ENGINE=chromium TARGET_ORIENTATION=landscape TARGET_QA_OUT="$RUNNER_TEMP/compat/neutral" node scripts/direct-formation-neutral-browser-qa.cjs
+            DRAFT_QA_OUT="$RUNNER_TEMP/compat/drafts" node scripts/command-draft-browser-qa.cjs
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: naval-target-compat-${{ matrix.suite }}
+          path: ${{ runner.temp }}/compat
+  ai-on:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: AI-on actual campaign, human orders and persistence
+        env:
+          AI_HTTP_QA_OUT: ${{ runner.temp }}/ai/http.json
+        run: mkdir -p "$RUNNER_TEMP/ai" && node scripts/ai-development-http-qa.cjs
+      - name: Representative deterministic actual AI with naval routes
+        env:
+          AI_BENCHMARK_OUT: ${{ runner.temp }}/ai/benchmark.json
+          AI_RUN_FIXTURES: '0'
+        run: node scripts/ai-development-benchmark.cjs 1780 90 GB
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: naval-target-ai
+          path: ${{ runner.temp }}/ai
+
+  naval-response-benchmark:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Exact live baseline 13-seat moving-fleet response benchmark
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/naval-before" 5072285247c0cdbfbf434f0562d1874ca8b646f6
+          mkdir -p "$RUNNER_TEMP/naval-benchmark"
+          cp scripts/naval-contact-response-benchmark.cjs "$RUNNER_TEMP/naval-before/multiplayer-alpha/scripts/"
+          cd "$RUNNER_TEMP/naval-before/multiplayer-alpha"
+          NAVAL_BENCH_OUT="$RUNNER_TEMP/naval-benchmark/before.json" node scripts/naval-contact-response-benchmark.cjs
+      - name: Exact candidate same 13-seat moving-fleet benchmark
+        env:
+          NAVAL_BENCH_OUT: ${{ runner.temp }}/naval-benchmark/after.json
+        run: node scripts/naval-contact-response-benchmark.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: naval-response-benchmark
+          path: ${{ runner.temp }}/naval-benchmark

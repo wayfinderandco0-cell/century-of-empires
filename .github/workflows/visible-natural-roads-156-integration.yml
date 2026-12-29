@@ -1,0 +1,67 @@
+name: Exact dry movement roads and grounded map integration
+on:
+  push:
+    branches: [dot/visible-natural-roads-156-integrated]
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - run: npm test
+  mobile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - engine: chromium
+            orientation: landscape
+          - engine: webkit
+            orientation: portrait
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - run: |
+          timeout 120 npm install --no-save --package-lock=false playwright || timeout 120 npm install --no-save --package-lock=false playwright
+          timeout 210 npx playwright install --with-deps ${{ matrix.engine }} || timeout 210 npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Every authoritative road physically dry, overview and privacy
+        env:
+          ROAD_ENGINE: ${{ matrix.engine }}
+          ROAD_ORIENTATION: ${{ matrix.orientation }}
+          ROAD_QA_OUT: ${{ runner.temp }}/roads
+        run: node scripts/visible-natural-road-network-browser-qa.cjs
+      - name: Actual anchored coastal formations
+        if: always()
+        env:
+          GROUND_QA_ENGINE: ${{ matrix.engine }}
+          GROUND_QA_ORIENTATION: ${{ matrix.orientation }}
+          GROUND_QA_OUT: ${{ runner.temp }}/ground
+        run: node scripts/grounded-coastal-formations-browser-qa.cjs
+      - name: Actual dry routes and city capture, fleet travel and neutral warning
+        if: always()
+        env:
+          DRY_TRAVEL_ENGINE: ${{ matrix.engine }}
+          DRY_TRAVEL_ORIENTATION: ${{ matrix.orientation }}
+          DRY_TRAVEL_QA_OUT: ${{ runner.temp }}/dry-travel
+        run: node scripts/dry-land-travel-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: integrated-dry-roads-${{ matrix.engine }}-${{ matrix.orientation }}
+          path: |
+            ${{ runner.temp }}/roads
+            ${{ runner.temp }}/ground
+            ${{ runner.temp }}/dry-travel
+          if-no-files-found: warn

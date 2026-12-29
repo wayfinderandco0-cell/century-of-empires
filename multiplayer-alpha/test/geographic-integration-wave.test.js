@@ -1,7 +1,7 @@
 'use strict';
 const {proof:dkProof,preDanishLand,preDanishRegion,preDanishTerrain}=require('./danish-compat.cjs');
 const {proof:east,priorLand,priorRegion,priorSea}=require('./eastern-compat.cjs');
-const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),world=require('../data/world.json'),atlas=require('../data/route-atlas-1780.json'),terrain=require('../data/terrain-land-routes-1780.json'),proof=require('../data/geographic-integration-1780.json'),{weightedTerritoryCount,baseProvinceYield,migrateTerritoryState}=require('../territory-expansion');
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),world=require('./oresund-geography-compat.cjs').priorData('world',require('../data/world.json')),atlas=require('./oresund-geography-compat.cjs').priorData('route-atlas-1780',require('../data/route-atlas-1780.json')),terrain=require('./oresund-geography-compat.cjs').priorData('terrain-land-routes-1780',require('../data/terrain-land-routes-1780.json')),proof=require('../data/geographic-integration-1780.json'),{weightedTerritoryCount,baseProvinceYield,migrateTerritoryState}=require('../territory-expansion');
 const hash=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(16).padStart(8,'0')};
 const by=new Map(world.regions.map(r=>[r.id,r])),server=fs.readFileSync(require.resolve('../server.js'),'utf8'),rings=d=>d.split('M').filter(Boolean).map(s=>Array.from(s.matchAll(/(-?[\d.]+),(-?[\d.]+)/g),m=>({x:+m[1],y:+m[2]})));
 const all=rings(world.landPath),bins=new Map,orient=(a,b,c)=>(b.x-a.x)*(c.y-a.y)-(b.y-a.y)*(c.x-a.x);

@@ -1,0 +1,4690 @@
+{
+  "method": "1 map-unit raster diagnostic of pinned Natural Earth 10m physical land and current world; not surveyed historical boundaries. Approximate raster numbers, exact vector QA required for edits. Source-land-old-water includes deliberately unrepresented land. Old-land-source-water indicates schematic/scale mismatch.",
+  "regionCount": 122,
+  "regions": [
+    {
+      "id": "london",
+      "owner": "GB",
+      "vertices": 6,
+      "rings": 1,
+      "perimeter": 181.46,
+      "longestEdge": 66.14,
+      "segmentsOver20": 3,
+      "polygonPixels": 1720,
+      "sourceWaterPixels": 56,
+      "sourceWaterPct": 3.26,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "edinburgh",
+      "owner": "GB",
+      "vertices": 39,
+      "rings": 2,
+      "perimeter": 364.34,
+      "longestEdge": 74.36,
+      "segmentsOver20": 9,
+      "polygonPixels": 3299,
+      "sourceWaterPixels": 117,
+      "sourceWaterPct": 3.55,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "bristol",
+      "owner": "GB",
+      "vertices": 89,
+      "rings": 1,
+      "perimeter": 285.61,
+      "longestEdge": 35.05,
+      "segmentsOver20": 5,
+      "polygonPixels": 2628,
+      "sourceWaterPixels": 111,
+      "sourceWaterPct": 4.22,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "manchester",
+      "owner": "GB",
+      "vertices": 48,
+      "rings": 1,
+      "perimeter": 297.62,
+      "longestEdge": 50.24,
+      "segmentsOver20": 5,
+      "polygonPixels": 4002,
+      "sourceWaterPixels": 115,
+      "sourceWaterPct": 2.87,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "norwich",
+      "owner": "GB",
+      "vertices": 11,
+      "rings": 1,
+      "perimeter": 195.89,
+      "longestEdge": 66.14,
+      "segmentsOver20": 3,
+      "polygonPixels": 1073,
+      "sourceWaterPixels": 97,
+      "sourceWaterPct": 9.04,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "plymouth",
+      "owner": "GB",
+      "vertices": 131,
+      "rings": 2,
+      "perimeter": 316.47,
+      "longestEdge": 43.0,
+      "segmentsOver20": 3,
+      "polygonPixels": 1396,
+      "sourceWaterPixels": 251,
+      "sourceWaterPct": 17.98,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "glasgow",
+      "owner": "GB",
+      "vertices": 301,
+      "rings": 1,
+      "perimeter": 667.6,
+      "longestEdge": 74.36,
+      "segmentsOver20": 3,
+      "polygonPixels": 4202,
+      "sourceWaterPixels": 166,
+      "sourceWaterPct": 3.95,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "dublin",
+      "owner": "GB",
+      "vertices": 378,
+      "rings": 3,
+      "perimeter": 725.4,
+      "longestEdge": 23.15,
+      "segmentsOver20": 1,
+      "polygonPixels": 5107,
+      "sourceWaterPixels": 152,
+      "sourceWaterPct": 2.98,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "paris",
+      "owner": "FR",
+      "vertices": 79,
+      "rings": 1,
+      "perimeter": 183.21,
+      "longestEdge": 55.13,
+      "segmentsOver20": 4,
+      "polygonPixels": 1869,
+      "sourceWaterPixels": 0,
+      "sourceWaterPct": 0.0,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "lyon",
+      "owner": "FR",
+      "vertices": 6,
+      "rings": 1,
+      "perimeter": 247.14,
+      "longestEdge": 79.75,
+      "segmentsOver20": 5,
+      "polygonPixels": 3647,
+      "sourceWaterPixels": 0,
+      "sourceWaterPct": 0.0,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "marseille",
+      "owner": "FR",
+      "vertices": 8,
+      "rings": 1,
+      "perimeter": 207.73,
+      "longestEdge": 70.87,
+      "segmentsOver20": 4,
+      "polygonPixels": 1875,
+      "sourceWaterPixels": 97,
+      "sourceWaterPct": 5.17,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "bordeaux",
+      "owner": "FR",
+      "vertices": 13,
+      "rings": 1,
+      "perimeter": 235.37,
+      "longestEdge": 71.78,
+      "segmentsOver20": 4,
+      "polygonPixels": 3383,
+      "sourceWaterPixels": 118,
+      "sourceWaterPct": 3.49,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "toulouse",
+      "owner": "FR",
+      "vertices": 7,
+      "rings": 1,
+      "perimeter": 265.47,
+      "longestEdge": 74.34,
+      "segmentsOver20": 5,
+      "polygonPixels": 4666,
+      "sourceWaterPixels": 0,
+      "sourceWaterPct": 0.0,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "nantes",
+      "owner": "FR",
+      "vertices": 276,
+      "rings": 1,
+      "perimeter": 620.55,
+      "longestEdge": 59.8,
+      "segmentsOver20": 2,
+      "polygonPixels": 4380,
+      "sourceWaterPixels": 1,
+      "sourceWaterPct": 0.02,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "lille",
+      "owner": "FR",
+      "vertices": 111,
+      "rings": 15,
+      "perimeter": 227.63,
+      "longestEdge": 55.13,
+      "segmentsOver20": 5,
+      "polygonPixels": 2362,
+      "sourceWaterPixels": 24,
+      "sourceWaterPct": 1.02,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "strasbourg",
+      "owner": "FR",
+      "vertices": 40,
+      "rings": 1,
+      "perimeter": 308.75,
+      "longestEdge": 89.57,
+      "segmentsOver20": 3,
+      "polygonPixels": 5565,
+      "sourceWaterPixels": 0,
+      "sourceWaterPct": 0.0,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "dijon",
+      "owner": "FR",
+      "vertices": 23,
+      "rings": 2,
+      "perimeter": 278.21,
+      "longestEdge": 74.18,
+      "segmentsOver20": 5,
+      "polygonPixels": 4087,
+      "sourceWaterPixels": 0,
+      "sourceWaterPct": 0.0,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "rouen",
+      "owner": "FR",
+      "vertices": 70,
+      "rings": 2,
+      "perimeter": 273.54,
+      "longestEdge": 59.8,
+      "segmentsOver20": 4,
+      "polygonPixels": 2869,
+      "sourceWaterPixels": 153,
+      "sourceWaterPct": 5.33,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "berlin",
+      "owner": "PR",
+      "vertices": 6,
+      "rings": 1,
+      "perimeter": 159.94,
+      "longestEdge": 69.67,
+      "segmentsOver20": 3,
+      "polygonPixels": 1099,
+      "sourceWaterPixels": 0,
+      "sourceWaterPct": 0.0,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "potsdam",
+      "owner": "PR",
+      "vertices": 7,
+      "rings": 1,
+      "perimeter": 175.21,
+      "longestEdge": 69.67,
+      "segmentsOver20": 3,
+      "polygonPixels": 1382,
+      "sourceWaterPixels": 0,
+      "sourceWaterPct": 0.0,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "koenigsberg",
+      "owner": "PR",
+      "vertices": 18,
+      "rings": 1,
+      "perimeter": 450.14,
+      "longestEdge": 105.97,
+      "segmentsOver20": 9,
+      "polygonPixels": 6929,
+      "sourceWaterPixels": 169,
+      "sourceWaterPct": 2.44,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "breslau",
+      "owner": "PR",
+      "vertices": 9,
+      "rings": 1,
+      "perimeter": 288.51,
+      "longestEdge": 63.58,
+      "segmentsOver20": 6,
+      "polygonPixels": 5609,
+      "sourceWaterPixels": 0,
+      "sourceWaterPct": 0.0,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "stettin",
+      "owner": "PR",
+      "vertices": 10,
+      "rings": 1,
+      "perimeter": 260.46,
+      "longestEdge": 66.49,
+      "segmentsOver20": 4,
+      "polygonPixels": 2636,
+      "sourceWaterPixels": 123,
+      "sourceWaterPct": 4.67,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "magdeburg",
+      "owner": "PR",
+      "vertices": 8,
+      "rings": 1,
+      "perimeter": 287.32,
+      "longestEdge": 97.2,
+      "segmentsOver20": 4,
+      "polygonPixels": 4586,
+      "sourceWaterPixels": 34,
+      "sourceWaterPct": 0.74,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "frankfurt_oder",
+      "owner": "PR",
+      "vertices": 5,
+      "rings": 1,
+      "perimeter": 178.21,
+      "longestEdge": 55.32,
+      "segmentsOver20": 4,
+      "polygonPixels": 1960,
+      "sourceWaterPixels": 0,
+      "sourceWaterPct": 0.0,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "halle",
+      "owner": "PR",
+      "vertices": 8,
+      "rings": 1,
+      "perimeter": 226.6,
+      "longestEdge": 76.64,
+      "segmentsOver20": 5,
+      "polygonPixels": 3185,
+      "sourceWaterPixels": 0,
+      "sourceWaterPct": 0.0,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "munster",
+      "owner": "PR",
+      "vertices": 236,
+      "rings": 13,
+      "perimeter": 512.36,
+      "longestEdge": 97.2,
+      "segmentsOver20": 7,
+      "polygonPixels": 7650,
+      "sourceWaterPixels": 257,
+      "sourceWaterPct": 3.36,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "vienna",
+      "owner": "AT",
+      "vertices": 6,
+      "rings": 1,
+      "perimeter": 182.96,
+      "longestEdge": 62.57,
+      "segmentsOver20": 4,
+      "polygonPixels": 1851,
+      "sourceWaterPixels": 0,
+      "sourceWaterPct": 0.0,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "prague",
+      "owner": "AT",
+      "vertices": 22,
+      "rings": 1,
+      "perimeter": 190.7,
+      "longestEdge": 58.05,
+      "segmentsOver20": 3,
+      "polygonPixels": 2335,
+      "sourceWaterPixels": 0,
+      "sourceWaterPct": 0.0,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "budapest",
+      "owner": "AT",
+      "vertices": 7,
+      "rings": 1,
+      "perimeter": 276.54,
+      "longestEdge": 90.1,
+      "segmentsOver20": 5,
+      "polygonPixels": 4620,
+      "sourceWaterPixels": 0,
+      "sourceWaterPct": 0.0,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "graz",
+      "owner": "AT",
+      "vertices": 6,
+      "rings": 1,
+      "perimeter": 155.52,
+      "longestEdge": 50.04,
+      "segmentsOver20": 3,
+      "polygonPixels": 1531,
+      "sourceWaterPixels": 0,
+      "sourceWaterPct": 0.0,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "innsbruck",
+      "owner": "AT",
+      "vertices": 7,
+      "rings": 1,
+      "perimeter": 245.2,
+      "longestEdge": 56.36,
+      "segmentsOver20": 5,
+      "polygonPixels": 4129,
+      "sourceWaterPixels": 0,
+      "sourceWaterPct": 0.0,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "salzburg",
+      "owner": "AT",
+      "vertices": 8,
+      "rings": 1,
+      "perimeter": 208.18,
+      "longestEdge": 56.36,
+      "segmentsOver20": 5,
+      "polygonPixels": 2965,
+      "sourceWaterPixels": 0,
+      "sourceWaterPct": 0.0,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "brno",
+      "owner": "AT",
+      "vertices": 18,
+      "rings": 1,
+      "perimeter": 194.11,
+      "longestEdge": 63.58,
+      "segmentsOver20": 4,
+      "polygonPixels": 2162,
+      "sourceWaterPixels": 0,
+      "sourceWaterPct": 0.0,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "ljubljana",
+      "owner": "AT",
+      "vertices": 13,
+      "rings": 1,
+      "perimeter": 191.98,
+      "longestEdge": 37.4,
+      "segmentsOver20": 3,
+      "polygonPixels": 1748,
+      "sourceWaterPixels": 34,
+      "sourceWaterPct": 1.95,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "zagreb",
+      "owner": "AT",
+      "vertices": 10,
+      "rings": 1,
+      "perimeter": 217.64,
+      "longestEdge": 60.11,
+      "segmentsOver20": 5,
+      "polygonPixels": 3127,
+      "sourceWaterPixels": 11,
+      "sourceWaterPct": 0.35,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "st_petersburg",
+      "owner": "RU",
+      "vertices": 29,
+      "rings": 2,
+      "perimeter": 1430.71,
+      "longestEdge": 318.86,
+      "segmentsOver20": 20,
+      "polygonPixels": 68275,
+      "sourceWaterPixels": 1011,
+      "sourceWaterPct": 1.48,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "moscow",
+      "owner": "RU",
+      "vertices": 115,
+      "rings": 2,
+      "perimeter": 976.46,
+      "longestEdge": 414.97,
+      "segmentsOver20": 3,
+      "polygonPixels": 15349,
+      "sourceWaterPixels": 153,
+      "sourceWaterPct": 1.0,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "smolensk",
+      "owner": "RU",
+      "vertices": 9,
+      "rings": 1,
+      "perimeter": 588.96,
+      "longestEdge": 166.96,
+      "segmentsOver20": 7,
+      "polygonPixels": 23518,
+      "sourceWaterPixels": 0,
+      "sourceWaterPct": 0.0,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "novgorod",
+      "owner": "RU",
+      "vertices": 5,
+      "rings": 1,
+      "perimeter": 431.35,
+      "longestEdge": 161.48,
+      "segmentsOver20": 4,
+      "polygonPixels": 9030,
+      "sourceWaterPixels": 0,
+      "sourceWaterPct": 0.0,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "pskov",
+      "owner": "RU",
+      "vertices": 8,
+      "rings": 1,
+      "perimeter": 372.56,
+      "longestEdge": 110.5,
+      "segmentsOver20": 6,
+      "polygonPixels": 9270,
+      "sourceWaterPixels": 6,
+      "sourceWaterPct": 0.06,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "tver",
+      "owner": "RU",
+      "vertices": 47,
+      "rings": 2,
+      "perimeter": 1415.82,
+      "longestEdge": 414.97,
+      "segmentsOver20": 23,
+      "polygonPixels": 39557,
+      "sourceWaterPixels": 937,
+      "sourceWaterPct": 2.37,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "kaluga",
+      "owner": "RU",
+      "vertices": 157,
+      "rings": 1,
+      "perimeter": 509.27,
+      "longestEdge": 166.96,
+      "segmentsOver20": 4,
+      "polygonPixels": 10724,
+      "sourceWaterPixels": 0,
+      "sourceWaterPct": 0.0,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "tula",
+      "owner": "RU",
+      "vertices": 177,
+      "rings": 1,
+      "perimeter": 718.91,
+      "longestEdge": 168.5,
+      "segmentsOver20": 6,
+      "polygonPixels": 14045,
+      "sourceWaterPixels": 67,
+      "sourceWaterPct": 0.48,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "ryazan",
+      "owner": "RU",
+      "vertices": 86,
+      "rings": 2,
+      "perimeter": 1542.1,
+      "longestEdge": 556.73,
+      "segmentsOver20": 6,
+      "polygonPixels": 89546,
+      "sourceWaterPixels": 59,
+      "sourceWaterPct": 0.07,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "madrid",
+      "owner": "ES",
+      "vertices": 7,
+      "rings": 1,
+      "perimeter": 271.9,
+      "longestEdge": 104.88,
+      "segmentsOver20": 3,
+      "polygonPixels": 3271,
+      "sourceWaterPixels": 0,
+      "sourceWaterPct": 0.0,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "seville",
+      "owner": "ES",
+      "vertices": 12,
+      "rings": 1,
+      "perimeter": 260.54,
+      "longestEdge": 51.19,
+      "segmentsOver20": 5,
+      "polygonPixels": 4160,
+      "sourceWaterPixels": 116,
+      "sourceWaterPct": 2.79,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "valencia",
+      "owner": "ES",
+      "vertices": 53,
+      "rings": 1,
+      "perimeter": 253.58,
+      "longestEdge": 69.18,
+      "segmentsOver20": 2,
+      "polygonPixels": 2490,
+      "sourceWaterPixels": 9,
+      "sourceWaterPct": 0.36,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "barcelona",
+      "owner": "ES",
+      "vertices": 37,
+      "rings": 1,
+      "perimeter": 210.31,
+      "longestEdge": 74.34,
+      "segmentsOver20": 1,
+      "polygonPixels": 1509,
+      "sourceWaterPixels": 21,
+      "sourceWaterPct": 1.39,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "zaragoza",
+      "owner": "ES",
+      "vertices": 7,
+      "rings": 1,
+      "perimeter": 220.62,
+      "longestEdge": 69.18,
+      "segmentsOver20": 5,
+      "polygonPixels": 3292,
+      "sourceWaterPixels": 0,
+      "sourceWaterPct": 0.0,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "bilbao",
+      "owner": "ES",
+      "vertices": 26,
+      "rings": 1,
+      "perimeter": 269.79,
+      "longestEdge": 94.36,
+      "segmentsOver20": 4,
+      "polygonPixels": 2473,
+      "sourceWaterPixels": 53,
+      "sourceWaterPct": 2.14,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "granada",
+      "owner": "ES",
+      "vertices": 8,
+      "rings": 1,
+      "perimeter": 220.49,
+      "longestEdge": 55.1,
+      "segmentsOver20": 4,
+      "polygonPixels": 2834,
+      "sourceWaterPixels": 95,
+      "sourceWaterPct": 3.35,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "constantinople",
+      "owner": "OT",
+      "vertices": 28,
+      "rings": 3,
+      "perimeter": 636.55,
+      "longestEdge": 97.74,
+      "segmentsOver20": 11,
+      "polygonPixels": 5704,
+      "sourceWaterPixels": 134,
+      "sourceWaterPct": 2.35,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "ankara",
+      "owner": "OT",
+      "vertices": 79,
+      "rings": 4,
+      "perimeter": 2153.87,
+      "longestEdge": 326.36,
+      "segmentsOver20": 37,
+      "polygonPixels": 71159,
+      "sourceWaterPixels": 564,
+      "sourceWaterPct": 0.79,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "izmir",
+      "owner": "OT",
+      "vertices": 40,
+      "rings": 4,
+      "perimeter": 807.07,
+      "longestEdge": 142.02,
+      "segmentsOver20": 15,
+      "polygonPixels": 6196,
+      "sourceWaterPixels": 410,
+      "sourceWaterPct": 6.62,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "salonika",
+      "owner": "OT",
+      "vertices": 111,
+      "rings": 2,
+      "perimeter": 768.04,
+      "longestEdge": 106.64,
+      "segmentsOver20": 9,
+      "polygonPixels": 8950,
+      "sourceWaterPixels": 429,
+      "sourceWaterPct": 4.79,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "sofia",
+      "owner": "OT",
+      "vertices": 5,
+      "rings": 1,
+      "perimeter": 345.41,
+      "longestEdge": 125.98,
+      "segmentsOver20": 3,
+      "polygonPixels": 5896,
+      "sourceWaterPixels": 0,
+      "sourceWaterPct": 0.0,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "bucharest",
+      "owner": "OT",
+      "vertices": 12,
+      "rings": 1,
+      "perimeter": 562.63,
+      "longestEdge": 125.98,
+      "segmentsOver20": 7,
+      "polygonPixels": 19713,
+      "sourceWaterPixels": 7,
+      "sourceWaterPct": 0.04,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "belgrade",
+      "owner": "OT",
+      "vertices": 54,
+      "rings": 1,
+      "perimeter": 358.49,
+      "longestEdge": 106.74,
+      "segmentsOver20": 6,
+      "polygonPixels": 7112,
+      "sourceWaterPixels": 0,
+      "sourceWaterPct": 0.0,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "sarajevo",
+      "owner": "OT",
+      "vertices": 160,
+      "rings": 1,
+      "perimeter": 346.85,
+      "longestEdge": 60.11,
+      "segmentsOver20": 5,
+      "polygonPixels": 4644,
+      "sourceWaterPixels": 68,
+      "sourceWaterPct": 1.46,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "stockholm",
+      "owner": "SW",
+      "vertices": 136,
+      "rings": 3,
+      "perimeter": 949.86,
+      "longestEdge": 147.38,
+      "segmentsOver20": 14,
+      "polygonPixels": 15220,
+      "sourceWaterPixels": 188,
+      "sourceWaterPct": 1.24,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "gothenburg",
+      "owner": "SW",
+      "vertices": 9,
+      "rings": 1,
+      "perimeter": 307.18,
+      "longestEdge": 77.51,
+      "segmentsOver20": 5,
+      "polygonPixels": 5891,
+      "sourceWaterPixels": 149,
+      "sourceWaterPct": 2.53,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "oslo",
+      "owner": "DK",
+      "vertices": 79,
+      "rings": 1,
+      "perimeter": 468.53,
+      "longestEdge": 28.87,
+      "segmentsOver20": 2,
+      "polygonPixels": 9674,
+      "sourceWaterPixels": 61,
+      "sourceWaterPct": 0.63,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "copenhagen",
+      "owner": "DK",
+      "vertices": 12,
+      "rings": 2,
+      "perimeter": 204.62,
+      "longestEdge": 37.28,
+      "segmentsOver20": 3,
+      "polygonPixels": 1121,
+      "sourceWaterPixels": 165,
+      "sourceWaterPct": 14.72,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "helsinki",
+      "owner": "SW",
+      "vertices": 204,
+      "rings": 3,
+      "perimeter": 1744.56,
+      "longestEdge": 313.72,
+      "segmentsOver20": 19,
+      "polygonPixels": 47195,
+      "sourceWaterPixels": 657,
+      "sourceWaterPct": 1.39,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "warsaw",
+      "owner": "PL",
+      "vertices": 6,
+      "rings": 1,
+      "perimeter": 279.01,
+      "longestEdge": 105.97,
+      "segmentsOver20": 4,
+      "polygonPixels": 4131,
+      "sourceWaterPixels": 0,
+      "sourceWaterPct": 0.0,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "krakow",
+      "owner": "PL",
+      "vertices": 10,
+      "rings": 1,
+      "perimeter": 288.17,
+      "longestEdge": 90.1,
+      "segmentsOver20": 6,
+      "polygonPixels": 3914,
+      "sourceWaterPixels": 0,
+      "sourceWaterPct": 0.0,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "vilnius",
+      "owner": "PL",
+      "vertices": 13,
+      "rings": 1,
+      "perimeter": 530.6,
+      "longestEdge": 110.5,
+      "segmentsOver20": 8,
+      "polygonPixels": 14051,
+      "sourceWaterPixels": 47,
+      "sourceWaterPct": 0.33,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "lublin",
+      "owner": "PL",
+      "vertices": 57,
+      "rings": 1,
+      "perimeter": 438.28,
+      "longestEdge": 109.78,
+      "segmentsOver20": 5,
+      "polygonPixels": 11383,
+      "sourceWaterPixels": 0,
+      "sourceWaterPct": 0.0,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "amsterdam",
+      "owner": "NL",
+      "vertices": 382,
+      "rings": 24,
+      "perimeter": 214.79,
+      "longestEdge": 10.53,
+      "segmentsOver20": 0,
+      "polygonPixels": 320,
+      "sourceWaterPixels": 34,
+      "sourceWaterPct": 10.62,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "rotterdam",
+      "owner": "NL",
+      "vertices": 832,
+      "rings": 68,
+      "perimeter": 365.05,
+      "longestEdge": 10.2,
+      "segmentsOver20": 0,
+      "polygonPixels": 414,
+      "sourceWaterPixels": 12,
+      "sourceWaterPct": 2.9,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "lisbon",
+      "owner": "PT",
+      "vertices": 57,
+      "rings": 1,
+      "perimeter": 179.88,
+      "longestEdge": 14.27,
+      "segmentsOver20": 0,
+      "polygonPixels": 826,
+      "sourceWaterPixels": 77,
+      "sourceWaterPct": 9.32,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "porto",
+      "owner": "PT",
+      "vertices": 27,
+      "rings": 1,
+      "perimeter": 169.22,
+      "longestEdge": 33.7,
+      "segmentsOver20": 1,
+      "polygonPixels": 1526,
+      "sourceWaterPixels": 155,
+      "sourceWaterPct": 10.16,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "rome",
+      "owner": "IT",
+      "vertices": 9,
+      "rings": 1,
+      "perimeter": 169.13,
+      "longestEdge": 42.25,
+      "segmentsOver20": 4,
+      "polygonPixels": 1901,
+      "sourceWaterPixels": 115,
+      "sourceWaterPct": 6.05,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "naples",
+      "owner": "IT",
+      "vertices": 105,
+      "rings": 1,
+      "perimeter": 450.43,
+      "longestEdge": 35.57,
+      "segmentsOver20": 3,
+      "polygonPixels": 3597,
+      "sourceWaterPixels": 81,
+      "sourceWaterPct": 2.25,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "turin",
+      "owner": "SA",
+      "vertices": 40,
+      "rings": 2,
+      "perimeter": 206.93,
+      "longestEdge": 44.9,
+      "segmentsOver20": 3,
+      "polygonPixels": 2670,
+      "sourceWaterPixels": 18,
+      "sourceWaterPct": 0.67,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "milan",
+      "owner": "IT",
+      "vertices": 53,
+      "rings": 1,
+      "perimeter": 265.51,
+      "longestEdge": 52.83,
+      "segmentsOver20": 4,
+      "polygonPixels": 2703,
+      "sourceWaterPixels": 36,
+      "sourceWaterPct": 1.33,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "venice",
+      "owner": "IT",
+      "vertices": 12,
+      "rings": 1,
+      "perimeter": 228.19,
+      "longestEdge": 56.78,
+      "segmentsOver20": 4,
+      "polygonPixels": 1607,
+      "sourceWaterPixels": 36,
+      "sourceWaterPct": 2.24,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "florence",
+      "owner": "IT",
+      "vertices": 34,
+      "rings": 1,
+      "perimeter": 204.71,
+      "longestEdge": 56.78,
+      "segmentsOver20": 3,
+      "polygonPixels": 2269,
+      "sourceWaterPixels": 17,
+      "sourceWaterPct": 0.75,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "palermo",
+      "owner": "IT",
+      "vertices": 91,
+      "rings": 2,
+      "perimeter": 223.0,
+      "longestEdge": 44.24,
+      "segmentsOver20": 3,
+      "polygonPixels": 1306,
+      "sourceWaterPixels": 84,
+      "sourceWaterPct": 6.43,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "oxford",
+      "owner": "GB",
+      "vertices": 6,
+      "rings": 1,
+      "perimeter": 149.3,
+      "longestEdge": 63.05,
+      "segmentsOver20": 3,
+      "polygonPixels": 908,
+      "sourceWaterPixels": 7,
+      "sourceWaterPct": 0.77,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "orleans",
+      "owner": "FR",
+      "vertices": 32,
+      "rings": 1,
+      "perimeter": 181.89,
+      "longestEdge": 42.56,
+      "segmentsOver20": 5,
+      "polygonPixels": 2019,
+      "sourceWaterPixels": 0,
+      "sourceWaterPct": 0.0,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "toledo",
+      "owner": "ES",
+      "vertices": 6,
+      "rings": 1,
+      "perimeter": 236.59,
+      "longestEdge": 104.88,
+      "segmentsOver20": 3,
+      "polygonPixels": 2348,
+      "sourceWaterPixels": 0,
+      "sourceWaterPct": 0.0,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "coimbra",
+      "owner": "PT",
+      "vertices": 9,
+      "rings": 1,
+      "perimeter": 85.48,
+      "longestEdge": 18.94,
+      "segmentsOver20": 0,
+      "polygonPixels": 391,
+      "sourceWaterPixels": 16,
+      "sourceWaterPct": 4.09,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "utrecht",
+      "owner": "NL",
+      "vertices": 72,
+      "rings": 8,
+      "perimeter": 94.14,
+      "longestEdge": 17.86,
+      "segmentsOver20": 0,
+      "polygonPixels": 264,
+      "sourceWaterPixels": 0,
+      "sourceWaterPct": 0.0,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "pilsen",
+      "owner": "AT",
+      "vertices": 5,
+      "rings": 1,
+      "perimeter": 140.61,
+      "longestEdge": 58.05,
+      "segmentsOver20": 3,
+      "polygonPixels": 964,
+      "sourceWaterPixels": 0,
+      "sourceWaterPct": 0.0,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "leeuwarden",
+      "owner": "NL",
+      "vertices": 424,
+      "rings": 32,
+      "perimeter": 214.97,
+      "longestEdge": 13.45,
+      "segmentsOver20": 0,
+      "polygonPixels": 275,
+      "sourceWaterPixels": 70,
+      "sourceWaterPct": 25.45,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "nijmegen",
+      "owner": "NL",
+      "vertices": 124,
+      "rings": 7,
+      "perimeter": 182.3,
+      "longestEdge": 66.06,
+      "segmentsOver20": 2,
+      "polygonPixels": 950,
+      "sourceWaterPixels": 7,
+      "sourceWaterPct": 0.74,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "breda",
+      "owner": "NL",
+      "vertices": 11,
+      "rings": 1,
+      "perimeter": 151.86,
+      "longestEdge": 36.63,
+      "segmentsOver20": 3,
+      "polygonPixels": 1520,
+      "sourceWaterPixels": 0,
+      "sourceWaterPct": 0.0,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "evora",
+      "owner": "PT",
+      "vertices": 11,
+      "rings": 1,
+      "perimeter": 145.96,
+      "longestEdge": 44.67,
+      "segmentsOver20": 1,
+      "polygonPixels": 1177,
+      "sourceWaterPixels": 49,
+      "sourceWaterPct": 4.16,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "viseu",
+      "owner": "PT",
+      "vertices": 38,
+      "rings": 1,
+      "perimeter": 153.99,
+      "longestEdge": 39.53,
+      "segmentsOver20": 1,
+      "polygonPixels": 1234,
+      "sourceWaterPixels": 0,
+      "sourceWaterPct": 0.0,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "braganca",
+      "owner": "PT",
+      "vertices": 26,
+      "rings": 1,
+      "perimeter": 180.67,
+      "longestEdge": 30.54,
+      "segmentsOver20": 1,
+      "polygonPixels": 2071,
+      "sourceWaterPixels": 8,
+      "sourceWaterPct": 0.39,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "grodno",
+      "owner": "PL",
+      "vertices": 57,
+      "rings": 1,
+      "perimeter": 402.7,
+      "longestEdge": 109.78,
+      "segmentsOver20": 6,
+      "polygonPixels": 3635,
+      "sourceWaterPixels": 0,
+      "sourceWaterPct": 0.0,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "kielce",
+      "owner": "PL",
+      "vertices": 7,
+      "rings": 1,
+      "perimeter": 225.77,
+      "longestEdge": 66.1,
+      "segmentsOver20": 6,
+      "polygonPixels": 1160,
+      "sourceWaterPixels": 0,
+      "sourceWaterPct": 0.0,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "falun",
+      "owner": "SW",
+      "vertices": 94,
+      "rings": 2,
+      "perimeter": 1030.52,
+      "longestEdge": 92.95,
+      "segmentsOver20": 10,
+      "polygonPixels": 26052,
+      "sourceWaterPixels": 30,
+      "sourceWaterPct": 0.12,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "algiers",
+      "owner": "OT",
+      "vertices": 66,
+      "rings": 1,
+      "perimeter": 616.98,
+      "longestEdge": 194.0,
+      "segmentsOver20": 3,
+      "polygonPixels": 19198,
+      "sourceWaterPixels": 93,
+      "sourceWaterPct": 0.48,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "tunis",
+      "owner": "OT",
+      "vertices": 123,
+      "rings": 1,
+      "perimeter": 496.32,
+      "longestEdge": 84.0,
+      "segmentsOver20": 1,
+      "polygonPixels": 7472,
+      "sourceWaterPixels": 4,
+      "sourceWaterPct": 0.05,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "tripoli",
+      "owner": "OT",
+      "vertices": 26,
+      "rings": 1,
+      "perimeter": 348.62,
+      "longestEdge": 153.8,
+      "segmentsOver20": 2,
+      "polygonPixels": 3173,
+      "sourceWaterPixels": 8,
+      "sourceWaterPct": 0.25,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "varna",
+      "owner": "OT",
+      "vertices": 7,
+      "rings": 1,
+      "perimeter": 138.63,
+      "longestEdge": 60.25,
+      "segmentsOver20": 2,
+      "polygonPixels": 324,
+      "sourceWaterPixels": 17,
+      "sourceWaterPct": 5.25,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "sinop",
+      "owner": "OT",
+      "vertices": 8,
+      "rings": 1,
+      "perimeter": 187.02,
+      "longestEdge": 45.2,
+      "segmentsOver20": 5,
+      "polygonPixels": 1573,
+      "sourceWaterPixels": 132,
+      "sourceWaterPct": 8.39,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "taganrog",
+      "owner": "RU",
+      "vertices": 7,
+      "rings": 1,
+      "perimeter": 105.74,
+      "longestEdge": 22.5,
+      "segmentsOver20": 1,
+      "polygonPixels": 613,
+      "sourceWaterPixels": 6,
+      "sourceWaterPct": 0.98,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "rabat",
+      "owner": "MA",
+      "vertices": 16,
+      "rings": 1,
+      "perimeter": 319.76,
+      "longestEdge": 101.74,
+      "segmentsOver20": 3,
+      "polygonPixels": 4373,
+      "sourceWaterPixels": 181,
+      "sourceWaterPct": 4.14,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "fez",
+      "owner": "MA",
+      "vertices": 41,
+      "rings": 1,
+      "perimeter": 338.45,
+      "longestEdge": 71.0,
+      "segmentsOver20": 1,
+      "polygonPixels": 5957,
+      "sourceWaterPixels": 49,
+      "sourceWaterPct": 0.82,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "valletta",
+      "owner": "MT",
+      "vertices": 67,
+      "rings": 3,
+      "perimeter": 26.75,
+      "longestEdge": 1.96,
+      "segmentsOver20": 0,
+      "polygonPixels": 27,
+      "sourceWaterPixels": 0,
+      "sourceWaterPct": 0.0,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "ajaccio",
+      "owner": "FR",
+      "vertices": 401,
+      "rings": 1,
+      "perimeter": 150.73,
+      "longestEdge": 2.79,
+      "segmentsOver20": 0,
+      "polygonPixels": 507,
+      "sourceWaterPixels": 1,
+      "sourceWaterPct": 0.2,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "cagliari",
+      "owner": "SA",
+      "vertices": 581,
+      "rings": 1,
+      "perimeter": 221.28,
+      "longestEdge": 3.13,
+      "segmentsOver20": 0,
+      "polygonPixels": 1239,
+      "sourceWaterPixels": 0,
+      "sourceWaterPct": 0.0,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "cork",
+      "owner": "GB",
+      "vertices": 135,
+      "rings": 1,
+      "perimeter": 238.93,
+      "longestEdge": 35.26,
+      "segmentsOver20": 2,
+      "polygonPixels": 1516,
+      "sourceWaterPixels": 9,
+      "sourceWaterPct": 0.59,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "berne",
+      "owner": "CH",
+      "vertices": 59,
+      "rings": 1,
+      "perimeter": 144.88,
+      "longestEdge": 4.28,
+      "segmentsOver20": 0,
+      "polygonPixels": 792,
+      "sourceWaterPixels": 0,
+      "sourceWaterPct": 0.0,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "zurich",
+      "owner": "CH",
+      "vertices": 68,
+      "rings": 1,
+      "perimeter": 145.4,
+      "longestEdge": 4.28,
+      "segmentsOver20": 0,
+      "polygonPixels": 769,
+      "sourceWaterPixels": 0,
+      "sourceWaterPct": 0.0,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "ragusa",
+      "owner": "RG",
+      "vertices": 102,
+      "rings": 1,
+      "perimeter": 76.45,
+      "longestEdge": 25.64,
+      "segmentsOver20": 1,
+      "polygonPixels": 77,
+      "sourceWaterPixels": 4,
+      "sourceWaterPct": 5.19,
+      "sourceLandAtAnchorRasterApprox": false
+    },
+    {
+      "id": "mahon",
+      "owner": "GB",
+      "vertices": 67,
+      "rings": 1,
+      "perimeter": 34.19,
+      "longestEdge": 4.29,
+      "segmentsOver20": 0,
+      "polygonPixels": 46,
+      "sourceWaterPixels": 0,
+      "sourceWaterPct": 0.0,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "candia",
+      "owner": "OT",
+      "vertices": 390,
+      "rings": 1,
+      "perimeter": 185.75,
+      "longestEdge": 6.08,
+      "segmentsOver20": 0,
+      "polygonPixels": 435,
+      "sourceWaterPixels": 0,
+      "sourceWaterPct": 0.0,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "larnaca",
+      "owner": "OT",
+      "vertices": 202,
+      "rings": 1,
+      "perimeter": 145.57,
+      "longestEdge": 5.79,
+      "segmentsOver20": 0,
+      "polygonPixels": 456,
+      "sourceWaterPixels": 2,
+      "sourceWaterPct": 0.44,
+      "sourceLandAtAnchorRasterApprox": false
+    },
+    {
+      "id": "bergen",
+      "owner": "DK",
+      "vertices": 35,
+      "rings": 1,
+      "perimeter": 436.5,
+      "longestEdge": 66.04,
+      "segmentsOver20": 7,
+      "polygonPixels": 9554,
+      "sourceWaterPixels": 362,
+      "sourceWaterPct": 3.79,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "trondheim",
+      "owner": "DK",
+      "vertices": 156,
+      "rings": 2,
+      "perimeter": 1494.11,
+      "longestEdge": 182.76,
+      "segmentsOver20": 11,
+      "polygonPixels": 24964,
+      "sourceWaterPixels": 1973,
+      "sourceWaterPct": 7.9,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "aarhus",
+      "owner": "DK",
+      "vertices": 52,
+      "rings": 1,
+      "perimeter": 281.26,
+      "longestEdge": 36.38,
+      "segmentsOver20": 5,
+      "polygonPixels": 1520,
+      "sourceWaterPixels": 89,
+      "sourceWaterPct": 5.86,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "aalborg",
+      "owner": "DK",
+      "vertices": 43,
+      "rings": 1,
+      "perimeter": 164.85,
+      "longestEdge": 21.91,
+      "segmentsOver20": 2,
+      "polygonPixels": 1126,
+      "sourceWaterPixels": 90,
+      "sourceWaterPct": 7.99,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "malmo",
+      "owner": "SW",
+      "vertices": 10,
+      "rings": 1,
+      "perimeter": 244.85,
+      "longestEdge": 77.14,
+      "segmentsOver20": 5,
+      "polygonPixels": 2976,
+      "sourceWaterPixels": 166,
+      "sourceWaterPct": 5.58,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "uppsala",
+      "owner": "SW",
+      "vertices": 110,
+      "rings": 1,
+      "perimeter": 157.17,
+      "longestEdge": 3.32,
+      "segmentsOver20": 0,
+      "polygonPixels": 669,
+      "sourceWaterPixels": 7,
+      "sourceWaterPct": 1.05,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "abo",
+      "owner": "SW",
+      "vertices": 108,
+      "rings": 1,
+      "perimeter": 343.91,
+      "longestEdge": 26.17,
+      "segmentsOver20": 3,
+      "polygonPixels": 3831,
+      "sourceWaterPixels": 65,
+      "sourceWaterPct": 1.7,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "hafnarfjordur",
+      "owner": "DK",
+      "vertices": 1243,
+      "rings": 17,
+      "perimeter": 2203.59,
+      "longestEdge": 10.96,
+      "segmentsOver20": 0,
+      "polygonPixels": 16321,
+      "sourceWaterPixels": 197,
+      "sourceWaterPct": 1.21,
+      "sourceLandAtAnchorRasterApprox": true
+    },
+    {
+      "id": "torshavn",
+      "owner": "DK",
+      "vertices": 366,
+      "rings": 11,
+      "perimeter": 268.68,
+      "longestEdge": 3.18,
+      "segmentsOver20": 0,
+      "polygonPixels": 277,
+      "sourceWaterPixels": 1,
+      "sourceWaterPct": 0.36,
+      "sourceLandAtAnchorRasterApprox": true
+    }
+  ],
+  "regionsUnder25Vertices": 52,
+  "regionsWith20UnitStraightEdge": 105,
+  "existingSameOwnerSharedEdges": 1097,
+  "sameOwnerSharedEdgesOver20": 122,
+  "sameOwnerSharedEdgesLengthOver20": 7336.8,
+  "totalExactSharedEdges": 1534,
+  "sharedEdgesOver20": 169,
+  "exactSharedEdgesOver20": [
+    {
+      "ids": [
+        "moscow",
+        "tver"
+      ],
+      "sameOwner": true,
+      "length": 414.9663239348465,
+      "edge": [
+        [
+          1237.18,
+          442.84
+        ],
+        [
+          1464.2,
+          95.48
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "moscow",
+        "ryazan"
+      ],
+      "sameOwner": true,
+      "length": 388.7085540607513,
+      "edge": [
+        [
+          1291.01,
+          461.66
+        ],
+        [
+          1469.51,
+          116.36
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "ankara",
+        "ryazan"
+      ],
+      "sameOwner": false,
+      "length": 190.51061545226293,
+      "edge": [
+        [
+          1333.95,
+          677.18
+        ],
+        [
+          1500.0,
+          770.57
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "ryazan",
+        "tula"
+      ],
+      "sameOwner": true,
+      "length": 168.49892177151935,
+      "edge": [
+        [
+          1301.02556282,
+          511.92907542
+        ],
+        [
+          1333.95,
+          677.18
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "kaluga",
+        "smolensk"
+      ],
+      "sameOwner": true,
+      "length": 166.96048993699083,
+      "edge": [
+        [
+          1172.23,
+          617.46
+        ],
+        [
+          1182.57,
+          450.82
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "novgorod",
+        "st_petersburg"
+      ],
+      "sameOwner": true,
+      "length": 161.47720860852166,
+      "edge": [
+        [
+          1070.86,
+          370.08
+        ],
+        [
+          1208.26,
+          285.25
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "helsinki",
+        "stockholm"
+      ],
+      "sameOwner": true,
+      "length": 147.37830552078844,
+      "edge": [
+        [
+          830.605366,
+          63.73707
+        ],
+        [
+          850.4,
+          209.78
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "kaluga",
+        "tula"
+      ],
+      "sameOwner": true,
+      "length": 143.2025055646723,
+      "edge": [
+        [
+          1216.17,
+          629.74
+        ],
+        [
+          1247.47,
+          490.0
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "novgorod",
+        "tver"
+      ],
+      "sameOwner": true,
+      "length": 134.16192939876794,
+      "edge": [
+        [
+          1161.18,
+          410.88
+        ],
+        [
+          1208.26,
+          285.25
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "bucharest",
+        "sofia"
+      ],
+      "sameOwner": true,
+      "length": 125.97883314271493,
+      "edge": [
+        [
+          914.45,
+          636.67
+        ],
+        [
+          968.95,
+          750.25
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "pskov",
+        "vilnius"
+      ],
+      "sameOwner": false,
+      "length": 110.49946289462225,
+      "edge": [
+        [
+          966.13,
+          397.4
+        ],
+        [
+          1045.5,
+          474.28
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "grodno",
+        "lublin"
+      ],
+      "sameOwner": true,
+      "length": 109.78431488173067,
+      "edge": [
+        [
+          903.1,
+          487.09
+        ],
+        [
+          986.7878576,
+          558.14588142
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "bucharest",
+        "lublin"
+      ],
+      "sameOwner": false,
+      "length": 108.7785516542669,
+      "edge": [
+        [
+          914.66,
+          632.74
+        ],
+        [
+          1007.08,
+          575.37
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "belgrade",
+        "sofia"
+      ],
+      "sameOwner": true,
+      "length": 106.73563697284997,
+      "edge": [
+        [
+          861.56,
+          729.38
+        ],
+        [
+          914.45,
+          636.67
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "salonika",
+        "sofia"
+      ],
+      "sameOwner": true,
+      "length": 106.64343955443304,
+      "edge": [
+        [
+          861.56,
+          729.38
+        ],
+        [
+          965.1,
+          754.92
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "koenigsberg",
+        "warsaw"
+      ],
+      "sameOwner": false,
+      "length": 105.97424073802088,
+      "edge": [
+        [
+          798.67,
+          507.85
+        ],
+        [
+          902.28,
+          485.59
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "madrid",
+        "toledo"
+      ],
+      "sameOwner": true,
+      "length": 104.88334710524835,
+      "edge": [
+        [
+          185.42,
+          727.14
+        ],
+        [
+          268.04,
+          791.75
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "constantinople",
+        "izmir"
+      ],
+      "sameOwner": true,
+      "length": 97.74220889666853,
+      "edge": [
+        [
+          1017.47,
+          763.86
+        ],
+        [
+          1087.34,
+          832.21
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "smolensk",
+        "vilnius"
+      ],
+      "sameOwner": false,
+      "length": 97.42814788345314,
+      "edge": [
+        [
+          1045.5,
+          474.28
+        ],
+        [
+          1046.76,
+          571.7
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "magdeburg",
+        "munster"
+      ],
+      "sameOwner": true,
+      "length": 97.20236313999784,
+      "edge": [
+        [
+          571.1,
+          468.56
+        ],
+        [
+          574.85,
+          565.69
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "bilbao",
+        "madrid"
+      ],
+      "sameOwner": true,
+      "length": 94.36395339323165,
+      "edge": [
+        [
+          186.88,
+          713.84
+        ],
+        [
+          275.62,
+          745.93
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "falun",
+        "stockholm"
+      ],
+      "sameOwner": true,
+      "length": 92.94840773246199,
+      "edge": [
+        [
+          761.42,
+          207.69
+        ],
+        [
+          772.21,
+          115.37
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "falun",
+        "stockholm"
+      ],
+      "sameOwner": true,
+      "length": 92.91514623569185,
+      "edge": [
+        [
+          754.02,
+          300.31
+        ],
+        [
+          761.42,
+          207.69
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "budapest",
+        "krakow"
+      ],
+      "sameOwner": false,
+      "length": 90.09740728789033,
+      "edge": [
+        [
+          789.12,
+          588.62
+        ],
+        [
+          872.4,
+          623.0
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "munster",
+        "strasbourg"
+      ],
+      "sameOwner": false,
+      "length": 89.5739895282107,
+      "edge": [
+        [
+          485.27,
+          570.16
+        ],
+        [
+          574.77,
+          566.52
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "bucharest",
+        "constantinople"
+      ],
+      "sameOwner": true,
+      "length": 87.41227030571847,
+      "edge": [
+        [
+          1054.17,
+          680.38
+        ],
+        [
+          1112.76,
+          615.51
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "lublin",
+        "warsaw"
+      ],
+      "sameOwner": true,
+      "length": 84.20654903272076,
+      "edge": [
+        [
+          861.6,
+          560.36
+        ],
+        [
+          903.1,
+          487.09
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "ankara",
+        "constantinople"
+      ],
+      "sameOwner": true,
+      "length": 82.25755223686154,
+      "edge": [
+        [
+          1087.34,
+          832.21
+        ],
+        [
+          1103.77,
+          751.61
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "st_petersburg",
+        "tver"
+      ],
+      "sameOwner": true,
+      "length": 80.71968099540528,
+      "edge": [
+        [
+          1288.98,
+          147.69
+        ],
+        [
+          1329.83,
+          78.07
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "st_petersburg",
+        "tver"
+      ],
+      "sameOwner": true,
+      "length": 79.28075933036975,
+      "edge": [
+        [
+          1208.26,
+          285.25
+        ],
+        [
+          1248.38,
+          216.87
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "bucharest",
+        "smolensk"
+      ],
+      "sameOwner": false,
+      "length": 79.21689276915622,
+      "edge": [
+        [
+          1046.76,
+          571.7
+        ],
+        [
+          1112.76,
+          615.51
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "novgorod",
+        "smolensk"
+      ],
+      "sameOwner": true,
+      "length": 77.73674163482805,
+      "edge": [
+        [
+          1084.99,
+          426.31
+        ],
+        [
+          1161.18,
+          410.88
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "belgrade",
+        "budapest"
+      ],
+      "sameOwner": false,
+      "length": 77.55264663439927,
+      "edge": [
+        [
+          807.51,
+          665.47
+        ],
+        [
+          872.4,
+          623.0
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "falun",
+        "gothenburg"
+      ],
+      "sameOwner": true,
+      "length": 77.51043763577098,
+      "edge": [
+        [
+          624.641796,
+          359.671511
+        ],
+        [
+          693.58,
+          324.24
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "gothenburg",
+        "malmo"
+      ],
+      "sameOwner": true,
+      "length": 77.13965581981805,
+      "edge": [
+        [
+          640.19,
+          418.59
+        ],
+        [
+          714.27,
+          397.08
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "halle",
+        "magdeburg"
+      ],
+      "sameOwner": true,
+      "length": 76.64351831694574,
+      "edge": [
+        [
+          574.85,
+          565.69
+        ],
+        [
+          641.18,
+          527.29
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "falun",
+        "gothenburg"
+      ],
+      "sameOwner": true,
+      "length": 75.72147449700114,
+      "edge": [
+        [
+          693.58,
+          324.24
+        ],
+        [
+          714.27,
+          397.08
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "edinburgh",
+        "glasgow"
+      ],
+      "sameOwner": true,
+      "length": 74.35567564080092,
+      "edge": [
+        [
+          238.89,
+          396.68
+        ],
+        [
+          245.17,
+          470.77
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "barcelona",
+        "toulouse"
+      ],
+      "sameOwner": false,
+      "length": 74.33934355373337,
+      "edge": [
+        [
+          350.95,
+          737.89
+        ],
+        [
+          419.09,
+          708.17
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "bordeaux",
+        "toulouse"
+      ],
+      "sameOwner": true,
+      "length": 71.78399960994093,
+      "edge": [
+        [
+          335.44,
+          713.47
+        ],
+        [
+          366.43,
+          648.72
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "lyon",
+        "marseille"
+      ],
+      "sameOwner": true,
+      "length": 70.87343649069092,
+      "edge": [
+        [
+          419.69,
+          697.95
+        ],
+        [
+          488.03,
+          679.17
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "berlin",
+        "potsdam"
+      ],
+      "sameOwner": true,
+      "length": 69.6706487697653,
+      "edge": [
+        [
+          650.72,
+          483.53
+        ],
+        [
+          672.19,
+          549.81
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "valencia",
+        "zaragoza"
+      ],
+      "sameOwner": true,
+      "length": 69.17808034341516,
+      "edge": [
+        [
+          284.18,
+          772.34
+        ],
+        [
+          350.1,
+          751.36
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "grodno",
+        "koenigsberg"
+      ],
+      "sameOwner": false,
+      "length": 66.64058823269794,
+      "edge": [
+        [
+          902.28,
+          485.59
+        ],
+        [
+          902.56,
+          418.95
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "london",
+        "norwich"
+      ],
+      "sameOwner": true,
+      "length": 66.14150361157506,
+      "edge": [
+        [
+          325.73,
+          496.4
+        ],
+        [
+          364.26,
+          550.16
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "dijon",
+        "strasbourg"
+      ],
+      "sameOwner": true,
+      "length": 66.11126681587638,
+      "edge": [
+        [
+          477.86,
+          578.46
+        ],
+        [
+          501.76,
+          640.1
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "kielce",
+        "warsaw"
+      ],
+      "sameOwner": true,
+      "length": 66.09504141764342,
+      "edge": [
+        [
+          803.84,
+          528.23
+        ],
+        [
+          861.6,
+          560.36
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "munster",
+        "nijmegen"
+      ],
+      "sameOwner": false,
+      "length": 66.06037529306047,
+      "edge": [
+        [
+          485.19,
+          562.78
+        ],
+        [
+          494.1355,
+          497.3281
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "breslau",
+        "brno"
+      ],
+      "sameOwner": false,
+      "length": 63.580213903383545,
+      "edge": [
+        [
+          725.76,
+          564.72
+        ],
+        [
+          787.32,
+          580.62
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "london",
+        "oxford"
+      ],
+      "sameOwner": true,
+      "length": 63.050736712587316,
+      "edge": [
+        [
+          314.0,
+          558.35
+        ],
+        [
+          325.73,
+          496.4
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "helsinki",
+        "pskov"
+      ],
+      "sameOwner": false,
+      "length": 62.810050947280715,
+      "edge": [
+        [
+          966.13,
+          397.4
+        ],
+        [
+          1003.88,
+          347.2
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "brno",
+        "vienna"
+      ],
+      "sameOwner": true,
+      "length": 62.56912497390395,
+      "edge": [
+        [
+          715.42,
+          594.43
+        ],
+        [
+          775.57,
+          611.66
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "pskov",
+        "smolensk"
+      ],
+      "sameOwner": true,
+      "length": 62.133573855042314,
+      "edge": [
+        [
+          1045.5,
+          474.28
+        ],
+        [
+          1084.99,
+          426.31
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "bucharest",
+        "varna"
+      ],
+      "sameOwner": true,
+      "length": 60.252271326481974,
+      "edge": [
+        [
+          1006.64,
+          733.0
+        ],
+        [
+          1047.03,
+          688.29
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "sarajevo",
+        "zagreb"
+      ],
+      "sameOwner": false,
+      "length": 60.10580837157084,
+      "edge": [
+        [
+          742.97,
+          709.26
+        ],
+        [
+          775.08,
+          658.45
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "nantes",
+        "rouen"
+      ],
+      "sameOwner": true,
+      "length": 59.80497387341623,
+      "edge": [
+        [
+          313.55,
+          588.0
+        ],
+        [
+          347.98,
+          636.9
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "ankara",
+        "tula"
+      ],
+      "sameOwner": false,
+      "length": 58.41250979028383,
+      "edge": [
+        [
+          1279.77,
+          655.35
+        ],
+        [
+          1333.95,
+          677.18
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "pilsen",
+        "prague"
+      ],
+      "sameOwner": true,
+      "length": 58.04896726040868,
+      "edge": [
+        [
+          672.12,
+          549.86
+        ],
+        [
+          687.37,
+          605.87
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "novgorod",
+        "pskov"
+      ],
+      "sameOwner": true,
+      "length": 57.978183828057304,
+      "edge": [
+        [
+          1070.86,
+          370.08
+        ],
+        [
+          1084.99,
+          426.31
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "florence",
+        "venice"
+      ],
+      "sameOwner": true,
+      "length": 56.777976364079706,
+      "edge": [
+        [
+          604.35,
+          666.24
+        ],
+        [
+          648.0,
+          702.55
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "innsbruck",
+        "salzburg"
+      ],
+      "sameOwner": true,
+      "length": 56.36178936123306,
+      "edge": [
+        [
+          627.47,
+          587.91
+        ],
+        [
+          641.95,
+          642.38
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "frankfurt_oder",
+        "stettin"
+      ],
+      "sameOwner": true,
+      "length": 55.319999999999936,
+      "edge": [
+        [
+          682.7,
+          510.81
+        ],
+        [
+          738.02,
+          510.81
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "lille",
+        "paris"
+      ],
+      "sameOwner": true,
+      "length": 55.12930346013816,
+      "edge": [
+        [
+          385.54,
+          572.78
+        ],
+        [
+          435.55,
+          595.98
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "innsbruck",
+        "milan"
+      ],
+      "sameOwner": false,
+      "length": 52.82704799626798,
+      "edge": [
+        [
+          571.13,
+          621.99
+        ],
+        [
+          600.32,
+          666.02
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "breslau",
+        "krakow"
+      ],
+      "sameOwner": false,
+      "length": 52.32057816958825,
+      "edge": [
+        [
+          787.32,
+          580.62
+        ],
+        [
+          803.05,
+          530.72
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "seville",
+        "toledo"
+      ],
+      "sameOwner": true,
+      "length": 51.190035163105726,
+      "edge": [
+        [
+          182.16,
+          756.81
+        ],
+        [
+          217.42,
+          793.92
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "granada",
+        "toledo"
+      ],
+      "sameOwner": true,
+      "length": 50.66649089881796,
+      "edge": [
+        [
+          217.42,
+          793.92
+        ],
+        [
+          268.04,
+          791.75
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "edinburgh",
+        "manchester"
+      ],
+      "sameOwner": true,
+      "length": 50.24370308804878,
+      "edge": [
+        [
+          249.54,
+          474.62
+        ],
+        [
+          296.23,
+          456.06
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "graz",
+        "vienna"
+      ],
+      "sameOwner": true,
+      "length": 50.04357001653658,
+      "edge": [
+        [
+          707.8,
+          603.69
+        ],
+        [
+          743.47,
+          638.79
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "kielce",
+        "lublin"
+      ],
+      "sameOwner": true,
+      "length": 49.291378556498124,
+      "edge": [
+        [
+          861.6,
+          560.36
+        ],
+        [
+          879.72,
+          606.2
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "grodno",
+        "vilnius"
+      ],
+      "sameOwner": true,
+      "length": 48.67139714452418,
+      "edge": [
+        [
+          928.0,
+          455.91
+        ],
+        [
+          952.68,
+          497.86
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "grodno",
+        "vilnius"
+      ],
+      "sameOwner": true,
+      "length": 48.59891871225115,
+      "edge": [
+        [
+          952.68,
+          497.86
+        ],
+        [
+          980.18,
+          537.93
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "lyon",
+        "toulouse"
+      ],
+      "sameOwner": true,
+      "length": 47.33309729988099,
+      "edge": [
+        [
+          398.55,
+          655.6
+        ],
+        [
+          419.69,
+          697.95
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "breslau",
+        "stettin"
+      ],
+      "sameOwner": true,
+      "length": 45.99066100851352,
+      "edge": [
+        [
+          738.02,
+          510.81
+        ],
+        [
+          767.82,
+          475.78
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "ankara",
+        "kaluga"
+      ],
+      "sameOwner": false,
+      "length": 45.62369998147897,
+      "edge": [
+        [
+          1172.23,
+          617.46
+        ],
+        [
+          1216.17,
+          629.74
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "smolensk",
+        "tver"
+      ],
+      "sameOwner": true,
+      "length": 45.307126371024616,
+      "edge": [
+        [
+          1161.18,
+          410.88
+        ],
+        [
+          1182.57,
+          450.82
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "falun",
+        "stockholm"
+      ],
+      "sameOwner": true,
+      "length": 45.246970203983366,
+      "edge": [
+        [
+          747.84,
+          385.86
+        ],
+        [
+          751.100076,
+          340.730628
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "milan",
+        "turin"
+      ],
+      "sameOwner": false,
+      "length": 44.897349922022165,
+      "edge": [
+        [
+          538.76626,
+          647.63677
+        ],
+        [
+          547.78,
+          691.62
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "grodno",
+        "vilnius"
+      ],
+      "sameOwner": true,
+      "length": 44.884746852355114,
+      "edge": [
+        [
+          980.18,
+          537.93
+        ],
+        [
+          1006.12,
+          574.56
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "grodno",
+        "vilnius"
+      ],
+      "sameOwner": true,
+      "length": 44.869089582918946,
+      "edge": [
+        [
+          902.56,
+          418.95
+        ],
+        [
+          928.0,
+          455.91
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "pilsen",
+        "salzburg"
+      ],
+      "sameOwner": true,
+      "length": 44.729824502226776,
+      "edge": [
+        [
+          650.93,
+          579.93
+        ],
+        [
+          687.37,
+          605.87
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "evora",
+        "seville"
+      ],
+      "sameOwner": false,
+      "length": 44.66632064542586,
+      "edge": [
+        [
+          140.91,
+          827.06
+        ],
+        [
+          153.72,
+          784.27
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "halle",
+        "innsbruck"
+      ],
+      "sameOwner": false,
+      "length": 44.61465454309832,
+      "edge": [
+        [
+          583.4,
+          580.96
+        ],
+        [
+          627.47,
+          587.91
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "innsbruck",
+        "venice"
+      ],
+      "sameOwner": false,
+      "length": 44.53155734981657,
+      "edge": [
+        [
+          604.35,
+          666.24
+        ],
+        [
+          641.95,
+          642.38
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "breslau",
+        "koenigsberg"
+      ],
+      "sameOwner": true,
+      "length": 44.49952134574031,
+      "edge": [
+        [
+          767.82,
+          475.78
+        ],
+        [
+          798.67,
+          507.85
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "bordeaux",
+        "nantes"
+      ],
+      "sameOwner": true,
+      "length": 44.3537435696741,
+      "edge": [
+        [
+          308.412401,
+          656.941449
+        ],
+        [
+          347.98,
+          636.9
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "belgrade",
+        "sarajevo"
+      ],
+      "sameOwner": true,
+      "length": 43.7851667016682,
+      "edge": [
+        [
+          807.51,
+          665.47
+        ],
+        [
+          822.40694046,
+          706.64307358
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "pskov",
+        "st_petersburg"
+      ],
+      "sameOwner": true,
+      "length": 43.693690620042545,
+      "edge": [
+        [
+          1038.01,
+          341.27
+        ],
+        [
+          1070.86,
+          370.08
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "bilbao",
+        "zaragoza"
+      ],
+      "sameOwner": true,
+      "length": 43.36692864384096,
+      "edge": [
+        [
+          275.62,
+          745.93
+        ],
+        [
+          297.86,
+          708.7
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "frankfurt_oder",
+        "prague"
+      ],
+      "sameOwner": false,
+      "length": 43.226466429723324,
+      "edge": [
+        [
+          677.46,
+          547.32
+        ],
+        [
+          720.61,
+          549.89
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "innsbruck",
+        "strasbourg"
+      ],
+      "sameOwner": false,
+      "length": 42.82538733041416,
+      "edge": [
+        [
+          571.13,
+          621.99
+        ],
+        [
+          583.4,
+          580.96
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "breslau",
+        "frankfurt_oder"
+      ],
+      "sameOwner": true,
+      "length": 42.782642508381805,
+      "edge": [
+        [
+          720.61,
+          549.89
+        ],
+        [
+          738.02,
+          510.81
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "orleans",
+        "rouen"
+      ],
+      "sameOwner": true,
+      "length": 42.559767386582415,
+      "edge": [
+        [
+          358.33,
+          641.49
+        ],
+        [
+          374.0,
+          601.92
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "florence",
+        "rome"
+      ],
+      "sameOwner": true,
+      "length": 42.254402137528814,
+      "edge": [
+        [
+          616.24,
+          730.42
+        ],
+        [
+          648.0,
+          702.55
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "ankara",
+        "smolensk"
+      ],
+      "sameOwner": false,
+      "length": 41.771943933697955,
+      "edge": [
+        [
+          1130.55,
+          620.23
+        ],
+        [
+          1172.23,
+          617.46
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "magdeburg",
+        "potsdam"
+      ],
+      "sameOwner": true,
+      "length": 41.754627288481416,
+      "edge": [
+        [
+          634.1,
+          486.14
+        ],
+        [
+          641.18,
+          527.29
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "granada",
+        "seville"
+      ],
+      "sameOwner": true,
+      "length": 40.92765446492142,
+      "edge": [
+        [
+          214.9,
+          834.77
+        ],
+        [
+          217.42,
+          793.92
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "bucharest",
+        "vilnius"
+      ],
+      "sameOwner": false,
+      "length": 39.84935758578795,
+      "edge": [
+        [
+          1007.08,
+          575.37
+        ],
+        [
+          1046.76,
+          571.7
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "seville",
+        "viseu"
+      ],
+      "sameOwner": false,
+      "length": 39.5333428892625,
+      "edge": [
+        [
+          153.72,
+          784.27
+        ],
+        [
+          182.16,
+          756.81
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "falun",
+        "stockholm"
+      ],
+      "sameOwner": true,
+      "length": 38.993850139312606,
+      "edge": [
+        [
+          751.210466,
+          339.202504
+        ],
+        [
+          754.02,
+          300.31
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "falun",
+        "stockholm"
+      ],
+      "sameOwner": true,
+      "length": 38.405850537182765,
+      "edge": [
+        [
+          772.21,
+          115.37
+        ],
+        [
+          775.245986,
+          77.084335
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "manchester",
+        "oxford"
+      ],
+      "sameOwner": true,
+      "length": 38.14195196892789,
+      "edge": [
+        [
+          300.74,
+          525.08
+        ],
+        [
+          325.48,
+          496.05
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "bordeaux",
+        "zaragoza"
+      ],
+      "sameOwner": false,
+      "length": 37.881516601107705,
+      "edge": [
+        [
+          297.86,
+          708.7
+        ],
+        [
+          335.44,
+          713.47
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "graz",
+        "ljubljana"
+      ],
+      "sameOwner": true,
+      "length": 37.39788496693359,
+      "edge": [
+        [
+          688.4,
+          626.83
+        ],
+        [
+          713.27,
+          654.76
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "berlin",
+        "stettin"
+      ],
+      "sameOwner": true,
+      "length": 37.241938725044946,
+      "edge": [
+        [
+          660.66,
+          480.79
+        ],
+        [
+          682.7,
+          510.81
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "florence",
+        "milan"
+      ],
+      "sameOwner": true,
+      "length": 37.10859873398623,
+      "edge": [
+        [
+          580.23,
+          697.22
+        ],
+        [
+          600.32,
+          666.02
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "berlin",
+        "frankfurt_oder"
+      ],
+      "sameOwner": true,
+      "length": 36.8841117556056,
+      "edge": [
+        [
+          677.46,
+          547.32
+        ],
+        [
+          682.7,
+          510.81
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "breda",
+        "lille"
+      ],
+      "sameOwner": false,
+      "length": 36.63453152423264,
+      "edge": [
+        [
+          433.05,
+          553.07
+        ],
+        [
+          456.13,
+          581.52
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "aarhus",
+        "magdeburg"
+      ],
+      "sameOwner": false,
+      "length": 36.379252328765595,
+      "edge": [
+        [
+          571.1,
+          468.56
+        ],
+        [
+          606.14,
+          478.34
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "halle",
+        "potsdam"
+      ],
+      "sameOwner": true,
+      "length": 35.97553196271048,
+      "edge": [
+        [
+          641.18,
+          527.29
+        ],
+        [
+          663.03,
+          555.87
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "naples",
+        "rome"
+      ],
+      "sameOwner": true,
+      "length": 35.57173737674342,
+      "edge": [
+        [
+          665.24,
+          749.45
+        ],
+        [
+          679.61,
+          716.91
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "bristol",
+        "oxford"
+      ],
+      "sameOwner": true,
+      "length": 35.048241040029346,
+      "edge": [
+        [
+          300.74,
+          525.08
+        ],
+        [
+          301.5,
+          560.12
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "ankara",
+        "tula"
+      ],
+      "sameOwner": false,
+      "length": 35.01480829591963,
+      "edge": [
+        [
+          1216.17,
+          629.74
+        ],
+        [
+          1248.65,
+          642.82
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "marseille",
+        "turin"
+      ],
+      "sameOwner": false,
+      "length": 34.95320443106755,
+      "edge": [
+        [
+          488.03,
+          679.17
+        ],
+        [
+          505.95,
+          709.18
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "dijon",
+        "paris"
+      ],
+      "sameOwner": true,
+      "length": 34.71334325587204,
+      "edge": [
+        [
+          420.56,
+          627.29
+        ],
+        [
+          435.55,
+          595.98
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "graz",
+        "zagreb"
+      ],
+      "sameOwner": true,
+      "length": 34.162565770152625,
+      "edge": [
+        [
+          713.27,
+          654.76
+        ],
+        [
+          743.47,
+          638.79
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "ljubljana",
+        "salzburg"
+      ],
+      "sameOwner": true,
+      "length": 33.63871133084615,
+      "edge": [
+        [
+          664.85,
+          650.85
+        ],
+        [
+          688.4,
+          626.83
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "ryazan",
+        "tula"
+      ],
+      "sameOwner": true,
+      "length": 33.32891707534448,
+      "edge": [
+        [
+          1291.01,
+          461.66
+        ],
+        [
+          1297.52242053,
+          494.3464665
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "budapest",
+        "sarajevo"
+      ],
+      "sameOwner": false,
+      "length": 33.18109853515999,
+      "edge": [
+        [
+          775.08,
+          658.45
+        ],
+        [
+          807.51,
+          665.47
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "budapest",
+        "vienna"
+      ],
+      "sameOwner": true,
+      "length": 32.8660630438147,
+      "edge": [
+        [
+          768.47,
+          643.75
+        ],
+        [
+          775.57,
+          611.66
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "orleans",
+        "toulouse"
+      ],
+      "sameOwner": true,
+      "length": 32.84857378943567,
+      "edge": [
+        [
+          366.43,
+          648.72
+        ],
+        [
+          398.55,
+          655.6
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "granada",
+        "valencia"
+      ],
+      "sameOwner": true,
+      "length": 32.418958959226266,
+      "edge": [
+        [
+          280.24,
+          791.23
+        ],
+        [
+          294.89,
+          820.15
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "ankara",
+        "constantinople"
+      ],
+      "sameOwner": true,
+      "length": 31.912220229874283,
+      "edge": [
+        [
+          1124.18,
+          651.5
+        ],
+        [
+          1130.55,
+          620.23
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "ljubljana",
+        "zagreb"
+      ],
+      "sameOwner": true,
+      "length": 31.50659772174712,
+      "edge": [
+        [
+          709.18,
+          686.0
+        ],
+        [
+          713.27,
+          654.76
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "belgrade",
+        "lublin"
+      ],
+      "sameOwner": false,
+      "length": 31.069499513188138,
+      "edge": [
+        [
+          885.73,
+          621.41
+        ],
+        [
+          914.66,
+          632.74
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "bristol",
+        "plymouth"
+      ],
+      "sameOwner": true,
+      "length": 30.994638433427287,
+      "edge": [
+        [
+          227.58,
+          516.28
+        ],
+        [
+          243.755238,
+          542.719162
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "helsinki",
+        "vilnius"
+      ],
+      "sameOwner": false,
+      "length": 30.90482324815985,
+      "edge": [
+        [
+          935.28,
+          399.24
+        ],
+        [
+          966.13,
+          397.4
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "belgrade",
+        "salonika"
+      ],
+      "sameOwner": true,
+      "length": 30.598001568729885,
+      "edge": [
+        [
+          837.45,
+          748.22
+        ],
+        [
+          861.56,
+          729.38
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "aarhus",
+        "munster"
+      ],
+      "sameOwner": false,
+      "length": 30.434804090054598,
+      "edge": [
+        [
+          553.43,
+          443.78
+        ],
+        [
+          571.1,
+          468.56
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "moscow",
+        "tver"
+      ],
+      "sameOwner": true,
+      "length": 29.136844372718226,
+      "edge": [
+        [
+          1465.83,
+          92.98
+        ],
+        [
+          1481.77,
+          68.59
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "toulouse",
+        "zaragoza"
+      ],
+      "sameOwner": false,
+      "length": 28.929163486004875,
+      "edge": [
+        [
+          335.44,
+          713.47
+        ],
+        [
+          350.95,
+          737.89
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "bucharest",
+        "izmir"
+      ],
+      "sameOwner": true,
+      "length": 28.71308064280103,
+      "edge": [
+        [
+          968.95,
+          750.25
+        ],
+        [
+          996.92,
+          743.76
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "kielce",
+        "krakow"
+      ],
+      "sameOwner": true,
+      "length": 28.10407265860225,
+      "edge": [
+        [
+          820.96,
+          549.33
+        ],
+        [
+          842.79,
+          567.03
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "kielce",
+        "krakow"
+      ],
+      "sameOwner": true,
+      "length": 27.984468906877648,
+      "edge": [
+        [
+          842.79,
+          567.03
+        ],
+        [
+          862.23,
+          587.16
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "st_petersburg",
+        "tver"
+      ],
+      "sameOwner": true,
+      "length": 27.91096200420182,
+      "edge": [
+        [
+          1255.13,
+          205.36
+        ],
+        [
+          1269.26,
+          181.29
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "kaluga",
+        "tver"
+      ],
+      "sameOwner": true,
+      "length": 27.82587655622982,
+      "edge": [
+        [
+          1182.57,
+          450.82
+        ],
+        [
+          1210.10346651,
+          446.79661485
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "madrid",
+        "zaragoza"
+      ],
+      "sameOwner": true,
+      "length": 27.76259533977334,
+      "edge": [
+        [
+          275.62,
+          745.93
+        ],
+        [
+          284.18,
+          772.34
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "bristol",
+        "manchester"
+      ],
+      "sameOwner": true,
+      "length": 27.476470460793266,
+      "edge": [
+        [
+          229.73,
+          511.74
+        ],
+        [
+          256.73409187,
+          516.81301205
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "lyon",
+        "turin"
+      ],
+      "sameOwner": false,
+      "length": 27.0626033485324,
+      "edge": [
+        [
+          488.03,
+          679.17
+        ],
+        [
+          493.17,
+          652.6
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "halle",
+        "pilsen"
+      ],
+      "sameOwner": false,
+      "length": 26.931275498943563,
+      "edge": [
+        [
+          650.93,
+          579.93
+        ],
+        [
+          663.03,
+          555.87
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "brno",
+        "budapest"
+      ],
+      "sameOwner": true,
+      "length": 26.72908715238882,
+      "edge": [
+        [
+          775.57,
+          611.66
+        ],
+        [
+          789.12,
+          588.62
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "belgrade",
+        "sarajevo"
+      ],
+      "sameOwner": true,
+      "length": 26.109052742586314,
+      "edge": [
+        [
+          828.56696875,
+          723.66853587
+        ],
+        [
+          837.45,
+          748.22
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "salonika",
+        "sarajevo"
+      ],
+      "sameOwner": true,
+      "length": 26.04301441845775,
+      "edge": [
+        [
+          825.14,
+          771.17
+        ],
+        [
+          837.45,
+          748.22
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "bristol",
+        "manchester"
+      ],
+      "sameOwner": true,
+      "length": 26.038325296395588,
+      "edge": [
+        [
+          275.14932854,
+          520.27251433
+        ],
+        [
+          300.74,
+          525.08
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "breda",
+        "nijmegen"
+      ],
+      "sameOwner": true,
+      "length": 25.99528034086187,
+      "edge": [
+        [
+          467.04,
+          544.17
+        ],
+        [
+          485.19,
+          562.78
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "falun",
+        "malmo"
+      ],
+      "sameOwner": true,
+      "length": 25.885789537891277,
+      "edge": [
+        [
+          714.27,
+          397.08
+        ],
+        [
+          728.98,
+          418.38
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "kielce",
+        "krakow"
+      ],
+      "sameOwner": true,
+      "length": 25.853852710959796,
+      "edge": [
+        [
+          862.23,
+          587.16
+        ],
+        [
+          879.72,
+          606.2
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "kielce",
+        "krakow"
+      ],
+      "sameOwner": true,
+      "length": 25.82828294718802,
+      "edge": [
+        [
+          803.05,
+          530.72
+        ],
+        [
+          820.96,
+          549.33
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "bergen",
+        "trondheim"
+      ],
+      "sameOwner": true,
+      "length": 25.590835000000027,
+      "edge": [
+        [
+          478.485173,
+          258.921964
+        ],
+        [
+          504.076008,
+          258.921964
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "vienna",
+        "zagreb"
+      ],
+      "sameOwner": true,
+      "length": 25.487283103540094,
+      "edge": [
+        [
+          743.47,
+          638.79
+        ],
+        [
+          768.47,
+          643.75
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "dijon",
+        "lille"
+      ],
+      "sameOwner": true,
+      "length": 25.152097328055973,
+      "edge": [
+        [
+          435.55,
+          595.98
+        ],
+        [
+          456.13,
+          581.52
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "halle",
+        "salzburg"
+      ],
+      "sameOwner": false,
+      "length": 24.78007263911865,
+      "edge": [
+        [
+          627.47,
+          587.91
+        ],
+        [
+          650.93,
+          579.93
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "ankara",
+        "sinop"
+      ],
+      "sameOwner": true,
+      "length": 24.418363991062197,
+      "edge": [
+        [
+          1228.0,
+          758.0
+        ],
+        [
+          1249.91,
+          747.22
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "salzburg",
+        "venice"
+      ],
+      "sameOwner": false,
+      "length": 24.416201588289677,
+      "edge": [
+        [
+          641.95,
+          642.38
+        ],
+        [
+          664.85,
+          650.85
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "orleans",
+        "paris"
+      ],
+      "sameOwner": true,
+      "length": 24.020459484665164,
+      "edge": [
+        [
+          374.0,
+          601.92
+        ],
+        [
+          395.092474,
+          613.413042
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "stockholm",
+        "trondheim"
+      ],
+      "sameOwner": false,
+      "length": 23.853420939144126,
+      "edge": [
+        [
+          806.7379,
+          58.4344
+        ],
+        [
+          829.872,
+          64.2481
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "falun",
+        "trondheim"
+      ],
+      "sameOwner": false,
+      "length": 23.226928270651676,
+      "edge": [
+        [
+          672.9674,
+          195.18
+        ],
+        [
+          689.5274,
+          178.8933
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "brno",
+        "prague"
+      ],
+      "sameOwner": true,
+      "length": 23.22018934715559,
+      "edge": [
+        [
+          718.127681,
+          586.65
+        ],
+        [
+          725.76,
+          564.72
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "izmir",
+        "salonika"
+      ],
+      "sameOwner": true,
+      "length": 23.138388016454392,
+      "edge": [
+        [
+          899.98,
+          925.0
+        ],
+        [
+          908.25,
+          903.39
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "ankara",
+        "sinop"
+      ],
+      "sameOwner": true,
+      "length": 23.08679276123039,
+      "edge": [
+        [
+          1205.0,
+          760.0
+        ],
+        [
+          1228.0,
+          758.0
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "aarhus",
+        "munster"
+      ],
+      "sameOwner": false,
+      "length": 22.719313369906182,
+      "edge": [
+        [
+          535.49,
+          429.84
+        ],
+        [
+          553.43,
+          443.78
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "lyon",
+        "orleans"
+      ],
+      "sameOwner": true,
+      "length": 22.12727050496741,
+      "edge": [
+        [
+          398.55,
+          655.6
+        ],
+        [
+          414.4,
+          640.16
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "breda",
+        "dijon"
+      ],
+      "sameOwner": false,
+      "length": 21.944395639889482,
+      "edge": [
+        [
+          456.13,
+          581.52
+        ],
+        [
+          477.86,
+          578.46
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "edinburgh",
+        "glasgow"
+      ],
+      "sameOwner": true,
+      "length": 21.53703786503611,
+      "edge": [
+        [
+          236.69,
+          370.81
+        ],
+        [
+          238.51,
+          392.27
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "orleans",
+        "paris"
+      ],
+      "sameOwner": true,
+      "length": 21.18601342075145,
+      "edge": [
+        [
+          401.956466,
+          617.153152
+        ],
+        [
+          420.56,
+          627.29
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "ankara",
+        "sinop"
+      ],
+      "sameOwner": true,
+      "length": 21.095023109728988,
+      "edge": [
+        [
+          1184.0,
+          758.0
+        ],
+        [
+          1205.0,
+          760.0
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "breslau",
+        "warsaw"
+      ],
+      "sameOwner": false,
+      "length": 21.02553923208631,
+      "edge": [
+        [
+          798.67,
+          507.85
+        ],
+        [
+          803.84,
+          528.23
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "constantinople",
+        "varna"
+      ],
+      "sameOwner": true,
+      "length": 20.879999999999995,
+      "edge": [
+        [
+          1006.64,
+          733.0
+        ],
+        [
+          1027.52,
+          733.0
+        ]
+      ]
+    },
+    {
+      "ids": [
+        "lille",
+        "rouen"
+      ],
+      "sameOwner": true,
+      "length": 20.871971636623055,
+      "edge": [
+        [
+          375.8,
+          554.32
+        ],
+        [
+          385.54,
+          572.78
+        ]
+      ]
+    }
+  ],
+  "zones": [
+    {
+      "area": "British Isles",
+      "oldLandPixels": 29967,
+      "oldLandSourceWater": 1231,
+      "sourceLandOldWater": 2646,
+      "oldLandMismatchPct": 4.11
+    },
+    {
+      "area": "Scandinavia and Baltic",
+      "oldLandPixels": 186492,
+      "oldLandSourceWater": 4604,
+      "sourceLandOldWater": 8738,
+      "oldLandMismatchPct": 2.47
+    },
+    {
+      "area": "West/central Europe",
+      "oldLandPixels": 145566,
+      "oldLandSourceWater": 2394,
+      "sourceLandOldWater": 2700,
+      "oldLandMismatchPct": 1.64
+    },
+    {
+      "area": "Eastern Europe and Black Sea",
+      "oldLandPixels": 275482,
+      "oldLandSourceWater": 1567,
+      "sourceLandOldWater": 2624,
+      "oldLandMismatchPct": 0.57
+    },
+    {
+      "area": "Mediterranean and North Africa",
+      "oldLandPixels": 138229,
+      "oldLandSourceWater": 2739,
+      "sourceLandOldWater": 3949,
+      "oldLandMismatchPct": 1.98
+    },
+    {
+      "area": "Iceland and Faroes",
+      "oldLandPixels": 16598,
+      "oldLandSourceWater": 198,
+      "sourceLandOldWater": 434,
+      "oldLandMismatchPct": 1.19
+    }
+  ],
+  "globalOldLandPixels": 827668,
+  "oldLandSourceWaterPixels": 11756,
+  "sourceLandOldWaterPixels": 21466
+}

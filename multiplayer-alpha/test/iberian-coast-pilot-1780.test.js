@@ -1,9 +1,9 @@
 'use strict';
 const {preDrinaAtlas}=require('./drina-compat.cjs'),{preInlandAtlas}=require('./inland-compat.cjs');
 const {prePeloponneseWorld}=require('./peloponnese-compat.cjs');
-const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),world=require('../data/world.json'),atlas=require('../data/route-atlas-1780.json'),proof=require('../data/iberian-coast-pilot-1780-source.json'),{makeWaterMask,strictCrossMask}=require('../scripts/generate-atlantic-access-1780.cjs');
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),world=require('./oresund-geography-compat.cjs').priorData('world',require('../data/world.json')),atlas=require('./oresund-geography-compat.cjs').priorData('route-atlas-1780',require('../data/route-atlas-1780.json')),proof=require('../data/iberian-coast-pilot-1780-source.json'),{makeWaterMask,strictCrossMask}=require('../scripts/generate-atlantic-access-1780.cjs');
 const blob=b=>crypto.createHash('sha1').update(Buffer.concat([Buffer.from('blob '+b.length+'\0'),b])).digest('hex');
-const file=p=>fs.readFileSync(path.join(__dirname,'..',p));
+const file=p=>require('./oresund-geography-compat.cjs').historicalBytes(path.join(__dirname,'..',p),fs.readFileSync(path.join(__dirname,'..',p)));
 test('Iberian pilot changes exactly two bounded coast arcs and retains every other world byte and exact route source',()=>{
  const old=JSON.parse(JSON.stringify(prePeloponneseWorld(world)));const detached=require('../data/detached-historic-ownership-1780-source.json');for(const c of detached.changes){const a=old.regions.find(r=>r.id===c.from),b=old.regions.find(r=>r.id===c.to);assert.equal(a.path,c.newFromPath);assert.equal(b.path,c.newToPath);a.path=c.oldFromPath;b.path=c.oldToPath;}for(const change of proof.changes){const r=old.regions.find(r=>r.id===change.id);assert.equal(r.path,change.newPath);assert.equal(old.landPath.split(change.newGroundArc).length,2);old.landPath=old.landPath.replace(change.newGroundArc,change.oldGroundArc);r.path=change.oldPath;}
  assert.equal(blob(Buffer.from(JSON.stringify(old,null,2)+'\n')),proof.base.world);assert.equal(world.regions.length,122);

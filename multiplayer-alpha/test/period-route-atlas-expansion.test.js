@@ -1,6 +1,6 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
-const world=require('../data/world.json'),atlas=require('../data/route-atlas-1780.json'),{buildSeaGeometry}=require('../scripts/generate-period-route-atlas.cjs');
+const world=require('./oresund-geography-compat.cjs').priorData('world',require('../data/world.json')),atlas=require('./oresund-geography-compat.cjs').priorData('route-atlas-1780',require('../data/route-atlas-1780.json')),{buildSeaGeometry}=require('../scripts/generate-period-route-atlas.cjs');
 const server=fs.readFileSync(path.join(__dirname,'../server.js'),'utf8'),html=fs.readFileSync(path.join(__dirname,'../public/index.html'),'utf8'),byId=new Map(world.regions.map(r=>[r.id,r]));
 const points=path=>[...path.matchAll(/M([^Z]+)Z/g)].map(m=>[...m[1].matchAll(/(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/g)].map(q=>({x:+q[1],y:+q[2]})));
 function inside(polys,x,y){let winding=0;for(const poly of polys)for(let i=0,j=poly.length-1;i<poly.length;j=i++){const a=poly[j],b=poly[i],cross=(b.x-a.x)*(y-a.y)-(x-a.x)*(b.y-a.y);if(a.y<=y&&b.y>y&&cross>0)winding++;if(a.y>y&&b.y<=y&&cross<0)winding--;}return winding!==0;}

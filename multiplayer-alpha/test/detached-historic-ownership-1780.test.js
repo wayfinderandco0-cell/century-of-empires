@@ -1,6 +1,6 @@
 'use strict';
 const {prePeloponneseWorld}=require('./peloponnese-compat.cjs');
-const test=require('node:test'),assert=require('node:assert/strict'),crypto=require('node:crypto'),world=require('../data/world.json'),proof=require('../data/detached-historic-ownership-1780-source.json');
+const test=require('node:test'),assert=require('node:assert/strict'),crypto=require('node:crypto'),world=require('./oresund-geography-compat.cjs').priorData('world',require('../data/world.json')),proof=require('../data/detached-historic-ownership-1780-source.json');
 const blob=b=>crypto.createHash('sha1').update(Buffer.concat([Buffer.from('blob '+b.length+'\0'),b])).digest('hex');
 const rings=s=>s.split('M').filter(x=>x.trim()).map(x=>[...x.matchAll(/(-?[\d.]+),(-?[\d.]+)/g)].map(m=>[+m[1],+m[2]])).map(r=>r[0].join()===r.at(-1).join()?r.slice(0,-1):r);
 const edge=(a,b)=>[a.join(),b.join()].sort().join('|');

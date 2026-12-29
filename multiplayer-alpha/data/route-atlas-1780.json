@@ -15857,7 +15857,7 @@
         "baltic1779"
       ],
       "confidence": "Period chart-informed existing strategic lane; computed schematic coast geometry, not a documented or georeferenced historical track.",
-      "notes": "Smoothed water-only navigation between historical offshore port approaches on the simplified game coastline. Exact existing legal lane and center-distance gameplay ETA retained; no modern canal or route added.",
+      "notes": "Smoothed water-only navigation between historical offshore port approaches on the simplified game coastline. Exact existing legal lane and center-distance gameplay ETA retained; no modern canal or route added. Local water-only geometry revised against Natural Earth 1:10m source coast; original named route and historical references retained.",
       "points": [
         {
           "x": 647.5,
@@ -15882,6 +15882,14 @@
         {
           "x": 652.992,
           "y": 450.737
+        },
+        {
+          "x": 652.6,
+          "y": 451.4
+        },
+        {
+          "x": 652.8,
+          "y": 452
         },
         {
           "x": 654.09,
@@ -15952,12 +15960,8 @@
           "y": 451.944
         },
         {
-          "x": 685.362,
-          "y": 451.53
-        },
-        {
-          "x": 687.298,
-          "y": 451.115
+          "x": 686.6,
+          "y": 451.8
         },
         {
           "x": 689.234,
@@ -16270,7 +16274,8 @@
           "y": 352.5
         }
       ],
-      "availabilityNote": "Existing strategic connection, no additional port or legal topology introduced."
+      "availabilityNote": "Existing strategic connection, no additional port or legal topology introduced.",
+      "arcLengthProgress": true
     },
     "stettin:stockholm": {
       "from": "stettin",
@@ -16657,27 +16662,19 @@
         "northSea1777"
       ],
       "confidence": "Period chart-informed existing strategic lane; computed schematic coast geometry, not a documented or georeferenced historical track.",
-      "notes": "Smoothed water-only navigation between historical offshore port approaches on the simplified game coastline. Exact existing legal lane and center-distance gameplay ETA retained; no modern canal or route added.",
+      "notes": "Smoothed water-only navigation between historical offshore port approaches on the simplified game coastline. Exact existing legal lane and center-distance gameplay ETA retained; no modern canal or route added. Local water-only geometry revised against Natural Earth 1:10m source coast; original named route and historical references retained.",
       "points": [
         {
           "x": 647.5,
           "y": 442.5
         },
         {
-          "x": 646.607,
-          "y": 440.714
+          "x": 647.8,
+          "y": 435.4
         },
         {
-          "x": 645.714,
-          "y": 438.929
-        },
-        {
-          "x": 644.821,
-          "y": 437.143
-        },
-        {
-          "x": 643.929,
-          "y": 435.357
+          "x": 644.6,
+          "y": 434
         },
         {
           "x": 643.036,
@@ -16786,7 +16783,8 @@
           "y": 392.5
         }
       ],
-      "availabilityNote": "Existing strategic connection, no additional port or legal topology introduced."
+      "availabilityNote": "Existing strategic connection, no additional port or legal topology introduced.",
+      "arcLengthProgress": true
     },
     "helsinki:stockholm": {
       "from": "helsinki",
@@ -20534,7 +20532,7 @@
         "baltic1779"
       ],
       "confidence": "Period chart-informed existing strategic lane; computed schematic coast geometry, not a documented or georeferenced historical track.",
-      "notes": "Smoothed water-only navigation through historical offshore approaches on the simplified game coastline. Existing legal lane and center-distance gameplay ETA retained; no modern canal added.",
+      "notes": "Smoothed water-only navigation through historical offshore approaches on the simplified game coastline. Existing legal lane and center-distance gameplay ETA retained; no modern canal added. Local water-only geometry revised against Natural Earth 1:10m source coast; original named route and historical references retained.",
       "referenceControlPoints": [
         {
           "x": 647.5,
@@ -20553,20 +20551,12 @@
           "y": 442.5
         },
         {
-          "x": 646.462,
-          "y": 440.802
+          "x": 647.8,
+          "y": 435.4
         },
         {
-          "x": 645.425,
-          "y": 439.104
-        },
-        {
-          "x": 644.387,
-          "y": 437.406
-        },
-        {
-          "x": 643.349,
-          "y": 435.708
+          "x": 644.6,
+          "y": 434
         },
         {
           "x": 642.311,
@@ -20764,7 +20754,8 @@
           "x": 592.5,
           "y": 352.5
         }
-      ]
+      ],
+      "arcLengthProgress": true
     },
     "copenhagen:stettin": {
       "from": "copenhagen",
@@ -20782,7 +20773,7 @@
         "kronstadt1780"
       ],
       "confidence": "Period chart-informed existing strategic lane; computed schematic coast geometry, not a documented or georeferenced historical track.",
-      "notes": "Smoothed water-only navigation through historical offshore approaches on the simplified game coastline. Existing legal lane and center-distance gameplay ETA retained; no modern canal added.",
+      "notes": "Smoothed water-only navigation through historical offshore approaches on the simplified game coastline. Existing legal lane and center-distance gameplay ETA retained; no modern canal added. Local water-only geometry revised against Natural Earth 1:10m source coast; original named route and historical references retained.",
       "referenceControlPoints": [
         {
           "x": 647.5,
@@ -20819,6 +20810,14 @@
         {
           "x": 652.952,
           "y": 450.678
+        },
+        {
+          "x": 652.6,
+          "y": 451.4
+        },
+        {
+          "x": 652.8,
+          "y": 452
         },
         {
           "x": 654.043,
@@ -20924,7 +20923,8 @@
           "x": 687.5,
           "y": 487.5
         }
-      ]
+      ],
+      "arcLengthProgress": true
     },
     "copenhagen:koenigsberg": {
       "from": "copenhagen",
@@ -20942,7 +20942,7 @@
         "kronstadt1780"
       ],
       "confidence": "Period chart-informed existing strategic lane; computed schematic coast geometry, not a documented or georeferenced historical track.",
-      "notes": "Smoothed water-only navigation through historical offshore approaches on the simplified game coastline. Existing legal lane and center-distance gameplay ETA retained; no modern canal added.",
+      "notes": "Smoothed water-only navigation through historical offshore approaches on the simplified game coastline. Existing legal lane and center-distance gameplay ETA retained; no modern canal added. Local water-only geometry revised against Natural Earth 1:10m source coast; original named route and historical references retained.",
       "referenceControlPoints": [
         {
           "x": 647.5,
@@ -20981,8 +20981,16 @@
           "y": 450.24
         },
         {
-          "x": 654.93,
-          "y": 451.788
+          "x": 652.8,
+          "y": 451
+        },
+        {
+          "x": 652.6,
+          "y": 451.4
+        },
+        {
+          "x": 652.8,
+          "y": 452
         },
         {
           "x": 656.169,
@@ -21376,7 +21384,8 @@
           "x": 842.5,
           "y": 457.5
         }
-      ]
+      ],
+      "arcLengthProgress": true
     },
     "koenigsberg:stettin": {
       "from": "koenigsberg",
@@ -34283,7 +34292,7 @@
         "noordHolland1796"
       ],
       "confidence": "Period chart-informed strategic lane; computed schematic coast geometry, not a documented or georeferenced historical track.",
-      "notes": "Actual pre-modern Amsterdam approach through source-derived Zuiderzee/Marsdiep water. Open-sea portion computed on historical coast mask, no modern canal. Arc-length progression on this variable-density route; unchanged center-distance ETA.",
+      "notes": "Actual pre-modern Amsterdam approach through source-derived Zuiderzee/Marsdiep water. Open-sea portion computed on historical coast mask, no modern canal. Arc-length progression on this variable-density route; unchanged center-distance ETA. Local water-only geometry revised against Natural Earth 1:10m source coast; original named route and historical references retained.",
       "points": [
         {
           "x": 458,
@@ -35838,32 +35847,32 @@
           "y": 463.917
         },
         {
-          "x": 624.474,
-          "y": 464.694
+          "x": 612.8,
+          "y": 461.8
         },
         {
-          "x": 625.807,
-          "y": 465.374
+          "x": 608.8,
+          "y": 462.2
         },
         {
-          "x": 627.188,
-          "y": 465.953
+          "x": 607.6,
+          "y": 463.4
         },
         {
-          "x": 628.611,
-          "y": 466.419
+          "x": 607.2,
+          "y": 466.4
         },
         {
-          "x": 630.067,
-          "y": 466.766
+          "x": 611.2,
+          "y": 470
         },
         {
-          "x": 631.546,
-          "y": 467.002
+          "x": 631,
+          "y": 471.6
         },
         {
-          "x": 633.037,
-          "y": 467.13
+          "x": 631.6,
+          "y": 471.6
         },
         {
           "x": 634.534,
@@ -39968,7 +39977,7 @@
         "northSea1777"
       ],
       "confidence": "Period chart-informed strategic lane; computed schematic coast geometry, not a documented or georeferenced historical track.",
-      "notes": "New historical-navigation corridor with existing legal ports, unchanged center-distance ETA and no modern canals.",
+      "notes": "New historical-navigation corridor with existing legal ports, unchanged center-distance ETA and no modern canals. Local water-only geometry revised against Natural Earth 1:10m source coast; original named route and historical references retained.",
       "points": [
         {
           "x": 622.5,
@@ -40067,12 +40076,12 @@
           "y": 432.793
         },
         {
-          "x": 645.14,
-          "y": 434.545
+          "x": 647.8,
+          "y": 435.4
         },
         {
-          "x": 646.083,
-          "y": 436.297
+          "x": 647.8,
+          "y": 436.4
         },
         {
           "x": 647.026,
@@ -40091,8 +40100,12 @@
           "y": 443.304
         },
         {
-          "x": 650.8,
-          "y": 445.056
+          "x": 650.2,
+          "y": 445.6
+        },
+        {
+          "x": 651.2,
+          "y": 446.6
         },
         {
           "x": 651.743,
@@ -40105,6 +40118,18 @@
         {
           "x": 653.629,
           "y": 450.312
+        },
+        {
+          "x": 653,
+          "y": 450.8
+        },
+        {
+          "x": 652.6,
+          "y": 451.4
+        },
+        {
+          "x": 652.8,
+          "y": 452
         },
         {
           "x": 654.679,
@@ -40171,12 +40196,8 @@
           "y": 452.101
         },
         {
-          "x": 684.641,
-          "y": 451.684
-        },
-        {
-          "x": 686.586,
-          "y": 451.267
+          "x": 686.6,
+          "y": 451.8
         },
         {
           "x": 688.532,
@@ -40481,7 +40502,8 @@
       ],
       "validFromYear": 1780,
       "availabilityNote": "Playable from campaign start; period chart and trade contexts do not assert an exact direct voyage.",
-      "sampleStep": 2
+      "sampleStep": 2,
+      "arcLengthProgress": true
     },
     "palermo:valencia": {
       "from": "palermo",
@@ -47497,7 +47519,7 @@
         "baltic1779"
       ],
       "confidence": "Period chart-informed strategic lane; verified manual schematic Skagerrak/Kattegat join, not a documented or georeferenced historical track.",
-      "notes": "Existing legal fallback now uses source-derived Amsterdam Zuiderzee/Marsdiep gateway, then North Sea and natural Skagerrak/Kattegat passages. Join between two verified offshore trajectories, no fictitious canal or stop. Arc-length progress only on flagged route; center-distance ETA unchanged.",
+      "notes": "Existing legal fallback now uses source-derived Amsterdam Zuiderzee/Marsdiep gateway, then North Sea and natural Skagerrak/Kattegat passages. Join between two verified offshore trajectories, no fictitious canal or stop. Arc-length progress only on flagged route; center-distance ETA unchanged. Local water-only geometry revised against Natural Earth 1:10m source coast; original named route and historical references retained.",
       "points": [
         {
           "x": 458,
@@ -48864,20 +48886,12 @@
           "y": 433.571
         },
         {
-          "x": 643.929,
-          "y": 435.357
+          "x": 647,
+          "y": 435
         },
         {
-          "x": 644.821,
-          "y": 437.143
-        },
-        {
-          "x": 645.714,
-          "y": 438.929
-        },
-        {
-          "x": 646.607,
-          "y": 440.714
+          "x": 647.8,
+          "y": 435.4
         },
         {
           "x": 647.5,
@@ -61334,35 +61348,19 @@
         "faroeRoyalTrade1709"
       ],
       "confidence": "Period chart- and commerce-informed strategic lane on source/represented land mask; reconstructed water-only route, not an exact historical voyage.",
-      "notes": "New legal maritime corridor; dense 0.1 map-unit water validation and rounded bends, no modern canals. Existing center-distance gameplay ETA formula and arc-length rendering.",
+      "notes": "New legal maritime corridor; dense 0.1 map-unit water validation and rounded bends, no modern canals. Existing center-distance gameplay ETA formula and arc-length rendering. Local water-only geometry revised against Natural Earth 1:10m source coast; original named route and historical references retained.",
       "points": [
         {
           "x": 647.5,
           "y": 442.5
         },
         {
-          "x": 646.6965,
-          "y": 440.8929
+          "x": 647.8,
+          "y": 435.4
         },
         {
-          "x": 645.8929,
-          "y": 439.2858
-        },
-        {
-          "x": 645.0893,
-          "y": 437.6787
-        },
-        {
-          "x": 644.2858,
-          "y": 436.0716
-        },
-        {
-          "x": 643.4823,
-          "y": 434.4645
-        },
-        {
-          "x": 643.3461,
-          "y": 434.1983
+          "x": 644.6,
+          "y": 434
         },
         {
           "x": 643.2056,
@@ -63567,7 +63565,7 @@
         "jutlandHomann1710"
       ],
       "confidence": "Period chart- and commerce-informed strategic lane on source/represented land mask; reconstructed water-only route, not an exact historical voyage.",
-      "notes": "New legal maritime corridor; dense 0.1 map-unit water validation and rounded bends, no modern canals. Existing center-distance gameplay ETA formula and arc-length rendering.",
+      "notes": "New legal maritime corridor; dense 0.1 map-unit water validation and rounded bends, no modern canals. Existing center-distance gameplay ETA formula and arc-length rendering. Local water-only geometry revised against Natural Earth 1:10m source coast; original named route and historical references retained.",
       "points": [
         {
           "x": 590.71,
@@ -64038,28 +64036,12 @@
           "y": 433.9306
         },
         {
-          "x": 643.3475,
-          "y": 434.1971
+          "x": 644.6,
+          "y": 434
         },
         {
-          "x": 643.4823,
-          "y": 434.4645
-        },
-        {
-          "x": 644.2858,
-          "y": 436.0716
-        },
-        {
-          "x": 645.0893,
-          "y": 437.6787
-        },
-        {
-          "x": 645.8929,
-          "y": 439.2858
-        },
-        {
-          "x": 646.6965,
-          "y": 440.8929
+          "x": 647.8,
+          "y": 435.4
         },
         {
           "x": 647.5,
@@ -67142,7 +67124,7 @@
         "nordicTreaty1751"
       ],
       "confidence": "Period chart- and commerce-informed strategic lane on source/represented land mask; reconstructed water-only route, not an exact historical voyage.",
-      "notes": "New legal maritime corridor; dense 0.1 map-unit water validation and rounded bends, no modern canals. Existing center-distance gameplay ETA formula and arc-length rendering.",
+      "notes": "New legal maritime corridor; dense 0.1 map-unit water validation and rounded bends, no modern canals. Existing center-distance gameplay ETA formula and arc-length rendering. Local water-only geometry revised against Natural Earth 1:10m source coast; original named route and historical references retained.",
       "points": [
         {
           "x": 647.5,
@@ -67157,8 +67139,8 @@
           "y": 444.445
         },
         {
-          "x": 651.7225,
-          "y": 445.4175
+          "x": 651.4,
+          "y": 444.6
         },
         {
           "x": 653.13,
@@ -67198,7 +67180,7 @@
         "copenhagenShipping18c"
       ],
       "confidence": "Period-informed strategic navigation corridor with actual water-only game geography; not a surveyed historical itinerary.",
-      "notes": "Reuses existing source-validated port approaches and historical regional water corridors, with smooth geographic waypoints. Movement ETA remains the existing center-distance formula. Iceland's trade remained a Danish crown monopoly in 1780: strategic navigability only, no claim of lawful foreign commercial service.",
+      "notes": "Reuses existing source-validated port approaches and historical regional water corridors, with smooth geographic waypoints. Movement ETA remains the existing center-distance formula. Iceland's trade remained a Danish crown monopoly in 1780: strategic navigability only, no claim of lawful foreign commercial service. Local water-only geometry revised against Natural Earth 1:10m source coast; original named route and historical references retained.",
       "sampleStep": 2.4,
       "arcLengthProgress": true,
       "length": 980.552,
@@ -67208,28 +67190,12 @@
           "y": 442.5
         },
         {
-          "x": 646.6965,
-          "y": 440.8929
+          "x": 647.8,
+          "y": 435.4
         },
         {
-          "x": 645.8929,
-          "y": 439.2858
-        },
-        {
-          "x": 645.0893,
-          "y": 437.6787
-        },
-        {
-          "x": 644.2858,
-          "y": 436.0716
-        },
-        {
-          "x": 643.4823,
-          "y": 434.4645
-        },
-        {
-          "x": 643.3461,
-          "y": 434.1983
+          "x": 644.6,
+          "y": 434
         },
         {
           "x": 643.2056,
@@ -74644,7 +74610,7 @@
         "northSea1777"
       ],
       "confidence": "Period-informed strategic navigation corridor with actual water-only game geography; not a surveyed historical itinerary.",
-      "notes": "Reuses existing source-validated port approaches and historical regional water corridors, with smooth geographic waypoints. Movement ETA remains the existing center-distance formula. Southern Baltic route around Falsterbo, no modern canal.",
+      "notes": "Reuses existing source-validated port approaches and historical regional water corridors, with smooth geographic waypoints. Movement ETA remains the existing center-distance formula. Southern Baltic route around Falsterbo, no modern canal. Local water-only geometry revised against Natural Earth 1:10m source coast; original named route and historical references retained.",
       "sampleStep": 2.4,
       "arcLengthProgress": true,
       "length": 194.454,
@@ -74658,20 +74624,16 @@
           "y": 448.6681
         },
         {
-          "x": 653.8596,
-          "y": 450.9462
+          "x": 652.6,
+          "y": 451.4
         },
         {
-          "x": 653.9055,
-          "y": 451.1805
+          "x": 652.8,
+          "y": 452
         },
         {
-          "x": 653.9663,
-          "y": 451.4037
-        },
-        {
-          "x": 654.0422,
-          "y": 451.6158
+          "x": 654,
+          "y": 452
         },
         {
           "x": 654.133,

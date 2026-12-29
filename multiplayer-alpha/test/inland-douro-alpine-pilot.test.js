@@ -1,6 +1,6 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),crypto=require('node:crypto'),path=require('node:path');
-const root=path.resolve(__dirname,'..'),world=require('../data/world.json'),atlas=require('../data/route-atlas-1780.json'),proof=require('../data/inland-seam-porto-viseu-1780.json'),routes=require('../data/terrain-land-routes-1780.json');
+const root=path.resolve(__dirname,'..'),world=require('./oresund-geography-compat.cjs').priorData('world',require('../data/world.json')),atlas=require('./oresund-geography-compat.cjs').priorData('route-atlas-1780',require('../data/route-atlas-1780.json')),proof=require('../data/inland-seam-porto-viseu-1780.json'),routes=require('./oresund-geography-compat.cjs').priorData('terrain-land-routes-1780',require('../data/terrain-land-routes-1780.json'));
 const byId=new Map(world.regions.map(r=>[r.id,r])),oldById=new Map(proof.beforeRegions.map(r=>[r.id,r]));
 const parse=d=>[...d.matchAll(/M([^Z]+)Z/g)].map(m=>[...m[1].matchAll(/(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/g)].map(q=>[+q[1],+q[2]]));
 const ringArea=p=>Math.abs(p.reduce((s,q,i)=>{const r=p[(i+1)%p.length];return s+q[0]*r[1]-r[0]*q[1]},0))/2;
@@ -11,7 +11,7 @@ const inside=(pp,x,y)=>pp.reduce((lit,p)=>p.reduce((s,a,i)=>{const b=p[(i+1)%p.l
 const orientation=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]),proper=(a,b,c,d)=>orientation(a,b,c)*orientation(a,b,d)<-1e-9&&orientation(c,d,a)*orientation(c,d,b)<-1e-9;
 const gitBlob=s=>crypto.createHash('sha1').update('blob '+Buffer.byteLength(s)+'\0').update(s).digest('hex');
 test('only the source-backed Porto–Viseu–Bragança inland junction changed from the exact tested world; no anchors, ownership, economy, routes or other regions moved',()=>{
- const raw=fs.readFileSync(path.join(root,'data/world.json'),'utf8');let reversed=raw;
+ const raw=require('./oresund-geography-compat.cjs').historicalBytes('data/world.json',fs.readFileSync(path.join(root,'data/world.json'))).toString('utf8');let reversed=raw;
  for(const id of proof.regionIds){
   const p=byId.get(id),old=oldById.get(id),{path:before,...meta}=old,{path:after,...actual}=p;assert.deepEqual(actual,meta);
   assert.equal(after.split(proof.newSeams[id]).length,2);assert.equal(after.replace(proof.newSeams[id],proof.oldSeams[id]),before);reversed=reversed.replace(after,before);

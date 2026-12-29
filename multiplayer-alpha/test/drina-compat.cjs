@@ -2,7 +2,7 @@
 // Reverse exactly the Drina physical-river addition before earlier source-pinned proofs.
 // No route, coast, relief or ownership fields are discarded.
 function preDrinaAtlas(atlas){
- const old=JSON.parse(JSON.stringify(atlas));
+ const old=require('./russian-hydro-compat.cjs').preRussianHydroAtlas(atlas);
  if(!old.hydrography.riverSourceOverrides?.Drina)return old;
  delete old.hydrography.rivers.Drina;
  delete old.hydrography.riverSourceOverrides.Drina;

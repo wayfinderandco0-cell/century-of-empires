@@ -39,6 +39,12 @@ jobs:
         run: |
           timeout 120 npm install --no-save --package-lock=false playwright || timeout 120 npm install --no-save --package-lock=false playwright
           timeout 210 npx playwright install --with-deps ${{ matrix.engine }} || timeout 210 npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Actual Oka and main Moskva display, identical route/text geometry and river touch
+        env:
+          NARA_ENGINE: ${{ matrix.engine }}
+          NARA_ORIENTATION: ${{ matrix.orientation }}
+          RUSSIAN_HYDRO_QA_OUT: ${{ runner.temp }}/russian-rivers
+        run: node scripts/russian-natural-rivers-browser-qa.cjs
       - name: Actual Nara-adjacent seam before and after; touch, moving road, opposite captures and restart
         env:
           NARA_ENGINE: ${{ matrix.engine }}
@@ -50,6 +56,7 @@ jobs:
           KALUGA_ENGINE: ${{ matrix.engine }}
           KALUGA_ORIENTATION: ${{ matrix.orientation }}
           KALUGA_QA_OUT: ${{ runner.temp }}/oka
+            ${{ runner.temp }}/russian-rivers
         run: node scripts/kaluga-tula-seam-browser-qa.cjs
       - uses: actions/upload-artifact@v4
         if: always()

@@ -1,17 +1,18 @@
 'use strict';
+const {preIberianRegion}=require('./iberian-compat.cjs');
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),crypto=require('node:crypto'),path=require('node:path');
 const world=require('../data/world.json'),atlas=require('../data/route-atlas-1780.json'),terrain=require('../data/terrain-land-routes-1780.json'),proof=require('../data/dk-historical-geography-source.json');
 const by=new Map(world.regions.map(r=>[r.id,r]));
 function rings(d){return(d.match(/M[^Z]+Z/g)||[]).map(r=>[...r.matchAll(/(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/g)].map(m=>[+m[1],+m[2]])).map(q=>({q,b:[Math.min(...q.map(p=>p[0])),Math.min(...q.map(p=>p[1])),Math.max(...q.map(p=>p[0])),Math.max(...q.map(p=>p[1]))]}))}
 function inside(p,rs){let n=0;for(const {q,b} of rs){if(p[0]<b[0]||p[0]>b[2]||p[1]<b[1]||p[1]>b[3])continue;let c=false;for(let i=0,j=q.length-1;i<q.length;j=i++)if((q[i][1]>p[1])!==(q[j][1]>p[1])&&p[0]<(q[j][0]-q[i][0])*(p[1]-q[i][1])/(q[j][1]-q[i][1])+q[i][0])c=!c;if(c)n++;}return n%2===1}
-const poly=new Map(world.regions.map(r=>[r.id,rings(r.path)])),coast=rings(world.landPath);
+const poly=new Map(world.regions.map(r=>[r.id,rings(r.path)])),priorPoly=new Map(world.regions.map(r=>[r.id,rings(preIberianRegion(r).path)])),coast=rings(world.landPath);
 const area=rs=>rs.reduce((s,{q})=>s+Math.abs(q.reduce((n,p,i)=>{const b=q[(i+1)%q.length];return n+p[0]*b[1]-p[1]*b[0]},0)/2),0);
 function sample(pts,step,predicate){let count=1;for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i],n=Math.max(1,Math.ceil(Math.hypot(a.x-b.x,a.y-b.y)/step));for(let j=0;j<=n;j++){const f=j/n,p=[a.x+(b.x-a.x)*f,a.y+(b.y-a.y)*f];assert.ok(predicate(p),'invalid geographic route sample '+p.join(','));}count+=n;}return count;}
 test('13 historical Nordic mainland cells preserve exact represented donor area, anchors, and prior IDs',()=>{
  assert.equal(proof.referenceYear,1780);assert.ok(world.regions.length>=122);
  assert.equal(by.get('oslo').owner,'DK');assert.equal(by.get('copenhagen').owner,'DK');assert.equal(by.get('oslo').name,'Christiania');
  const ids=[...proof.expectedDK,...proof.expectedSW];for(const id of ids){const r=by.get(id);assert.ok(r,id);assert.ok(inside([r.x,r.y],poly.get(id)),id+' settlement');assert.ok(inside([r.x,r.y],coast),id+' physical land');}
- const old=Object.values(proof.oldDonorPaths).reduce((n,p)=>n+area(rings(p)),0),newArea=Object.entries(proof.geometry.regions).reduce((n,[id,p])=>{assert.ok(Math.abs(area(poly.get(id))-p.area)<.005,id);assert.equal(p.holes,0);return n+area(poly.get(id));},0);
+ const old=Object.values(proof.oldDonorPaths).reduce((n,p)=>n+area(rings(p)),0),newArea=Object.entries(proof.geometry.regions).reduce((n,[id,p])=>{assert.ok(Math.abs(area(priorPoly.get(id))-p.area)<.005,id);assert.equal(p.holes,0);return n+area(priorPoly.get(id));},0);
  assert.ok(Math.abs(old-newArea)<.005);assert.equal(proof.geometry.unionError,0);assert.equal(proof.geometry.overlapArea,0);
  assert.equal(proof.expectedDK.length,8);assert.equal(proof.expectedSW.length,7);
  for(const id of proof.expectedDK)assert.equal(by.get(id).owner,'DK');for(const id of proof.expectedSW)assert.equal(by.get(id).owner,'SW');

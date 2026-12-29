@@ -1,0 +1,107 @@
+name: AI negotiated stalemate peace and mobile diplomacy
+on:
+  push:
+    branches: [dot/ai-stalemate-peace-next]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ai-stalemate-peace-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  comparative-wars:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: [1780, 1781]
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Actual long comparison against exact prior live engine
+        run: |
+          git show 5f58c7c50da83d1a8d7937b4f48c864a76f9db61:multiplayer-alpha/server.js > "$RUNNER_TEMP/previous-server.js"
+          AI_STALEMATE_OUT="$RUNNER_TEMP/ai-stalemate-comparison.json" node scripts/ai-stalemate-peace-benchmark.cjs "$RUNNER_TEMP/previous-server.js" 84 ${{ matrix.seed }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ai-stalemate-comparison-${{ matrix.seed }}
+          path: ${{ runner.temp }}/ai-stalemate-comparison.json
+  economy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Preserve exact paid development and trade in actual long economy
+        env:
+          AI_BENCHMARK_OUT: ${{ runner.temp }}/economy.json
+          AI_RUN_FIXTURES: '1'
+        run: node scripts/ai-development-benchmark.cjs 1781 90 PR
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ai-stalemate-economy
+          path: ${{ runner.temp }}/economy.json
+  focused:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - run: node --test test/ai-stalemate-peace.test.js test/ai-contextual-diplomacy.test.js test/ai-trade-partnerships.test.js test/ai-strategy.test.js
+      - name: Actual isolated HTTP save and restart
+        env:
+          AI_HTTP_QA_OUT: ${{ runner.temp }}/http.json
+        run: node scripts/ai-development-http-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ai-stalemate-http
+          path: ${{ runner.temp }}/http.json
+  mobile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [diplomacy, movement]
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - run: |
+          timeout 120 npm install --no-save --package-lock=false playwright || timeout 120 npm install --no-save --package-lock=false playwright
+          timeout 300 npx playwright install --with-deps chromium webkit || timeout 300 npx playwright install --with-deps chromium webkit
+      - name: Real mobile diplomacy decisions, peace, treaty, alliance, trade and cancellation
+        if: matrix.suite == 'diplomacy'
+        env:
+          DIPLOMACY_QA_OUT: ${{ runner.temp }}/diplomacy-mobile
+        run: node scripts/diplomacy-decisions-browser-qa.cjs
+      - name: Preserve actual map command flow in both mobile engines
+        if: matrix.suite == 'movement'
+        run: |
+          LOD_ENGINE=chromium LOD_ORIENTATION=landscape MOVING_QA_OUT="$RUNNER_TEMP/diplomacy-mobile/chromium" node scripts/map-context-orders-browser-qa.cjs
+          LOD_ENGINE=webkit LOD_ORIENTATION=portrait MOVING_QA_OUT="$RUNNER_TEMP/diplomacy-mobile/webkit" node scripts/map-context-orders-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ai-stalemate-mobile-${{ matrix.suite }}
+          path: ${{ runner.temp }}/diplomacy-mobile

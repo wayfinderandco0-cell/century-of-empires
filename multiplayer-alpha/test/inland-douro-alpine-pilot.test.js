@@ -31,7 +31,8 @@ test('the natural Douro reach is one shared gapless three-cell same-owner partit
  const removed=chainEdges([proof.fixedPreviousTripoint,proof.sharedEastChain.at(-1)])[0];
  const previousEast=common(1,2,before).filter(e=>e!==removed);
  assert.deepEqual(common(1,2,after),[...previousEast,...chainEdges(proof.sharedEastChain)].sort(),'earlier Bragança source reach must remain unchanged beyond the replaced stub');
- assert.deepEqual(common(0,2,after),chainEdges([proof.portoBragancaOriginalEdge[0],proof.newTripoint]),'only exact original edge truncation to new tripoint');
+ const oldPortoBragancaEdge=chainEdges(proof.portoBragancaOriginalEdge)[0],oldPortoBragancaRest=common(0,2,before).filter(e=>e!==oldPortoBragancaEdge);
+ assert.deepEqual(common(0,2,after),[...oldPortoBragancaRest,...chainEdges([proof.portoBragancaOriginalEdge[0],proof.newTripoint])].sort(),'only exact original edge truncation to new tripoint; all other shared edges unchanged');
  function lineDist([a,b],q){return Math.abs(orientation(a,b,q))/Math.hypot(b[0]-a[0],b[1]-a[1]);}
  assert.ok(lineDist(proof.portoBragancaOriginalEdge,proof.newTripoint)<.0001);assert.ok(lineDist(proof.riverIntersectionSegment,proof.newTripoint)<.0001);
  let changed=0;for(let x=127.013;x<148;x+=.11)for(let y=748.027;y<759;y+=.11){const hits=after.filter(p=>inside(p,x,y)).length,was=before.some(p=>inside(p,x,y));assert.ok(hits<=1,'overlap');assert.equal(hits===1,was,'gap');if(inside(after[0],x,y)!==inside(before[0],x,y))changed++;}

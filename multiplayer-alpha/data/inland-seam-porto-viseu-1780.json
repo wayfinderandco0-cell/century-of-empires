@@ -1,0 +1,438 @@
+{
+  "version": 1,
+  "referenceYear": 1780,
+  "regionIds": [
+    "porto",
+    "viseu",
+    "braganca"
+  ],
+  "feature": "Douro/Duero",
+  "featureId": "1159116751",
+  "sourceVersion": "5.0.0",
+  "dataset": "Natural Earth 1:10m rivers and lake centerlines",
+  "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-rivers-lake-centerlines/",
+  "zip": "https://naturalearth.s3.amazonaws.com/10m_physical/ne_10m_rivers_lake_centerlines.zip",
+  "zipSha256": "ded71b01870855ccfe19b51f2ec14c9bb48fae23c0e9f3c11974d426433b5c38",
+  "license": "Public domain Natural Earth",
+  "periodEvidence": [
+    "https://www.igeoe.pt/downloads/Mapas_das_Regioes_Portugal_t.pdf#page=29",
+    "https://contenido.ign.es/web/catalogo-cartoteca/resources/html/030971.html"
+  ],
+  "projectedSourcePoints": [
+    [
+      285,
+      130.8321,
+      751.4827
+    ],
+    [
+      286,
+      131.6468,
+      751.3782
+    ],
+    [
+      287,
+      134.1189,
+      751.4769
+    ],
+    [
+      288,
+      134.8235,
+      751.4387
+    ],
+    [
+      289,
+      137.8476,
+      750.8486
+    ],
+    [
+      290,
+      140.2471,
+      749.9931
+    ],
+    [
+      291,
+      140.741,
+      749.9572
+    ],
+    [
+      292,
+      141.08,
+      750.0416
+    ],
+    [
+      293,
+      141.6562,
+      750.3659
+    ],
+    [
+      294,
+      141.9662,
+      750.4961
+    ],
+    [
+      295,
+      142.3875,
+      750.568
+    ],
+    [
+      296,
+      142.862,
+      750.5792
+    ],
+    [
+      297,
+      143.333,
+      750.5388
+    ],
+    [
+      298,
+      143.7494,
+      750.4548
+    ],
+    [
+      299,
+      144.4637,
+      750.1795
+    ],
+    [
+      300,
+      144.8281,
+      750.0731
+    ],
+    [
+      301,
+      145.2548,
+      750.0515
+    ],
+    [
+      269,
+      145.3184,
+      750.0515
+    ],
+    [
+      268,
+      146.3607,
+      750.1153
+    ]
+  ],
+  "selectedSeamIndices": [
+    290,
+    301
+  ],
+  "projection": {
+    "xScale": 24.79352226720648,
+    "xOffset": 334.7152226720648,
+    "yScale": -793.4130605061828,
+    "yOffset": 1376.8951281067657
+  },
+  "oldSeams": {
+    "porto": "128.47,757.90 L146.48,753.21 L142.62,741.41",
+    "viseu": "146.48,750.03 L146.48,753.21 L128.47,757.90",
+    "braganca": "142.62,741.41 L146.48,753.21 L146.48,750.03"
+  },
+  "newSeams": {
+    "porto": "128.4700,757.9000 L137.4750,755.5550 L140.2471,749.9931 L140.7410,749.9572 L141.0800,750.0416 L141.6562,750.3659 L141.9662,750.4961 L142.3875,750.5680 L142.8620,750.5792 L143.3330,750.5388 L143.7494,750.4548 L144.4637,750.1795 L144.8281,750.0731 L145.2548,750.0515 L145.3184,750.0515 L145.4494,750.0595 L142.6200,741.4100",
+    "viseu": "146.4800,750.0300 L146.3607,750.1153 L145.4494,750.0595 L145.3184,750.0515 L145.2548,750.0515 L144.8281,750.0731 L144.4637,750.1795 L143.7494,750.4548 L143.3330,750.5388 L142.8620,750.5792 L142.3875,750.5680 L141.9662,750.4961 L141.6562,750.3659 L141.0800,750.0416 L140.7410,749.9572 L140.2471,749.9931 L137.4750,755.5550 L128.4700,757.9000",
+    "braganca": "142.6200,741.4100 L145.4494,750.0595 L146.3607,750.1153 L146.4800,750.0300"
+  },
+  "beforeRegions": [
+    {
+      "id": "porto",
+      "name": "Porto",
+      "owner": "PT",
+      "lat": 41.15,
+      "lon": -8.61,
+      "x": 121.24,
+      "y": 750.63,
+      "path": "M133.20,703.31 L101.83,715.61 L111.96,723.80 L110.71,737.12 L111.80,743.37 L116.76,750.00 L117.31,757.77 L115.66,761.24 L128.47,757.90 L146.48,753.21 L142.62,741.41 L141.77,727.75 L137.64,714.95Z",
+      "terrain": "plains",
+      "resource": "food",
+      "neighbors": [
+        "viseu",
+        "coimbra",
+        "braganca"
+      ],
+      "baseYield": 1,
+      "territoryWeight": 0.295221
+    },
+    {
+      "id": "viseu",
+      "name": "Viseu",
+      "owner": "PT",
+      "lat": 40.66,
+      "lon": -7.91,
+      "x": 138.59,
+      "y": 759.6,
+      "path": "M153.72,784.27 L182.16,756.81 L183.62,743.54 L181.54,743.25 L179.90,743.88 L178.78,745.00 L175.96,746.47 L171.92,747.80 L168.84,749.44 L166.72,751.40 L164.07,752.24 L160.88,751.94 L159.06,751.31 L158.59,750.34 L155.10,749.90 L146.48,750.03 L146.48,753.21 L128.47,757.90 L132.69,763.04 L136.90,768.85 L139.33,775.79 L143.24,781.13 L153.72,784.27Z",
+      "terrain": "plains",
+      "resource": "food",
+      "neighbors": [
+        "seville",
+        "porto",
+        "toledo",
+        "coimbra",
+        "evora",
+        "braganca"
+      ],
+      "baseYield": 1,
+      "territoryWeight": 0.234884,
+      "splitFrom": "coimbra",
+      "history": {
+        "district": "Beira, Portugal",
+        "year": 1750,
+        "source": "https://www.visitportugal.com/en/NR/exeres/2EAF7385-0513-485B-B138-100FD28F4083",
+        "evidence": "Historic city and first-half eighteenth-century baroque residence; 1778 Tomás López Portugal."
+      }
+    },
+    {
+      "id": "braganca",
+      "name": "Bragança",
+      "owner": "PT",
+      "lat": 41.81,
+      "lon": -6.76,
+      "x": 167.1,
+      "y": 738.42,
+      "path": "M183.62,743.54 L185.42,727.14 L186.88,713.84 L184.47,705.25 L167.24,705.31 L136.90,701.86 L133.20,703.31 L137.64,714.95 L141.77,727.75 L142.62,741.41 L146.48,753.21 L146.48,750.03 L155.10,749.90 L158.59,750.34 L159.06,751.31 L160.88,751.94 L164.07,752.24 L166.72,751.40 L168.84,749.44 L171.92,747.80 L175.96,746.47 L178.78,745.00 L179.90,743.88 L181.54,743.25 L183.62,743.54Z",
+      "terrain": "plains",
+      "resource": "food",
+      "neighbors": [
+        "bilbao",
+        "madrid",
+        "porto",
+        "toledo",
+        "viseu"
+      ],
+      "baseYield": 1,
+      "territoryWeight": 0.394779,
+      "history": {
+        "district": "Trás-os-Montes, Portugal",
+        "year": 1763,
+        "source": "https://www.cm-braganca.pt/uploads/writer_file/document/199/BragancaIntramuros.pdf#page=2",
+        "evidence": "Municipal study documents Seven Years War and eighteenth-century city; 1778 Tomás López Portugal."
+      },
+      "splitFrom": "porto"
+    }
+  ],
+  "notes": "Bounded same-faction three-cell junction refinement only; old exterior and endpoints of other edges fixed; actual shared new tripoint intersects exact existing Porto–Bragança line and source river segment. First half of old seam remains straight. Natural Earth feature multipart gap between indices301 and269 is about 0.064 map units; short connector closes it, backtracking index302 omitted. Earlier Viseu–Bragança historic source reach east of 146.48,750.03 remains unchanged. No HydroBASINS material incorporated. No town, route, economy, ownership or territory ID change.",
+  "fixedPreviousTripoint": [
+    146.48,
+    753.21
+  ],
+  "newTripoint": [
+    145.4494,
+    750.0595
+  ],
+  "portoBragancaOriginalEdge": [
+    [
+      142.62,
+      741.41
+    ],
+    [
+      146.48,
+      753.21
+    ]
+  ],
+  "riverIntersectionSegment": [
+    [
+      145.318378,
+      750.051519
+    ],
+    [
+      146.360723,
+      750.115303
+    ]
+  ],
+  "sharedWestChain": [
+    [
+      128.47,
+      757.9
+    ],
+    [
+      137.475,
+      755.555
+    ],
+    [
+      140.2471,
+      749.9931
+    ],
+    [
+      140.741,
+      749.9572
+    ],
+    [
+      141.08,
+      750.0416
+    ],
+    [
+      141.6562,
+      750.3659
+    ],
+    [
+      141.9662,
+      750.4961
+    ],
+    [
+      142.3875,
+      750.568
+    ],
+    [
+      142.862,
+      750.5792
+    ],
+    [
+      143.333,
+      750.5388
+    ],
+    [
+      143.7494,
+      750.4548
+    ],
+    [
+      144.4637,
+      750.1795
+    ],
+    [
+      144.8281,
+      750.0731
+    ],
+    [
+      145.2548,
+      750.0515
+    ],
+    [
+      145.3184,
+      750.0515
+    ],
+    [
+      145.4494,
+      750.0595
+    ]
+  ],
+  "sharedEastChain": [
+    [
+      145.4494,
+      750.0595
+    ],
+    [
+      146.3607,
+      750.1153
+    ],
+    [
+      146.48,
+      750.03
+    ]
+  ],
+  "displayOldSegment": [
+    [
+      155.1,
+      749.9
+    ],
+    [
+      145.01,
+      750.05
+    ],
+    [
+      130.55,
+      751.7
+    ]
+  ],
+  "displayNewSegment": [
+    [
+      155.1,
+      749.9
+    ],
+    [
+      146.48,
+      750.03
+    ],
+    [
+      146.3607,
+      750.1153
+    ],
+    [
+      145.4494,
+      750.0595
+    ],
+    [
+      145.3184,
+      750.0515
+    ],
+    [
+      145.2548,
+      750.0515
+    ],
+    [
+      144.8281,
+      750.0731
+    ],
+    [
+      144.4637,
+      750.1795
+    ],
+    [
+      143.7494,
+      750.4548
+    ],
+    [
+      143.333,
+      750.5388
+    ],
+    [
+      142.862,
+      750.5792
+    ],
+    [
+      142.3875,
+      750.568
+    ],
+    [
+      141.9662,
+      750.4961
+    ],
+    [
+      141.6562,
+      750.3659
+    ],
+    [
+      141.08,
+      750.0416
+    ],
+    [
+      140.741,
+      749.9572
+    ],
+    [
+      140.2471,
+      749.9931
+    ],
+    [
+      137.8476,
+      750.8486
+    ],
+    [
+      134.8235,
+      751.4387
+    ],
+    [
+      134.1189,
+      751.4769
+    ],
+    [
+      131.6468,
+      751.3782
+    ],
+    [
+      130.8321,
+      751.4827
+    ],
+    [
+      130.55,
+      751.7
+    ]
+  ],
+  "replayBase": {
+    "commit": "a4b766dce8d555039bb985122fd5116e3b3d4cb1",
+    "worldBlob": "cd8ed904b0735dde15c94e04e41fd62b86aedfd6",
+    "atlasBlob": "95d8d5d9177c6eb9d98be922b972b11e7af519d0"
+  }
+}

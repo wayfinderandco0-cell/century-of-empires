@@ -16,7 +16,7 @@ const state=token=>req('/api/state',null,token),order=(token,body)=>req('/api/or
 async function pageFor(token){
  const context=await browser.newContext({viewport,deviceScaleFactor:2,isMobile:true,hasTouch:true});await context.addInitScript(t=>localStorage.setItem('coe_alpha_token',t),token);
  const page=await context.newPage();page.setDefaultTimeout(20000);page.on('pageerror',e=>errors.push(e.message));await page.goto(base,{waitUntil:'domcontentloaded'});await page.locator('#lobby').waitFor({state:'hidden'});
- await page.locator('#territories [data-province="viseu"]').waitFor({state:'attached'});assert.equal(await page.locator('#territories [data-province]').count(),122);
+ await page.locator('#territories [data-province="viseu"]').waitFor({state:'attached'});assert.equal(await page.locator('#territories [data-province]').count(),122);if(await page.locator('#briefingDismiss').isVisible())await page.locator('#briefingDismiss').tap();
  return {page,context};
 }
 async function focus(page,x,y,width){
@@ -47,6 +47,7 @@ async function run(){
   for(const name of ['douro-upland-relief-1780.webp','alpine-corridor-relief-1780.webp']){const tile=atlas.regionalRelief.find(t=>t.path.endsWith(name));const respon=await fetch(base+tile.path);assert.ok(respon.ok);const bytes=Buffer.from(await respon.arrayBuffer());assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'),tile.assetSha256);assert.equal(await probe.page.locator('[data-regional-relief][href="'+tile.path+'"]').getAttribute('pointer-events'),'none');}
  }
  await probe.page.screenshot({path:path.join(out,'douro-before-selection.png')});const expected=baseline?'porto':'viseu';await touchProbe(probe.page,143,752,expected);await probe.page.screenshot({path:path.join(out,'douro-shared-seam-selected.png')});
+ const clear=probe.page.getByRole('button',{name:'Clear',exact:true});if(await clear.count()&&await clear.first().isVisible())await clear.first().tap();
  await focus(probe.page,627,627,95);await probe.page.screenshot({path:path.join(out,'alpine-corridor.png')});await probe.context.close();
  const captures=[];for(const f of fixtures){const open=await pageFor(f.token);const node=await selectCell(open.page,f.target),before=await node.evaluate(e=>e.style.fill),own=await open.page.locator('#territories [data-province="'+f.from+'"]').evaluate(e=>e.style.fill);assert.notEqual(before,own);captures.push({...open,node,before,own});await open.page.screenshot({path:path.join(out,'before-capture-'+f.target+'.png')});}
  for(const f of fixtures){const s=await state(f.token),a=s.armies[f.nation+'_1'];assert.equal(a.location,f.from);await order(f.token,{action:'march',army:f.nation+'_1',destination:f.target,attack:true});const after=await state(f.token);assert.equal(after.armies[f.nation+'_1'].route.at(-1),f.target);}

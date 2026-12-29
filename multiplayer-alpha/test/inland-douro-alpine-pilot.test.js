@@ -10,7 +10,7 @@ const outer=ps=>{const m=new Map();for(const p of ps)for(const e of edges(p))m.s
 const inside=(pp,x,y)=>pp.reduce((lit,p)=>p.reduce((s,a,i)=>{const b=p[(i+1)%p.length];return((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])?!s:s;},lit),false);
 const orientation=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]),proper=(a,b,c,d)=>orientation(a,b,c)*orientation(a,b,d)<-1e-9&&orientation(c,d,a)*orientation(c,d,b)<-1e-9;
 const gitBlob=s=>crypto.createHash('sha1').update('blob '+Buffer.byteLength(s)+'\0').update(s).digest('hex');
-test('only the source-backed Porto–Viseu seam changed from the exact tested world; no anchors, ownership, economy, routes or other regions moved',()=>{
+test('only the source-backed Porto–Viseu–Bragança inland junction changed from the exact tested world; no anchors, ownership, economy, routes or other regions moved',()=>{
  const raw=fs.readFileSync(path.join(root,'data/world.json'),'utf8');let reversed=raw;
  for(const id of proof.regionIds){
   const p=byId.get(id),old=oldById.get(id),{path:before,...meta}=old,{path:after,...actual}=p;assert.deepEqual(actual,meta);
@@ -21,22 +21,29 @@ test('only the source-backed Porto–Viseu seam changed from the exact tested wo
  const restoredAtlas=require('./inland-compat.cjs').preInlandAtlas(atlas);assert.equal(gitBlob(JSON.stringify(restoredAtlas,null,2)+'\n'),'95d8d5d9177c6eb9d98be922b972b11e7af519d0','reversed atlas exact c6ff409b blob');
  assert.equal(world.regions.length,122);assert.equal(byId.get('porto').owner,'PT');assert.equal(byId.get('viseu').owner,'PT');
 });
-test('the new natural Douro reach is one shared, gapless, overlap-free same-owner strip, while the earlier Viseu–Bragança seam stays identical',()=>{
+test('the natural Douro reach is one shared gapless three-cell same-owner partition, with the earlier Viseu–Bragança reach preserved',()=>{
  const ids=proof.regionIds,before=ids.map(id=>parse(oldById.get(id).path)),after=ids.map(id=>parse(byId.get(id).path));assert.deepEqual(outer(after),outer(before));
  const oldTotal=before.reduce((n,p)=>n+area(p),0),newTotal=after.reduce((n,p)=>n+area(p),0);assert.ok(Math.abs(oldTotal-newTotal)<1e-7);
- for(let i=0;i<2;i++){assert.ok(Math.abs(area(after[i])-area(before[i]))/area(before[i])<.03,'bounded exchange exceeds 3%');for(const r of after[i])for(let j=0;j<r.length;j++)for(let k=j+2;k<r.length;k++){if(j===0&&k===r.length-1)continue;assert.ok(!proper(r[j],r[(j+1)%r.length],r[k],r[(k+1)%r.length]),'self intersection');}}
- const seam=proof.newSeams.porto.split(' L').map(p=>p.split(',').map(Number)),shared=edges(after[0]).filter(e=>new Set(edges(after[1])).has(e)).sort();assert.deepEqual(shared,seam.slice(1).map((p,i)=>[key(seam[i]),key(p)].sort().join('|')).sort());
- const previousBraganca=new Set(edges(parse(byId.get('braganca').path)));assert.deepEqual(edges(after[1]).filter(e=>previousBraganca.has(e)).sort(),edges(before[1]).filter(e=>previousBraganca.has(e)).sort(),'previous Viseu–Bragança boundary altered');
- let changed=0;for(let x=127.013;x<148;x+=.11)for(let y=748.027;y<759;y+=.11){const a=inside(after[0],x,y),b=inside(after[1],x,y),old=before.some(p=>inside(p,x,y));assert.ok(!(a&&b),'overlap');assert.equal(a||b,old,'gap');if(a!==inside(before[0],x,y))changed++;}
+ for(let i=0;i<3;i++){assert.ok(Math.abs(area(after[i])-area(before[i]))/area(before[i])<.03,'bounded exchange exceeds 3%');for(const r of after[i])for(let j=0;j<r.length;j++)for(let k=j+2;k<r.length;k++){if(j===0&&k===r.length-1)continue;assert.ok(!proper(r[j],r[(j+1)%r.length],r[k],r[(k+1)%r.length]),'self intersection');}}
+ const chainEdges=chain=>chain.slice(1).map((p,i)=>[key(chain[i]),key(p)].sort().join('|')).sort();
+ const common=(i,j,pp)=>edges(pp[i]).filter(e=>new Set(edges(pp[j])).has(e)).sort();
+ assert.deepEqual(common(0,1,after),chainEdges(proof.sharedWestChain),'Porto–Viseu exact shared source line');
+ const removed=chainEdges([proof.fixedPreviousTripoint,proof.sharedEastChain.at(-1)])[0];
+ const previousEast=common(1,2,before).filter(e=>e!==removed);
+ assert.deepEqual(common(1,2,after),[...previousEast,...chainEdges(proof.sharedEastChain)].sort(),'earlier Bragança source reach must remain unchanged beyond the replaced stub');
+ assert.deepEqual(common(0,2,after),chainEdges([proof.portoBragancaOriginalEdge[0],proof.newTripoint]),'only exact original edge truncation to new tripoint');
+ function lineDist([a,b],q){return Math.abs(orientation(a,b,q))/Math.hypot(b[0]-a[0],b[1]-a[1]);}
+ assert.ok(lineDist(proof.portoBragancaOriginalEdge,proof.newTripoint)<.0001);assert.ok(lineDist(proof.riverIntersectionSegment,proof.newTripoint)<.0001);
+ let changed=0;for(let x=127.013;x<148;x+=.11)for(let y=748.027;y<759;y+=.11){const hits=after.filter(p=>inside(p,x,y)).length,was=before.some(p=>inside(p,x,y));assert.ok(hits<=1,'overlap');assert.equal(hits===1,was,'gap');if(inside(after[0],x,y)!==inside(before[0],x,y))changed++;}
  assert.ok(changed>1500,'meaningful actual geographic strip');assert.ok(inside(before[0],143,752));assert.ok(inside(after[1],143,752));assert.equal(ids[1],'viseu');
 });
 test('river seam and displayed river use pinned Natural Earth 10m coordinates, not arbitrary visual smoothing or modern roads',()=>{
  const [start,end]=proof.selectedSeamIndices;const source=proof.projectedSourcePoints.filter(p=>p[0]>=start&&p[0]<=end).map(p=>p.slice(1));
- const seam=proof.newSeams.porto.split(' L').map(p=>p.split(',').map(Number));assert.deepEqual(seam.slice(2,-1),source);
- const visible=atlas.hydrography.rivers.Douro[0];for(const p of source)assert.ok(visible.some(q=>p[0]===q[0]&&p[1]===q[1]),'river graphic differs from true shared seam');
+ assert.deepEqual(proof.sharedWestChain.slice(2,-2),source);
+ const visible=atlas.hydrography.rivers.Douro[0];for(const p of [...source,proof.newTripoint,proof.sharedEastChain[1]])assert.ok(visible.some(q=>p[0]===q[0]&&p[1]===q[1]),'river graphic differs from true shared seam');
  assert.equal(proof.featureId,'1159116751');assert.equal(atlas.sources.naturalEarthDouro10m.sha256,proof.zipSha256);
 });
-test('every existing adjacent Porto/Viseu authored or inferred route remains in its original two cells and land-safe',()=>{
+test('every existing adjacent Porto/Viseu/Bragança authored or inferred route remains in its original two cells and land-safe',()=>{
  const land=parse(world.landPath),seen=new Set();
  for(const id of proof.regionIds)for(const n of byId.get(id).neighbors){const k=[id,n].sort().join(':');if(seen.has(k))continue;seen.add(k);
   const a=byId.get(k.split(':')[0]),b=byId.get(k.split(':')[1]),pair=[parse(a.path),parse(b.path)];

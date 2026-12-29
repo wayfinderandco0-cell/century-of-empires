@@ -1,0 +1,60 @@
+name: Moscow–Kaluga local historical Nara seam proof
+on:
+  push:
+    branches: [dot/moscow-kaluga-nara-seam]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm test
+  mobile:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - engine: webkit
+            orientation: portrait
+          - engine: chromium
+            orientation: landscape
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install browser (retry transient dependency installs)
+        run: |
+          timeout 120 npm install --no-save --package-lock=false playwright || timeout 120 npm install --no-save --package-lock=false playwright
+          timeout 210 npx playwright install --with-deps ${{ matrix.engine }} || timeout 210 npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Actual Nara-adjacent seam before and after; touch, moving road, opposite captures and restart
+        env:
+          NARA_ENGINE: ${{ matrix.engine }}
+          NARA_ORIENTATION: ${{ matrix.orientation }}
+          NARA_QA_OUT: ${{ runner.temp }}/nara
+        run: node scripts/moscow-kaluga-nara-seam-browser-qa.cjs
+      - name: Previous Kaluga–Tula source seam, holding new local Nara arc constant
+        env:
+          KALUGA_ENGINE: ${{ matrix.engine }}
+          KALUGA_ORIENTATION: ${{ matrix.orientation }}
+          KALUGA_QA_OUT: ${{ runner.temp }}/oka
+        run: node scripts/kaluga-tula-seam-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nara-seam-${{ matrix.engine }}-${{ matrix.orientation }}
+          path: |
+            ${{ runner.temp }}/nara
+            ${{ runner.temp }}/oka

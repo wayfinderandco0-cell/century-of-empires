@@ -38,4 +38,23 @@ async function contactPrivacyMobile(){
 }
 async function authority(){await fixture({neutral:true});assert.match((await order(direct(),false)).error,/not an enemy at war/);assert.equal((await state()).wars.length,0);await fixture({hidden:true});assert.ok(!(await state()).armies.FR_1);assert.match((await order(direct('FR_1',['potsdam'],'lisbon'),false)).error,/not currently visible/);await fixture();assert.match((await order(direct('unseen-identifier'),false)).error,/not currently visible/);await order(direct('FR_1',['halle']),false);await order(direct('FR_1',['potsdam','halle'],'potsdam'),false);assert.equal((await state()).armies.PR_1.status,'stationed');await fixture({thirdParty:true});await order(direct(),false);assert.ok(!(await state()).wars.some(w=>w.includes('AT')));results.push({neutralRejected:true,invalidIdRejected:true,forgedRouteRejected:true,staleLocationRejected:true,thirdPartyNoWar:true});}
 async function lost(){await fixture({moving:true});assert.ok(!(await state()).visibleProvinces.includes('strasbourg'),'escape endpoint must be outside Prussian fog before order');await order(direct());await order({action:'march',army:'FR_1',destination:'strasbourg'},true,fr);const s=await until(async()=>{const x=await state();return x.armies.PR_1?.status==='stationed'&&!x.armies.PR_1.targetPursuit&&x;},'lost contact halt');assert.equal(s.provinces.halle.controller,'FR');assert.ok(!s.battles.some(b=>b.province==='halle'));assert.ok(!s.armies.PR_1.targetPursuit);results.push({lostContact:true,noEmptyTownCapture:true,haltLocation:s.armies.PR_1.location});}
-(async()=>{await seed();await mobile();await interposition();await roadInterposition();await movingContact();await contactPrivacyMobile();await authority();await lost();console.log(JSON.stringify({kind,orientation,results}));fs.writeFileSync(path.join(out,'results.json'),JSON.stringify({kind,orientation,results},null,2));})().catch(async e=>{console.error(e);if(page)try{await page.screenshot({path:path.join(out,'failure.png')})}catch{}process.exitCode=1;}).finally(async()=>{if(browser)await browser.close();await stop();});
+async function routeLogPrivacyMobile(){
+ await fixture();await sleep(1800); // let first real tick record initial commander announcements before order
+ await order({action:'march',army:'PR_1',destination:'potsdam'});
+ const findRoute=e=>e.message.includes('issued a march to Potsdam');
+ assert.ok((await state(pr)).log.some(findRoute),'owner gets exact route and ETA');
+ assert.ok(!(await state(fr)).log.some(findRoute),'observing hostile seat receives no order route');
+ assert.ok(!(await state('')).log.some(findRoute),'anonymous seat receives no order route');
+ await stop();await boot();assert.ok((await state(pr)).log.some(findRoute));assert.ok(!(await state(fr)).log.some(findRoute));assert.ok(!(await state('')).log.some(findRoute));
+ browser=await (kind==='webkit'?webkit:chromium).launch({headless:true});
+ for(const [token,allowed] of [[pr,true],[fr,false]]){
+  const ctx=await browser.newContext({viewport,isMobile:true,hasTouch:true});await ctx.addInitScript(t=>localStorage.setItem('coe_alpha_token',t),token);page=await ctx.newPage();await page.goto(base,{waitUntil:'domcontentloaded'});await page.locator('#lobby').waitFor({state:'hidden'});
+  await page.locator('#navMore').tap();await page.getByRole('button',{name:'Campaign reports',exact:true}).tap();await page.locator('#events').waitFor({state:'visible'});
+  if(allowed){await page.locator('#events').getByText(/issued a march to Potsdam/).waitFor({state:'visible',timeout:10000});}
+  else{await page.locator('#events > div').first().waitFor({state:'attached',timeout:10000});await sleep(1200);assert.ok(!(await page.locator('#events').textContent()).includes('issued a march to Potsdam'),'hostile report DOM must not include private course');}
+  assert.ok((await state(pr)).log.some(findRoute),'actual owner log remains present during UI assertion');assert.ok(!(await state(fr)).log.some(findRoute),'actual hostile feed remains redacted during UI assertion');
+  await page.screenshot({path:path.join(out,allowed?'authorized-route-report.png':'hostile-route-report.png')});await ctx.close();
+ }
+ await browser.close();browser=page=null;results.push({actualOrderEventPrivacy:true,actualSaveRestartPrivacy:true,mobileOwnerReportVisible:true,mobileHostileReportRedacted:true});
+}
+(async()=>{await seed();await routeLogPrivacyMobile();await mobile();await interposition();await roadInterposition();await movingContact();await contactPrivacyMobile();await authority();await lost();console.log(JSON.stringify({kind,orientation,results}));fs.writeFileSync(path.join(out,'results.json'),JSON.stringify({kind,orientation,results},null,2));})().catch(async e=>{console.error(e);if(page)try{await page.screenshot({path:path.join(out,'failure.png')})}catch{}process.exitCode=1;}).finally(async()=>{if(browser)await browser.close();await stop();});

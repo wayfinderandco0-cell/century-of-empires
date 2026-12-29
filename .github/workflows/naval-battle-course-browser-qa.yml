@@ -1,0 +1,33 @@
+name: Naval battle course browser QA
+on:
+  pull_request:
+    branches: [main]
+jobs:
+  naval:
+    if: github.head_ref == 'qa/naval-battle-course-browser'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - engine: webkit
+            orientation: portrait
+          - engine: chromium
+            orientation: landscape
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: timeout 120 npm install --no-save --package-lock=false playwright || timeout 120 npm install --no-save --package-lock=false playwright
+      - run: npx playwright install --with-deps ${{ matrix.engine }}
+      - run: NAVAL_TARGET_QA_OUT="$RUNNER_TEMP/naval" NAVAL_TARGET_ENGINE=${{ matrix.engine }} NAVAL_TARGET_ORIENTATION=${{ matrix.orientation }} node scripts/naval-visible-contact-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: naval-report-${{ matrix.engine }}
+          path: ${{ runner.temp }}/naval

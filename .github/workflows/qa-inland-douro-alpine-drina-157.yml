@@ -1,0 +1,89 @@
+name: Combined inland Douro Alpine and Drina on #157 exact roads
+on:
+  push:
+    branches: [inland-douro-alpine-drina-157-integrated]
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - run: node --test test/inland-douro-alpine-pilot.test.js test/douro-inland-seam.test.js test/historical-atlas.test.js test/terrain-land-routes.test.js test/territory-wave05.test.js test/drina-physical-geography.test.js test/peloponnese-coast-pilot-1780.test.js
+      - run: npm test
+  paired-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - engine: chromium
+            orientation: landscape
+          - engine: webkit
+            orientation: portrait
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: a4b766dce8d555039bb985122fd5116e3b3d4cb1
+          path: baseline
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Install browser
+        working-directory: multiplayer-alpha
+        run: |
+          timeout 120 npm install --no-save --package-lock=false playwright || timeout 120 npm install --no-save --package-lock=false playwright
+          timeout 210 npx playwright install --with-deps ${{ matrix.engine }} || timeout 210 npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Exact original before views, hit geometry, capture, production, fog and persistence
+        working-directory: multiplayer-alpha
+        env:
+          INLAND_QA_ROOT: ${{ github.workspace }}/baseline/multiplayer-alpha
+          INLAND_BASELINE: '1'
+          INLAND_ENGINE: ${{ matrix.engine }}
+          INLAND_ORIENTATION: ${{ matrix.orientation }}
+          INLAND_QA_OUT: ${{ runner.temp }}/inland/before
+        run: node scripts/inland-douro-alpine-browser-qa.cjs
+      - name: Candidate actual new seam probe, relief, capture, legal route, production, fog and persistence
+        working-directory: multiplayer-alpha
+        env:
+          INLAND_ENGINE: ${{ matrix.engine }}
+          INLAND_ORIENTATION: ${{ matrix.orientation }}
+          INLAND_QA_OUT: ${{ runner.temp }}/inland/after
+        run: node scripts/inland-douro-alpine-browser-qa.cjs
+      - name: Actual Drina visual source and existing route/capture compatibility
+        env:
+          DRINA_ENGINE: ${{ matrix.engine }}
+          DRINA_ORIENTATION: ${{ matrix.orientation }}
+          DRINA_QA_OUT: ${{ runner.temp }}/inland/drina
+        run: node scripts/drina-geography-browser-qa.cjs
+      - name: Exact zoom-sensitive authoritative roads and fog privacy
+        env:
+          ROAD_ENGINE: ${{ matrix.engine }}
+          ROAD_ORIENTATION: ${{ matrix.orientation }}
+          ROAD_QA_OUT: ${{ runner.temp }}/inland/roads
+        run: node scripts/visible-natural-road-network-browser-qa.cjs
+      - name: Actual grounded coastal formations
+        env:
+          GROUND_QA_ENGINE: ${{ matrix.engine }}
+          GROUND_QA_ORIENTATION: ${{ matrix.orientation }}
+          GROUND_QA_OUT: ${{ runner.temp }}/inland/ground
+        run: node scripts/grounded-coastal-formations-browser-qa.cjs
+      - name: Existing dry routes, city capture, fleet and neutral warning
+        env:
+          DRY_TRAVEL_ENGINE: ${{ matrix.engine }}
+          DRY_TRAVEL_ORIENTATION: ${{ matrix.orientation }}
+          DRY_TRAVEL_QA_OUT: ${{ runner.temp }}/inland/dry-travel
+        run: node scripts/dry-land-travel-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: inland-pilot-${{ matrix.engine }}-${{ matrix.orientation }}
+          path: ${{ runner.temp }}/inland
+          if-no-files-found: warn

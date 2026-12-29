@@ -9,7 +9,7 @@ function preInlandRegion(r){
  assert.equal(path,proof.beforeRegions.find(o=>o.id===r.id).path,'unexpected unrelated region path change');
  return {...r,path};
 }
-const preInlandWorld=w=>({...structuredClone(w),regions:w.regions.map(preInlandRegion)});
+function preInlandWorld(w){const snapshot=structuredClone(w);snapshot.regions=snapshot.regions.map(preInlandRegion);return snapshot;}
 function preInlandAtlas(atlas){
  const a=structuredClone(atlas),line=a.hydrography.rivers.Douro[0],start=line.findIndex(p=>p[0]===145.01&&p[1]===750.05);
  const points=proof.projectedSourcePoints.map(q=>q.slice(1)).reverse();

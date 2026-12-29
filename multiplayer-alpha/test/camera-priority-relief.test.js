@@ -1,6 +1,6 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),vm=require('node:vm');
-const {preCameraPriorityHtml}=require('./camera-relief-compat.cjs'),html=fs.readFileSync(path.join(__dirname,'../public/index.html')),src=html.toString();
+const {preCameraPriorityHtml}=require('./camera-relief-compat.cjs'),html=require('./allied-battle-compat.cjs').preAlliedHtml(fs.readFileSync(path.join(__dirname,'../public/index.html'))),src=html.toString();
 const blob=b=>crypto.createHash('sha1').update(Buffer.concat([Buffer.from('blob '+b.length+'\0'),b])).digest('hex');
 test('camera-priority relief reverses exactly to prior approved renderer; no unrelated renderer bytes changed',()=>{assert.equal(blob(html),'53e253c5ca444cfc8d82f7f39753e6b2bd08a11f');assert.equal(blob(preCameraPriorityHtml(html)),'d8f6fe6dacdacf388487233ba3992aa10d070857');});
 test('camera requests current and near tiles once, never offscreen, all when full overview and stale batch ignored',()=>{

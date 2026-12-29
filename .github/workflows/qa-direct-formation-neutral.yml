@@ -1,0 +1,82 @@
+name: Direct formation neutral choices and surprise-contact QA
+on:
+  push:
+    branches: [dot/direct-formation-neutral-choice]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  actual:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+        orientation: [portrait, landscape]
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          timeout 120 npm install --no-save --package-lock=false playwright || timeout 120 npm install --no-save --package-lock=false playwright
+          timeout 180 npx playwright install --with-deps ${{ matrix.engine }} || timeout 180 npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Actual existing-war specific formation, interposition and fog safety
+        env:
+          TARGET_ENGINE: ${{ matrix.engine }}
+          TARGET_ORIENTATION: ${{ matrix.orientation }}
+          TARGET_QA_OUT: ${{ runner.temp }}/existing
+        run: node scripts/direct-formation-target-browser-qa.cjs
+      - name: Actual mobile deliberate neutral choices, contact-only surprise, one-time effects and restart
+        env:
+          TARGET_ENGINE: ${{ matrix.engine }}
+          TARGET_ORIENTATION: ${{ matrix.orientation }}
+          TARGET_QA_OUT: ${{ runner.temp }}/neutral
+        run: node scripts/direct-formation-neutral-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: direct-neutral-${{ matrix.engine }}-${{ matrix.orientation }}
+          path: |
+            ${{ runner.temp }}/existing
+            ${{ runner.temp }}/neutral
+  compatibility:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [war-orders, diplomacy-battle]
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          timeout 120 npm install --no-save --package-lock=false playwright || timeout 120 npm install --no-save --package-lock=false playwright
+          timeout 240 npx playwright install --with-deps chromium webkit || timeout 240 npx playwright install --with-deps chromium webkit
+      - name: Existing neutral route authority, command drafts and diplomacy/battle
+        env:
+          SUITE: ${{ matrix.suite }}
+        run: |
+          if [ "$SUITE" = war-orders ]; then
+            WAR_ENGINE=webkit WAR_ORIENTATION=portrait WAR_QA_OUT="$RUNNER_TEMP/compat/war" node scripts/neutral-land-war-consent-browser-qa.cjs
+            ROUTE_PERMISSION_QA_OUT="$RUNNER_TEMP/compat/permissions" node scripts/land-route-permissions-browser-qa.cjs
+            DRAFT_QA_OUT="$RUNNER_TEMP/compat/drafts" node scripts/command-draft-browser-qa.cjs
+          else
+            DIPLOMACY_QA_OUT="$RUNNER_TEMP/compat/diplomacy" node scripts/diplomacy-decisions-browser-qa.cjs
+            STATIC_BATTLE_GROUP=controls STATIC_BATTLE_QA_OUT="$RUNNER_TEMP/compat/battle-controls" node scripts/static-battlefield-browser-qa.cjs
+            STATIC_BATTLE_GROUP=outcome STATIC_BATTLE_QA_OUT="$RUNNER_TEMP/compat/battle-outcome" node scripts/static-battlefield-browser-qa.cjs
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: direct-neutral-compat-${{ matrix.suite }}
+          path: ${{ runner.temp }}/compat

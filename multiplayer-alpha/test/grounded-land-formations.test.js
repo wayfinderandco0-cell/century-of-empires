@@ -6,21 +6,21 @@ const cache=new Map();function nativeFill(path,x,y){let ps=cache.get(path);if(!p
 const by=new Map(world.regions.map(r=>[r.id,r])),nodes=new Map(world.regions.map(r=>[r.id,{isPointInFill:q=>nativeFill(r.path,q.x,q.y)}]));
 const svg={querySelector:q=>nodes.get(q.match(/data-province="([^"]+)"/)?.[1])},ground={isPointInFill:q=>nativeFill(world.landPath,q.x,q.y)},$=()=>ground;
 class DOMPoint{constructor(x,y){this.x=x;this.y=y}}
-const ctx={world,find:id=>by.get(id),svg,$,DOMPoint,Map,Set,Math,JSON,Number};vm.createContext(ctx);vm.runInContext(source+'\nthis.audit={groundedRegion,groundedFootprint,groundedPlacement,groundedPoint,updateMovingLandVisual,LAND_FEET,LAND_FULL,LAND_BATTLE_FOOT,LAND_TOKEN};',ctx);const a=ctx.audit;
-function assertGrounded(info,q,site){assert.ok(q,site+' must retain a selectable grounded formation');if(q.level==='token'){assert.ok(a.groundedFootprint(info,q.x,q.y,q.scale*q.tokenRatio,a.LAND_TOKEN),site+' compact token');}else{assert.ok(a.groundedFootprint(info,q.x,q.y,q.scale,a.LAND_FEET),site+' dry sprite foot');}}
+const ctx={world,find:id=>by.get(id),svg,$,DOMPoint,Map,Set,Math,JSON,Number};vm.createContext(ctx);vm.runInContext(source+'\nthis.audit={groundedRegion,groundedFootprint,groundedPlacement,groundedPoint,connectedLandSite,landTownReference,updateMovingLandVisual,LAND_FEET,LAND_FULL,LAND_BATTLE_FOOT,LAND_TOKEN};',ctx);const a=ctx.audit;
+function assertGrounded(info,q,site){assert.ok(q,site+' must retain a selectable grounded formation');if(q.level==='token'){assert.ok(a.groundedFootprint(info,q.x,q.y,q.scale*q.tokenRatio,a.LAND_TOKEN),site+' compact token');}else{assert.ok(a.groundedFootprint(info,q.x,q.y,q.scale,a.LAND_FEET),site+' dry sprite foot');assert.ok(a.connectedLandSite(info,q.x,q.y),site+' physically connected to town');}}
 test('all 122 actual territory shapes retain a dry grounded selectable land formation including tiny islands',()=>{
  for(const scale of [.85,1.8])for(const r of world.regions){const info=a.groundedRegion(r.id),q=a.groundedPlacement(info,r,scale);assertGrounded(info,q,r.id+' at scale '+scale);}
 });
 test('actual Helsinki, Malmö, Copenhagen and other coastal battle stacks remain physically dry and anchored to their own province',()=>{
  for(const id of ['helsinki','malmo','copenhagen','valletta','ragusa','mahon','nantes','constantinople','plymouth','bergen','hafnarfjordur','torshavn']){
   const r=by.get(id),info=a.groundedRegion(id),prior=[],scale=1.25;
-  for(let i=0;i<3;i++){const desired={x:r.x+(i-1)*24*scale,y:r.y+18*scale},q=a.groundedPlacement(info,desired,scale,prior);assertGrounded(info,q,id+' battle slot '+i);prior.push(q);}
+  for(let i=0;i<3;i++){const desired={x:r.x+(i-1)*24*scale,y:r.y+18*scale},q=a.groundedPlacement(info,desired,scale,prior);assertGrounded(info,q,id+' battle slot '+i);prior.push(q);assert.ok(a.connectedLandSite(info,q.x,q.y),id+' no placement across water from town');}
   const battle=a.groundedPlacement(info,{x:r.x+20,y:r.y-25},1,[],true);assert.ok(battle,id+' battlefield marker');assert.ok(a.groundedFootprint(info,battle.x,battle.y,battle.scale,a.LAND_BATTLE_FOOT),id+' dry crossed swords');
  }
 });
 test('inland formation keeps standard scale and tiny island can fall back to a readable compact dry token',()=>{
  const r=by.get('berlin'),q=a.groundedPlacement(a.groundedRegion(r.id),r,1.25);assertGrounded(a.groundedRegion(r.id),q,r.id);assert.equal(q.ratio,1);
- const mt=by.get('valletta'),p=a.groundedPlacement(a.groundedRegion(mt.id),mt,1.8);assertGrounded(a.groundedRegion(mt.id),p,mt.id);assert.equal(p.level,'token');
+ const mt=by.get('valletta'),p=a.groundedPlacement(a.groundedRegion(mt.id),mt,1.8);assertGrounded(a.groundedRegion(mt.id),p,mt.id);assert.equal(p.level,'token');const ct=a.groundedRegion('constantinople'),ref=a.landTownReference(ct);assert.equal(ref.x,1049.47);assert.equal(ref.y,749.7);assert.ok(a.groundedPoint(ct,ref.x,ref.y));
 });
 test('true moving water geometry is marked explicitly instead of being projected to a fake shore',()=>{
  const r=by.get('helsinki'),art={style:{}},warning={style:{}},g={dataset:{mapX:r.x,mapY:r.y},querySelector:s=>s.includes('moving-art')?art:warning};

@@ -221,7 +221,7 @@ function groundedRegion(site){
  if(!site)return null;if(groundRegionCache.has(site))return groundRegionCache.get(site);
  const r=find(site),node=svg.querySelector('#territories [data-province="'+site+'"]');if(!r||!node)return null;
  const pts=[...r.path.matchAll(/(-?\d+(?:\.\d+)?),\s*(-?\d+(?:\.\d+)?)/g)].map(m=>[+m[1],+m[2]]),xs=pts.map(q=>q[0]),ys=pts.map(q=>q[1]);
- const info={r,node,index:buildAtlasLandFillIndex(r.path),bounds:{minX:Math.min(...xs),maxX:Math.max(...xs),minY:Math.min(...ys),maxY:Math.max(...ys)}};
+ const info={r,node,index:buildAtlasLandFillIndex(r.path),bounds:{minX:Math.min(...xs),maxX:Math.max(...xs),minY:Math.min(...ys),maxY:Math.max(...ys)},connected:new Map()};
  groundRegionCache.set(site,info);return info;
 }
 function groundedPoint(info,x,y){
@@ -229,13 +229,25 @@ function groundedPoint(info,x,y){
  if(info){const b=info.bounds;if(x<b.minX||x>b.maxX||y<b.minY||y>b.maxY||!atlasIndexedFill(info.node,info.index,x,y))return false;}
  return atlasLandFill($('ground')||$('landclipPath'),x,y);
 }
-function groundedFootprint(info,x,y,scale,profile){const foot=profile===LAND_FEET||profile===LAND_FULL?15*scale:0;if(!groundedPoint(info,x,y+foot))return false;return profile.every(([dx,dy])=>groundedPoint(null,x+dx*scale,y+dy*scale));}
+function landTownReference(info){
+ if(!info)return null;if(Object.hasOwn(info,'reference'))return info.reference;
+ const p=info.r,explicit=world?.landAccessAnchors?.[p.id]||(p.id==='constantinople'?{x:1049.47,y:749.7}:null);if(explicit&&groundedPoint(info,explicit.x,explicit.y))return info.reference={x:explicit.x,y:explicit.y};if(groundedPoint(info,p.x,p.y))return info.reference={x:p.x,y:p.y};
+ // A historically wet port anchor is not moved in game data. For artwork only, find its closest actual dry land in-region.
+ for(let radius=.4;radius<=24;radius+=.4)for(let n=0;n<32;n++){const angle=n*Math.PI/16,x=p.x+Math.cos(angle)*radius,y=p.y+Math.sin(angle)*radius;if(groundedPoint(info,x,y))return info.reference={x,y};}
+ return info.reference=null;
+}
+function connectedLandSite(info,x,y){
+ const ref=landTownReference(info);if(!ref)return false;const key=x.toFixed(3)+':'+y.toFixed(3);if(info.connected.has(key))return info.connected.get(key);
+ const n=Math.max(1,Math.ceil(Math.hypot(x-ref.x,y-ref.y)/.75));let dry=true;for(let i=0;i<=n;i++){const t=i/n;if(!groundedPoint(null,ref.x+(x-ref.x)*t,ref.y+(y-ref.y)*t)){dry=false;break;}}
+ if(info.connected.size>7000)info.connected.clear();info.connected.set(key,dry);return dry;
+}
+function groundedFootprint(info,x,y,scale,profile){const foot=profile===LAND_FEET||profile===LAND_FULL?15*scale:0;if(!groundedPoint(info,x,y+foot)||!profile.every(([dx,dy])=>groundedPoint(null,x+dx*scale,y+dy*scale)))return false;return connectedLandSite(info,x,y)&&connectedLandSite(info,x,y+foot);}
 function groundedCandidates(info,desired,scale){
- const b=info.bounds,spanX=b.maxX-b.minX,spanY=b.maxY-b.minY,points=[],seen=new Set(),step=Math.max(.8,Math.min(4,scale*3));
- const add=(x,y)=>{if(x<b.minX||x>b.maxX||y<b.minY||y>b.maxY)return;const key=Math.round(x*10)+':'+Math.round(y*10);if(seen.has(key))return;seen.add(key);if(groundedPoint(info,x,y))points.push({x,y});};
- add(desired.x,desired.y);add(info.r.x,info.r.y);add((b.minX+b.maxX)/2,(b.minY+b.maxY)/2);
+ const b=info.bounds,spanX=b.maxX-b.minX,spanY=b.maxY-b.minY,points=[],seen=new Set(),step=Math.max(.8,Math.min(4,scale*3)),ref=landTownReference(info);if(!ref)return points;const localLimit=Math.max(35,Math.min(64,60*scale));
+ const add=(x,y)=>{if(x<b.minX||x>b.maxX||y<b.minY||y>b.maxY||Math.hypot(x-ref.x,y-ref.y)>localLimit)return;const key=Math.round(x*10)+':'+Math.round(y*10);if(seen.has(key))return;seen.add(key);if(groundedPoint(info,x,y))points.push({x,y});};
+ add(desired.x,desired.y);add(ref.x,ref.y);add((b.minX+b.maxX)/2,(b.minY+b.maxY)/2);
  // Bound the exact probes to the actual region's box and a local radius. Reuse these dry centers across footprint sizes.
- for(const c of [desired,info.r]){const near=Math.hypot(Math.max(b.minX-c.x,0,c.x-b.maxX),Math.max(b.minY-c.y,0,c.y-b.maxY)),far=Math.max(Math.hypot(c.x-b.minX,c.y-b.minY),Math.hypot(c.x-b.minX,c.y-b.maxY),Math.hypot(c.x-b.maxX,c.y-b.minY),Math.hypot(c.x-b.maxX,c.y-b.maxY)),start=Math.max(step,Math.floor(near/step)*step),end=Math.min(96,far+step);
+ for(const c of [desired,ref]){const near=Math.hypot(Math.max(b.minX-c.x,0,c.x-b.maxX),Math.max(b.minY-c.y,0,c.y-b.maxY)),far=Math.max(Math.hypot(c.x-b.minX,c.y-b.minY),Math.hypot(c.x-b.minX,c.y-b.maxY),Math.hypot(c.x-b.maxX,c.y-b.minY),Math.hypot(c.x-b.maxX,c.y-b.maxY)),start=Math.max(step,Math.floor(near/step)*step),end=Math.min(96,far+step);
   for(let radius=start;radius<=end;radius+=step){const count=Math.max(12,Math.min(32,Math.ceil(2*Math.PI*radius/Math.max(step,2))));for(let n=0;n<count;n++){const angle=n*2*Math.PI/count;add(c.x+Math.cos(angle)*radius,c.y+Math.sin(angle)*radius);}}
  }
  if(spanX*spanY<1600){const q=Math.max(.55,Math.min(1.25,scale));for(let y=b.minY+q/2;y<b.maxY;y+=q)for(let x=b.minX+q/2;x<b.maxX;x+=q)add(x,y);}

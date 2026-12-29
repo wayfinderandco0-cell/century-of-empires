@@ -25,7 +25,7 @@ jobs:
           node-version: 22
       - run: |
           test "$(git hash-object server.js)" = "336ce8e92e09e531a92395aa4e8442ea280ef8ca"
-          test "$(git hash-object public/index.html)" = "0b6fa6f53e7ced42005c68b0d2462106ee4ac4b4"
+          test "$(git hash-object public/index.html)" = "39eba95586b39e99432e5641b153d172ee7c68e2"
       - run: timeout 120 npm install --no-save --package-lock=false playwright || timeout 120 npm install --no-save --package-lock=false playwright
       - run: npx playwright install --with-deps ${{ matrix.engine }}
       - run: GROUND_QA_OUT="$RUNNER_TEMP/ground/coastal" GROUND_QA_ENGINE=${{ matrix.engine }} GROUND_QA_ORIENTATION=${{ matrix.orientation }} node scripts/grounded-coastal-formations-browser-qa.cjs

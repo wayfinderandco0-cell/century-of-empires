@@ -754,7 +754,7 @@ function alliedBattleJoinRole(b,nation){
  const member=sides.find(s=>s.nation===nation);if(member)return member.role;
  const p=n=>landPermission(state,nation,n),host=p(group(b.province)?.controller),eligible=n=>p(n).war&&!p(n).ally&&!p(n).treaties.length;
  if(!host.friendly&&!(host.war&&host.hostile))return '';
- if(p(b.attacker).ally&&!p(b.attacker).war&&attackers.every(n=>!p(n).war)&&defenders.every(eligible))return 'attacker';
+ if(attackers.some(n=>p(n).ally&&!p(n).war)&&attackers.every(n=>!p(n).war)&&defenders.every(eligible))return 'attacker';
  if(attackers.every(eligible)&&defenders.every(n=>!p(n).war))return 'defender';
  return '';
 }

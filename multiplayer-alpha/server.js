@@ -318,7 +318,7 @@ function chooseBattlePrimary(b,info){if(info.compatible&&info.attackers.length&&
 function compatibleBattleRole(b,nation){
  const info=battlePartyInfo(b);if(!info.compatible||!info.attackers.length||!info.defenders.length||!battleHostPermits(b,nation))return '';
  if(info.attackers.includes(nation))return 'attacker';if(info.defenders.includes(nation))return 'defender';
- if(allied(nation,b.attacker)&&info.attackers.every(n=>!nationWars(nation,n))&&info.defenders.every(n=>nationWars(nation,n)&&!allied(nation,n)&&!protectedTreaty(nation,n)))return 'attacker';
+ if(info.attackers.some(n=>allied(nation,n)&&!nationWars(nation,n))&&info.attackers.every(n=>!nationWars(nation,n))&&info.defenders.every(n=>nationWars(nation,n)&&!allied(nation,n)&&!protectedTreaty(nation,n)))return 'attacker';
  if(info.attackers.every(n=>nationWars(nation,n)&&!allied(nation,n)&&!protectedTreaty(nation,n))&&info.defenders.every(n=>!nationWars(nation,n)))return 'defender';
  return '';
 }
@@ -946,9 +946,9 @@ function step(now){
  if(newDay>oldDay){const n=Math.min(30,newDay-oldDay);for(let i=0;i<n;i++){for(const t of nations){const lands=Object.entries(game.provinces).filter(([,v])=>v.controller===t).length;game.treasury[t]=(game.treasury[t]||0)+territorialTax(t);}economyDay();}dirty()}
  for(const [province,b] of Object.entries(game.battles||{})){
   let units=battleEngagedUnits(b),party=battlePartyInfo(b,units);
-  if((b.attackingAllies||[]).length){if(party.compatible)chooseBattlePrimary(b,party);for(const a of units){if(a.nation===b.attacker||!(b.attackingAllies||[]).includes(a.nation))continue;if(allied(a.nation,b.attacker)&&!nationWars(a.nation,b.attacker)&&battleHostPermits(b,a.nation)&&party.defenders.every(n=>nationWars(a.nation,n)&&!allied(a.nation,n)&&!protectedTreaty(a.nation,n)))continue;retreat(a,province);dirty();}units=battleEngagedUnits(b);party=battlePartyInfo(b,units);}
+  if((b.attackingAllies||[]).length){if(party.compatible)chooseBattlePrimary(b,party);const valid=party.attackers.filter(n=>battleHostPermits(b,n)&&party.defenders.every(d=>nationWars(n,d)&&!allied(n,d)&&!protectedTreaty(n,d))&&party.attackers.every(other=>!nationWars(n,other))),connected=new Set(valid.includes(b.attacker)?[b.attacker]:[]);for(let grew=true;grew;){grew=false;for(const n of valid)if(!connected.has(n)&&[...connected].some(other=>allied(n,other)&&!nationWars(n,other))){connected.add(n);grew=true;}}for(const a of units){if(a.nation===b.attacker||!(b.attackingAllies||[]).includes(a.nation)||connected.has(a.nation))continue;retreat(a,province);dirty();}units=battleEngagedUnits(b);party=battlePartyInfo(b,units);}
    if(battleCanContinue(b,units,party)){chooseBattlePrimary(b,party);for(const a of units){if(party.attackers.includes(a.nation)||party.defenders.includes(a.nation))continue;a.status='stationed';if(a.nation!==game.provinces[province].controller)retreat(a,province);dirty();}units=battleEngagedUnits(b);party=battlePartyInfo(b,units);}
-  if(!nationWars(b.attacker,b.defender)||((b.attackingAllies||[]).length&&!party.compatible)){for(const a of units){a.status='stationed';if(a.nation!==game.provinces[province].controller)retreat(a,province);}delete game.battles[province];dirty();continue;}
+  if(!battleHostPermits(b)||!nationWars(b.attacker,b.defender)||((b.attackingAllies||[]).length&&!party.compatible)){for(const a of units){a.status='stationed';if(a.nation!==game.provinces[province].controller)retreat(a,province);}delete game.battles[province];dirty();continue;}
   if(!units.some(a=>a.nation===b.attacker)||!units.some(a=>a.nation===b.defender))b.endsDay=game.elapsedDays;
   b.nextRound??=game.elapsedDays+1;
   if(game.elapsedDays<b.endsDay){

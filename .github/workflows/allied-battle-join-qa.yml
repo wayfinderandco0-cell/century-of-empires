@@ -16,8 +16,8 @@ jobs:
       - uses: actions/setup-node@v4
         with: {node-version: '22'}
       - run: |
-          test "$(git hash-object server.js)" = "515b5305f5177b33abb3f348789dcd51749d4110"
-          test "$(git hash-object public/index.html)" = "bd0ed8e47bd6e5f021844f0fec62aca0bc0bb74e"
+          test "$(git hash-object server.js)" = "a457d6d1e6202205e278be06055c2fe354f30bec"
+          test "$(git hash-object public/index.html)" = "15e5eb8cb77a800a3af1ab2d8df8b335c45c7f8e"
           node --check server.js
           node --test test/allied-battle-join.test.js test/compatible-land-battle-defenders.test.js
           npm test
@@ -40,8 +40,8 @@ jobs:
       - uses: actions/setup-node@v4
         with: {node-version: '22'}
       - run: |
-          test "$(git hash-object server.js)" = "515b5305f5177b33abb3f348789dcd51749d4110"
-          test "$(git hash-object public/index.html)" = "bd0ed8e47bd6e5f021844f0fec62aca0bc0bb74e"
+          test "$(git hash-object server.js)" = "a457d6d1e6202205e278be06055c2fe354f30bec"
+          test "$(git hash-object public/index.html)" = "15e5eb8cb77a800a3af1ab2d8df8b335c45c7f8e"
           timeout 120 npm install --no-save --package-lock=false playwright || timeout 120 npm install --no-save --package-lock=false playwright
           timeout 210 npx playwright install --with-deps ${{ matrix.engine }} || timeout 210 npx playwright install --with-deps ${{ matrix.engine }}
       - name: Actual allied attack reinforcement and compatible defense

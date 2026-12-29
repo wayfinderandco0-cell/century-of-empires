@@ -12678,6 +12678,16 @@
       "historyInstitution": "https://dlibra.umcs.lublin.pl/dlibra/publication/507/edition/418",
       "reservoirHistory": "https://www.gov.pl/attachment/0ababf47-e8a4-4b9c-b337-894c1e9fe04e#page=37",
       "historyNote": "1783 Rizzi-Zannoni chart explicitly marks the Bug by Wiskow (Wyszków) and bends toward Mielnick and Brzesc; UMCS 1781 Zatta/Rizzi-Zannoni palatinate chart corroborates period context. No provincial or national boundary is inferred; Polish waterways guide dates Zegrze impoundment to 1963."
+    },
+    "etopo2022MaghrebAtlas": {
+      "title": "NOAA NCEI ETOPO 2022 15 arc-second surface elevation model, Maghreb N45W015 + N45E000",
+      "url": "https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.ngdc.mgg.dem%3Aetopo_2022",
+      "download": "https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO2022/data/15s/15s_surface_elev_gtif/ETOPO_2022_v1_15s_N45W015_surface.tif",
+      "downloadEast": "https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO2022/data/15s/15s_surface_elev_gtif/ETOPO_2022_v1_15s_N45E000_surface.tif",
+      "license": "CC0-1.0",
+      "sha256": "4accf0190b62f20c2adc1bf29bd4ee98ddd1be885745276f2476b0d941e0d195",
+      "sha256East": "86f7ba59e904807fee7e035ada1ad8e761fd89d658574e91efa9e0e727f8d5d0",
+      "geography": "https://nepa.unep.net/siouxfalls/publications/Africa_Mountains_Atlas.pdf#page=36"
     }
   },
   "landmarks": [
@@ -85104,6 +85114,18 @@
       "source": "etopo2022BohemianMoravian",
       "assetSha256": "b6a9060266b3756623ddad66c688d9573169d98bc6fc904cd63180e07451adbf",
       "note": "Measured Carpathian arc and adjacent Pannonian interior relief; 14-map-unit feather, quiet warm highlights and muted green-gray shadows, no political, terrain-rule, road or historical land-cover claim."
+    },
+    {
+      "path": "/assets/map/maghreb-atlas-relief-1780.webp",
+      "x": 88,
+      "y": 818,
+      "width": 524,
+      "height": 107,
+      "pixelWidth": 786,
+      "pixelHeight": 160,
+      "source": "etopo2022MaghrebAtlas",
+      "assetSha256": "e3f1925d0f6c69e7f40d4bbce8da7ebb7a442465557b525c91e2eaecc35a95f8",
+      "note": "Measured Maghreb Atlas/Rif and northern Algeria–Tunisia relief, joined adjacent NOAA tiles with continuous sampling, quiet warm highlights and muted green-gray shadows, 16-map-unit feather and smooth northern context fade. Display only; no historical land cover, infrastructure, political or movement data."
     }
   ],
   "viewport": {

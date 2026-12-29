@@ -1,0 +1,81 @@
+name: Combined P4 P5 matched engine verification
+on:
+  push:
+    branches: [ai-p4-p5-combined-draft]
+permissions:
+  contents: read
+jobs:
+  matched:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 14
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - seed: 1780
+            days: 30
+            human: GB
+            fixture: '1'
+          - seed: 1781
+            days: 90
+            human: PR
+            fixture: '0'
+          - seed: 1790
+            days: 180
+            human: DK
+            fixture: '0'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: fe92700001a2158126a2b910a23ab32763abaaca
+          path: baseline
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Exact P4 engine baseline
+        working-directory: multiplayer-alpha
+        env:
+          AI_NAVAL_BASE_PATH: ${{ github.workspace }}/baseline/multiplayer-alpha/server.js
+          AI_BENCHMARK_OUT: ${{ runner.temp }}/baseline.json
+        run: node scripts/ai-naval-benchmark.cjs ${{ matrix.seed }} ${{ matrix.days }} ${{ matrix.human }}
+      - name: Matched combined P4 P5 engine
+        working-directory: multiplayer-alpha
+        env:
+          AI_RUN_NAVAL_FIXTURES: ${{ matrix.fixture }}
+          AI_BENCHMARK_OUT: ${{ runner.temp }}/candidate.json
+        run: node scripts/ai-naval-benchmark.cjs ${{ matrix.seed }} ${{ matrix.days }} ${{ matrix.human }}
+      - name: Compare resource health, legitimate diplomacy and observed naval actions
+        run: |
+          node -e 'const fs=require("node:fs"),a=require("node:assert/strict"),b=JSON.parse(fs.readFileSync(process.argv[1])),c=JSON.parse(fs.readFileSync(process.argv[2]));a.equal(c.summary.navalProof.neutralUnloads,0);a.equal(c.summary.navalProof.capitalLoadsBelow12,0);a.equal(c.summary.actualDays,c.summary.requestedDays);function metric(x){const s=x.summary,n=Object.values(s.perNation),d=x.trace.filter(o=>["trade_offer","trade_accept","trade_reject","treaty_offer","treaty_accept","treaty_reject","offer_alliance","accept_alliance","offer_peace","declare_war"].includes(o.action));const counts={};for(const o of d){const k=o.action+(o.ok?":accepted":":rejected");counts[k]=(counts[k]||0)+1;}return {naval:s.navalProof,land:s.landProof,actualCost:s.actualCostProof,diplomacy:counts,foodShortageNationDays:n.reduce((v,o)=>v+o.supplyShortageDays,0),lowTreasuryNationDays:n.reduce((v,o)=>v+o.lowTreasuryDays,0),finalStocks:Object.fromEntries(["food","iron","timber"].map(k=>[k,n.reduce((v,o)=>v+o.final.resources[k],0)])),finalTreasury:n.reduce((v,o)=>v+o.final.treasury,0),finalNetIncome:n.reduce((v,o)=>v+o.final.report.netIncome,0)};}console.log("P4_P5_COMPARISON "+JSON.stringify({baseline:metric(b),candidate:metric(c)}))' "$RUNNER_TEMP/baseline.json" "$RUNNER_TEMP/candidate.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p4-p5-${{ matrix.seed }}-${{ matrix.human }}
+          path: |
+            ${{ runner.temp }}/baseline.json
+            ${{ runner.temp }}/candidate.json
+          if-no-files-found: warn
+  actual-http-and-regression:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Actual P5 diplomacy and AI-turn fixtures
+        working-directory: multiplayer-alpha
+        run: node --test test/ai-contextual-diplomacy.test.js
+      - name: Actual isolated HTTP campaign with paid order, lawful route, treaty and restart
+        working-directory: multiplayer-alpha
+        env:
+          AI_HTTP_QA_OUT: ${{ runner.temp }}/ai-http.json
+        run: node scripts/ai-development-http-qa.cjs
+      - name: Complete regression suite
+        working-directory: multiplayer-alpha
+        run: npm test
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p4-p5-http
+          path: ${{ runner.temp }}/ai-http.json
+          if-no-files-found: warn

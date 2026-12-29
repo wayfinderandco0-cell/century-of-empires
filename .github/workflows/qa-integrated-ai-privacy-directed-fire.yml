@@ -1,0 +1,164 @@
+name: Integrated AI, privacy, authorized landing and directed fire QA
+on:
+  push:
+    branches: [ai-p4-p5-privacy145-integrated]
+    paths: ['multiplayer-alpha/**']
+permissions:
+  contents: read
+jobs:
+  matched:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 14
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - seed: 1780
+            days: 30
+            human: GB
+            fixture: '1'
+          - seed: 1781
+            days: 90
+            human: PR
+            fixture: '0'
+          - seed: 1790
+            days: 180
+            human: DK
+            fixture: '0'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: feef1722c07709c1e71dfa93ba0db4edfe12cc7a
+          path: baseline
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Exact privacy 145 baseline
+        working-directory: multiplayer-alpha
+        env:
+          AI_NAVAL_BASE_PATH: ${{ github.workspace }}/baseline/multiplayer-alpha/server.js
+          AI_BENCHMARK_OUT: ${{ runner.temp }}/baseline.json
+        run: node scripts/ai-naval-benchmark.cjs ${{ matrix.seed }} ${{ matrix.days }} ${{ matrix.human }}
+      - name: Matched privacy plus P4 P5 and directed fire engine
+        working-directory: multiplayer-alpha
+        env:
+          AI_RUN_NAVAL_FIXTURES: ${{ matrix.fixture }}
+          AI_BENCHMARK_OUT: ${{ runner.temp }}/candidate.json
+        run: node scripts/ai-naval-benchmark.cjs ${{ matrix.seed }} ${{ matrix.days }} ${{ matrix.human }}
+      - name: Compare resource health, legitimate diplomacy and observed naval actions
+        run: |
+          node -e 'const fs=require("node:fs"),a=require("node:assert/strict"),b=JSON.parse(fs.readFileSync(process.argv[1])),c=JSON.parse(fs.readFileSync(process.argv[2]));a.equal(c.summary.navalProof.neutralUnloads,0);a.equal(c.summary.navalProof.capitalLoadsBelow12,0);a.equal(c.summary.actualDays,c.summary.requestedDays);function metric(x){const s=x.summary,n=Object.values(s.perNation),d=x.trace.filter(o=>["trade_offer","trade_accept","trade_reject","treaty_offer","treaty_accept","treaty_reject","offer_alliance","accept_alliance","offer_peace","declare_war"].includes(o.action));const counts={};for(const o of d){const k=o.action+(o.ok?":accepted":":rejected");counts[k]=(counts[k]||0)+1;}return {naval:s.navalProof,land:s.landProof,actualCost:s.actualCostProof,diplomacy:counts,foodShortageNationDays:n.reduce((v,o)=>v+o.supplyShortageDays,0),lowTreasuryNationDays:n.reduce((v,o)=>v+o.lowTreasuryDays,0),finalStocks:Object.fromEntries(["food","iron","timber"].map(k=>[k,n.reduce((v,o)=>v+o.final.resources[k],0)])),finalTreasury:n.reduce((v,o)=>v+o.final.treasury,0),finalNetIncome:n.reduce((v,o)=>v+o.final.report.netIncome,0)};}console.log("P4_P5_COMPARISON "+JSON.stringify({baseline:metric(b),candidate:metric(c)}))' "$RUNNER_TEMP/baseline.json" "$RUNNER_TEMP/candidate.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p4-p5-${{ matrix.seed }}-${{ matrix.human }}
+          path: |
+            ${{ runner.temp }}/baseline.json
+            ${{ runner.temp }}/candidate.json
+          if-no-files-found: warn
+  actual-http-and-regression:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Actual P5 diplomacy and AI-turn fixtures
+        working-directory: multiplayer-alpha
+        run: node --test test/ai-contextual-diplomacy.test.js
+      - name: Actual isolated HTTP campaign with paid order, lawful route, treaty and restart
+        working-directory: multiplayer-alpha
+        env:
+          AI_HTTP_QA_OUT: ${{ runner.temp }}/ai-http.json
+        run: node scripts/ai-development-http-qa.cjs
+      - name: Complete regression suite
+        working-directory: multiplayer-alpha
+        run: npm test
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p4-p5-http
+          path: ${{ runner.temp }}/ai-http.json
+          if-no-files-found: warn
+  mobile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - engine: chromium
+            orientation: landscape
+          - engine: webkit
+            orientation: portrait
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - run: |
+          timeout 120 npm install --no-save --package-lock=false playwright || timeout 120 npm install --no-save --package-lock=false playwright
+          timeout 210 npx playwright install --with-deps ${{ matrix.engine }} || timeout 210 npx playwright install --with-deps ${{ matrix.engine }}
+      - env:
+          LANDING_ENGINE: ${{ matrix.engine }}
+          LANDING_ORIENTATION: ${{ matrix.orientation }}
+          LANDING_QA_OUT: ${{ runner.temp }}/landing
+        run: node scripts/amphibious-landing-browser-qa.cjs
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: landing-${{ matrix.engine }}-${{ matrix.orientation }}
+          path: ${{ runner.temp }}/landing
+  compatibility:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - run: |
+          timeout 120 npm install --no-save --package-lock=false playwright || timeout 120 npm install --no-save --package-lock=false playwright
+          timeout 210 npx playwright install --with-deps webkit || timeout 210 npx playwright install --with-deps webkit
+      - name: Existing real multi-port cargo, fleet fog, pursuit and repair
+        run: |
+          NAVAL_TARGET_ENGINE=webkit NAVAL_TARGET_ORIENTATION=portrait NAVAL_TARGET_QA_OUT="$RUNNER_TEMP/compat/naval" node scripts/naval-visible-contact-browser-qa.cjs
+          FLEET_CLOCK_ENGINE=webkit FLEET_CLOCK_ORIENTATION=portrait FLEET_CLOCK_QA_OUT="$RUNNER_TEMP/compat/repair" node scripts/fleet-repair-clock-browser-qa.cjs
+          TARGET_ENGINE=webkit TARGET_ORIENTATION=portrait TARGET_QA_OUT="$RUNNER_TEMP/compat/land" node scripts/direct-formation-target-browser-qa.cjs
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: landing-compatibility
+          path: ${{ runner.temp }}/compat
+  directed-fire:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - run: |
+          timeout 120 npm install --no-save --package-lock=false playwright || timeout 120 npm install --no-save --package-lock=false playwright
+          timeout 180 npx playwright install --with-deps ${{ matrix.engine }} || timeout 180 npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Actual server fog, range, selected damage, shared daily resources and mobile touch
+        env:
+          DIRECTED_FIRE_ENGINE: ${{ matrix.engine }}
+          DIRECTED_FIRE_ORIENTATION: portrait
+          DIRECTED_FIRE_QA_OUT: ${{ runner.temp }}/directed-fire
+        run: node scripts/directed-fire-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: directed-fire-${{ matrix.engine }}
+          path: ${{ runner.temp }}/directed-fire

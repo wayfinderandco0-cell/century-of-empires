@@ -1,0 +1,5 @@
+'use strict';
+// Exact inverse for historical phase-specific proofs only; production uses full current atlas.
+const assert=require('node:assert/strict'),proof=require('../data/russian-natural-rivers-1780-source.json');
+function preRussianHydroAtlas(atlas){const a=structuredClone(atlas),h=a.hydrography;const present=proof.features.map(f=>Object.hasOwn(h.rivers,f.name));if(!present.some(Boolean)){assert.ok(!a.sources.naturalEarthRussianRivers10m);for(const f of proof.features)assert.ok(!h.riverSourceOverrides?.[f.name]);return a;}assert.ok(present.every(Boolean),'both exact river features required');for(const f of proof.features){assert.deepEqual(h.rivers[f.name],f.displayedParts);assert.deepEqual(h.riverSourceOverrides[f.name],proof.overrides[f.name]);delete h.rivers[f.name];delete h.riverSourceOverrides[f.name];}assert.deepEqual(a.sources.naturalEarthRussianRivers10m,proof.sourceRecord);delete a.sources.naturalEarthRussianRivers10m;assert.ok(h.note.endsWith(proof.noteSuffix));h.note=h.note.slice(0,-proof.noteSuffix.length);return a;}
+module.exports={preRussianHydroAtlas};

@@ -11,7 +11,7 @@ function preInlandRegion(r){
 }
 function preInlandWorld(w){const snapshot=structuredClone(w);snapshot.regions=snapshot.regions.map(preInlandRegion);return snapshot;}
 function preInlandAtlas(atlas){
- const a=structuredClone(atlas),line=a.hydrography.rivers.Douro[0],start=line.findIndex(p=>p[0]===155.1&&p[1]===749.9);
+ const a=require('./russian-hydro-compat.cjs').preRussianHydroAtlas(atlas),line=a.hydrography.rivers.Douro[0],start=line.findIndex(p=>p[0]===155.1&&p[1]===749.9);
  assert.ok(start>=0);assert.deepEqual(line.slice(start,start+proof.displayNewSegment.length),proof.displayNewSegment);
  line.splice(start,proof.displayNewSegment.length,...proof.displayOldSegment);
  const suffix=' Porto–Viseu bounded Douro reach uses documented 1:10m Natural Earth physical river samples; no canals or synthetic river geometry.';

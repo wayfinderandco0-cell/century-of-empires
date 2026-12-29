@@ -28,7 +28,7 @@
   "hydrography": {
     "source": "naturalEarthRivers",
     "sourceSha256": "c607d9d7e7702827a7996fff6dc17b87a338c5ed3b52d12c402e0c9669cc7b56",
-    "note": "23 selected long-established natural rivers; reservoir centerlines and canals omitted; modern generalized river geometry approximate, not exact 1780 channel.",
+    "note": "23 selected long-established natural rivers; reservoir centerlines and canals omitted; modern generalized river geometry approximate, not exact 1780 channel. Porto–Viseu bounded Douro reach uses documented 1:10m Natural Earth physical river samples; no canals or synthetic river geometry.",
     "rivers": {
       "Danube": [
         [
@@ -2303,6 +2303,70 @@
           [
             145.01,
             750.05
+          ],
+          [
+            144.8281,
+            750.0731
+          ],
+          [
+            144.4637,
+            750.1795
+          ],
+          [
+            143.7494,
+            750.4548
+          ],
+          [
+            143.333,
+            750.5388
+          ],
+          [
+            142.862,
+            750.5792
+          ],
+          [
+            142.3875,
+            750.568
+          ],
+          [
+            141.9662,
+            750.4961
+          ],
+          [
+            141.6562,
+            750.3659
+          ],
+          [
+            141.08,
+            750.0416
+          ],
+          [
+            140.741,
+            749.9572
+          ],
+          [
+            140.2471,
+            749.9931
+          ],
+          [
+            137.8476,
+            750.8486
+          ],
+          [
+            134.8235,
+            751.4387
+          ],
+          [
+            134.1189,
+            751.4769
+          ],
+          [
+            131.6468,
+            751.3782
+          ],
+          [
+            130.8321,
+            751.4827
           ],
           [
             130.55,
@@ -6495,6 +6559,27 @@
       "title": "La France, divisée en provinces et en généralités, 1780 (BnF)",
       "url": "https://catalogue.bnf.fr/ark:/12148/cb406880510",
       "note": "1780 historical context; no protected scans, no modern boundary source substituted."
+    },
+    "naturalEarthDouro10m": {
+      "title": "Natural Earth 1:10m rivers and lake centerlines v5.0.0; Duero/Douro feature 1159116751",
+      "url": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-rivers-lake-centerlines/",
+      "download": "https://naturalearth.s3.amazonaws.com/10m_physical/ne_10m_rivers_lake_centerlines.zip",
+      "license": "Public domain per Natural Earth Terms of Use",
+      "sha256": "ded71b01870855ccfe19b51f2ec14c9bb48fae23c0e9f3c11974d426433b5c38"
+    },
+    "etopo2022Douro": {
+      "title": "NOAA NCEI ETOPO 2022 15 arc-second surface elevation model N45W015",
+      "url": "https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.ngdc.mgg.dem%3Aetopo_2022",
+      "download": "https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO2022/data/15s/15s_surface_elev_gtif/ETOPO_2022_v1_15s_N45W015_surface.tif",
+      "license": "CC0-1.0",
+      "sha256": "4accf0190b62f20c2adc1bf29bd4ee98ddd1be885745276f2476b0d941e0d195"
+    },
+    "etopo2022Alpine": {
+      "title": "NOAA NCEI ETOPO 2022 15 arc-second surface elevation model N60E000",
+      "url": "https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.ngdc.mgg.dem%3Aetopo_2022",
+      "download": "https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO2022/data/15s/15s_surface_elev_gtif/ETOPO_2022_v1_15s_N60E000_surface.tif",
+      "license": "CC0-1.0",
+      "sha256": "d69dbf93dcf2f11fb008a57223da41092921ea2f81ef6eeb1807d50609586557"
     }
   },
   "landmarks": [
@@ -78873,6 +78958,30 @@
       "source": "naturalEarth2",
       "assetSha256": "3567ce0412fc5b2112766a86f86a49701abf223034ce4c5e424daadba8489a26",
       "note": "Same pinned Natural Earth II generalized physical relief source, source-reprojected and subtly muted snow highlights; no modern political/infrastructure markings."
+    },
+    {
+      "path": "/assets/map/douro-upland-relief-1780.webp",
+      "x": 112,
+      "y": 719,
+      "width": 74,
+      "height": 74,
+      "pixelWidth": 296,
+      "pixelHeight": 296,
+      "source": "etopo2022Douro",
+      "assetSha256": "74cbea85e96069d58bc28e38de5639d2783368360d9a34ff17c51062987e994d",
+      "note": "Source-pinned physical elevation gradient, warm highlights and muted green-gray shadows, feathered edge and low alpha; modern measured relief is a geographic proxy only, not historical land cover or infrastructure."
+    },
+    {
+      "path": "/assets/map/alpine-corridor-relief-1780.webp",
+      "x": 550,
+      "y": 590,
+      "width": 154,
+      "height": 75,
+      "pixelWidth": 462,
+      "pixelHeight": 225,
+      "source": "etopo2022Alpine",
+      "assetSha256": "bd21133e87249d8d3a604cbcdcf728b2170cd7caa87efc89c73cd17c92bd9d6b",
+      "note": "Source-pinned physical elevation gradient, warm highlights and muted green-gray shadows, feathered edge and low alpha; modern measured relief is a geographic proxy only, not historical land cover or infrastructure."
     }
   ],
   "viewport": {

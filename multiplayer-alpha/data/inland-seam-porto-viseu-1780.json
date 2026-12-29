@@ -1,0 +1,171 @@
+{
+  "version": 1,
+  "referenceYear": 1780,
+  "regionIds": [
+    "porto",
+    "viseu"
+  ],
+  "feature": "Douro/Duero",
+  "featureId": "1159116751",
+  "sourceVersion": "5.0.0",
+  "dataset": "Natural Earth 1:10m rivers and lake centerlines",
+  "source": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-rivers-lake-centerlines/",
+  "zip": "https://naturalearth.s3.amazonaws.com/10m_physical/ne_10m_rivers_lake_centerlines.zip",
+  "zipSha256": "ded71b01870855ccfe19b51f2ec14c9bb48fae23c0e9f3c11974d426433b5c38",
+  "license": "Public domain Natural Earth",
+  "periodEvidence": [
+    "https://www.igeoe.pt/downloads/Mapas_das_Regioes_Portugal_t.pdf#page=29",
+    "https://contenido.ign.es/web/catalogo-cartoteca/resources/html/030971.html"
+  ],
+  "projectedSourcePoints": [
+    [
+      285,
+      130.8321,
+      751.4827
+    ],
+    [
+      286,
+      131.6468,
+      751.3782
+    ],
+    [
+      287,
+      134.1189,
+      751.4769
+    ],
+    [
+      288,
+      134.8235,
+      751.4387
+    ],
+    [
+      289,
+      137.8476,
+      750.8486
+    ],
+    [
+      290,
+      140.2471,
+      749.9931
+    ],
+    [
+      291,
+      140.741,
+      749.9572
+    ],
+    [
+      292,
+      141.08,
+      750.0416
+    ],
+    [
+      293,
+      141.6562,
+      750.3659
+    ],
+    [
+      294,
+      141.9662,
+      750.4961
+    ],
+    [
+      295,
+      142.3875,
+      750.568
+    ],
+    [
+      296,
+      142.862,
+      750.5792
+    ],
+    [
+      297,
+      143.333,
+      750.5388
+    ],
+    [
+      298,
+      143.7494,
+      750.4548
+    ],
+    [
+      299,
+      144.4637,
+      750.1795
+    ],
+    [
+      300,
+      144.8281,
+      750.0731
+    ]
+  ],
+  "selectedSeamIndices": [
+    290,
+    300
+  ],
+  "projection": {
+    "xScale": 24.79352226720648,
+    "xOffset": 334.7152226720648,
+    "yScale": -793.4130605061828,
+    "yOffset": 1376.8951281067657
+  },
+  "oldSeams": {
+    "porto": "128.47,757.90 L146.48,753.21",
+    "viseu": "146.48,753.21 L128.47,757.90"
+  },
+  "newSeams": {
+    "porto": "128.47,757.90 L137.4750,755.5550 L140.2471,749.9931 L140.7410,749.9572 L141.0800,750.0416 L141.6562,750.3659 L141.9662,750.4961 L142.3875,750.5680 L142.8620,750.5792 L143.3330,750.5388 L143.7494,750.4548 L144.4637,750.1795 L144.8281,750.0731 L146.48,753.21",
+    "viseu": "146.48,753.21 L144.8281,750.0731 L144.4637,750.1795 L143.7494,750.4548 L143.3330,750.5388 L142.8620,750.5792 L142.3875,750.5680 L141.9662,750.4961 L141.6562,750.3659 L141.0800,750.0416 L140.7410,749.9572 L140.2471,749.9931 L137.4750,755.5550 L128.47,757.90"
+  },
+  "beforeRegions": [
+    {
+      "id": "porto",
+      "name": "Porto",
+      "owner": "PT",
+      "lat": 41.15,
+      "lon": -8.61,
+      "x": 121.24,
+      "y": 750.63,
+      "path": "M133.20,703.31 L101.83,715.61 L111.96,723.80 L110.71,737.12 L111.80,743.37 L116.76,750.00 L117.31,757.77 L115.66,761.24 L128.47,757.90 L146.48,753.21 L142.62,741.41 L141.77,727.75 L137.64,714.95Z",
+      "terrain": "plains",
+      "resource": "food",
+      "neighbors": [
+        "viseu",
+        "coimbra",
+        "braganca"
+      ],
+      "baseYield": 1,
+      "territoryWeight": 0.295221
+    },
+    {
+      "id": "viseu",
+      "name": "Viseu",
+      "owner": "PT",
+      "lat": 40.66,
+      "lon": -7.91,
+      "x": 138.59,
+      "y": 759.6,
+      "path": "M153.72,784.27 L182.16,756.81 L183.62,743.54 L181.54,743.25 L179.90,743.88 L178.78,745.00 L175.96,746.47 L171.92,747.80 L168.84,749.44 L166.72,751.40 L164.07,752.24 L160.88,751.94 L159.06,751.31 L158.59,750.34 L155.10,749.90 L146.48,750.03 L146.48,753.21 L128.47,757.90 L132.69,763.04 L136.90,768.85 L139.33,775.79 L143.24,781.13 L153.72,784.27Z",
+      "terrain": "plains",
+      "resource": "food",
+      "neighbors": [
+        "seville",
+        "porto",
+        "toledo",
+        "coimbra",
+        "evora",
+        "braganca"
+      ],
+      "baseYield": 1,
+      "territoryWeight": 0.234884,
+      "splitFrom": "coimbra",
+      "history": {
+        "district": "Beira, Portugal",
+        "year": 1750,
+        "source": "https://www.visitportugal.com/en/NR/exeres/2EAF7385-0513-485B-B138-100FD28F4083",
+        "evidence": "Historic city and first-half eighteenth-century baroque residence; 1778 Tomás López Portugal."
+      }
+    }
+  ],
+  "notes": "Bounded same-owner inland seam refinement only, old tripoints fixed and first half of old seam retained; final source reach not a complete surveyed 1780 river boundary. No HydroBASINS material incorporated. No town, route, economy, ownership or territory ID change."
+}

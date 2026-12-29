@@ -1,6 +1,6 @@
 'use strict';
 const geography=require('./data/land-travel-geography-1780.json');
-const extraLandLinks=require('./data/jutland-road-1780.json').links;
+const extraLandLinks={...require('./data/jutland-road-1780.json').links,...require('./data/continental-road-additions-1780.json').links};
 const pair=(a,b)=>[a,b].sort().join(':');
 // Preserve territorial/political adjacency and original town anchors. New graph is movement-only.
 function applyLandTravelGeography(world){

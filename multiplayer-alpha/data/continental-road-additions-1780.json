@@ -1,0 +1,98 @@
+{
+  "referenceYear": 1780,
+  "policy": "Generalized strategic dry intercity movement links within existing legal adjacent sector pairs, plausible period road corridors rather than surveyed historic centerlines. No inferred ownership transfers, new land, sea-lane edits, or modern bridge/canal claims.",
+  "links": {
+    "breda:nijmegen": {
+      "from": "breda",
+      "to": "nijmegen",
+      "description": "Unpaved Brabant east–west corridor via Tilburg/Den Bosch, not paved 19th-century road; short bend remains within Breda and Nijmegen sectors.",
+      "source": [
+        "https://erfgoedbrabantverhalen.nl/verhalen/artikel/infrastructuur-in-brabant/",
+        "https://www.dbnl.org/tekst/sten009monu02_01/sten009monu02_01_0006.php"
+      ],
+      "verification": {
+        "drySamplesAt025": 1252,
+        "properCoastCrossings": 0,
+        "thirdSectorSamples": 0
+      },
+      "waypoints": [
+        {
+          "x": 459,
+          "y": 541.85
+        },
+        {
+          "x": 464,
+          "y": 543.5
+        },
+        {
+          "x": 466.8,
+          "y": 544.35
+        },
+        {
+          "x": 468,
+          "y": 544.5
+        },
+        {
+          "x": 469.3,
+          "y": 543.65
+        },
+        {
+          "x": 473,
+          "y": 540.4
+        },
+        {
+          "x": 476.5,
+          "y": 537.5
+        }
+      ]
+    },
+    "constantinople:varna": {
+      "from": "constantinople",
+      "to": "varna",
+      "description": "Continental Ottoman Thracian/Black Sea road corridor, starts at existing European-side Constantinople access anchor. Does not cross Bosporus or enter Black Sea.",
+      "source": [
+        "https://culturalegnatia.culture.gov.gr/en/the-via-egnatia-through-the-ages/",
+        "https://www.degruyterbrill.com/document/doi/10.1515/9789633867549-004/html"
+      ],
+      "verification": {
+        "drySamplesAt025": 2181,
+        "properCoastCrossings": 0,
+        "thirdSectorSamples": 0
+      },
+      "waypoints": [
+        {
+          "x": 1044,
+          "y": 747.35
+        },
+        {
+          "x": 1037,
+          "y": 744.4
+        },
+        {
+          "x": 1031.5,
+          "y": 742
+        },
+        {
+          "x": 1027.7,
+          "y": 736
+        },
+        {
+          "x": 1023.5,
+          "y": 729
+        },
+        {
+          "x": 1020.5,
+          "y": 724
+        },
+        {
+          "x": 1022.5,
+          "y": 720.1
+        },
+        {
+          "x": 1024.6,
+          "y": 716.3
+        }
+      ]
+    }
+  }
+}

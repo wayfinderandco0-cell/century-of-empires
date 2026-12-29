@@ -1,0 +1,90 @@
+name: Continental road additions mobile QA
+on:
+  push:
+    branches: [dot/continental-road-additions, dot/continental-road-integrated-temp]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm test
+  mobile:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - engine: chromium
+            orientation: landscape
+          - engine: webkit
+            orientation: portrait
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install browser
+        run: |
+          timeout 120 npm install --no-save --package-lock=false playwright || timeout 120 npm install --no-save --package-lock=false playwright
+          timeout 210 npx playwright install --with-deps ${{ matrix.engine }} || timeout 210 npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Actual Breda and Varna route gameplay
+        env:
+          CONTINENTAL_ENGINE: ${{ matrix.engine }}
+          CONTINENTAL_ORIENTATION: ${{ matrix.orientation }}
+          CONTINENTAL_QA_OUT: ${{ runner.temp }}/continental
+        run: node scripts/continental-road-additions-browser-qa.cjs
+      - name: Actual Jutland mainland movement, permissions, and restart
+        env:
+          JUTLAND_ENGINE: ${{ matrix.engine }}
+          JUTLAND_ORIENTATION: ${{ matrix.orientation }}
+          JUTLAND_QA_OUT: ${{ runner.temp }}/jutland
+        run: node scripts/jutland-road-browser-qa.cjs
+      - name: Full map road renderer and existing dry movement
+        run: |
+          ROAD_QA_OUT="$RUNNER_TEMP/roads" ROAD_ENGINE=${{ matrix.engine }} ROAD_ORIENTATION=${{ matrix.orientation }} node scripts/visible-natural-road-network-browser-qa.cjs
+          DRY_TRAVEL_QA_OUT="$RUNNER_TEMP/dry" DRY_TRAVEL_ENGINE=${{ matrix.engine }} DRY_TRAVEL_ORIENTATION=${{ matrix.orientation }} node scripts/dry-land-travel-browser-qa.cjs
+      - name: Preserve integrated natural gameplay sectors and capture
+        run: |
+          for sector in Horyn Lim; do SECTOR="$sector" SECTOR_QA_OUT="$RUNNER_TEMP/horyn-lim/$sector" SECTOR_ENGINE=${{ matrix.engine }} SECTOR_ORIENTATION=${{ matrix.orientation }} node scripts/horyn-lim-sector-browser-qa.cjs; done
+          DON_SECTOR_QA_OUT="$RUNNER_TEMP/don" DON_ENGINE=${{ matrix.engine }} DON_ORIENTATION=${{ matrix.orientation }} node scripts/upper-don-gameplay-sector-browser-qa.cjs
+      - name: Preserve actual moving controls and naval clarity
+        env:
+          LOD_ENGINE: ${{ matrix.engine }}
+          LOD_ORIENTATION: ${{ matrix.orientation }}
+          MOVING_QA_OUT: ${{ runner.temp }}/moving
+          LOD_QA_OUT: ${{ runner.temp }}/naval-clarity
+        run: |
+          node scripts/moving-orders-browser-qa.cjs
+          node scripts/naval-course-clarity-browser-qa.cjs
+      - name: Preserve allied battle and commander controls
+        run: |
+          MULTI_BATTLE_QA_OUT="$RUNNER_TEMP/offense" MULTI_BATTLE_ENGINE=${{ matrix.engine }} MULTI_BATTLE_ORIENTATION=${{ matrix.orientation }} node scripts/allied-battle-join-browser-qa.cjs
+          MULTI_BATTLE_QA_OUT="$RUNNER_TEMP/defense" MULTI_BATTLE_ENGINE=${{ matrix.engine }} MULTI_BATTLE_ORIENTATION=${{ matrix.orientation }} node scripts/compatible-land-battle-browser-qa.cjs
+          COMMANDER_ENGINE=${{ matrix.engine }} node scripts/attached-commanders-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: continental-roads-${{ matrix.engine }}-${{ matrix.orientation }}
+          path: |
+            ${{ runner.temp }}/continental
+            ${{ runner.temp }}/jutland
+            ${{ runner.temp }}/roads
+            ${{ runner.temp }}/dry
+            ${{ runner.temp }}/horyn-lim
+            ${{ runner.temp }}/don
+            ${{ runner.temp }}/moving
+            ${{ runner.temp }}/naval-clarity
+            ${{ runner.temp }}/offense
+            ${{ runner.temp }}/defense

@@ -1,0 +1,52 @@
+name: Kaluga–Tula local historical seam proof
+on:
+  push:
+    branches: [dot/kaluga-tula-local-seam]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm test
+  mobile:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - engine: webkit
+            orientation: portrait
+          - engine: chromium
+            orientation: landscape
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install browser (retry transient dependency installs)
+        run: |
+          timeout 120 npm install --no-save --package-lock=false playwright || timeout 120 npm install --no-save --package-lock=false playwright
+          timeout 210 npx playwright install --with-deps ${{ matrix.engine }} || timeout 210 npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Actual 1770s seam before and after; mobile touch, route and opposite-side capture, restart
+        env:
+          KALUGA_ENGINE: ${{ matrix.engine }}
+          KALUGA_ORIENTATION: ${{ matrix.orientation }}
+          KALUGA_QA_OUT: ${{ runner.temp }}/kaluga
+        run: node scripts/kaluga-tula-seam-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: kaluga-seam-${{ matrix.engine }}-${{ matrix.orientation }}
+          path: ${{ runner.temp }}/kaluga

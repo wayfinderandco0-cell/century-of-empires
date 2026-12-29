@@ -238,7 +238,7 @@ function landTownReference(info){
 }
 function connectedLandSite(info,x,y){
  const ref=landTownReference(info);if(!ref)return false;const key=x.toFixed(3)+':'+y.toFixed(3);if(info.connected.has(key))return info.connected.get(key);
- const n=Math.max(1,Math.ceil(Math.hypot(x-ref.x,y-ref.y)/1.25));let dry=true;for(let i=0;i<=n;i++){const t=i/n;if(!groundedPoint(null,ref.x+(x-ref.x)*t,ref.y+(y-ref.y)*t)){dry=false;break;}}
+ const n=Math.max(1,Math.ceil(Math.hypot(x-ref.x,y-ref.y)/.75));let dry=true;for(let i=0;i<=n;i++){const t=i/n;if(!groundedPoint(null,ref.x+(x-ref.x)*t,ref.y+(y-ref.y)*t)){dry=false;break;}}
  if(info.connected.size>7000)info.connected.clear();info.connected.set(key,dry);return dry;
 }
 function groundedFootprint(info,x,y,scale,profile){const foot=profile===LAND_FEET||profile===LAND_FULL?15*scale:0;if(!groundedPoint(info,x,y+foot)||!profile.every(([dx,dy])=>groundedPoint(null,x+dx*scale,y+dy*scale)))return false;return connectedLandSite(info,x,y)&&connectedLandSite(info,x,y+foot);}

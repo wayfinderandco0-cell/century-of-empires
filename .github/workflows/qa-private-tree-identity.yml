@@ -1,0 +1,19 @@
+name: Exact candidate Git tree identity
+on:
+  push:
+    branches: [dot/private-moving-tree-audit]
+permissions:
+  contents: read
+jobs:
+  tree:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - name: Print immutable base and candidate tree
+        run: |
+          git show -s --format='BASE %H %T' d8f679ba4d279904d2b6e586da1f67cdb614d1f5
+          git show -s --format='HEAD %H %T' 43cd6c1ab45be309541a7d9cd2e71e9fedf0a85d
+          git diff --name-status d8f679ba4d279904d2b6e586da1f67cdb614d1f5 43cd6c1ab45be309541a7d9cd2e71e9fedf0a85d
+          git diff --exit-code 43cd6c1ab45be309541a7d9cd2e71e9fedf0a85d -- multiplayer-alpha

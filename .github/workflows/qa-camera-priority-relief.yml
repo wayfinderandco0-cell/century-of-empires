@@ -1,0 +1,48 @@
+name: Camera-priority regional relief controlled comparison
+on:
+  push:
+    branches: [dot/camera-priority-relief-prototype]
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - run: npm test
+  paired:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 22
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: 9817c4100dc67fec8440b91da5fee95dfcf6a3cd
+          path: baseline-source
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Exact runtime #180 and candidate
+        run: |
+          test "$(git hash-object multiplayer-alpha/public/index.html)" = 79a13da0e1d97a624dcf9ddd4fc7cee505299680
+          test "$(git hash-object multiplayer-alpha/server.js)" = 780feb19f629386bc2980fa5ba9b94e724ef7b44
+          test "$(git hash-object multiplayer-alpha/data/route-atlas-1780.json)" = c37fa2aa2b85cf66a11bf228211f8d484f06e312
+          test "$(git hash-object baseline-source/multiplayer-alpha/public/index.html)" = d8f6fe6dacdacf388487233ba3992aa10d070857
+      - name: Install browser
+        working-directory: multiplayer-alpha
+        run: |
+          timeout 120 npm install --no-save --package-lock=false playwright || timeout 120 npm install --no-save --package-lock=false playwright
+          timeout 210 npx playwright install --with-deps ${{ matrix.engine }} || timeout 210 npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Actual GB/AT default camera local and controlled slow shared image channel, pan fade and full overview
+        working-directory: multiplayer-alpha
+        env:
+          PERF_ENGINE: ${{ matrix.engine }}
+        run: node scripts/qa-camera-priority-relief.cjs ../baseline-source/multiplayer-alpha

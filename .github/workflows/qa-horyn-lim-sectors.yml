@@ -1,0 +1,59 @@
+name: Natural Horyn and Lim gameplay sectors
+on:
+  push:
+    branches: [dot/horyn-lim-natural-sectors]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm test
+  mobile:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - engine: webkit
+            orientation: portrait
+          - engine: chromium
+            orientation: landscape
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install browser
+        run: |
+          timeout 120 npm install --no-save --package-lock=false playwright || timeout 120 npm install --no-save --package-lock=false playwright
+          timeout 210 npx playwright install --with-deps ${{ matrix.engine }} || timeout 210 npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Actual Horyn and Lim before/after captures and restart
+        run: |
+          SECTOR=Horyn SECTOR_ENGINE=${{ matrix.engine }} SECTOR_ORIENTATION=${{ matrix.orientation }} SECTOR_QA_OUT="$RUNNER_TEMP/horyn" node scripts/horyn-lim-sector-browser-qa.cjs
+          SECTOR=Lim SECTOR_ENGINE=${{ matrix.engine }} SECTOR_ORIENTATION=${{ matrix.orientation }} SECTOR_QA_OUT="$RUNNER_TEMP/lim" node scripts/horyn-lim-sector-browser-qa.cjs
+      - name: Preserve actual approved Upper Don capture, ETA and geometry
+        env:
+          DON_ENGINE: ${{ matrix.engine }}
+          DON_ORIENTATION: ${{ matrix.orientation }}
+          DON_SECTOR_QA_OUT: ${{ runner.temp }}/don
+        run: node scripts/upper-don-gameplay-sector-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: horyn-lim-${{ matrix.engine }}-${{ matrix.orientation }}
+          path: |
+            ${{ runner.temp }}/horyn
+            ${{ runner.temp }}/lim
+            ${{ runner.temp }}/don

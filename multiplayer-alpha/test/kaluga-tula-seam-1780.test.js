@@ -1,5 +1,5 @@
 'use strict';
-const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),world=require('./nara-seam-compat.cjs').preNaraWorld(require('./don-sector-compat.cjs').preDonWorld(require('../data/world.json'))),proof=require('../data/kaluga-tula-seam-1780-source.json'),{preKalugaWorld}=require('./kaluga-seam-compat.cjs'),{makeWaterMask}=require('../scripts/generate-atlantic-access-1780.cjs');
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),world=require('./nara-seam-compat.cjs').preNaraWorld(require('./don-sector-compat.cjs').preDonWorld(require('./horyn-lim-sector-compat.cjs').preInlandWorld(require('../data/world.json')))),proof=require('../data/kaluga-tula-seam-1780-source.json'),{preKalugaWorld}=require('./kaluga-seam-compat.cjs'),{makeWaterMask}=require('../scripts/generate-atlantic-access-1780.cjs');
 const blob=b=>crypto.createHash('sha1').update(Buffer.concat([Buffer.from('blob '+b.length+'\0'),b])).digest('hex');
 const file=p=>fs.readFileSync(path.join(__dirname,'..',p));
 const points=d=>[...d.matchAll(/(-?[\d.]+),(-?[\d.]+)/g)].map(m=>[+m[1],+m[2]]);

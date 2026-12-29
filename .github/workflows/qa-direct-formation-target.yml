@@ -1,0 +1,71 @@
+name: Direct visible formation attack QA
+on:
+  push:
+    branches: [dot/direct-visible-formation-target]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  actual:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+        orientation: [portrait, landscape]
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          timeout 120 npm install --no-save --package-lock=false playwright || timeout 120 npm install --no-save --package-lock=false playwright
+          timeout 180 npx playwright install --with-deps ${{ matrix.engine }} || timeout 180 npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Actual mobile formation selection, contact, interposition, fog and route authority
+        env:
+          TARGET_ENGINE: ${{ matrix.engine }}
+          TARGET_ORIENTATION: ${{ matrix.orientation }}
+          TARGET_QA_OUT: ${{ runner.temp }}/target
+        run: node scripts/direct-formation-target-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: direct-target-${{ matrix.engine }}-${{ matrix.orientation }}
+          path: ${{ runner.temp }}/target
+  compatibility:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          timeout 120 npm install --no-save --package-lock=false playwright || timeout 120 npm install --no-save --package-lock=false playwright
+          timeout 240 npx playwright install --with-deps chromium webkit || timeout 240 npx playwright install --with-deps chromium webkit
+      - name: Existing neutral consent, actual Warsaw reroute and group/expiry
+        env:
+          WAR_ENGINE: webkit
+          WAR_ORIENTATION: portrait
+          WAR_QA_OUT: ${{ runner.temp }}/compat/war
+        run: node scripts/neutral-land-war-consent-browser-qa.cjs
+      - name: Existing actual land permission and redirects
+        env:
+          ROUTE_PERMISSION_QA_OUT: ${{ runner.temp }}/compat/permissions
+        run: node scripts/land-route-permissions-browser-qa.cjs
+      - name: Existing command drafts and group movement
+        env:
+          DRAFT_QA_OUT: ${{ runner.temp }}/compat/drafts
+        run: node scripts/command-draft-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: direct-target-compat
+          path: ${{ runner.temp }}/compat

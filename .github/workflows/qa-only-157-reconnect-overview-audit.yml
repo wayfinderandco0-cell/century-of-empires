@@ -1,0 +1,46 @@
+name: QA-only exact #157 saved campaigns and rendering overhead
+on:
+  push:
+    branches: [dot/QA-only-157-reconnect-overview-audit]
+permissions:
+  contents: read
+jobs:
+  saved-campaign:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Confirm exact live runtime
+        run: |
+          test "$(git hash-object public/index.html)" = d12755ab97690cdddd85108fce0b39c9bfcb0f03
+          test "$(git hash-object server.js)" = 97f452816640b19850358184c3758a403503ff79
+      - run: node scripts/qa-only-157-reconnect-audit.cjs
+  mobile-timing:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Confirm exact live runtime
+        run: |
+          test "$(git hash-object public/index.html)" = d12755ab97690cdddd85108fce0b39c9bfcb0f03
+          test "$(git hash-object server.js)" = 97f452816640b19850358184c3758a403503ff79
+      - run: |
+          timeout 120 npm install --no-save --package-lock=false playwright || timeout 120 npm install --no-save --package-lock=false playwright
+          timeout 210 npx playwright install --with-deps ${{ matrix.engine }} || timeout 210 npx playwright install --with-deps ${{ matrix.engine }}
+      - env:
+          PERF_ENGINE: ${{ matrix.engine }}
+        run: node scripts/qa-only-157-road-performance.cjs

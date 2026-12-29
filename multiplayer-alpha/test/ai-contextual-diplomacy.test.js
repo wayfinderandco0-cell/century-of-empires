@@ -37,6 +37,8 @@ test('Armed Neutrality is a real observed neutral-commerce pressure event, unila
  s.historicalEvents(DAY);s.historicalEvents(DAY);s.historicalEvents(DAY+1);
  assert.equal(s.relation('RU','GB'),initial-6);assert.equal(s.relation('GB','RU'),other);
  assert.equal(historicNews(g).length,1);assert.deepEqual(g.historicalEventsSeen,['armed-neutrality']);
+ // The public historical headline must never disclose the contact's identity, port, route or cargo.
+ const news=historicNews(g)[0];assert.deepEqual(Object.keys(news).sort(),['art','at','campaignDay','historical','message']);assert.equal(news.message,'Russian neutrality concerns over disruption to neutral trade.');assert.ok(!JSON.stringify(news).includes(port));
  assert.equal(JSON.stringify(g.wars),wars);assert.equal(JSON.stringify(g.treaties),treaties);assert.equal(JSON.stringify(g.alliances||[]),alliances);
  s.save();s=loadServer();s.historicalEvents(DAY+2);assert.equal(s.relation('RU','GB'),initial-6);assert.equal(historicNews(s.get()).length,1);
 });

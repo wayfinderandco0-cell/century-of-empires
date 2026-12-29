@@ -1,0 +1,14 @@
+# Restrained Carpathian–Danube interior physical relief
+
+This display-only art pilot fills the southeastern interior gap next to the existing Bohemian–Moravian tile. The measured arc of mountains and Pannonian basin are discernible at close and medium zoom, but shading is subordinate to towns, actual roads, formations and political borders. It deliberately introduces no historical territorial boundary, no new territory, and no change to any terrain/owner/resource/route/mechanics records. Political borders cannot be inferred from mountain ridges.
+
+## Geographic source and rendering
+
+[NOAA NCEI ETOPO 2022](https://doi.org/10.25921/fd45-gt74), 15 arc-second WGS84 surface elevation tile N60E015, CC0 1.0; source SHA-256 pinned and reused from the existing Bohemian relief entry. The geographic extent is 17.718°–26.833° E, 45.133°–50.370° N, projected into the unchanged atlas at (774,567)–(1000,675). [State Nature Conservancy Slovakia geographic context](https://www.sopsr.sk/files/transgreen/Dokument_2_Guidelines_final_small.pdf#page=43) and [Carpathian Basin physical geography research](https://link.springer.com/article/10.1007/s10963-018-9115-1) explain the mountain arc and adjacent basin; no modern illustrated map is incorporated.
+
+The 565×270 WebP asset is 109,512 bytes, source-projected with warm highlights and green-gray shadows, alpha 0–48, 14-unit feather and all four outer edges exactly transparent. It does not overlap earlier Bohemian or Alpine regional artwork. Modern measured elevation is a reasonable physical proxy, not proof of 1780 vegetation, reservoirs, roads, or political borders. The existing broad relief remains the base; the new detail uses the unchanged deferred loader after the map is ready, with no eager startup request. New and old optional asset failures leave the base map interactive and do not retry.
+
+The full source record is data/carpathian-danube-relief-1780-source.json. The regeneration script uses the exact prior source tile, projection and hash. Current exact runtime delta: one atlas metadata entry, one optional WebP asset and one server public asset allowlist entry. The exact world, land travel, authored/terrain road records, existing atlas features, UI and battle mechanics are unchanged. The actual paired mobile test uses an existing Budapest–Krakow dry route for opposing captures, verifies all 122 DOM region paths, legal movement, fog, production, save/restart, one optional load after map ready, alpha-edge decode, visual fade and image failure handling. No live orders or claims are used.
+
+## Combined replay
+Both independently verified display layers are composed on exact #167. Severn is an additional Natural Earth British river source, not terrain or a road. All Finnish region paths/rivers remain unchanged; both additions strictly reverse to exact #167 world/atlas/runtime hashes.

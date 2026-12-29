@@ -9,7 +9,7 @@ const area=p=>Math.abs(p.slice(1).reduce((a,q,i)=>a+p[i][0]*q[1]-q[0]*p[i][1],0)
 const o=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);
 const crosses=(a,b,c,d)=>o(a,b,c)*o(a,b,d)<-1e-9&&o(c,d,a)*o(c,d,b)<-1e-9;
 test('1770s Kaluga–Tula local I–K trace exactly reproduces paired source polygons, restores exact prior world and preserves every other record',()=>{
- const old=preKalugaWorld(world);const baseWorld=require('./inland-compat.cjs').preInlandWorld(old);assert.equal(blob(Buffer.from(JSON.stringify(baseWorld,null,2)+'\n')),proof.base.world);
+ const old=preKalugaWorld(world);const baseWorld=require('./bohemian-compat.cjs').preBohemianWorld(require('./inland-compat.cjs').preInlandWorld(old));assert.equal(blob(Buffer.from(JSON.stringify(baseWorld,null,2)+'\n')),proof.base.world);
  const baseAtlas=require('./drina-compat.cjs').preDrinaAtlas(require('./inland-compat.cjs').preInlandAtlas(JSON.parse(file('data/route-atlas-1780.json'))));assert.equal(blob(Buffer.from(JSON.stringify(baseAtlas,null,2)+'\n')),proof.base.atlas);
  for(const [f,h] of [['data/terrain-land-routes-1780.json',proof.base.terrain],['data/land-travel-geography-1780.json',proof.base.landTravel]])assert.equal(blob(file(f)),h);
  const {registration:r}=proof,{projection:p}=r,xy=([x,y])=>{const lon=36.3333333333+(x-r.ferroX36_333)/r.scalePxPerLon+r.offset[0],lat=55-(y-r.y55)/r.scalePxPerLat+r.offset[1];return [+(p.xOffset+p.xScale*lon).toFixed(2),+(p.yOffset+p.yScale*Math.log(Math.tan(Math.PI/4+lat*Math.PI/360))).toFixed(2)]};

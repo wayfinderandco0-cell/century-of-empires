@@ -1,0 +1,492 @@
+{
+  "version": 1,
+  "referenceYear": 1780,
+  "scope": "Bounded local same-Habsburg gameplay province approximation, independently traced historical Bohemia–Moravia jurisdiction, not the full historic border. Two explicit seams to existing geometry; no city, owner, resource, economy, route, or other region changes.",
+  "base": {
+    "commit": "768841f17d383c17be5e6f7ab980e2cf8c122453",
+    "world": "9c28880fae84823139f995e18a400b2e27012fa8",
+    "atlas": "8cee9d4626851b8ddd0d6359cd74cf695cb6f7ed",
+    "terrain": "0e5174e9a8931977d699b32f18693943088a8d96",
+    "landTravel": "1b6d84afbd0446957949fb083b0853e785595d5d",
+    "server": "3fbd17c03eb9c040042c78a9c8f322b0f329ff38",
+    "ui": "d8f6fe6dacdacf388487233ba3992aa10d070857"
+  },
+  "regions": [
+    "prague",
+    "brno"
+  ],
+  "source": {
+    "title": "Carte topographique d'Allemagne contenant les cercles de Czasslau, et de Chrudin, de la Boheme, les cercles de Olmütz, de Iglau, de Brunn, et de Znaim du margraviat de Mæhren",
+    "author": "Johann Wilhelm Abraham Jäger; Heinrich Hugo Coentgen",
+    "date": 1789,
+    "scale": "1:210,000",
+    "institution": "Universitätsbibliothek Bern, Ryhiner collection, MUE Ryh 4312:53",
+    "doi": "https://doi.org/10.3931/e-rara-121342",
+    "license": "Public Domain Mark 1.0",
+    "scan": "https://www.e-rara.ch/i3f/v20/29478755/full/2500,/0/default.jpg",
+    "scanSha256": "04be9b678a3f3fab9b0a77539d8349c755c8c4926ea16323e5c0e6fd268cb007",
+    "scanDimensions": [
+      2500,
+      2276
+    ],
+    "method": "Local manually digitized dark center of the red/green provincial outline southwest of Iglau, visually corroborated by period Bechin and Czaslau sheets. Coordinates are research approximation, not cadastral precision."
+  },
+  "corroboration": [
+    {
+      "title": "Regni Bohemiæ circulus Bechinensis",
+      "author": "Johann Christoph Müller / Homann heirs",
+      "date": 1773,
+      "scale": "1:270,000",
+      "institution": "Universitätsbibliothek Bern MUE Ryh 8620:12",
+      "doi": "https://doi.org/10.3931/e-rara-131644",
+      "license": "Public Domain Mark 1.0",
+      "scan": "https://www.e-rara.ch/i3f/v20/29887971/full/2500,/0/default.jpg",
+      "scanSha256": "ae145e6b1315358523e3d95389b22333e98e2bd2edfa908b384c2e4403fc29ce"
+    },
+    {
+      "title": "Regni Bohemiæ circulus Czaslaviensis",
+      "author": "Johann Christoph Müller / Homann heirs",
+      "date": 1773,
+      "scale": "1:190,000",
+      "institution": "Universitätsbibliothek Bern MUE Ryh 8620:10",
+      "doi": "https://doi.org/10.3931/e-rara-131413",
+      "license": "Public Domain Mark 1.0",
+      "scan": "https://www.e-rara.ch/i3f/v20/29887278/full/2500,/0/default.jpg",
+      "scanSha256": "3d274fcdb7ea71f0a1c03b2e8beba6960dc3ef5dfa508478c33fc45c0f5c58aa"
+    },
+    {
+      "title": "Intensive woodland management in the Middle Ages: spatial modelling based on archival data",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5424077/",
+      "year": 2015,
+      "note": "Historical geography corroborates longstanding Bohemian–Moravian regional boundary; no modern vector geometry imported."
+    }
+  ],
+  "registration": {
+    "method": "Least-squares two-dimensional affine local town-center controls to WGS84; 0.43 km RMS on five local controls, not whole-map accuracy",
+    "gazetteer": "https://www.geonames.org/",
+    "gazetteerLicense": "CC BY (attribution GeoNames)",
+    "download": "https://download.geonames.org/export/dump/CZ.zip",
+    "downloadSha256": "eba44198a4c3ed91be554cc19f5f734c51aa1e67911a268ac651adf1795ce6bf",
+    "controls": [
+      [
+        "Pelhřimov",
+        3068445,
+        [
+          316,
+          1078
+        ],
+        [
+          15.22336,
+          49.43134
+        ]
+      ],
+      [
+        "Jihlava",
+        3074199,
+        [
+          720,
+          1143
+        ],
+        [
+          15.59124,
+          49.3961
+        ]
+      ],
+      [
+        "Telč",
+        3064316,
+        [
+          603,
+          1520
+        ],
+        [
+          15.45275,
+          49.18418
+        ]
+      ],
+      [
+        "Polná",
+        3067870,
+        [
+          842,
+          974
+        ],
+        [
+          15.71881,
+          49.487
+        ]
+      ],
+      [
+        "Počátky",
+        3068140,
+        [
+          348,
+          1370
+        ],
+        [
+          15.24022,
+          49.2602
+        ]
+      ]
+    ],
+    "affine": [
+      [
+        0.0009152796353485751,
+        0.0000051119506640261345
+      ],
+      [
+        -0.00007663439423974926,
+        -0.000560899320145393
+      ],
+      [
+        15.020674840109558,
+        50.03148613093126
+      ]
+    ],
+    "rmsKm": 0.42553342384169135,
+    "projection": {
+      "xScale": 24.79352226720648,
+      "xOffset": 334.7152226720648,
+      "yScale": -793.4130605061828,
+      "yOffset": 1376.8951281067657,
+      "fitMaxError": [
+        0.013,
+        0.01
+      ]
+    }
+  },
+  "sourcePixelTrace": [
+    [
+      507,
+      1282
+    ],
+    [
+      523,
+      1273
+    ],
+    [
+      541,
+      1265
+    ],
+    [
+      558,
+      1256
+    ],
+    [
+      571,
+      1241
+    ],
+    [
+      582,
+      1220
+    ],
+    [
+      584,
+      1204
+    ],
+    [
+      589,
+      1195
+    ],
+    [
+      597,
+      1186
+    ],
+    [
+      608,
+      1177
+    ]
+  ],
+  "sourceMapTrace": [
+    [
+      716.2,
+      589.659
+    ],
+    [
+      716.58,
+      589.55
+    ],
+    [
+      717.004,
+      589.453
+    ],
+    [
+      717.407,
+      589.344
+    ],
+    [
+      717.73,
+      589.163
+    ],
+    [
+      718.02,
+      588.912
+    ],
+    [
+      718.096,
+      588.721
+    ],
+    [
+      718.226,
+      588.613
+    ],
+    [
+      718.425,
+      588.505
+    ],
+    [
+      718.692,
+      588.396
+    ]
+  ],
+  "oldSharedEdge": [
+    [
+      715.42,
+      594.43
+    ],
+    [
+      725.76,
+      564.72
+    ]
+  ],
+  "firstJoin": [
+    716.683352,
+    590.8
+  ],
+  "rejoin": [
+    718.127681,
+    586.65
+  ],
+  "seam": [
+    [
+      715.42,
+      594.43
+    ],
+    [
+      716.683352,
+      590.8
+    ],
+    [
+      716.2,
+      589.659
+    ],
+    [
+      716.58,
+      589.55
+    ],
+    [
+      717.004,
+      589.453
+    ],
+    [
+      717.407,
+      589.344
+    ],
+    [
+      717.73,
+      589.163
+    ],
+    [
+      718.02,
+      588.912
+    ],
+    [
+      718.096,
+      588.721
+    ],
+    [
+      718.226,
+      588.613
+    ],
+    [
+      718.425,
+      588.505
+    ],
+    [
+      718.692,
+      588.396
+    ],
+    [
+      718.127681,
+      586.65
+    ],
+    [
+      725.76,
+      564.72
+    ]
+  ],
+  "oldPaths": {
+    "prague": "M687.37,605.87 L692.72,609.68 L707.80,603.69 L715.42,594.43 L725.76,564.72 L720.61,549.89 L677.46,547.32 L672.19,549.81 L672.12,549.86 L687.37,605.87Z",
+    "brno": "M715.42,594.43 L775.57,611.66 L789.12,588.62 L787.32,580.62 L725.76,564.72 L715.42,594.43Z"
+  },
+  "newPaths": {
+    "prague": "M687.37,605.87 L692.72,609.68 L707.80,603.69 L715.42,594.43 L716.683352,590.8 L716.2,589.659 L716.58,589.55 L717.004,589.453 L717.407,589.344 L717.73,589.163 L718.02,588.912 L718.096,588.721 L718.226,588.613 L718.425,588.505 L718.692,588.396 L718.127681,586.65 L725.76,564.72 L720.61,549.89 L677.46,547.32 L672.19,549.81 L672.12,549.86 L687.37,605.87Z",
+    "brno": "M715.42,594.43 L775.57,611.66 L789.12,588.62 L787.32,580.62 L725.76,564.72 L718.127681,586.65 L718.692,588.396 L718.425,588.505 L718.226,588.613 L718.096,588.721 L718.02,588.912 L717.73,589.163 L717.407,589.344 L717.004,589.453 L716.58,589.55 L716.2,589.659 L716.683352,590.8 L715.42,594.43Z"
+  },
+  "areas": {
+    "old": [
+      2298.6375000000407,
+      2106.3670499999716
+    ],
+    "new": [
+      2299.677893373999,
+      2105.3266566260136
+    ]
+  },
+  "probes": {
+    "oldPrague": {
+      "x": 716.65,
+      "y": 589.88,
+      "distance": 0.32814986051965933,
+      "from": "prague",
+      "to": "brno"
+    },
+    "oldBrno": {
+      "x": 718.11,
+      "y": 588.14,
+      "distance": 0.471054046847458,
+      "from": "brno",
+      "to": "prague"
+    }
+  },
+  "terrainEvidence": {
+    "source": "NOAA NCEI ETOPO 2022 15 arc-second surface elevation model N60E015",
+    "note": "523–575 m trace samples, lower than at least one side at each point; not a consistent watershed crest. Jurisdiction based on chart only.",
+    "heightMetres": [
+      564,
+      555,
+      557,
+      535,
+      536,
+      560,
+      568,
+      575,
+      541,
+      523
+    ],
+    "sideA2km": [
+      615,
+      575,
+      570,
+      550,
+      600,
+      624,
+      662,
+      680,
+      599,
+      553
+    ],
+    "sideB2km": [
+      602,
+      583,
+      582,
+      612,
+      572,
+      542,
+      528,
+      527,
+      527,
+      601
+    ]
+  },
+  "tile": {
+    "path": "/assets/map/bohemian-moravian-highlands-1780.webp",
+    "x": 707,
+    "y": 540,
+    "width": 65,
+    "height": 80,
+    "pixelWidth": 325,
+    "pixelHeight": 400,
+    "source": "etopo2022BohemianMoravian",
+    "assetSha256": "5f3f5bb8eb33d36e65421873cda975d680119d791b68f84e5c2401dfd867b078",
+    "note": "Feathered, restrained measured elevation gradient; covers the eastern Bohemian–Moravian uplands, no historical land-cover or watershed claim. Non-interactive artwork only."
+  },
+  "reliefSource": {
+    "title": "NOAA NCEI ETOPO 2022 15 arc-second surface elevation model N60E015",
+    "url": "https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.ngdc.mgg.dem%3Aetopo_2022",
+    "download": "https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO2022/data/15s/15s_surface_elev_gtif/ETOPO_2022_v1_15s_N60E015_surface.tif",
+    "license": "CC0-1.0",
+    "sha256": "70f4cc2bb28724db6616182f449ac33b649cc137539d6913a78b8128b4c4eb9c"
+  },
+  "offlinePartition": {
+    "samples": 67200,
+    "changedMembership": 3636,
+    "overlaps": 0,
+    "gaps": 0,
+    "wet": 0,
+    "adjacentDryRoutes": [
+      {
+        "key": "pilsen:prague",
+        "nearest": 28.82,
+        "samples": 1168,
+        "changedMembership": 0
+      },
+      {
+        "key": "berlin:prague",
+        "nearest": 28.82,
+        "samples": 2444,
+        "changedMembership": 0
+      },
+      {
+        "key": "breslau:prague",
+        "nearest": 27.725,
+        "samples": 2978,
+        "changedMembership": 0
+      },
+      {
+        "key": "frankfurt_oder:prague",
+        "nearest": 28.82,
+        "samples": 2068,
+        "changedMembership": 0
+      },
+      {
+        "key": "prague:vienna",
+        "nearest": 8.698,
+        "samples": 2576,
+        "changedMembership": 0
+      },
+      {
+        "key": "graz:prague",
+        "nearest": 10.335,
+        "samples": 3021,
+        "changedMembership": 0
+      },
+      {
+        "key": "prague:salzburg",
+        "nearest": 24.814,
+        "samples": 2726,
+        "changedMembership": 0
+      },
+      {
+        "key": "brno:prague",
+        "nearest": 9.15,
+        "samples": 2480,
+        "changedMembership": 0
+      },
+      {
+        "key": "breslau:brno",
+        "nearest": 27.987,
+        "samples": 1823,
+        "changedMembership": 0
+      },
+      {
+        "key": "brno:vienna",
+        "nearest": 27.358,
+        "samples": 951,
+        "changedMembership": 0
+      },
+      {
+        "key": "brno:budapest",
+        "nearest": 28.083,
+        "samples": 2997,
+        "changedMembership": 0
+      },
+      {
+        "key": "brno:krakow",
+        "nearest": 28.083,
+        "samples": 3673,
+        "changedMembership": 0
+      }
+    ]
+  }
+}

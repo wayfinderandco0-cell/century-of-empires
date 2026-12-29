@@ -1581,7 +1581,7 @@ const server=http.createServer(async(req,res)=>{
    res.writeHead(200,headers);res.end(req.method==='HEAD'?undefined:data);
   }catch(e){respond(res,404,{error:'Portrait asset unavailable'})}return;
  }
- if(['GET','HEAD'].includes(req.method)&&['/assets/map/atlas-relief-1780.webp','/assets/map/scotland-relief-pilot.webp','/assets/map/douro-upland-relief-1780.webp','/assets/map/alpine-corridor-relief-1780.webp','/assets/map/north-scandinavia-context.webp','/assets/map/iceland-relief-1780.webp','/assets/map/faroe-relief-1780.webp'].includes(p)){
+ if(['GET','HEAD'].includes(req.method)&&['/assets/map/atlas-relief-1780.webp','/assets/map/scotland-relief-pilot.webp','/assets/map/douro-upland-relief-1780.webp','/assets/map/alpine-corridor-relief-1780.webp','/assets/map/bohemian-moravian-highlands-1780.webp','/assets/map/north-scandinavia-context.webp','/assets/map/iceland-relief-1780.webp','/assets/map/faroe-relief-1780.webp'].includes(p)){
   try{const data=fs.readFileSync(path.join(__dirname,'public',p.slice(1)));const etag='\"'+crypto.createHash('sha256').update(data).digest('hex')+'\"';if(req.headers['if-none-match']===etag){res.writeHead(304,{'etag':etag,'cache-control':'public,max-age=3600'});res.end();return;}res.writeHead(200,{'content-type':'image/webp','content-length':data.length,'cache-control':'public,max-age=3600','etag':etag,'x-content-type-options':'nosniff'});res.end(req.method==='HEAD'?undefined:data);}catch(e){respond(res,404,{error:'Map relief unavailable'})}return;
  }
  if(['GET','HEAD'].includes(req.method)&&/^\/assets\/land\/fallback\/(?:infantry|cavalry|artillery|(?:infantry|cavalry)-(?:PR|FR|GB|AT|RU|ES|OT))\.webp$/.test(p)){

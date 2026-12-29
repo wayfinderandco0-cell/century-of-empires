@@ -1,0 +1,111 @@
+name: AI complementary commerce and mobile regression
+on:
+  push:
+    branches: [dot/ai-trade-partnerships-next]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ai-trade-partnerships-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  comparative-economy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - seed: 1780
+            days: 180
+            human: GB
+          - seed: 1781
+            days: 90
+            human: PR
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Real deterministic engine baseline and candidate with paid resource invariant checks
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/baseline" 4375f48977f8d1ad6753eff3206f30511731e2fe
+          cd "$RUNNER_TEMP/baseline/multiplayer-alpha"
+          AI_BENCHMARK_OUT="$RUNNER_TEMP/baseline.json" node scripts/ai-development-benchmark.cjs ${{ matrix.seed }} ${{ matrix.days }} ${{ matrix.human }} > "$RUNNER_TEMP/baseline.log"
+          cd "$GITHUB_WORKSPACE/multiplayer-alpha"
+          AI_BENCHMARK_OUT="$RUNNER_TEMP/candidate.json" node scripts/ai-development-benchmark.cjs ${{ matrix.seed }} ${{ matrix.days }} ${{ matrix.human }} > "$RUNNER_TEMP/candidate.log"
+      - name: Compare accepted paid deals, development, reserve and supply outcomes
+        run: |
+          node - <<'NODE'
+          const fs=require('node:fs');
+          const summarize=kind=>{
+            const d=JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP+'/'+kind+'.json')).summary;
+            const ai=Object.entries(d.perNation).filter(([n])=>n!==d.human);
+            const count=a=>Object.entries(d.actionCounts).filter(([key])=>key.split(':')[1]===a).reduce((n,[,v])=>n+v.accepted,0);
+            return {days:d.actualDays,seed:d.seed,human:d.human,acceptedTreatyOffers:count('treaty_offer'),acceptedTreaties:count('treaty_accept'),offeredBilateralTrades:count('trade_offer'),completedBilateralTrades:count('trade_accept'),paidOrders:d.actualCostProof.productionOrders,marketOrders:d.actualCostProof.marketOrders,aiFoodShortageDays:ai.reduce((v,[,n])=>v+n.supplyShortageDays,0),aiLowTreasuryDays:ai.reduce((v,[,n])=>v+n.lowTreasuryDays,0),negativeFinalIncome:ai.filter(([,n])=>n.final.report.netIncome<0).map(([id])=>id)};
+          };
+          const result={baseline:summarize('baseline'),candidate:summarize('candidate')};console.log(JSON.stringify(result,null,2));
+          if(result.candidate.days!==result.baseline.days)throw Error('Campaign duration differs; assess comparative result before release');
+          if(result.candidate.completedBilateralTrades<=result.baseline.completedBilateralTrades)throw Error('No improvement in completed bilateral trades for this seeded campaign');
+          if(result.candidate.negativeFinalIncome.length>result.baseline.negativeFinalIncome.length)throw Error('Candidate has more negative-income AI countries');
+          fs.writeFileSync(process.env.RUNNER_TEMP+'/comparison.json',JSON.stringify(result,null,2));
+          NODE
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ai-trade-comparison-${{ matrix.seed }}-${{ matrix.human }}
+          path: |
+            ${{ runner.temp }}/baseline.json
+            ${{ runner.temp }}/candidate.json
+            ${{ runner.temp }}/comparison.json
+            ${{ runner.temp }}/baseline.log
+            ${{ runner.temp }}/candidate.log
+  focused-http:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - run: node --test test/ai-trade-partnerships.test.js test/ai-contextual-diplomacy.test.js test/ai-development.test.js
+      - run: node scripts/ai-development-http-qa.cjs
+  mobile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [market, diplomacy, map-movement]
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - run: |
+          timeout 120 npm install --no-save --package-lock=false playwright || timeout 120 npm install --no-save --package-lock=false playwright
+          timeout 300 npx playwright install --with-deps chromium webkit || timeout 300 npx playwright install --with-deps chromium webkit
+      - name: Real market orders across both mobile browsers and orientations
+        if: matrix.suite == 'market'
+        env:
+          MARKET_QA_OUT: ${{ runner.temp }}/ai-commerce-qa
+        run: node scripts/market-exchange-browser-qa.cjs
+      - name: Real private treaty and trade accept/reject across both mobile browsers and orientations
+        if: matrix.suite == 'diplomacy'
+        env:
+          DIPLOMACY_QA_OUT: ${{ runner.temp }}/ai-commerce-qa
+        run: node scripts/diplomacy-decisions-browser-qa.cjs
+      - name: Preserve latest single command and map movement on both mobile browsers
+        if: matrix.suite == 'map-movement'
+        run: |
+          LOD_ENGINE=chromium LOD_ORIENTATION=landscape MOVING_QA_OUT="$RUNNER_TEMP/ai-commerce-qa/chromium" node scripts/map-context-orders-browser-qa.cjs
+          LOD_ENGINE=webkit LOD_ORIENTATION=portrait MOVING_QA_OUT="$RUNNER_TEMP/ai-commerce-qa/webkit" node scripts/map-context-orders-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ai-commerce-mobile-${{ matrix.suite }}
+          path: ${{ runner.temp }}/ai-commerce-qa

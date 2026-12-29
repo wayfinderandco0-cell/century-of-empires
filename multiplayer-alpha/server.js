@@ -613,6 +613,31 @@ function aiNavalTurn(nation,day,own,visible,knownArmies,command,orderedArmies,st
  }
 }
 // Offer a small surplus parcel to a friendly computer-controlled trading partner.
+// Public potential, not secret stock, infrastructure, troop strength or production.
+// Static map resources plus visible territorial control imply likely trading needs only.
+function aiPublicResourceMix(nation){
+ const counts=Object.fromEntries(RESOURCES.map(k=>[k,0]));let total=0;
+ for(const p of WORLD.regions){if(game.provinces[p.id]?.controller!==nation||!RESOURCES.includes(p.resource))continue;counts[p.resource]++;total++;}
+ return {total,share:Object.fromEntries(RESOURCES.map(k=>[k,total?counts[k]/total:0]))};
+}
+function aiTradePactCount(nation,day){
+ return (game.treaties||[]).filter(t=>t.type==='trade'&&[t.from,t.to].includes(nation)&&(t.endsDay==null||t.endsDay>day)).length;
+}
+function aiOfferComplementaryTreaty(nation,day,command){
+ if(day<5||humanControlsNation(nation)||game.eliminated?.includes(nation)||aiTradePactCount(nation,day)>=2)return false;
+ game.aiTradeTreatyDay??={};
+ if(day-(game.aiTradeTreatyDay[nation]??-10)<10)return false;
+ const pending=(game.treatyOffers||[]).filter(o=>o.type==='trade'&&[o.from,o.to].includes(nation));
+ if(pending.length)return false;
+ const mine=aiPublicResourceMix(nation);if(!mine.total)return false;
+ const candidates=nations.filter(t=>t!==nation&&!humanControlsNation(t)&&!game.eliminated?.includes(t)&&!nationWars(nation,t)&&!allied(nation,t)&&reliability(t)>=55&&relation(nation,t)>=25&&!activeTradeTreaty(nation,t,day)).map(t=>{
+  const partner=aiPublicResourceMix(t);const difference=RESOURCES.reduce((v,k)=>v+Math.abs(mine.share[k]-partner.share[k]),0)/2;
+  return {t, difference,score:difference*60+relation(nation,t)+(reliability(t)-65)*.3,total:partner.total};
+ }).filter(p=>p.total&&p.difference>=.5).sort((a,b)=>b.score-a.score||a.t.localeCompare(b.t));
+ // No automatic agreement: normal recipient decision and treaty order remain authoritative.
+ for(const p of candidates)if(command({action:'treaty_offer',target:p.t,type:'trade'})){game.aiTradeTreatyDay[nation]=day;dirty();return true;}
+ return false;
+}
 function aiOfferSurplusTrade(nation,day,foodTarget,command){
  if(day<5||humanControlsNation(nation)||game.eliminated?.includes(nation))return false;
  game.aiSurplusTradeDay??={};
@@ -622,12 +647,13 @@ function aiOfferSurplusTrade(nation,day,foodTarget,command){
  const partners=nations.filter(t=>t!==nation&&!humanControlsNation(t)&&!game.eliminated?.includes(t)&&Object.values(game.provinces).some(p=>p.controller===t)&&!nationWars(nation,t)&&(allied(nation,t)||activeTradeTreaty(nation,t,day))).sort((a,b)=>relation(nation,b)-relation(nation,a)||reliability(b)-reliability(a)||a.localeCompare(b));
  if(!partners.length)return false;
  const own=stock(nation),quotes=marketView();
- const available=RESOURCES.map(resource=>({resource,surplus:own[resource]-(resource==='food'?foodTarget:60)})).filter(o=>o.surplus>=20).sort((a,b)=>b.surplus-a.surplus||a.resource.localeCompare(b.resource));
+ const available=RESOURCES.map(resource=>({resource,surplus:own[resource]-(resource==='food'?foodTarget:60)})).filter(o=>o.surplus>=20&&quotes[o.resource]?.buy>quotes[o.resource]?.sell&&quotes[o.resource]?.sell>=1);
  if(!available.length)return false;
- const resource=available[0].resource,amount=10,q=quotes[resource];
- if(!q||q.buy<=q.sell||q.sell<1)return false;
- const price=Math.floor(amount*(q.buy+q.sell)/2);
- if(!command({action:'trade_offer',target:partners[0],resource,amount,price}))return false;
+ // Prefer an export the prospective recipient cannot readily produce from its
+ // public territory mix. Actual need and affordability are decided only by it.
+ const offers=partners.flatMap(target=>{const {share}=aiPublicResourceMix(target);return available.map(({resource,surplus})=>({target,resource,surplus,score:100*(1-share[resource])+relation(nation,target)*.2+Math.min(10,surplus/20)}));}).sort((a,b)=>b.score-a.score||b.surplus-a.surplus||a.target.localeCompare(b.target)||a.resource.localeCompare(b.resource));
+ const {target,resource}=offers[0],amount=10,q=quotes[resource],price=Math.floor(amount*(q.buy+q.sell)/2);
+ if(!command({action:'trade_offer',target,resource,amount,price}))return false;
  game.aiSurplusTradeDay[nation]=day;dirty();return true;
 }
 // Shared existing recipient policy: only the recipient's own shortage and budget can accept an offer.
@@ -731,9 +757,10 @@ function aiTurn(day){
  const partners=(game.alliances||[]).filter(p=>p.includes(nation)).length;
  const sharedEnemy=t=>nations.some(e=>e!==nation&&e!==t&&nationWars(nation,e)&&nationWars(t,e));
  const neighborNation=t=>own.some(id=>BYID.get(id).neighbors.some(n=>game.provinces[n]?.controller===t));
- for(const offer of (game.treatyOffers||[]).filter(o=>o.to===nation)){const t=offer.from;const score=relation(nation,t)+(sharedEnemy(t)?20:0)+(reliability(t)-65)*.35;const useful=!nationWars(nation,t)&&score>=({passage:35,trade:10,non_aggression:0}[offer.type]??100);command({action:useful?'treaty_accept':'treaty_reject',target:t,type:offer.type});}
+ for(const offer of (game.treatyOffers||[]).filter(o=>o.to===nation)){const t=offer.from;const score=relation(nation,t)+(sharedEnemy(t)?20:0)+(reliability(t)-65)*.35;const useful=!(offer.type==='trade'&&!humanControlsNation(t)&&aiTradePactCount(nation,day)>=2)&&!nationWars(nation,t)&&score>=({passage:35,trade:10,non_aggression:0}[offer.type]??100);command({action:useful?'treaty_accept':'treaty_reject',target:t,type:offer.type});}
  if(alliance){const t=alliance.from;const useful=!nationWars(nation,t)&&partners<2&&relation(nation,t)+(sharedEnemy(t)?25:0)+Math.min(20,commonThreat(t))+(strength<30?10:0)+(reliability(t)-65)*.4>=60;command({action:useful?'accept_alliance':'reject_alliance',target:t});}
  if(day>=5&&day%10===5&&partners<2){const candidate=nations.filter(t=>t!==nation&&!game.eliminated?.includes(t)&&!nationWars(nation,t)&&!allied(nation,t)&&(sharedEnemy(t)||commonThreat(t)>=10)&&relation(nation,t)>=35&&!(game.allianceOffers||[]).some(o=>o.from===nation&&o.to===t)).sort((a,b)=>(relation(nation,b)+commonThreat(b)+(sharedEnemy(b)?25:0))-(relation(nation,a)+commonThreat(a)+(sharedEnemy(a)?25:0)))[0];if(candidate)command({action:'offer_alliance',target:candidate});}
+ aiOfferComplementaryTreaty(nation,day,command);
  aiDevelop(nation,day,own,knownArmies,atWar,command);
  aiOfferSurplusTrade(nation,day,foodTarget,command);
  if(strategicPlan.posture!=='recovery'&&day>=10&&day%10===0&&!game.wars.some(w=>w.includes(nation))&&strength>=40&&!game.supplyShortages?.[nation]){

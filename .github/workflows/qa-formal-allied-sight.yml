@@ -1,0 +1,73 @@
+name: Formal allied live sight and privacy QA
+on:
+  push:
+    branches: [dot/formal-allied-shared-sight]
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - run: npm test
+  mobile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - engine: chromium
+            orientation: landscape
+          - engine: webkit
+            orientation: portrait
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - run: |
+          timeout 120 npm install --no-save --package-lock=false playwright || timeout 120 npm install --no-save --package-lock=false playwright
+          timeout 210 npx playwright install --with-deps ${{ matrix.engine }} || timeout 210 npx playwright install --with-deps ${{ matrix.engine }}
+      - env:
+          ALLIED_SIGHT_ENGINE: ${{ matrix.engine }}
+          ALLIED_SIGHT_ORIENTATION: ${{ matrix.orientation }}
+          ALLIED_SIGHT_QA_OUT: ${{ runner.temp }}/allied
+        run: node scripts/formal-allied-sight-browser-qa.cjs
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: allied-sight-${{ matrix.engine }}-${{ matrix.orientation }}
+          path: ${{ runner.temp }}/allied
+  compatibility:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - run: |
+          timeout 120 npm install --no-save --package-lock=false playwright || timeout 120 npm install --no-save --package-lock=false playwright
+          timeout 210 npx playwright install --with-deps webkit || timeout 210 npx playwright install --with-deps webkit
+      - name: Actual direct land, naval fog, pursuit, cargo and AI-on persistence
+        run: |
+          TARGET_ENGINE=webkit TARGET_ORIENTATION=portrait TARGET_QA_OUT="$RUNNER_TEMP/compat/land" node scripts/direct-formation-target-browser-qa.cjs
+          NAVAL_TARGET_ENGINE=webkit NAVAL_TARGET_ORIENTATION=portrait NAVAL_TARGET_QA_OUT="$RUNNER_TEMP/compat/naval" node scripts/naval-visible-contact-browser-qa.cjs
+          mkdir -p "$RUNNER_TEMP/compat/ai"
+          AI_HTTP_QA_OUT="$RUNNER_TEMP/compat/ai/results.json" node scripts/ai-development-http-qa.cjs
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: allied-sight-compatibility
+          path: ${{ runner.temp }}/compat

@@ -10,9 +10,9 @@ const o=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]),crosses=(a,b,c,
 const old=preBohemianWorld(world),by=new Map(world.regions.map(r=>[r.id,r])),oldBy=new Map(old.regions.map(r=>[r.id,r]));
 test('local Jäger 1789 chart source seam and ETOPO relief exactly reverse to exact #165 world/atlas/runtime, preserving all other records',()=>{
  assert.equal(blob(json(old)),proof.base.world);assert.equal(blob(json(preBohemianAtlas(atlas))),proof.base.atlas);
- for(const [f,h] of [['data/terrain-land-routes-1780.json',proof.base.terrain],['data/land-travel-geography-1780.json',proof.base.landTravel]])assert.equal(blob(f==='public/index.html'?require('./camera-relief-compat.cjs').preCameraPriorityHtml(file(f)):file(f)),h);
+ for(const [f,h] of [['data/terrain-land-routes-1780.json',proof.base.terrain],['data/land-travel-geography-1780.json',proof.base.landTravel]])assert.equal(blob(file(f)),h);
  const served=require('./carpathian-relief-compat.cjs').preCarpathianServer(file('server.js').toString()),entry="'/assets/map/bohemian-moravian-highlands-1780.webp',";assert.equal(served.split(entry).length,2);assert.equal(blob(Buffer.from(served.replace(entry,''))),proof.base.server);
- assert.equal(blob(file('public/index.html')),proof.base.ui);assert.equal(world.regions.length,122);
+ assert.equal(blob(require('./camera-relief-compat.cjs').preCameraPriorityHtml(file('public/index.html'))),proof.base.ui);assert.equal(world.regions.length,122);
  for(const id of proof.regions){const a=by.get(id),b=oldBy.get(id);assert.equal(a.path,proof.newPaths[id]);assert.equal(b.path,proof.oldPaths[id]);assert.equal(a.owner,'AT');assert.deepEqual({...a,path:null},{...b,path:null});assert.ok(!makeWaterMask(a.path)(a.x,a.y));}
  assert.deepEqual(world.regions.filter(r=>!proof.regions.includes(r.id)),old.regions.filter(r=>!proof.regions.includes(r.id)));
 });

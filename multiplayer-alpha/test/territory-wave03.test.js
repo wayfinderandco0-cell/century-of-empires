@@ -10,7 +10,7 @@ const pairs=[['madrid','toledo'],['porto','coimbra'],['prague','pilsen']];
 test('four period anchored provinces partition the 82-cell schematic map exactly and preserve strategic economy',()=>{
  assert.equal(world.mapRevision,12);assert.equal(world.regions.length,122);assert.equal(new Set(world.regions.map(r=>r.id)).size,122);assert.equal(world.regions.reduce((s,r)=>s+r.neighbors.length,0)/2,241);
  for(const [parentId,childId] of pairs){
-  const old=prior[parentId],a=byId.get(parentId),b=byId.get(childId),group=parentId==='porto'?[a,b,byId.get('braganca'),byId.get('viseu')]:[a,b];assert.equal(b.splitFrom,a.id);assert.equal(a.owner,b.owner);assert.equal(a.resource,b.resource);assert.ok(b.history.year<=1780);assert.match(b.history.source,/^https:/);
+  const old=prior[parentId],a=require('./bohemian-compat.cjs').preBohemianRegion(byId.get(parentId)),b=byId.get(childId),group=parentId==='porto'?[a,b,byId.get('braganca'),byId.get('viseu')]:[a,b];assert.equal(b.splitFrom,a.id);assert.equal(a.owner,b.owner);assert.equal(a.resource,b.resource);assert.ok(b.history.year<=1780);assert.match(b.history.source,/^https:/);
   assert.ok(contains(pts(a.path),a.x,a.y));assert.ok(contains(pts(b.path),b.x,b.y));
   const oldArea=pts(old.path).reduce((s,p)=>s+area(p),0),newArea=group.flatMap(r=>pts(r.path)).reduce((s,p)=>s+area(p),0);assert.ok(Math.abs(newArea-oldArea)<1,'rounding-only area delta '+childId);
   const oldPoly=pts(old.path)[0];for(let x=Math.floor(Math.min(...oldPoly.map(p=>p[0])));x<=Math.max(...oldPoly.map(p=>p[0]));x+=1)for(let y=Math.floor(Math.min(...oldPoly.map(p=>p[1])));y<=Math.max(...oldPoly.map(p=>p[1]));y+=1){

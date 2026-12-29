@@ -1,0 +1,33 @@
+name: Severn physical river actual mobile QA
+on:
+  pull_request:
+    branches: [main]
+jobs:
+  mobile:
+    if: github.head_ref == 'qa/severn-physical-river-mobile'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - engine: webkit
+            orientation: portrait
+          - engine: chromium
+            orientation: landscape
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: timeout 120 npm install --no-save --package-lock=false playwright || timeout 120 npm install --no-save --package-lock=false playwright
+      - run: npx playwright install --with-deps ${{ matrix.engine }}
+      - run: SEVERN_QA_OUT="$RUNNER_TEMP/severn" SEVERN_ENGINE=${{ matrix.engine }} SEVERN_ORIENTATION=${{ matrix.orientation }} node scripts/severn-geography-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: severn-${{ matrix.engine }}
+          path: ${{ runner.temp }}/severn

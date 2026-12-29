@@ -1,0 +1,7 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict'),atlas=require('../data/route-atlas-1780.json'),world=require('../data/world.json'),routes=require('../data/terrain-land-routes-1780.json').records;
+function distance(p,a,b){const dx=b[0]-a[0],dy=b[1]-a[1],t=Math.max(0,Math.min(1,((p[0]-a[0])*dx+(p[1]-a[1])*dy)/(dx*dx+dy*dy||1)));return Math.hypot(p[0]-a[0]-t*dx,p[1]-a[1]-t*dy);}
+test('Drina is a documented physical river, not a political or travel change',()=>{
+ const p=atlas.hydrography.rivers.Drina;assert.equal(p.length,1);assert.equal(p[0].length,175);assert.deepEqual(p[0][0],[814.69,679.54]);assert.deepEqual(p[0].at(-1),[819.14,720.84]);const meta=atlas.hydrography.riverSourceOverrides.Drina;assert.equal(meta.feature,'872River');assert.equal(meta.sourceSha256,'bb854a900ecbd3b408df46d5e16e3e0f974ba55993f9d8b5c26e855273c0905a');assert.match(meta.note,/not surveyed 1780 channel or administrative boundary/);assert.match(atlas.sources[meta.source].license,/Public domain/);
+ const a=world.regions.find(x=>x.id==='belgrade'),b=world.regions.find(x=>x.id==='sarajevo');assert.equal(a.owner,'OT');assert.equal(b.owner,'OT');assert.ok(a.neighbors.includes(b.id)&&b.neighbors.includes(a.id));const r=routes['belgrade:sarajevo'];assert.equal(r.length,61.3);assert.ok(r.waypoints.length>2);const crossing=[813.67,682.5];assert.ok(Math.min(...p[0].slice(1).map((q,i)=>distance(crossing,p[0][i],q)))<.5);
+});

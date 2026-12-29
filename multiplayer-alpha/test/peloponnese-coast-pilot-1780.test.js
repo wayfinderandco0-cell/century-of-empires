@@ -1,11 +1,12 @@
 'use strict';
+const {preDrinaAtlas}=require('./drina-compat.cjs'),{preInlandAtlas}=require('./inland-compat.cjs');
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),world=require('../data/world.json'),atlas=require('../data/route-atlas-1780.json'),terrain=require('../data/terrain-land-routes-1780.json'),proof=require('../data/peloponnese-coast-pilot-1780-source.json'),{prePeloponneseWorld}=require('./peloponnese-compat.cjs'),{makeWaterMask,strictCrossMask}=require('../scripts/generate-atlantic-access-1780.cjs');
 const blob=b=>crypto.createHash('sha1').update(Buffer.concat([Buffer.from('blob '+b.length+'\0'),b])).digest('hex');
 const file=p=>fs.readFileSync(path.join(__dirname,'..',p));
 const points=s=>[...s.matchAll(/(-?[\d.]+),(-?[\d.]+)/g)].map(m=>[+m[1],+m[2]]);
 test('Morea retains all world records and territory economics, improves matching ground and playable shore, previous exact world recovered',()=>{
  const old=prePeloponneseWorld(world),r=world.regions.find(p=>p.id===proof.id),o=old.regions.find(p=>p.id===proof.id);
- assert.equal(blob(Buffer.from(JSON.stringify(old,null,2)+'\n')),proof.base.world);assert.equal(blob(file('data/route-atlas-1780.json')),proof.base.atlas);assert.equal(blob(file('data/terrain-land-routes-1780.json')),proof.base.terrain);
+ assert.equal(blob(Buffer.from(JSON.stringify(old,null,2)+'\n')),proof.base.world);assert.equal(blob(Buffer.from(JSON.stringify(preDrinaAtlas(preInlandAtlas(atlas)),null,2)+'\n')),proof.base.atlas);assert.equal(blob(file('data/terrain-land-routes-1780.json')),proof.base.terrain);
  assert.equal(world.regions.length,122);assert.equal(new Set(world.regions.map(p=>p.owner)).size,18);assert.equal(r.owner,'OT');assert.deepEqual({...r,path:null},{...o,path:null});assert.equal(r.path,proof.newPath);
  let rebuilt=o.path;for(const a of proof.changes){assert.equal(rebuilt.split(a.oldRegionArc).length,2);rebuilt=rebuilt.replace(a.oldRegionArc,a.newRegionArc);const g=points(a.newGroundArc),p=points(a.newRegionArc);assert.ok(JSON.stringify(g)===JSON.stringify(p)||JSON.stringify(g)===JSON.stringify(p.slice().reverse()));assert.ok(p.length>10);}
  assert.equal(rebuilt,r.path);const wet=makeWaterMask(world.landPath),oldWet=makeWaterMask(old.landPath),rWet=makeWaterMask(r.path),oWet=makeWaterMask(o.path);let pt=proof.validation.oldFalseLandPoint;assert.ok(wet(pt.x,pt.y)&&!oldWet(pt.x,pt.y)&&rWet(pt.x,pt.y)&&!oWet(pt.x,pt.y));

@@ -1,0 +1,37 @@
+name: Exact corrected western map and 122 named territory mobile recovery
+on:
+  push:
+    branches: [dot/west-france-map-recovery]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  map:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Install browsers
+        timeout-minutes: 12
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps webkit chromium
+      - name: Actual full 122-region camera and active movement
+        env:
+          CAMERA_QA_OUT: ${{ runner.temp }}/west-map-recovery/camera
+        run: node scripts/full-world-camera-browser-qa.cjs
+      - name: All 122 actual named seats and selected touch
+        if: always()
+        env:
+          LABEL_QA_OUT: ${{ runner.temp }}/west-map-recovery/labels
+        run: node scripts/province-label-completeness-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: exact-west-corrected-map-labels
+          path: ${{ runner.temp }}/west-map-recovery

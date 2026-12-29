@@ -39,7 +39,7 @@ async function voyage(f,engine,viewport){
 }
 async function run(){
  await until(async()=>{try{return (await fetch(base+'/health')).ok}catch{return false}},20000);
- const api=await req('/api/world');assert.equal(api.regions.length,122);assert.equal(api.routeAtlas.viewport.x,-305);assert.equal(api.routeAtlas.viewport.w,1805);assert.equal(api.routeAtlas.sea&&Object.keys(api.routeAtlas.sea).length,103);assert.ok(api.playableNations.includes('DK'));assert.equal(api.regions.filter(r=>r.owner==='DK').length,8);
+ const api=await req('/api/world');assert.equal(api.regions.length,122);assert.equal(api.routeAtlas.viewport.x,-305);assert.equal(api.routeAtlas.viewport.w,1805);assert.equal(api.routeAtlas.sea&&Object.keys(api.routeAtlas.sea).length,124);assert.ok(api.playableNations.includes('DK'));assert.equal(api.regions.filter(r=>r.owner==='DK').length,8);
  const group=process.env.DK_VOYAGE_GROUP||'iceland',groups={iceland:['DK','torshavn','hafnarfjordur'],faeroes:['DK','copenhagen','torshavn'],oresund:['DK','copenhagen','malmo'],kattegat:['DK','aarhus','aalborg'],bergen:['DK','bergen','torshavn'],norway:['DK','bergen','trondheim'],christiania:['DK','bergen','oslo'],greatbelt:['DK','aarhus','copenhagen'],abo:['SW','stockholm','abo']};const e=groups[group];assert.ok(e);const [nation,origin,destination]=e,token=await join(nation),fleet=await build(token,origin);const landscape=['faeroes','kattegat','norway','greatbelt'].includes(group);await voyage({token,origin,destination,fleet},landscape?chromium:webkit,landscape?{width:844,height:390}:{width:390,height:844});
  fs.writeFileSync(path.join(out,'results.json'),JSON.stringify(results,null,2));
 }

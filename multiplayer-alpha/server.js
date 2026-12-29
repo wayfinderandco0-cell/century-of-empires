@@ -6,6 +6,7 @@ const fs=require('node:fs');
 const path=require('node:path');
 const crypto=require('node:crypto');
 const {provinceArmyAssignments}=require('./army-consolidation.cjs');
+const {planDevelopment:planAiDevelopment,fundingPlan:aiFundingPlan,materialFloor:aiMaterialFloor}=require('./ai-development.cjs');
 const {combinedModifier,attributeModifier,normalizeAttributes}=require('./character-attributes.cjs');
 const {currentOfficeModifier,appointOffice,eligibleForOffice,OFFICES}=require('./character-offices.cjs');
 const characterProfiles=require('./portrait-transfer/character-profiles.json');
@@ -345,6 +346,59 @@ function nationalPrestige(n){const report=economyReport(n);const capital=game.pr
 function adjustRelation(a,b,delta){if(a===b||!nations.includes(a)||!nations.includes(b)||!Number.isFinite(delta))return;game.relationChanges??={};const k=a+':'+b,base=HISTORICAL_RELATIONS[[a,b].sort().join(':')]??0;const current=Math.max(-100-base,Math.min(100-base,game.relationChanges[k]||0));game.relationChanges[k]=Math.max(-100-base,Math.min(100-base,current+delta));}
 function mutualRelation(a,b,delta){adjustRelation(a,b,delta);adjustRelation(b,a,delta);}
 function relation(a,b){const key=[a,b].sort().join(':');const base=HISTORICAL_RELATIONS[key]??0;return Math.max(-100,Math.min(100,base+(game.relationChanges?.[a+':'+b]||0)+(allied(a,b)?15:0)-(nationWars(a,b)?70:0)));}
+// AI development observations are private, value-only snapshots. Foreign structures, stocks
+// and orders never enter this planner; known enemies are supplied by the existing fog filter.
+function aiDevelopmentObservation(nation,day,own,known,atWar){
+ const ourArmies=known.filter(a=>a.nation===nation),hostile=known.filter(a=>nationWars(nation,a.nation)&&!allied(nation,a.nation));
+ const ourFleets=Object.values(game.fleets||{}).filter(f=>f.nation===nation);
+ const queues=game.queues.filter(q=>q.nation===nation).map(q=>({province:q.province,type:q.type,building:q.building,unitType:q.unitType,unitLevel:q.unitLevel,shipType:q.shipType}));
+ const blocks=new Set(blockadedPorts()),owned=new Set(own.filter(id=>game.provinces[id]?.owner===nation)),traffic=new Map();
+ const edge=(a,b)=>[a,b].sort().join(':');
+ const addTraffic=(from,route,value)=>{let prev=from;for(const next of route||[]){if(owned.has(prev)&&owned.has(next)&&BYID.get(prev)?.neighbors.includes(next)){const key=edge(prev,next);traffic.set(key,(traffic.get(key)||0)+value);}prev=next;}};
+ for(const a of ourArmies)if(a.route?.length)addTraffic(a.location,a.route,Math.min(4,Math.max(1,a.troops/12)));
+ if(atWar&&owned.has(CAPITALS[nation])){const fronts=[...owned].filter(id=>BYID.get(id).neighbors.some(n=>nationWars(nation,game.provinces[n]?.controller)));for(const id of fronts){const route=shortestRoute(CAPITALS[nation],id,n=>owned.has(n));if(route?.length)addTraffic(CAPITALS[nation],route,1);}}
+ const infraBusy=id=>game.queues.some(q=>q.province===id&&['building','fort','industry','repair'].includes(q.type));
+ const fields=['industry','fort','farm','mine','lumbermill','tradingpost','barracks','stables','foundry','roads','shipyard'];
+ const provinces=[...own].sort().map(id=>{
+ const p=game.provinces[id],r=BYID.get(id),legal=owned.has(id),levels=Object.fromEntries(fields.map(k=>[k,p[k]||0])),condition=Object.fromEntries(fields.map(k=>[k,p.condition?.[k]??100])),dmz=(game.demilitarized||[]).some(z=>z.province===id&&z.nation===nation&&z.endsDay>game.elapsedDays);
+ const power=a=>a.troops*unitStats(a).attack*a.morale/100,threat=hostile.filter(a=>a.location===id||r.neighbors.includes(a.location)).reduce((v,a)=>v+power(a),0),front=r.neighbors.filter(n=>nationWars(nation,game.provinces[n]?.controller)).length;
+ const yieldFor=v=>blocks.has(id)?Math.floor(provinceYield(id,v)/2):provinceYield(id,v),base=yieldFor(p),yieldUpgrade={},yieldRepair={};
+ for(const k of ['industry','farm','mine','lumbermill']){yieldUpgrade[k]=levels[k]<3?Math.max(0,yieldFor({...p,[k]:levels[k]+1})-base):0;yieldRepair[k]=levels[k]>0?Math.max(0,yieldFor({...p,condition:{...p.condition,[k]:100}})-base):0;}
+ const trade=v=>Math.floor(v*(p.morale??100)/100)*(NATIONAL_TRAITS[nation]?.trade||1);
+ return {id,legal,weight:r.territoryWeight??1,resource:r.resource,levels,condition,dmz,threat,front,capital:id===CAPITALS[nation],port:PORTS.has(id),blocked:blocks.has(id),seaLinks:SEA_LANES.filter(pair=>pair.includes(id)).length,stationed:ourArmies.filter(a=>a.location===id&&a.status==='stationed').reduce((n,a)=>n+a.troops,0),infraBusy:infraBusy(id),recruitBusy:game.queues.some(q=>q.province===id&&q.type==='recruit'),shipBusy:game.queues.some(q=>q.province===id&&q.type==='ship'),yieldUpgrade,yieldRepair,tradeUpgrade:levels.tradingpost<3?trade(levels.tradingpost+1)-trade(levels.tradingpost):0,tradeRepair:0,roadPartners:r.neighbors.filter(n=>owned.has(n)).map(n=>({id:n,level:game.provinces[n].roads||0,busy:infraBusy(n),traffic:traffic.get(edge(id,n))||0}))};
+ });
+ return {nation,day,atWar,provinces,queues,armies:ourArmies.map(a=>({unitType:a.unitType||'infantry',unitLevel:a.unitLevel||1,troops:a.troops})),fleets:ourFleets.map(f=>({shipType:f.shipType,cargo:f.cargo?{troops:f.cargo.troops,unitType:f.cargo.unitType||'infantry'}:null})),budget:economyReport(nation),stock:{...stock(nation)},treasury:game.treasury[nation],market:marketView(),landSupply:NATIONAL_TRAITS[nation]?.landSupply||1,supplyShortage:!!game.supplyShortages?.[nation],occupied:WORLD.regions.filter(r=>game.provinces[r.id]?.owner===nation&&nationWars(nation,game.provinces[r.id]?.controller)).length,stats:Object.fromEntries(['infantry','cavalry','artillery'].map(t=>[t,Object.fromEntries([1,2,3].map(l=>[l,unitStats({unitType:t,unitLevel:l})]))]))};
+}
+function fundAiDevelopment(nation,command,cost,foodTarget,reserve,project,materials={iron:0,timber:0}){
+ const proposal=aiFundingPlan({stock:stock(nation),treasury:game.treasury[nation],market:marketView(),cost,foodTarget,reserve,project,materials});
+ if(!proposal)return false;
+ for(const [resource,amount] of Object.entries(proposal.sell)){const quote=marketView()[resource];if(!command({action:'market_sell',resource,amount,price:quote.sell}))return false;}
+ for(const [resource,amount] of Object.entries(proposal.buy)){const quote=marketView()[resource];if(amount>quote.available||game.treasury[nation]-amount*quote.buy<reserve+(cost.gold||0)||!command({action:'market_buy',resource,amount,price:quote.buy}))return false;}
+ const st=stock(nation);return game.treasury[nation]>=reserve+(cost.gold||0)&&st.food>=foodTarget+(cost.food||0)&&st.iron>=(cost.iron||0)+(materials.iron||0)&&st.timber>=(cost.timber||0)+(materials.timber||0);
+}
+function aiProvisionFood(nation,command,foodTarget,cashReserve,day,atWar=false){
+ const st=stock(nation);if(st.food<foodTarget){let target=Math.min(foodTarget,st.food+100);for(let i=0;i<7&&target>st.food;i++){if(fundAiDevelopment(nation,command,{},target,15))break;target=st.food+Math.floor((target-st.food)/2);}}
+ // Build a modest cash buffer via legitimate sale of only surplus, never selling the food
+ // reserve or the minimum materials stock. No daily speculative buy/sell churn.
+ if(day%3===0&&game.treasury[nation]<cashReserve+10&&st.food>=foodTarget)fundAiDevelopment(nation,command,{},foodTarget,cashReserve+25);
+ const materials=aiMaterialFloor(atWar);if(st.food>=foodTarget&&(st.iron<materials.iron||st.timber<materials.timber))fundAiDevelopment(nation,command,{},foodTarget,cashReserve,null,materials);
+}
+function aiDevelop(nation,day,own,knownArmies,atWar,command){
+ const urgent=atWar&&WORLD.regions.some(r=>game.provinces[r.id]?.owner===nation&&nationWars(nation,game.provinces[r.id]?.controller));
+ const lanes=[];if(day%3===0||day%5===0||urgent)lanes.push('infra');if(day%(atWar?2:3)===0||urgent)lanes.push('recruit');if(day%5===0)lanes.push('naval');if(!lanes.length)return;
+ const observation=()=>aiDevelopmentObservation(nation,day,own,knownArmies(),atWar);
+ let plan=planAiDevelopment(observation());
+ // Choose at most one paid order per independent queue lane, repricing and re-planning
+ // after each attempt. Current server order remains the final authority.
+ for(let i=0;i<lanes.length;i++){
+  const lane=lanes[i];let attempted=false;
+  for(const candidate of plan[lane]){
+   if(!fundAiDevelopment(nation,command,candidate.cost,candidate.foodTarget??plan.foodTarget,candidate.reserve??plan.reserve,candidate.project,plan.materials))continue;
+   command(candidate.order);attempted=true;break;
+  }
+  if(attempted&&i+1<lanes.length)plan=planAiDevelopment(observation());
+ }
+}
 function aiTurn(day){
  game.peaceOffers??=[];
  if(process.env.AI_ENABLED==='0'||!Object.keys(game.players).length)return;
@@ -421,10 +475,9 @@ function aiTurn(day){
  const doctrine=({GB:{port:20,reserve:.15,ratio:1.65},FR:{industry:9,reserve:.16,ratio:1.4},PR:{capital:12,reserve:.16,ratio:1.4},AT:{reserve:.26,ratio:1.75},RU:{food:14,reserve:.24,ratio:1.55},ES:{port:14,reserve:.22,ratio:1.65},OT:{food:10,reserve:.18,ratio:1.45},SW:{reserve:.24,ratio:1.65},PL:{food:8,reserve:.22,ratio:1.55},NL:{port:16,industry:8,reserve:.25,ratio:1.8},PT:{port:16,reserve:.25,ratio:1.8},IT:{reserve:.25,ratio:1.75}})[nation]||{reserve:.18,ratio:1.6};
 
  const reserves=stock(nation),budget=economyReport(nation),foodTarget=Math.max(20,budget.foodDemand*(atWar?8:5)),cashReserve=Math.max(25,budget.upkeep*(atWar?7:4));
- if(reserves.food<foodTarget){const amount=Math.min(100,foodTarget-reserves.food,marketView().food.available,Math.floor(Math.max(0,game.treasury[nation]-15)/marketView().food.buy));if(amount>0)command({action:'market_buy',resource:'food',amount});}
- if(day%3===0){for(const resource of RESOURCES){const reserveFloor=resource==='food'?Math.max(160,foodTarget*2):160;const surplus=Math.min(100,Math.floor(reserves[resource]-reserveFloor));if(surplus>0&&game.treasury[nation]<100)command({action:'market_sell',resource,amount:surplus});}}
+ aiProvisionFood(nation,command,foodTarget,cashReserve,day,atWar);
  for(const o of (game.tradeOffers||[]).filter(o=>o.to===nation)){const fair=marketView()[o.resource]?.buy||0;const need=o.resource==='food'?foodTarget:60;const shortage=Math.max(0,need-reserves[o.resource]);const useful=o.amount<=Math.max(shortage*2,10);const cashFloor=o.resource==='food'&&shortage>0?15:45;if(!nationWars(nation,o.from)&&shortage>0&&useful&&o.price<=fair*o.amount&&game.treasury[nation]-o.price>=cashFloor)command({action:'trade_accept',offer:o.id});else command({action:'trade_reject',offer:o.id});}
- if(!game.supplyShortages?.[nation]&&game.treasury[nation]>=45){const weak=armies.filter(a=>a.status==='stationed'&&game.provinces[a.location]?.controller===nation&&a.troops<unitStats(a).count&&a.morale>=60).sort((a,b)=>a.troops-b.troops)[0];if(weak)command({action:'reinforce',army:weak.id});}
+ if(!game.supplyShortages?.[nation]&&game.treasury[nation]>=45){const weak=armies.filter(a=>a.status==='stationed'&&game.provinces[a.location]?.controller===nation&&a.troops<unitStats(a).count&&a.morale>=60&&(a.lastReinforceDay??-1)<day).sort((a,b)=>a.troops-b.troops);for(const a of weak){const stats=unitStats(a),amount=Math.min(100-a.troops,Math.ceil(stats.count/2)),cost=Math.ceil(stats.cost*.65*amount/Math.ceil(stats.count/2));if(amount>0&&reserves.food>=foodTarget+amount&&reserves.iron>=Math.ceil(amount/2)&&game.treasury[nation]>=cashReserve+cost&&command({action:'reinforce',army:a.id}))break;}}
  const peace=(game.peaceOffers||[]).find(o=>o.to===nation);
  if(peace){const enemy=peace.from,home=Object.entries(game.provinces).filter(([,p])=>p.owner===nation),lost=home.filter(([,p])=>p.controller===enemy).length,enemyStrength=Math.max(knownArmies().filter(a=>a.nation===enemy).reduce((sum,a)=>sum+a.troops,0),Object.values(game.provinces).filter(p=>p.controller===enemy).length*8),report=economyReport(nation),support=(game.alliances||[]).filter(a=>a.includes(nation)&&a.some(t=>t!==nation&&nationWars(t,enemy))).length;const pressure=55*lost/Math.max(1,home.length)+(!own.includes(CAPITALS[nation])?25:0)+Math.max(-20,Math.min(30,20*Math.log2((enemyStrength+20)/(strength+20))))+(game.supplyShortages?.[nation]?12:0)+(game.treasury[nation]<30?10:0)+Math.max(0,60-report.morale)*.3-support*8;const demands=peace.cede||[],cost=demands.reduce((sum,id)=>sum+12+(id===CAPITALS[nation]?35:0)+(PORTS.has(id)?5:0),0);if(Object.entries(peace.reparations||{}).every(([k,v])=>v<=(k==='treasury'?game.treasury[nation]:stock(nation)[k]))&&pressure>=Math.min(115,18+cost*.65-(peace.surrender||[]).reduce((sum,id)=>sum+8+(id===CAPITALS[enemy]?20:0),0)+(peace.dmz||[]).length*8+(peace.protectorate?55:0)+Object.entries(peace.reparations||{}).reduce((sum,[k,v])=>sum+25*v/Math.max(1,k==='treasury'?game.treasury[nation]:stock(nation)[k]),0)))command({action:'accept_peace',target:enemy});else if(command({action:'reject_peace',target:enemy})&&pressure>=22&&demands.length&&!(game.peaceOffers||[]).some(o=>o.from===nation&&o.to===enemy)){let budget=(pressure-18)/.65;const surrender=[];for(const id of [...demands].sort((a,b)=>(a===CAPITALS[nation]?35:0)-(b===CAPITALS[nation]?35:0))){const value=12+(id===CAPITALS[nation]?35:0)+(PORTS.has(id)?5:0);if(value<=budget&&game.provinces[id]?.owner===nation&&game.provinces[id]?.controller===enemy){surrender.push(id);budget-=value;}}command({action:'offer_peace',target:enemy,surrender});}}else if(day%7===0){for(const enemy of nations.filter(t=>t!==nation&&nationWars(nation,t))){if((game.peaceOffers||[]).some(o=>[nation,enemy].includes(o.from)&&[nation,enemy].includes(o.to)))continue;const home=Object.values(game.provinces).filter(p=>p.owner===nation),lost=home.filter(p=>p.controller===enemy).length;if(lost>=Math.max(2,home.length*.4)||(!own.includes(CAPITALS[nation])&&strength<60)){command({action:'offer_peace',target:enemy});break;}}}
  for(const o of (game.marriageOffers||[]).filter(o=>o.to===nation)){const t=o.from;const acceptanceChance=marriageAcceptanceChance(nation,t);const capacity=[nation,t].every(n=>(game.marriages||[]).filter(m=>!m.ended&&(m.from===n||m.to===n)).length<3);const eligible=Array.isArray(o.spouses)&&o.spouses.length===2&&o.spouses.every(id=>royalRoster().some(c=>c[0]===id&&royalEligible(c)))&&dynasticPairAllowed(...o.spouses.map(id=>royalRoster().find(c=>c[0]===id)));if(nationWars(nation,t)||game.eliminated?.includes(t)){game.marriageOffers=game.marriageOffers.filter(p=>p!==o);continue;}command({action:Math.random()<acceptanceChance&&capacity&&eligible?'marriage_accept':'marriage_reject',target:t});}
@@ -439,29 +492,16 @@ function aiTurn(day){
  for(const offer of (game.treatyOffers||[]).filter(o=>o.to===nation)){const t=offer.from;const score=relation(nation,t)+(sharedEnemy(t)?20:0)+(reliability(t)-65)*.35;const useful=!nationWars(nation,t)&&score>=({passage:35,trade:10,non_aggression:0}[offer.type]??100);command({action:useful?'treaty_accept':'treaty_reject',target:t,type:offer.type});}
  if(alliance){const t=alliance.from;const useful=!nationWars(nation,t)&&partners<2&&relation(nation,t)+(sharedEnemy(t)?25:0)+Math.min(20,commonThreat(t))+(strength<30?10:0)+(reliability(t)-65)*.4>=60;command({action:useful?'accept_alliance':'reject_alliance',target:t});}
  if(day>=5&&day%10===5&&partners<2){const candidate=nations.filter(t=>t!==nation&&!game.eliminated?.includes(t)&&!nationWars(nation,t)&&!allied(nation,t)&&(sharedEnemy(t)||commonThreat(t)>=10)&&relation(nation,t)>=35&&!(game.allianceOffers||[]).some(o=>o.from===nation&&o.to===t)).sort((a,b)=>(relation(nation,b)+commonThreat(b)+(sharedEnemy(b)?25:0))-(relation(nation,a)+commonThreat(a)+(sharedEnemy(a)?25:0)))[0];if(candidate)command({action:'offer_alliance',target:candidate});}
- const available=own.filter(id=>game.provinces[id]?.owner===nation&&!game.queues.some(q=>q.province===id));const militaryAvailable=available.filter(id=>!(game.demilitarized||[]).some(z=>z.province===id&&z.nation===nation&&z.endsDay>game.elapsedDays));
- const recruitmentScore=id=>{const enemies=BYID.get(id).neighbors.filter(n=>nationWars(nation,game.provinces[n]?.controller));const nearby=knownArmies().filter(a=>a.nation===nation&&a.location===id&&a.status==='stationed').reduce((sum,a)=>sum+a.troops,0);return (id===CAPITALS[nation]?12:0)+enemies.length*8-Math.min(nearby,60)*.3;};const base=[...militaryAvailable].sort((a,b)=>recruitmentScore(b)-recruitmentScore(a))[0];
- // Mobilization scales with sustainable income, food and wartime needs, including queued troops.
- const mobilization=economyReport(nation),pending=game.queues.filter(q=>q.nation===nation&&q.type==='recruit');
- const mix=({GB:[.72,.12,.16],FR:[.55,.20,.25],PR:[.65,.20,.15],AT:[.65,.15,.20],RU:[.65,.20,.15],ES:[.70,.15,.15],OT:[.55,.30,.15],SW:[.70,.15,.15],PL:[.50,.35,.15],NL:[.70,.10,.20],PT:[.75,.10,.15],IT:[.70,.15,.15]})[nation]||[.65,.20,.15];const composition=[...armies,...pending];const recruitType=['infantry','cavalry','artillery'].filter(t=>t==='infantry'||(t==='artillery'?reserves.iron>=16:reserves.food>=12)).sort((a,b)=>{const deficit=t=>mix[['infantry','cavalry','artillery'].indexOf(t)]*(composition.length+1)-composition.filter(u=>u.unitType===t).length;return deficit(b)-deficit(a);})[0];
- const projectedTroops=strength+knownFleets().filter(f=>f.nation===nation).reduce((n,f)=>n+(f.cargo?.troops||0),0)+pending.reduce((n,q)=>n+unitStats(q).count,0)+unitStats({unitType:recruitType}).count;
- const foodCapacity=Math.floor((mobilization.production.food+Math.max(0,reserves.food-foodTarget)/14)*20*(NATIONAL_TRAITS[nation]?.landSupply||1));
- const cashCapacity=Math.max(0,Math.floor(mobilization.income-knownFleets().filter(f=>f.nation===nation).length))*60;
- const troopTarget=Math.min(foodCapacity,cashCapacity,own.reduce((sum,id)=>sum+(game.provinces[id]?.owner===nation?1:.35),0)*(atWar?24:16)+48);
- const formationLimit=Math.min(100,Math.max(4,Math.ceil(troopTarget/12)));
- if(base&&day%(atWar?2:3)===0&&armies.length+pending.length<formationLimit&&projectedTroops<=troopTarget&&game.treasury[nation]>=unitStats({unitType:recruitType}).cost+cashReserve&&mobilization.netIncome>=0&&!game.supplyShortages?.[nation]&&reserves.food>=foodTarget)command({action:'recruit',province:base,unitType:recruitType});
- else if(day%5===0&&game.treasury[nation]>=85+cashReserve){const investment=available.filter(id=>game.provinces[id].industry<3&&!BYID.get(id).neighbors.some(n=>nationWars(nation,game.provinces[n]?.controller))).map(id=>{const resource=BYID.get(id).resource;const target=resource==='food'?foodTarget:80;return {id,score:(RESOURCES.includes(resource)?Math.max(0,target-reserves[resource]):0)+(resource==='food'?10+Math.max(0,budget.foodDemand-budget.production.food)*5:0)+(id===CAPITALS[nation]?3:0)-(game.provinces[id].industry||0)*5};}).sort((a,b)=>b.score-a.score)[0];if(investment){const id=investment.id,p=game.provinces[id],resource=BYID.get(id).resource,b={food:'farm',iron:'mine',timber:'lumbermill'}[resource];const report=economyReport(nation);if(report.netIncome<2&&report.production.food>=report.foodDemand&&(p.tradingpost||0)<3)command({action:'upgrade_building',province:id,building:'tradingpost'});else if(b&&(p[b]||0)<3&&(p.industry||0)>=1)command({action:'upgrade_building',province:id,building:b});else command({action:'build',province:id});}}
+ aiDevelop(nation,day,own,knownArmies,atWar,command);
  if(strategicPlan.posture!=='recovery'&&day>=10&&day%10===0&&!game.wars.some(w=>w.includes(nation))&&strength>=40&&!game.supplyShortages?.[nation]){
  const borders=new Set(own.flatMap(id=>BYID.get(id).neighbors).map(id=>game.provinces[id]?.controller).filter(t=>t&&t!==nation&&!allied(nation,t)&&!protectedTreaty(nation,t)));
  const rivals=[...borders].map(t=>({nation:t,strength:Math.max(24,Object.values(game.provinces).filter(p=>p.controller===t).length*8,knownArmies().filter(a=>a.nation===t).reduce((sum,a)=>sum+a.troops*unitStats(a).defense,0))})).filter(t=>relation(nation,t.nation)<20&&strength>=t.strength*1.6+12).sort((a,b)=>a.strength-b.strength);
  if(rivals.length)command({action:'declare_war',target:rivals[0].nation});
  }
- if(day%5===0){const port=available.find(id=>PORTS.has(id)&&!blockadedPorts().includes(id));const fleets=knownFleets().filter(f=>f.nation===nation);if(port&&fleets.length<3&&!game.queues.some(q=>q.province===port)){const level=game.provinces[port].shipyard||0;const target=fleets.length>=2?3:fleets.length===1?2:1;if(level<target&&game.treasury[nation]>=80&&reserves.timber>=20&&reserves.iron>=16)command({action:'upgrade_building',province:port,building:'shipyard'});else if(level>=target&&game.treasury[nation]>=120&&reserves.timber>=35&&reserves.iron>=20)command({action:'build_ship',province:port,shipType:['transport','frigate','line'][target-1]});}for(const f of fleets.filter(f=>!f.route.length&&!f.cargo&&(f.hp??SHIPS[f.shipType].hp)>=SHIPS[f.shipType].hp*.6)){const targets=knownFleets().filter(e=>nationWars(nation,e.nation)&&!e.route.length&&e.location!==f.location&&seaRoute(f.location,e.location)?.length&&SHIPS[f.shipType].attack>=SHIPS[e.shipType].attack).sort((a,b)=>seaRoute(f.location,a.location).length-seaRoute(f.location,b.location).length);if(targets.length){command({action:'sail',fleet:f.id,destination:targets[0].location});}else if(!game.supplyShortages?.[nation]&&strategicPlan.posture!=='recovery'){const occupied=new Set(fleets.filter(e=>e.id!==f.id&&e.shipType!=='transport').map(e=>e.route?.at(-1)||e.location));const ports=[...PORTS].filter(id=>nationWars(nation,game.provinces[id]?.controller)&&!occupied.has(id)&&seaRoute(f.location,id)!==null&&!knownFleets().some(e=>nationWars(nation,e.nation)&&e.location===id&&e.shipType!=='transport')).map(id=>({id,score:provinceYield(id,game.provinces[id])+(BYID.get(id).resource==='food'?12:0)+(game.provinces[id].tradingpost||0)*3-seaRoute(f.location,id).length*3+(id===f.location?8:0)})).sort((a,b)=>b.score-a.score);if(ports.length&&ports[0].id!==f.location)command({action:'sail',fleet:f.id,destination:ports[0].id});}}}
+ if(day%5===0){const fleets=knownFleets().filter(f=>f.nation===nation);for(const f of fleets.filter(f=>!f.route.length&&!f.cargo&&(f.hp??SHIPS[f.shipType].hp)>=SHIPS[f.shipType].hp*.6)){const targets=knownFleets().filter(e=>nationWars(nation,e.nation)&&!e.route.length&&e.location!==f.location&&seaRoute(f.location,e.location)?.length&&SHIPS[f.shipType].attack>=SHIPS[e.shipType].attack).sort((a,b)=>seaRoute(f.location,a.location).length-seaRoute(f.location,b.location).length);if(targets.length){command({action:'sail',fleet:f.id,destination:targets[0].location});}else if(!game.supplyShortages?.[nation]&&strategicPlan.posture!=='recovery'){const occupied=new Set(fleets.filter(e=>e.id!==f.id&&e.shipType!=='transport').map(e=>e.route?.at(-1)||e.location));const ports=[...PORTS].filter(id=>nationWars(nation,game.provinces[id]?.controller)&&!occupied.has(id)&&seaRoute(f.location,id)!==null&&!knownFleets().some(e=>nationWars(nation,e.nation)&&e.location===id&&e.shipType!=='transport')).map(id=>({id,score:provinceYield(id,game.provinces[id])+(BYID.get(id).resource==='food'?12:0)+(game.provinces[id].tradingpost||0)*3-seaRoute(f.location,id).length*3+(id===f.location?8:0)})).sort((a,b)=>b.score-a.score);if(ports.length&&ports[0].id!==f.location)command({action:'sail',fleet:f.id,destination:ports[0].id});}}}
  // AI amphibious operations: one transport, only during an existing war.
  if(game.wars.some(w=>w.includes(nation))&&!game.supplyShortages?.[nation]){
  const transports=knownFleets().filter(f=>f.nation===nation&&(f.cargo||f.shipType==='transport'));
- const port=available.find(id=>PORTS.has(id)&&!blockadedPorts().includes(id));
- if(!transports.length&&port&&day%5===0&&game.treasury[nation]>=100&&!game.queues.some(q=>q.nation===nation&&q.type==='ship'))command({action:'build_ship',province:port,shipType:'transport'});
  for(const f of transports.filter(f=>!f.route.length)){
  if(f.cargo){const hostile=id=>nationWars(nation,game.provinces[id]?.controller)&&!allied(nation,game.provinces[id]?.controller);const defense=id=>knownArmies().filter(a=>a.location===id&&a.nation!==nation&&a.status==='stationed').reduce((sum,a)=>sum+a.troops*unitStats(a).defense*a.morale/100,0)*(1+(game.provinces[id]?.fort||0)*.25);const power=f.cargo.troops*unitStats(f.cargo).attack*f.cargo.morale/100;
  const targets=[...PORTS].filter(id=>hostile(id)&&visible.has(id)&&seaRoute(f.location,id)!==null&&power>=defense(id)*1.6+8&&!knownFleets().some(e=>e.location===id&&nationWars(nation,e.nation)&&e.shipType!=='transport')).sort((a,b)=>seaRoute(f.location,a).length-seaRoute(f.location,b).length);
@@ -470,8 +510,6 @@ function aiTurn(day){
  else{const safe=own.find(id=>PORTS.has(id)&&seaRoute(f.location,id)?.length);if(safe)command({action:'sail',fleet:f.id,destination:safe});}
  }
  }
- // Defensive investment: protect threatened strategic provinces before expanding.
- if(day%3===0&&game.treasury[nation]>=100&&reserves.timber>=10&&reserves.iron>=12){const threatened=available.filter(id=>(game.provinces[id].fort||0)<3).map(id=>({id,score:(id===CAPITALS[nation]?8:0)+(PORTS.has(id)?3:0)+BYID.get(id).neighbors.filter(n=>nationWars(nation,game.provinces[n]?.controller)).length*5})).filter(p=>p.score>=8).sort((a,b)=>b.score-a.score);if(threatened.length)command({action:'fortify',province:threatened[0].id});}
  // Repair damaged AI warships at safe home ports.
  for(const f of knownFleets()){if(f.nation===nation&&!f.route.length&&game.provinces[f.location]?.controller===nation&&f.hp<SHIPS[f.shipType].hp*.75&&game.treasury[nation]>=35)command({action:'repair_ship',fleet:f.id});}
  // Emergency homeland defense: a lone capital army must not watch its country disappear.
@@ -479,14 +517,6 @@ function aiTurn(day){
  const occupied=WORLD.regions.filter(p=>p.owner===nation&&nationWars(nation,game.provinces[p.id]?.controller));
  const enemies=knownArmies().filter(e=>nationWars(nation,e.nation)&&!allied(nation,e.nation));
  const committed=new Set(armies.map(a=>a.route?.at(-1)).filter(Boolean));
- // Emergency recruitment uses ordinary production orders and actual national resources.
- if(occupied.length&&pending.length<2&&strength+pending.reduce((v,q)=>v+unitStats(q).count,0)<Math.max(36,own.length*16)){
- const emergencyBases=militaryAvailable.filter(id=>!game.queues.some(q=>q.province===id)).sort((a,b)=>recruitmentScore(b)-recruitmentScore(a));
- for(const id of emergencyBases.slice(0,2-pending.length)){
- if(game.treasury[nation]<UNIT_TYPES.infantry.cost+5||reserves.food<foodTarget+6||reserves.iron<4)break;
- command({action:'recruit',province:id,unitType:'infantry'});
- }
- }
  // Concentrate local forces against defended homeland objectives before issuing solo orders.
  for(const p of occupied.filter(p=>!committed.has(p.id))){
  const defense=enemies.filter(e=>e.location===p.id).reduce((v,e)=>v+e.troops*unitStats(e).defense*e.morale/100,0)*terrainDefense(p.id)*(1+(game.provinces[p.id]?.fort||0)*.25);

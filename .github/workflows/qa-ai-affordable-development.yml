@@ -1,0 +1,68 @@
+name: AI affordable development real engine and persistence
+on:
+  push:
+    branches: ['dot/ai-affordable-development-p12']
+    paths:
+      - 'multiplayer-alpha/server.js'
+      - 'multiplayer-alpha/ai-development.cjs'
+      - 'multiplayer-alpha/scripts/ai-development-*.cjs'
+      - 'multiplayer-alpha/test/ai-development.test.js'
+      - '.github/workflows/qa-ai-affordable-development.yml'
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    timeout-minutes: 12
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - seed: 1780
+            days: 180
+            human: GB
+            fixtures: '1'
+          - seed: 1781
+            days: 90
+            human: PR
+            fixtures: '0'
+          - seed: 1790
+            days: 90
+            human: DK
+            fixtures: '0'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Actual deterministic engine, fixtures and market/construction cost audit
+        working-directory: multiplayer-alpha
+        env:
+          AI_BENCHMARK_OUT: ${{ runner.temp }}/development.json
+          AI_RUN_FIXTURES: ${{ matrix.fixtures }}
+        run: node scripts/ai-development-benchmark.cjs ${{ matrix.seed }} ${{ matrix.days }} ${{ matrix.human }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ai-development-${{ matrix.seed }}-${{ matrix.human }}
+          path: ${{ runner.temp }}/development.json
+          if-no-files-found: warn
+  actual-http:
+    timeout-minutes: 6
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Real local campaign HTTP, actual AI queues, human order and save restart
+        working-directory: multiplayer-alpha
+        env:
+          AI_HTTP_QA_OUT: ${{ runner.temp }}/actual-http.json
+        run: node scripts/ai-development-http-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ai-development-http
+          path: ${{ runner.temp }}/actual-http.json
+          if-no-files-found: warn

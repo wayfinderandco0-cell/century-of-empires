@@ -1,10 +1,11 @@
 'use strict';
+const {preIberianRegion}=require('./iberian-compat.cjs');
 const test=require('node:test'),assert=require('node:assert/strict');
 const world=require('../data/world.json'),atlas=require('../data/route-atlas-1780.json'),terrain=require('../data/terrain-land-routes-1780.json'),proof=require('../data/minor-polities-ch-rg-source.json'),{migrateTerritoryState,baseProvinceYield}=require('../territory-expansion');
 const by=new Map(world.regions.map(r=>[r.id,r]));
 function rings(path){return (path.match(/M[^Z]+Z/g)||[]).map(r=>[...r.matchAll(/(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/g)].map(m=>[+m[1],+m[2]]))}
 function inside(p,rs){let n=0;for(const q of rs){let c=false;for(let i=0,j=q.length-1;i<q.length;j=i++)if((q[i][1]>p[1])!==(q[j][1]>p[1])&&p[0]<(q[j][0]-q[i][0])*(p[1]-q[i][1])/(q[j][1]-q[i][1])+q[i][0])c=!c;if(c)n++;}return n%2===1}
-const poly=new Map(world.regions.map(r=>[r.id,rings(r.path)])),coast=rings(world.landPath);
+const poly=new Map(world.regions.map(r=>[r.id,rings(preIberianRegion(r).path)])),coast=rings(world.landPath);
 function area(rs){return rs.reduce((s,q)=>s+Math.abs(q.reduce((n,a,i)=>{const b=q[(i+1)%q.length];return n+a[0]*b[1]-a[1]*b[0]},0)/2),0)}
 function samplePath(pts,step,predicate){for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i],n=Math.max(1,Math.ceil(Math.hypot(b.x-a.x,b.y-a.y)/step));for(let j=0;j<=n;j++){const t=j/n,p=[a.x+(b.x-a.x)*t,a.y+(b.y-a.y)*t];assert.ok(predicate(p),'invalid route sample '+p.join(','));}}}
 test('CH and RG source cores preserve donor union, old city anchors, and all major seats',()=>{

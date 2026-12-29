@@ -1,0 +1,31 @@
+name: Historical Morea shoreline, actual touch capture and exact visual comparison
+on:
+  push:
+    branches: [dot/peloponnese-coast-pilot]
+permissions:
+  contents: read
+jobs:
+  mobile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Install both browsers
+        timeout-minutes: 12
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium webkit
+      - name: Actual same-camera before and after, precise touch, capture, fog, production and restart
+        env:
+          PELOPONNESE_QA_OUT: ${{ runner.temp }}/morea
+        run: node scripts/peloponnese-capture-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: morea-coast-capture-and-comparison
+          path: ${{ runner.temp }}/morea

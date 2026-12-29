@@ -1,0 +1,39 @@
+name: Compatible land battle mobile QA
+on:
+  pull_request:
+    branches: [main]
+jobs:
+  mobile:
+    if: github.head_ref == 'qa/compatible-land-battle-mobile'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - engine: webkit
+            orientation: portrait
+            ordinary: controls
+          - engine: chromium
+            orientation: landscape
+            ordinary: outcome
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          test "$(git hash-object server.js)" = "1e0d2c59f339f3c2088ef61279562c7ea4161cee"
+          test "$(git hash-object public/index.html)" = "002ef7da7a05f4b7c873ab50e659554576a7645c"
+      - run: timeout 120 npm install --no-save --package-lock=false playwright || timeout 120 npm install --no-save --package-lock=false playwright
+      - run: npx playwright install --with-deps ${{ matrix.engine }}
+      - run: MULTI_BATTLE_QA_OUT="$RUNNER_TEMP/battle/multi" MULTI_BATTLE_ENGINE=${{ matrix.engine }} MULTI_BATTLE_ORIENTATION=${{ matrix.orientation }} node scripts/compatible-land-battle-browser-qa.cjs
+      - run: STATIC_BATTLE_QA_OUT="$RUNNER_TEMP/battle/ordinary" STATIC_BATTLE_GROUP=${{ matrix.ordinary }} node scripts/static-battlefield-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: compatible-battle-${{ matrix.engine }}
+          path: ${{ runner.temp }}/battle

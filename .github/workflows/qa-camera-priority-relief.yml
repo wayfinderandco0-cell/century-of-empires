@@ -32,7 +32,7 @@ jobs:
         with: {node-version: '22'}
       - name: Exact runtime #180 and candidate
         run: |
-          test "$(git hash-object multiplayer-alpha/public/index.html)" = 79a13da0e1d97a624dcf9ddd4fc7cee505299680
+          test "$(git hash-object multiplayer-alpha/public/index.html)" = 53e253c5ca444cfc8d82f7f39753e6b2bd08a11f
           test "$(git hash-object multiplayer-alpha/server.js)" = 780feb19f629386bc2980fa5ba9b94e724ef7b44
           test "$(git hash-object multiplayer-alpha/data/route-atlas-1780.json)" = c37fa2aa2b85cf66a11bf228211f8d484f06e312
           test "$(git hash-object baseline-source/multiplayer-alpha/public/index.html)" = d8f6fe6dacdacf388487233ba3992aa10d070857

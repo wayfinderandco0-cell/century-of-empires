@@ -36,6 +36,12 @@ jobs:
           LOD_ENGINE: ${{ matrix.engine }}
           LOD_ORIENTATION: ${{ matrix.orientation }}
           MOVING_QA_OUT: ${{ runner.temp }}/moving-orders
+      - name: Actual stationary map march and neutral formation attack
+        env:
+          JUTLAND_ENGINE: ${{ matrix.engine }}
+          JUTLAND_ORIENTATION: ${{ matrix.orientation }}
+          JUTLAND_QA_OUT: ${{ runner.temp }}/moving-orders/context-land
+        run: node scripts/map-context-land-browser-qa.cjs
       - name: Integrated Dutch sea course clarity
         env:
           LOD_ENGINE: ${{ matrix.engine }}

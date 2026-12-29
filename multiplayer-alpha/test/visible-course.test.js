@@ -1,7 +1,7 @@
 const test=require('node:test'),assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs'),path=require('node:path');
 const source=fs.readFileSync(path.join(__dirname,'../server.js'),'utf8');
 const pos=(a,t)=>({x:t/100,y:4});
-const ctx={game:{coalitions:[{members:['GB','PT']}]},allied:(a,b)=>a==='GB'&&b==='NL',armyPosition:pos,fleetPosition:pos};
+const ctx={game:{coalitions:[{members:['GB','PT']}]},allied:(a,b)=>a==='GB'&&b==='NL',nationWars:()=>false,armyPosition:pos,fleetPosition:pos};
 vm.runInNewContext(source.slice(source.indexOf('function sharesCourse('),source.indexOf('function stateView(token)')),ctx);
 for(const nation of ['FR','NL','PT']){
  test('Observed army and vessel routes for '+nation,()=>{

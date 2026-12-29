@@ -878,7 +878,7 @@ function nationalReportFor(seat){if(!seat)return null;const events=game.national
 function acknowledgeReport(seat,msg){const events=game.nationalReports?.[seat.nation]||[];const through=msg.through;if(!Number.isSafeInteger(through)||through<0||(through!==0&&!events.some(e=>e.seq===through)))throw Error('Report is no longer available.');if(through>=(seat.reportRead||0)){seat.reportRead=through;seat.reportViewedAt=Date.now();dirty();}}
 function formationVisibility(me){const visible=new Set();if(me){const partners=new Set([me]);for(const c of game.coalitions||[])if(c.members.includes(me))for(const n of c.members)partners.add(n);const reveal=(id,range)=>{let frontier=[id];const seen=new Set();for(let d=0;d<=range;d++){const next=[];for(const p of frontier){if(seen.has(p)||!BYID.has(p))continue;seen.add(p);visible.add(p);next.push(...BYID.get(p).neighbors);}frontier=next;}};for(const [id,p] of Object.entries(game.provinces))if(partners.has(p.controller))reveal(id,1);for(const a of Object.values(game.armies))if(partners.has(a.nation))reveal(a.location,a.unitType==='cavalry'?2:1);for(const f of Object.values(game.fleets||{}))if(partners.has(f.nation))reveal(f.location,0);}return visible;}
 function sharesCourse(me,nation){
- return !!me&&(nation===me||allied(me,nation)||(game.coalitions||[]).some(c=>c.members.includes(me)&&c.members.includes(nation)));
+ return !!me&&(nation===me||!nationWars(me,nation)&&(allied(me,nation)||(game.coalitions||[]).some(c=>c.members.includes(me)&&c.members.includes(nation))));
 }
 function courseContact(a,now){
  const position=a.shipType?fleetPosition:armyPosition,p=position(a,now);

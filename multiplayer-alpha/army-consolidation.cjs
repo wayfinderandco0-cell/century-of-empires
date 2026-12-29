@@ -1,9 +1,9 @@
 'use strict';
 // Keep individual troop formations intact; return logical army assignments.
-function provinceArmyAssignments(armies) {
+function provinceArmyAssignments(armies, includeDetached=false) {
   const buckets = new Map(), assignments = new Map();
   for (const a of Object.values(armies)) {
-    if (!a || a.shipType || a.status !== 'stationed' || a.troops <= 0 || a.detached || a.route?.length) continue;
+    if (!a || a.shipType || a.status !== 'stationed' || a.troops <= 0 || (!includeDetached && a.detached) || a.route?.length) continue;
     const key = JSON.stringify([a.nation,a.location]);
     if (!buckets.has(key)) buckets.set(key,[]);
     buckets.get(key).push(a);

@@ -166,7 +166,7 @@ function routeLegCenter(points){const lengths=points.slice(1).map((q,i)=>Math.hy
 let atlasLandFillSource=null,atlasLandFillBuckets=null;
 function buildAtlasLandFillIndex(d){
  if(typeof d!=='string'||!d)return null;
- const pattern=/([ML])\\s*(-?\\d+(?:\\.\\d+)?),\\s*(-?\\d+(?:\\.\\d+)?)|Z/g;
+ const pattern=/([ML])\s*(-?\d+(?:\.\d+)?),\s*(-?\d+(?:\.\d+)?)|Z/g;
  if(d.replace(pattern,'').trim())return null;
  const buckets=new Map(),size=8;let first=null,last=null,closed=true;
  const include=(a,b)=>{if(!a||!b)return;const edge=[a[0],a[1],b[0],b[1]];let low=Math.floor((Math.min(a[1],b[1])-.001)/size),high=Math.floor((Math.max(a[1],b[1])+.001)/size);if(high-low>4000)throw Error('Map edge out of range');for(let row=low;row<=high;row++){const bucket=buckets.get(row)||[];if(!buckets.has(row))buckets.set(row,bucket);bucket.push(edge);}};

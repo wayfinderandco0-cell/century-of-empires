@@ -95,3 +95,31 @@ jobs:
         with:
           name: naval-target-ai
           path: ${{ runner.temp }}/ai
+
+  naval-response-benchmark:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Exact live baseline 13-seat moving-fleet response benchmark
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/naval-before" 5072285247c0cdbfbf434f0562d1874ca8b646f6
+          mkdir -p "$RUNNER_TEMP/naval-benchmark"
+          cp scripts/naval-contact-response-benchmark.cjs "$RUNNER_TEMP/naval-before/multiplayer-alpha/scripts/"
+          cd "$RUNNER_TEMP/naval-before/multiplayer-alpha"
+          NAVAL_BENCH_OUT="$RUNNER_TEMP/naval-benchmark/before.json" node scripts/naval-contact-response-benchmark.cjs
+      - name: Exact candidate same 13-seat moving-fleet benchmark
+        env:
+          NAVAL_BENCH_OUT: ${{ runner.temp }}/naval-benchmark/after.json
+        run: node scripts/naval-contact-response-benchmark.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: naval-response-benchmark
+          path: ${{ runner.temp }}/naval-benchmark

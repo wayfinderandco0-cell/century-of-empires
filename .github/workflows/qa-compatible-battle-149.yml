@@ -1,0 +1,65 @@
+name: Compatible land battle exact #149 replay QA
+on:
+  push:
+    branches: ['dot/compatible-battle-149-replay']
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Verify exact integrated runtime and complete regression suite
+        run: |
+          test "$(git hash-object server.js)" = "06451f7ac27f330ceeae8a1aa4768607f7850acb"
+          test "$(git hash-object public/index.html)" = "9ddadc5211d164ade4d154ce3ee8f2f017a4cdfe"
+          node --test test/compatible-land-battle-defenders.test.js
+          npm test
+  mobile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - engine: webkit
+            orientation: portrait
+            ordinary: controls
+          - engine: chromium
+            orientation: landscape
+            ordinary: outcome
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - run: |
+          test "$(git hash-object server.js)" = "06451f7ac27f330ceeae8a1aa4768607f7850acb"
+          test "$(git hash-object public/index.html)" = "9ddadc5211d164ade4d154ce3ee8f2f017a4cdfe"
+          timeout 120 npm install --no-save --package-lock=false playwright || timeout 120 npm install --no-save --package-lock=false playwright
+          timeout 180 npx playwright install --with-deps ${{ matrix.engine }} || timeout 180 npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Actual compatible multi-country battle and ordinary static battlefield
+        run: |
+          MULTI_BATTLE_QA_OUT="$RUNNER_TEMP/battle/multi" MULTI_BATTLE_ENGINE=${{ matrix.engine }} MULTI_BATTLE_ORIENTATION=${{ matrix.orientation }} node scripts/compatible-land-battle-browser-qa.cjs
+          STATIC_BATTLE_QA_OUT="$RUNNER_TEMP/battle/ordinary" STATIC_BATTLE_GROUP=${{ matrix.ordinary }} node scripts/static-battlefield-browser-qa.cjs
+      - name: Actual directed barrage and original contact privacy controls
+        run: |
+          DIRECTED_FIRE_QA_OUT="$RUNNER_TEMP/battle/barrage" DIRECTED_FIRE_ENGINE=${{ matrix.engine }} DIRECTED_FIRE_ORIENTATION=portrait node scripts/directed-fire-browser-qa.cjs
+          if [ "${{ matrix.engine }}" = "webkit" ]; then
+            TARGET_QA_OUT="$RUNNER_TEMP/battle/land-contact" TARGET_ENGINE=webkit TARGET_ORIENTATION=portrait node scripts/direct-formation-target-browser-qa.cjs
+          else
+            NAVAL_TARGET_QA_OUT="$RUNNER_TEMP/battle/naval-contact" NAVAL_TARGET_ENGINE=chromium NAVAL_TARGET_ORIENTATION=landscape node scripts/naval-visible-contact-browser-qa.cjs
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: compatible-battle-${{ matrix.engine }}
+          path: ${{ runner.temp }}/battle

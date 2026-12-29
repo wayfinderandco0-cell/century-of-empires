@@ -1,0 +1,55 @@
+name: Allied battle reinforcement actual mobile QA
+on:
+  push:
+    branches: ['dot/allied-battle-reinforcement']
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - run: |
+          test "$(git hash-object server.js)" = "515b5305f5177b33abb3f348789dcd51749d4110"
+          test "$(git hash-object public/index.html)" = "bd0ed8e47bd6e5f021844f0fec62aca0bc0bb74e"
+          node --check server.js
+          node --test test/allied-battle-join.test.js test/compatible-land-battle-defenders.test.js
+          npm test
+  actual:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - engine: webkit
+            orientation: portrait
+          - engine: chromium
+            orientation: landscape
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - run: |
+          test "$(git hash-object server.js)" = "515b5305f5177b33abb3f348789dcd51749d4110"
+          test "$(git hash-object public/index.html)" = "bd0ed8e47bd6e5f021844f0fec62aca0bc0bb74e"
+          timeout 120 npm install --no-save --package-lock=false playwright || timeout 120 npm install --no-save --package-lock=false playwright
+          timeout 210 npx playwright install --with-deps ${{ matrix.engine }} || timeout 210 npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Actual allied attack reinforcement and compatible defense
+        run: |
+          MULTI_BATTLE_QA_OUT="$RUNNER_TEMP/QA/offense" MULTI_BATTLE_ENGINE=${{ matrix.engine }} MULTI_BATTLE_ORIENTATION=${{ matrix.orientation }} node scripts/allied-battle-join-browser-qa.cjs
+          MULTI_BATTLE_QA_OUT="$RUNNER_TEMP/QA/defense" MULTI_BATTLE_ENGINE=${{ matrix.engine }} MULTI_BATTLE_ORIENTATION=${{ matrix.orientation }} node scripts/compatible-land-battle-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: allied-battle-${{ matrix.engine }}
+          path: ${{ runner.temp }}/QA

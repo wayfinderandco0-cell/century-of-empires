@@ -1,0 +1,19 @@
+name: P5 contextual diplomacy verification
+on:
+  push:
+    branches: [ai-p5-contextual-diplomacy]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - run: node --test test/ai-contextual-diplomacy.test.js
+      - run: npm test

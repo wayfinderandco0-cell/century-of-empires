@@ -1,0 +1,71 @@
+name: Visible natural roads and grounded coastal formations integration QA
+on:
+  push:
+    branches: [dot/visible-natural-roads-152-integrated]
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - run: npm test
+  mobile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - engine: chromium
+            orientation: landscape
+          - engine: webkit
+            orientation: portrait
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - run: |
+          timeout 120 npm install --no-save --package-lock=false playwright || timeout 120 npm install --no-save --package-lock=false playwright
+          timeout 210 npx playwright install --with-deps ${{ matrix.engine }} || timeout 210 npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Actual road rendering and dry pair proof, independent selection, march and sail
+        env:
+          ROAD_ENGINE: ${{ matrix.engine }}
+          ROAD_ORIENTATION: ${{ matrix.orientation }}
+          ROAD_QA_OUT: ${{ runner.temp }}/roads
+        run: node scripts/visible-natural-road-network-browser-qa.cjs
+      - name: Actual #152 coastal unit grounding, true positions/rings and tiny islands
+        env:
+          GROUND_QA_ENGINE: ${{ matrix.engine }}
+          GROUND_QA_ORIENTATION: ${{ matrix.orientation }}
+          GROUND_QA_OUT: ${{ runner.temp }}/ground
+        run: node scripts/grounded-coastal-formations-browser-qa.cjs
+      - name: Actual #149 directed touch and #151 allied sight remain preserved
+        env:
+          DIRECTED_FIRE_ENGINE: ${{ matrix.engine }}
+          DIRECTED_FIRE_ORIENTATION: ${{ matrix.orientation }}
+          DIRECTED_FIRE_QA_OUT: ${{ runner.temp }}/fire
+          ALLIED_SIGHT_ENGINE: ${{ matrix.engine }}
+          ALLIED_SIGHT_ORIENTATION: ${{ matrix.orientation }}
+          ALLIED_SIGHT_QA_OUT: ${{ runner.temp }}/allied
+        run: |
+          node scripts/directed-fire-browser-qa.cjs
+          node scripts/formal-allied-sight-browser-qa.cjs
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: integrated-roads-${{ matrix.engine }}-${{ matrix.orientation }}
+          path: |
+            ${{ runner.temp }}/roads
+            ${{ runner.temp }}/ground
+            ${{ runner.temp }}/fire
+            ${{ runner.temp }}/allied

@@ -1,0 +1,84 @@
+name: AI naval strategy actual engine matched baseline
+on:
+  push:
+    branches: ['dot/ai-naval-strategy-p4']
+    paths:
+      - 'multiplayer-alpha/server.js'
+      - 'multiplayer-alpha/scripts/ai-naval-benchmark.cjs'
+      - '.github/workflows/qa-ai-naval-strategy.yml'
+permissions:
+  contents: read
+jobs:
+  matched:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 14
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - seed: 1780
+            days: 30
+            human: GB
+            fixture: '1'
+          - seed: 1781
+            days: 90
+            human: PR
+            fixture: '0'
+          - seed: 1790
+            days: 180
+            human: DK
+            fixture: '0'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: 02c43eb7f37252d12b0dbf6acd3190e2cf8ae8dc
+          path: baseline
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Actual unchanged baseline
+        working-directory: multiplayer-alpha
+        env:
+          AI_NAVAL_BASE_PATH: ${{ github.workspace }}/baseline/multiplayer-alpha/server.js
+          AI_BENCHMARK_OUT: ${{ runner.temp }}/baseline.json
+        run: node scripts/ai-naval-benchmark.cjs ${{ matrix.seed }} ${{ matrix.days }} ${{ matrix.human }}
+      - name: Actual P4 candidate matched engine
+        working-directory: multiplayer-alpha
+        env:
+          AI_RUN_NAVAL_FIXTURES: ${{ matrix.fixture }}
+          AI_BENCHMARK_OUT: ${{ runner.temp }}/candidate.json
+        run: node scripts/ai-naval-benchmark.cjs ${{ matrix.seed }} ${{ matrix.days }} ${{ matrix.human }}
+      - name: Verify no neutral landings and retained paid resources
+        run: |
+          node -e 'const fs=require("node:fs"),a=require("node:assert/strict"),b=JSON.parse(fs.readFileSync(process.argv[1])),c=JSON.parse(fs.readFileSync(process.argv[2]));a.equal(c.summary.navalProof.neutralUnloads,0);a.equal(c.summary.navalProof.capitalLoadsBelow12,0);console.log(JSON.stringify({baseline:b.summary.navalProof,candidate:c.summary.navalProof,baselineLand:b.summary.landProof,candidateLand:c.summary.landProof},null,2))' "$RUNNER_TEMP/baseline.json" "$RUNNER_TEMP/candidate.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ai-naval-${{ matrix.seed }}-${{ matrix.human }}
+          path: |
+            ${{ runner.temp }}/baseline.json
+            ${{ runner.temp }}/candidate.json
+          if-no-files-found: warn
+  actual-http:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Actual AI campaign with human paid order, lawful route, treaty and restart
+        working-directory: multiplayer-alpha
+        env:
+          AI_HTTP_QA_OUT: ${{ runner.temp }}/ai-http.json
+        run: node scripts/ai-development-http-qa.cjs
+      - name: Existing game regression suite
+        working-directory: multiplayer-alpha
+        run: npm test
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ai-naval-http
+          path: ${{ runner.temp }}/ai-http.json
+          if-no-files-found: warn

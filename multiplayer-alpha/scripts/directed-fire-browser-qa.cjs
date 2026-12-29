@@ -14,10 +14,10 @@ async function tapTarget(p,sel){const point=await p.waitForFunction(selector=>{c
 async function zoomAt(p,id,target=220){const {x,y}=pos(id);await p.evaluate(({x,y,target})=>{const a=document.querySelector('#atlas');for(let i=0;i<18&&a.viewBox.baseVal.width>target;i++){const q=new DOMPoint(x,y).matrixTransform(a.getScreenCTM());a.dispatchEvent(new WheelEvent('wheel',{deltaY:-120,clientX:q.x,clientY:q.y,bubbles:true,cancelable:true}));}},{x,y,target});}
 function army(id,nation,location,troops,unitType='infantry',unitLevel=1){return {id,nation,location,troops,unitType,unitLevel,status:'stationed',morale:100,route:[],arriveAt:0,departAt:0,origin:null,detached:true};}
 async function fixture(mode='army'){
- await stop();const g=structuredClone(original);g.wars=[['GB','FR']];g.alliances=[];g.coalitions=[];g.treaties=[];g.battles={};g.navalBattles=[];g.supplyShortages={};g.queues=[];g.resources.GB={food:100,iron:80,timber:80};g.treasury.GB=300;
+ await stop();const g=structuredClone(original);g.wars=[['GB','FR']];g.alliances=[];g.coalitions=[];g.treaties=[{type:'passage',from:'NL',to:'FR'}];g.battles={};g.navalBattles=[];g.supplyShortages={};g.queues=[];g.resources.GB={food:100,iron:80,timber:80};g.treasury.GB=300;
  g.provinces.plymouth.controller='GB';g.provinces.nantes.controller='FR';g.provinces.nantes.fort=1;g.provinces.nantes.condition={fort:100};g.provinces.nantes.industry=1;
- const gun=army('GB_gun','GB','plymouth',20,'artillery',3),one=army('FR_one','FR','nantes',30),two=army('FR_two','FR','nantes',21,'cavalry'),hidden=army('FR_hidden','FR','moscow',30),neutral=army('NL_neutral','NL','nantes',20);
- g.armies={GB_gun:gun,FR_one:one,FR_two:two,FR_hidden:hidden,NL_neutral:neutral,FR_far:army('FR_far','FR','norwich',24)};if(mode==='moving'){g.armies.GB_spot=army('GB_spot','GB','rouen',12);one.status='marching';one.route=['rouen'];one.departAt=Date.now()-1000;one.arriveAt=Date.now()+60000;one.origin='nantes';one.attackAuthorized=true;}
+ const gun=army('GB_gun','GB','plymouth',20,'artillery',3),one=army('FR_one','FR','nantes',30),two=army('FR_two','FR','nantes',21,'cavalry'),hidden=army('FR_hidden','FR','marseille',30),neutral=army('NL_neutral','NL','nantes',20);
+ g.armies={GB_gun:gun,GB_spot:army('GB_spot','GB','rouen',12),FR_one:one,FR_two:two,FR_hidden:hidden,NL_neutral:neutral,FR_far:army('FR_far','FR','norwich',24)};if(mode==='moving'){one.status='marching';one.route=['rouen'];one.departAt=Date.now()-1000;one.arriveAt=Date.now()+60000;one.origin='nantes';one.attackAuthorized=true;}
  g.fleets=mode==='fleet'?{GB_barrage:ship('GB_barrage','GB','nantes','frigate')}:mode==='ship'?{FR_ship:ship('FR_ship','FR','nantes','transport'),FR_other:ship('FR_other','FR','nantes','frigate')}:{};g.provinces.nantes.fort=mode==='fleet'?0:1;
  fs.writeFileSync(save,JSON.stringify(g));await boot();
 }
@@ -26,9 +26,9 @@ const shipObs=f=>f.contact?.moving?{nation:f.nation,moving:true,x:f.contact.x,y:
 const balances=s=>({gold:s.treasury.GB,iron:s.resources.GB.iron});
 async function assertRejectedUnchanged(msg){const before=await state(),wallet=balances(before),wars=JSON.stringify(before.wars);await order(msg,false);const after=await state();assert.deepEqual(balances(after),wallet);assert.equal(JSON.stringify(after.wars),wars);}
 async function actualApi(){
- await fixture();let s=await state();assert.ok(s.armies.FR_one&&s.armies.FR_two&&s.armies.NL_neutral);assert.equal(s.armies.FR_hidden,undefined);const before=balances(s),fort=s.provinces.nantes.condition.fort;
+ await fixture();let s=await state();assert.ok(s.armies.FR_one&&s.armies.FR_two&&s.armies.NL_neutral,JSON.stringify({visible:s.visibleProvinces,armies:Object.keys(s.armies)}));assert.equal(s.armies.FR_hidden,undefined);const before=balances(s),fort=s.provinces.nantes.condition.fort;
  const shot={action:'bombard_army',army:'GB_gun',target:'FR_one',observed:armyObs(s.armies.FR_one)};
- await assertRejectedUnchanged({...shot,target:'FR_hidden',observed:{nation:'FR',moving:false,location:'moscow'}});
+ await assertRejectedUnchanged({...shot,target:'FR_hidden',observed:{nation:'FR',moving:false,location:'marseille'}});
  await assertRejectedUnchanged({...shot,target:'NL_neutral',observed:armyObs(s.armies.NL_neutral)});
  await assertRejectedUnchanged({...shot,observed:{nation:'FR',moving:false,location:'paris'}});
  await assertRejectedUnchanged({...shot,observed:null});assert.ok(s.armies.FR_far&&dist('plymouth','norwich')>120);await assertRejectedUnchanged({...shot,target:'FR_far',observed:armyObs(s.armies.FR_far)});

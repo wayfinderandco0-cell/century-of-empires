@@ -14,7 +14,7 @@ function fixture(t,{war=true,ally=true,defense=false}={}){
  g.armies={a:army('a','GB',province),b:army('b','FR',province),c:army('c','ES','dijon','artillery')};api.setGame(g);assert.equal(api.occupation(g.armies.a,province),null);
  return {api,g,province,save};
 }
-function join(api,g,province){api.order(g.players.gamma,{action:'join_allied_battle',army:'c',province});assert.equal(g.armies.c.status,'marching');assert.ok(g.armies.c.battleJoin);api.step(g.armies.c.arriveAt+1);assert.equal(g.armies.c.status,'engaged');}
+function join(api,g,province){api.order(g.players.gamma,{action:'join_allied_battle',army:'c',province});assert.equal(g.armies.c.status,'marching');assert.ok(g.armies.c.battleJoin);const a=api.stateView('alpha').armies.c;assert.ok(a);assert.equal(a.battleJoin,undefined);assert.equal(api.stateView('alpha').battles[0].joinId,undefined);api.step(g.armies.c.arriveAt+1);assert.equal(g.armies.c.status,'engaged');}
 function tick(api,g,province){g.battles[province].nextRound=0;api.step(Date.now()+2);}
 test('allied offensive reinforcement joins via real march and receives independent formation and paid artillery',t=>{
  const {api,g,province}=fixture(t);join(api,g,province);const b=api.stateView('gamma').battles[0];assert.equal(b.participants.find(x=>x.nation==='ES').role,'attacker');assert.deepEqual(Array.from(b.participants,x=>x.nation),['GB','ES','FR']);assert.equal(g.wars.length,2);
@@ -42,3 +42,6 @@ test('allied defense joins the real battle under an existing passage treaty',t=>
 test('battle ending before reinforcement arrival safely cancels the specific join order',t=>{
  const {api,g,province}=fixture(t);api.order(g.players.gamma,{action:'join_allied_battle',army:'c',province});api.order(g.players.beta,{action:'retreat_battle',province});api.step(g.armies.c.arriveAt+1);assert.equal(g.provinces.paris.controller,'GB');assert.equal(g.armies.c.location,'dijon');assert.equal(g.armies.c.status,'stationed');assert.equal(g.wars.length,2);
 });
+
+test('allied runtime delta reverses exactly to both prior #181 Git source blobs',()=>{const crypto=require('node:crypto'),blob=b=>crypto.createHash('sha1').update(Buffer.concat([Buffer.from('blob '+b.length+'\0'),b])).digest('hex');const {preAlliedServer,preAlliedHtml}=require('./allied-battle-compat.cjs');assert.equal(blob(preAlliedServer(fs.readFileSync(entry))),'780feb19f629386bc2980fa5ba9b94e724ef7b44');assert.equal(blob(preAlliedHtml(fs.readFileSync(path.join(__dirname,'../public/index.html')))),'53e253c5ca444cfc8d82f7f39753e6b2bd08a11f');});
+test('an attacking ally whose alliance ends after contact withdraws only its troops',t=>{const {api,g,province}=fixture(t);join(api,g,province);g.alliances=[];api.step(Date.now()+2);assert.equal(g.armies.c.status,'routed');assert.equal(g.armies.c.location,'dijon');assert.equal(g.armies.a.status,'engaged');assert.equal(g.armies.b.status,'engaged');assert.equal(g.wars.length,2);});

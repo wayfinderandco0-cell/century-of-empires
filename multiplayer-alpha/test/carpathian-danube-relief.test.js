@@ -1,7 +1,7 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
 const atlas=require('./maghreb-relief-compat.cjs').preMaghrebAtlas(require('../data/route-atlas-1780.json')),world=require('../data/world.json'),proof=require('../data/carpathian-danube-relief-1780-source.json'),terrain=require('../data/terrain-land-routes-1780.json'),{preCarpathianAtlas,preCarpathianServer}=require('./carpathian-relief-compat.cjs'),{makeWaterMask}=require('../scripts/generate-atlantic-access-1780.cjs');
-const file=p=>fs.readFileSync(path.join(__dirname,'..',p)),blob=b=>crypto.createHash('sha1').update(Buffer.concat([Buffer.from('blob '+b.length+'\0'),b])).digest('hex');
+const file=p=>require('./allied-battle-compat.cjs').historicalBytes(p,fs.readFileSync(path.join(__dirname,'..',p))),blob=b=>crypto.createHash('sha1').update(Buffer.concat([Buffer.from('blob '+b.length+'\0'),b])).digest('hex');
 test('Carpathian relief is one display-only atlas entry; exact world, roads, political and economy metadata and deferred UI preserved',()=>{
  const old=preCarpathianAtlas(require('./severn-compat.cjs').preSevernAtlas(atlas));assert.equal(blob(Buffer.from(JSON.stringify(old,null,2)+'\n')),proof.base.atlas);
  assert.equal(blob(Buffer.from(JSON.stringify(require('./epte-seam-compat.cjs').preEpteWorld(world),null,2)+'\n')),proof.base.world);for(const [f,h] of [['data/terrain-land-routes-1780.json',proof.base.terrain],['data/land-travel-geography-1780.json',proof.base.landTravel],['public/index.html',proof.base.ui]])assert.equal(blob(f==='public/index.html'?require('./camera-relief-compat.cjs').preCameraPriorityHtml(file(f)):file(f)),h);

@@ -27,7 +27,9 @@ test('command panel retains explicitly scoped UI drafts, not gameplay commands',
  assert.match(draft,/o\.value===prior\.value&&!o\.disabled/);
  assert.match(draft,/snapshot\.scrollTop/);
  assert.doesNotMatch(draft,/\b(?:issue|fetch)\s*\(|\/api\//);
- for(const label of ['additional-formations','additional:','merge-on-arrival','redirect-march','redirect-destination','army-commanders','local-formations','infrastructure-condition','buildings-upgrades','market-quantity:'])assert.ok(html.includes(label),label);
- assert.match(html,/same\?captureDeckDrafts\(actions,deck\):null/);
+ const previous=require('./moving-course-compat.cjs').preSingleMapHtml(html);for(const label of ['additional-formations','additional:','merge-on-arrival','redirect-march','redirect-destination','army-commanders','local-formations','infrastructure-condition','buildings-upgrades','market-quantity:'])assert.ok(previous.includes(label),label);
+ for(const label of ['additional-formations','additional:','merge-on-arrival','army-commanders','local-formations','infrastructure-condition','buildings-upgrades','market-quantity:'])assert.ok(html.includes(label),label);
+ assert.doesNotMatch(html,/setAttribute\('aria-label',\s*(?:naval\?'New destination port':'New march destination'|'Destination port')/);assert.match(html,/mapGroupRedirect=false/);
+ assert.match(previous,/same\?captureDeckDrafts\(actions,deck\):null/);assert.match(html,/captureDeckDrafts\(\$\('unitManagementDialog'\)\?\.querySelector\('\[data-unit-management-body\]'\)\|\|actions,deck\)/);
  assert.match(html,/finally\{if\(saved\)restoreDeckDrafts\(actions,deck,saved\)/);
 });

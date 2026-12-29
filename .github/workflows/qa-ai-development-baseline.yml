@@ -1,0 +1,44 @@
+name: AI development baseline (isolated exact engine)
+on:
+  push:
+    branches: ['dot/ai-development-baseline-123']
+    paths:
+      - 'multiplayer-alpha/scripts/ai-development-benchmark.cjs'
+      - '.github/workflows/qa-ai-development-baseline.yml'
+permissions:
+  contents: read
+jobs:
+  baseline:
+    timeout-minutes: 10
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - seed: 1780
+            days: 180
+            human: GB
+          - seed: 1781
+            days: 90
+            human: PR
+          - seed: 1790
+            days: 90
+            human: DK
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify untouched game server
+        run: test "$(git rev-parse HEAD:multiplayer-alpha/server.js)" = c57cc9ebb14437f668b7d466aa6596f314e331fd
+      - name: Virtual clock actual engine baseline
+        working-directory: multiplayer-alpha
+        env:
+          AI_BENCHMARK_OUT: ${{ runner.temp }}/baseline.json
+        run: node scripts/ai-development-benchmark.cjs ${{ matrix.seed }} ${{ matrix.days }} ${{ matrix.human }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ai-baseline-${{ matrix.seed }}-${{ matrix.human }}
+          path: ${{ runner.temp }}/baseline.json
+          if-no-files-found: warn

@@ -1,0 +1,63 @@
+name: Observation-only contact interception QA
+on:
+  push:
+    branches: [dot/private-moving-contact-intercept]
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - run: npm test
+  mobile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [land,naval]
+        engine: [chromium,webkit]
+        include:
+          - engine: chromium
+            orientation: landscape
+          - engine: webkit
+            orientation: portrait
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - run: |
+          timeout 120 npm install --no-save --package-lock=false playwright || timeout 120 npm install --no-save --package-lock=false playwright
+          timeout 210 npx playwright install --with-deps ${{ matrix.engine }} || timeout 210 npx playwright install --with-deps ${{ matrix.engine }}
+      - if: matrix.suite == 'land'
+        env:
+          TARGET_ENGINE: ${{ matrix.engine }}
+          TARGET_ORIENTATION: ${{ matrix.orientation }}
+        run: |
+          TARGET_QA_OUT="$RUNNER_TEMP/audit/direct" node scripts/direct-formation-target-browser-qa.cjs
+          TARGET_QA_OUT="$RUNNER_TEMP/audit/neutral" node scripts/direct-formation-neutral-browser-qa.cjs
+      - if: matrix.suite == 'naval'
+        env:
+          NAVAL_TARGET_ENGINE: ${{ matrix.engine }}
+          NAVAL_TARGET_ORIENTATION: ${{ matrix.orientation }}
+        run: NAVAL_TARGET_QA_OUT="$RUNNER_TEMP/audit/naval" node scripts/naval-visible-contact-browser-qa.cjs
+      - if: matrix.suite == 'land' && matrix.engine == 'chromium'
+        env:
+          ENTRY_ENGINE: chromium
+          ENTRY_ORIENTATION: landscape
+        run: ENTRY_QA_OUT="$RUNNER_TEMP/audit/startup" node scripts/mobile-open-latency-browser-qa.cjs
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: contact-${{ matrix.suite }}-${{ matrix.engine }}
+          path: ${{ runner.temp }}/audit

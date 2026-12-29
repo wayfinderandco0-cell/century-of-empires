@@ -1,0 +1,49 @@
+name: Western Bug natural river geography
+on:
+  push:
+    branches: ['dot/western-bug-natural-river']
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - run: node --test test/western-bug-physical-river-1780.test.js
+      - run: npm test
+  mobile:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - engine: chromium
+            orientation: landscape
+          - engine: webkit
+            orientation: portrait
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - run: npm install --no-save --package-lock=false playwright && npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Exact paired before and after, noninteractive rivers/roads, live capture and restart
+        env:
+          WESTERN_BUG_ENGINE: ${{ matrix.engine }}
+          WESTERN_BUG_ORIENTATION: ${{ matrix.orientation }}
+          WESTERN_BUG_QA_OUT: ${{ runner.temp }}/western-bug
+        run: node scripts/western-bug-geography-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: western-bug-${{ matrix.engine }}
+          path: ${{ runner.temp }}/western-bug

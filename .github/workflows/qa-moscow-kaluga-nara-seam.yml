@@ -56,7 +56,6 @@ jobs:
           KALUGA_ENGINE: ${{ matrix.engine }}
           KALUGA_ORIENTATION: ${{ matrix.orientation }}
           KALUGA_QA_OUT: ${{ runner.temp }}/oka
-            ${{ runner.temp }}/russian-rivers
         run: node scripts/kaluga-tula-seam-browser-qa.cjs
       - uses: actions/upload-artifact@v4
         if: always()
@@ -65,3 +64,4 @@ jobs:
           path: |
             ${{ runner.temp }}/nara
             ${{ runner.temp }}/oka
+            ${{ runner.temp }}/russian-rivers

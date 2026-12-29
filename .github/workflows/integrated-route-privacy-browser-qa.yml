@@ -1,0 +1,35 @@
+name: Integrated route privacy browser QA
+on:
+  pull_request:
+    branches: [main]
+jobs:
+  mobile:
+    if: github.head_ref == 'qa/integrated-route-privacy-mobile'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - engine: webkit
+            orientation: portrait
+          - engine: chromium
+            orientation: landscape
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: git diff --exit-code c1b0328d287e6e2d34b3af95d6cee54fee60532d -- public/index.html server.js
+      - run: timeout 120 npm install --no-save --package-lock=false playwright || timeout 120 npm install --no-save --package-lock=false playwright
+      - run: npx playwright install --with-deps ${{ matrix.engine }}
+      - run: TARGET_QA_OUT="$RUNNER_TEMP/privacy/land" TARGET_ENGINE=${{ matrix.engine }} TARGET_ORIENTATION=${{ matrix.orientation }} node scripts/direct-formation-target-browser-qa.cjs
+      - run: NAVAL_TARGET_QA_OUT="$RUNNER_TEMP/privacy/naval" NAVAL_TARGET_ENGINE=${{ matrix.engine }} NAVAL_TARGET_ORIENTATION=${{ matrix.orientation }} node scripts/naval-visible-contact-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: privacy-${{ matrix.engine }}
+          path: ${{ runner.temp }}/privacy

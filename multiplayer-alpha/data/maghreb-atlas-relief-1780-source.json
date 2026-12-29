@@ -1,0 +1,85 @@
+{
+  "base": {
+    "commit": "00b6af36ad5f753e29bb9d3cd0455cd23cca777a",
+    "atlas": "b38ae3b00f64d76ec9f2c39cd4ef01f37822415c",
+    "world": "f0e59e047b58f283c593856bcb4ee14536ecd7b5",
+    "terrain": "0e5174e9a8931977d699b32f18693943088a8d96",
+    "landTravel": "1b6d84afbd0446957949fb083b0853e785595d5d",
+    "server": "4ddb9bc1f6eb8d4d227cf97c6273dafe3b95d851",
+    "html": "d8f6fe6dacdacf388487233ba3992aa10d070857"
+  },
+  "source": {
+    "title": "NOAA NCEI ETOPO 2022 15 arc-second surface elevation model, Maghreb N45W015 + N45E000",
+    "url": "https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.ngdc.mgg.dem%3Aetopo_2022",
+    "download": "https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO2022/data/15s/15s_surface_elev_gtif/ETOPO_2022_v1_15s_N45W015_surface.tif",
+    "downloadEast": "https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO2022/data/15s/15s_surface_elev_gtif/ETOPO_2022_v1_15s_N45E000_surface.tif",
+    "license": "CC0-1.0",
+    "sha256": "4accf0190b62f20c2adc1bf29bd4ee98ddd1be885745276f2476b0d941e0d195",
+    "sha256East": "86f7ba59e904807fee7e035ada1ad8e761fd89d658574e91efa9e0e727f8d5d0",
+    "geography": "https://nepa.unep.net/siouxfalls/publications/Africa_Mountains_Atlas.pdf#page=36"
+  },
+  "sourceTiles": {
+    "N45W015": {
+      "bytes": 29841889,
+      "sha256": "4accf0190b62f20c2adc1bf29bd4ee98ddd1be885745276f2476b0d941e0d195",
+      "dimensions": [
+        3600,
+        3600
+      ]
+    },
+    "N45E000": {
+      "bytes": 25195718,
+      "sha256": "86f7ba59e904807fee7e035ada1ad8e761fd89d658574e91efa9e0e727f8d5d0",
+      "dimensions": [
+        3600,
+        3600
+      ]
+    }
+  },
+  "tile": {
+    "path": "/assets/map/maghreb-atlas-relief-1780.webp",
+    "x": 88,
+    "y": 818,
+    "width": 524,
+    "height": 107,
+    "pixelWidth": 786,
+    "pixelHeight": 160,
+    "source": "etopo2022MaghrebAtlas",
+    "assetSha256": "e3f1925d0f6c69e7f40d4bbce8da7ebb7a442465557b525c91e2eaecc35a95f8",
+    "note": "Measured Maghreb Atlas/Rif and northern Algeria–Tunisia relief, joined adjacent NOAA tiles with continuous sampling, quiet warm highlights and muted green-gray shadows, 16-map-unit feather and smooth northern context fade. Display only; no historical land cover, infrastructure, political or movement data."
+  },
+  "assetBytes": 62516,
+  "alpha": {
+    "maximum": 45,
+    "allOuterEdges": 0,
+    "quantization": 3,
+    "featherUnits": 16,
+    "northernFadeUnits": 12,
+    "nonzeroPercent": 51.17684478371501,
+    "atLeast12Percent": 17.989821882951652
+  },
+  "projectionBounds": [
+    -9.937349227084693,
+    11.170314609187892,
+    31.02048610100464,
+    37.36561474434438
+  ],
+  "probes": {
+    "rabat": {
+      "x": 169.13,
+      "y": 889.4
+    },
+    "fez": {
+      "x": 214.75,
+      "y": 889.23
+    }
+  },
+  "verification": {
+    "regionCount": 122,
+    "landEdges": 205,
+    "seaLanes": 124,
+    "visibleRivers": 31,
+    "territoryMetadataUnchanged": true,
+    "sourceNoPoliticalClaims": true
+  }
+}

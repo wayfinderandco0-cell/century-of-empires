@@ -50,9 +50,9 @@ async function routeLogPrivacyMobile(){
  for(const [token,allowed] of [[pr,true],[fr,false]]){
   const ctx=await browser.newContext({viewport,isMobile:true,hasTouch:true});await ctx.addInitScript(t=>localStorage.setItem('coe_alpha_token',t),token);page=await ctx.newPage();await page.goto(base,{waitUntil:'domcontentloaded'});await page.locator('#lobby').waitFor({state:'hidden'});
   await page.locator('#navMore').tap();await page.getByRole('button',{name:'Campaign reports',exact:true}).tap();await page.locator('#events').waitFor({state:'visible'});
-  if(allowed)await page.locator('#events').getByText(/issued a march to Potsdam/).waitFor({state:'visible',timeout:10000});
-  else await page.waitForFunction(()=>state?.player?.nation==='FR'&&document.querySelector('#events')?.children.length>0);
-  const text=await page.locator('#events').innerText();assert.equal(text.includes('issued a march to Potsdam'),allowed);assert.ok((await state(pr)).log.some(findRoute),'actual owner log remains present during UI assertion');
+  if(allowed){await page.locator('#events').getByText(/issued a march to Potsdam/).waitFor({state:'visible',timeout:10000});}
+  else{await page.locator('#events > div').first().waitFor({state:'attached',timeout:10000});await sleep(1200);assert.ok(!(await page.locator('#events').textContent()).includes('issued a march to Potsdam'),'hostile report DOM must not include private course');}
+  assert.ok((await state(pr)).log.some(findRoute),'actual owner log remains present during UI assertion');assert.ok(!(await state(fr)).log.some(findRoute),'actual hostile feed remains redacted during UI assertion');
   await page.screenshot({path:path.join(out,allowed?'authorized-route-report.png':'hostile-route-report.png')});await ctx.close();
  }
  await browser.close();browser=page=null;results.push({actualOrderEventPrivacy:true,actualSaveRestartPrivacy:true,mobileOwnerReportVisible:true,mobileHostileReportRedacted:true});

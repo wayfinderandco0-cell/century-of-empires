@@ -18,6 +18,7 @@ test('only the source-backed Porto–Viseu seam changed from the exact tested wo
   assert.ok(inside(parse(after),p.x,p.y),id+' town anchor');
  }
  assert.equal(gitBlob(reversed),'c97acdb2055b6a327177bc0f0019285c711a5244','reversed geometry must match exact c6ff409b world blob');
+ const restoredAtlas=require('./inland-compat.cjs').preInlandAtlas(atlas);assert.equal(gitBlob(JSON.stringify(restoredAtlas,null,2)+'\n'),'95d8d5d9177c6eb9d98be922b972b11e7af519d0','reversed atlas exact c6ff409b blob');
  assert.equal(world.regions.length,122);assert.equal(byId.get('porto').owner,'PT');assert.equal(byId.get('viseu').owner,'PT');
 });
 test('the new natural Douro reach is one shared, gapless, overlap-free same-owner strip, while the earlier Viseu–Bragança seam stays identical',()=>{

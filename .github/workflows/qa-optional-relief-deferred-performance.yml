@@ -32,7 +32,7 @@ jobs:
         with: {node-version: '22'}
       - name: Exact shared world/server and baseline / candidate renderer
         run: |
-          test "$(git hash-object multiplayer-alpha/public/index.html)" = 4163ff4c728e1f1e3b95087bad04c3bc79c3c978
+          test "$(git hash-object multiplayer-alpha/public/index.html)" = d8f6fe6dacdacf388487233ba3992aa10d070857
           test "$(git hash-object multiplayer-alpha/server.js)" = 3fbd17c03eb9c040042c78a9c8f322b0f329ff38
           test "$(git hash-object multiplayer-alpha/data/route-atlas-1780.json)" = 2712a29da0b15a61ffccc48760a1511eeaaf963b
           test "$(git hash-object baseline-source/multiplayer-alpha/public/index.html)" = 145a02ca5e22232d4c2c0b66f54ef86c435d1928

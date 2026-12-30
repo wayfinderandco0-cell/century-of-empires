@@ -1,6 +1,6 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),{preWesternReliefServer,preWesternReliefAtlas,proof}=require('./western-europe-relief-compat.cjs'),atlas=require('./map-integrated-compat.cjs').reliefOnly(require('../data/route-atlas-1780.json'));
-const root=path.join(__dirname,'..'),read=n=>{const b=fs.readFileSync(path.join(root,n));return n==='data/route-atlas-1780.json'?Buffer.from(JSON.stringify(atlas,null,2)+'\n'):require('./bothnia-geography-compat.cjs').historicalBytes(n,b);},blob=b=>crypto.createHash('sha1').update(Buffer.concat([Buffer.from('blob '+b.length+'\0'),b])).digest('hex');
+const root=path.join(__dirname,'..'),read=n=>{const b=fs.readFileSync(path.join(root,n));return n==='server.js'?require('./central-eastern-relief-compat.cjs').preEastReliefServer(b):n==='data/route-atlas-1780.json'?Buffer.from(JSON.stringify(atlas,null,2)+'\n'):require('./bothnia-geography-compat.cjs').historicalBytes(n,b);},blob=b=>crypto.createHash('sha1').update(Buffer.concat([Buffer.from('blob '+b.length+'\0'),b])).digest('hex');
 test('continuous source-pinned detail-only Western Europe relief restores exact tested source and preserves all gameplay geometry',()=>{
  for(const [n,h]of Object.entries(proof.blob))assert.equal(blob(read(n)),h.new,n);
  assert.equal(proof.blob['public/index.html'].new,proof.blob['public/index.html'].old);

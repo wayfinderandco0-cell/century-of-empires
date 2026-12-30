@@ -1,0 +1,60 @@
+name: Full unit command usability audit
+on:
+  push:
+    branches: [dot/unit-function-audit-260]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: unit-function-audit-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  mobile:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Verify actual backend and UI eligibility
+        run: |
+          node --test test/unit-command-eligibility.test.js test/contextual-command-dock.test.js test/command-continuity.test.js test/moving-orders-redirect.test.js test/land-route-permissions.test.js test/allied-battle-join.test.js test/attached-commander-effects.test.js test/compatible-land-battle-defenders.test.js test/static-battlefield.test.js test/forced-pace.test.js test/routed-withdrawal.test.js test/command-drafts.test.js test/global-route-log-privacy.test.js test/naval-battle-course-privacy.test.js test/veteran-experience.test.js
+      - name: Install real mobile browser
+        run: |
+          timeout 120 npm install --no-save --package-lock=false playwright
+          timeout 600 npx playwright install-deps ${{ matrix.engine }}
+          timeout 240 npx playwright install ${{ matrix.engine }}
+      - name: Run all additional unit scenarios independently
+        env:
+          ENGINE: ${{ matrix.engine }}
+        run: |
+          set -uo pipefail
+          O=landscape; BATTLE_GROUP=outcome; if [ "$ENGINE" = webkit ]; then O=portrait; BATTLE_GROUP=controls; fi
+          export LOD_ENGINE="$ENGINE" LOD_ORIENTATION="$O" LANDING_ENGINE="$ENGINE" LANDING_ORIENTATION="$O" FLEET_CLOCK_ENGINE="$ENGINE" FLEET_CLOCK_ORIENTATION="$O" NAVAL_TARGET_ENGINE="$ENGINE" NAVAL_TARGET_ORIENTATION="$O" TARGET_ENGINE="$ENGINE" TARGET_ORIENTATION="$O" MULTI_BATTLE_ENGINE="$ENGINE" MULTI_BATTLE_ORIENTATION="$O" COMMANDER_ENGINE="$ENGINE" ARTILLERY_HELP_ENGINE="$ENGINE" ARTILLERY_HELP_ORIENTATION="$O" STATIC_BATTLE_GROUP="$BATTLE_GROUP"
+          export MOVING_QA_OUT="$RUNNER_TEMP/unit-audit/movement" LANDING_QA_OUT="$RUNNER_TEMP/unit-audit/landing" FLEET_CLOCK_QA_OUT="$RUNNER_TEMP/unit-audit/repair" NAVAL_TARGET_QA_OUT="$RUNNER_TEMP/unit-audit/pursuit" MULTI_BATTLE_QA_OUT="$RUNNER_TEMP/unit-audit/allied" ARTILLERY_HELP_QA_OUT="$RUNNER_TEMP/unit-audit/auto-artillery" STATIC_BATTLE_QA_OUT="$RUNNER_TEMP/unit-audit/battle"
+          mkdir -p "$RUNNER_TEMP/unit-audit"
+          failed=0
+          run_case() { local name="$1"; shift; if timeout 420 "$@" > "$RUNNER_TEMP/unit-audit/$name.log" 2>&1; then echo "PASS $name"; else echo "FAIL $name"; failed=1; tail -35 "$RUNNER_TEMP/unit-audit/$name.log"; fi; }
+          run_case movement node scripts/map-context-orders-browser-qa.cjs
+          run_case landing node scripts/amphibious-landing-browser-qa.cjs
+          run_case repair node scripts/fleet-repair-clock-browser-qa.cjs
+          run_case pursuit node scripts/naval-visible-contact-browser-qa.cjs
+          export TARGET_QA_OUT="$RUNNER_TEMP/unit-audit/formation-target"; run_case formation-target node scripts/direct-formation-target-browser-qa.cjs
+          export TARGET_QA_OUT="$RUNNER_TEMP/unit-audit/neutral-target"; run_case neutral-target node scripts/direct-formation-neutral-browser-qa.cjs
+          run_case ally-reinforce node scripts/allied-battle-join-browser-qa.cjs
+          run_case commander node scripts/attached-commanders-browser-qa.cjs
+          run_case auto-artillery node scripts/tactical-artillery-help-browser-qa.cjs
+          run_case battlefield node scripts/static-battlefield-browser-qa.cjs
+          exit "$failed"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: unit-audit-${{ matrix.engine }}
+          path: ${{ runner.temp }}/unit-audit

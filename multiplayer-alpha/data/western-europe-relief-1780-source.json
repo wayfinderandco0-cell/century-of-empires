@@ -1,0 +1,183 @@
+{
+  "base": "727e92bf080250d7764593b479ecf5d058758e7d",
+  "source": {
+    "title": "NOAA ETOPO 2022 15 Arc-Second Global Relief Model",
+    "url": "https://www.ncei.noaa.gov/products/etopo-global-relief-model",
+    "downloadBase": "https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO2022/data/15s/15s_surface_elev_gtif/",
+    "doi": "10.25921/fd45-gt74",
+    "license": "CC0-1.0",
+    "method": "Single inverse-projected continuous terrain grid then nonoverlapping split, no modern political, transport or land cover data; physical measured relief approximate 1780. Existing Amsterdam local reference center deliberately untouched and feather transition around it."
+  },
+  "tiles": [
+    {
+      "path": "/assets/map/western-europe-relief-11-1780.webp",
+      "x": 0,
+      "y": 470,
+      "width": 200,
+      "height": 125,
+      "pixelWidth": 600,
+      "pixelHeight": 375,
+      "source": "etopo2022WesternEurope",
+      "assetSha256": "82229f1942cf421b35396c8b0e973a84c4509316dfe0ccc0c026ea4c101e61f5",
+      "note": "Measured Western European physical terrain; contiguous shading; detail-only and visual. Exact Amsterdam benchmark center preserved.",
+      "detailOnly": true
+    },
+    {
+      "path": "/assets/map/western-europe-relief-12-1780.webp",
+      "x": 200,
+      "y": 470,
+      "width": 200,
+      "height": 125,
+      "pixelWidth": 600,
+      "pixelHeight": 375,
+      "source": "etopo2022WesternEurope",
+      "assetSha256": "dcfc3efce2e1b60afd3a25c0cc363c9f84b94d9079faae32df9a83af9adef715",
+      "note": "Measured Western European physical terrain; contiguous shading; detail-only and visual. Exact Amsterdam benchmark center preserved.",
+      "detailOnly": true
+    },
+    {
+      "path": "/assets/map/western-europe-relief-13-1780.webp",
+      "x": 400,
+      "y": 480,
+      "width": 150,
+      "height": 115,
+      "pixelWidth": 450,
+      "pixelHeight": 345,
+      "source": "etopo2022WesternEurope",
+      "assetSha256": "366229cb911c457c82bbb08d1efea836fed316e81ff9fff9a336a298be1dea0c",
+      "note": "Measured Western European physical terrain; contiguous shading; detail-only and visual. Exact Amsterdam benchmark center preserved.",
+      "detailOnly": true
+    },
+    {
+      "path": "/assets/map/western-europe-relief-21-1780.webp",
+      "x": 0,
+      "y": 595,
+      "width": 200,
+      "height": 124,
+      "pixelWidth": 600,
+      "pixelHeight": 372,
+      "source": "etopo2022WesternEurope",
+      "assetSha256": "36eff5e08dd828eee2fef28078843c41ce7d3cc25b292bcbc95f382abbd9d395",
+      "note": "Measured Western European physical terrain; contiguous shading; detail-only and visual. Exact Amsterdam benchmark center preserved.",
+      "detailOnly": true
+    },
+    {
+      "path": "/assets/map/western-europe-relief-22-1780.webp",
+      "x": 200,
+      "y": 595,
+      "width": 200,
+      "height": 124,
+      "pixelWidth": 600,
+      "pixelHeight": 372,
+      "source": "etopo2022WesternEurope",
+      "assetSha256": "7105c2200346849af283a6f2091a638950e8740d30803148ca051e22de023815",
+      "note": "Measured Western European physical terrain; contiguous shading; detail-only and visual. Exact Amsterdam benchmark center preserved.",
+      "detailOnly": true
+    },
+    {
+      "path": "/assets/map/western-europe-relief-23-1780.webp",
+      "x": 400,
+      "y": 595,
+      "width": 150,
+      "height": 124,
+      "pixelWidth": 450,
+      "pixelHeight": 372,
+      "source": "etopo2022WesternEurope",
+      "assetSha256": "df4d20be0d6c79a541eb9c138c13e23666aff389ad2f1753b289ed4b3f7fe473",
+      "note": "Measured Western European physical terrain; contiguous shading; detail-only and visual. Exact Amsterdam benchmark center preserved.",
+      "detailOnly": true
+    }
+  ],
+  "projection": {
+    "xScale": 24.79352226720648,
+    "xOffset": 334.7152226720648,
+    "yScale": -793.4130605061828,
+    "yOffset": 1376.8951281067657,
+    "fitMaxError": [
+      0.013,
+      0.01
+    ]
+  },
+  "sourceTiles": [
+    {
+      "name": "N45E000.tif",
+      "bytes": 25195718,
+      "sha256": "86f7ba59e904807fee7e035ada1ad8e761fd89d658574e91efa9e0e727f8d5d0"
+    },
+    {
+      "name": "N45W015.tif",
+      "bytes": 29841889,
+      "sha256": "4accf0190b62f20c2adc1bf29bd4ee98ddd1be885745276f2476b0d941e0d195"
+    },
+    {
+      "name": "N60E000.tif",
+      "bytes": 33233231,
+      "sha256": "d69dbf93dcf2f11fb008a57223da41092921ea2f81ef6eeb1807d50609586557"
+    },
+    {
+      "name": "N60W015.tif",
+      "bytes": 29134265,
+      "sha256": "195d7c9235fe4ffe3eb6271a0b3d25ad4ebc2be17b33ee8e76ce8d67fa8f41dc"
+    }
+  ],
+  "serverPatch": [
+    "'/assets/map/nordic-baltic-relief-23-1780.webp','/assets/map/western-europe-relief-11-1780.webp','/assets/map/western-europe-relief-12-1780.webp','/assets/map/western-europe-relief-13-1780.webp','/assets/map/western-europe-relief-21-1780.webp','/assets/map/western-europe-relief-22-1780.webp','/assets/map/western-europe-relief-23-1780.webp','/assets/map/north-scandinavia-context.webp'",
+    "'/assets/map/nordic-baltic-relief-23-1780.webp','/assets/map/north-scandinavia-context.webp'"
+  ],
+  "render": {
+    "x": [
+      0,
+      200,
+      400,
+      550
+    ],
+    "y": [
+      470,
+      595,
+      719
+    ],
+    "northEastStartsAt": 480,
+    "pixelsPerUnit": 3,
+    "maxAlpha": 45,
+    "outerFeatherMapUnits": 16,
+    "bytes": 314306,
+    "nonzeroAlphaPixels": 411602,
+    "detailOnly": true,
+    "wholeSourceGrid": true,
+    "amsterdamBenchmark": {
+      "x": 456.2,
+      "y": 522.64,
+      "unchangedEllipseRadii": [
+        24,
+        20
+      ],
+      "smoothFeatherRadiusFactor": 0.75
+    }
+  },
+  "blob": {
+    "data/route-atlas-1780.json": {
+      "old": "265859756b816c0e01139a6dcdbd359dc1e86d12",
+      "new": "f9ca7b0b70c135072cc8f2429afe4a64ed1dc12b"
+    },
+    "server.js": {
+      "old": "2120ca9c953665433547896cbd3c2a215536ee91",
+      "new": "97cd3656ed668a3a2fffab989143b3fafd1a7154"
+    },
+    "public/index.html": {
+      "old": "c11eecf24ec54ad1ebb16a05968905d927d8bf0d",
+      "new": "c11eecf24ec54ad1ebb16a05968905d927d8bf0d"
+    },
+    "data/world.json": {
+      "old": "607fcd36518b91405f1b70b98af87c427328b5cb",
+      "new": "607fcd36518b91405f1b70b98af87c427328b5cb"
+    },
+    "data/terrain-land-routes-1780.json": {
+      "old": "ad0987e1d9ba48ded5cf7d3c6645343fda90fe55",
+      "new": "ad0987e1d9ba48ded5cf7d3c6645343fda90fe55"
+    },
+    "data/land-travel-geography-1780.json": {
+      "old": "ee5058c0df7706d131244063117e324f5f985962",
+      "new": "ee5058c0df7706d131244063117e324f5f985962"
+    }
+  }
+}

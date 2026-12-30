@@ -31,3 +31,84 @@ Suggested later design, only after the owner ends the active test campaign and e
 6. Initial remote-enable deployment cannot magically recover the current free instance's local campaign file after it is replaced. Unless an independently designed authenticated migration becomes available first, deliberately begin a new campaign after the active session ends. No public save export, no lost-seat recreation by name, and no attempt to bypass current privacy.
 
 No live service resources, settings, environment variables, persistence configuration, secrets, credentials, or campaign data were changed in this work. Durable storage is a future separate release, not part of the CPU-only runtime candidate.
+
+## Offline checkpoint prototype (not an enabled persistence mode)
+
+The isolated prototype adds durable-checkpoint.cjs, durable-checkpoint-mock.cjs and
+test/durable-checkpoint.test.js. It is deliberately **not imported by server.js**,
+has no HTTP client, provider URL, credential lookup, environment toggle, health endpoint,
+configuration migration or deployment step. Existing local gameplay and local-save bytes
+are unchanged. The old plaintext REST option remains unmodified and **must not be enabled**.
+No real database, storage, account, production data, source secrets, or payment was used.
+
+- Every snapshot is JSON, gzip, then AES-256-GCM with a new 96-bit random nonce, separate
+  256-bit supplied key, 128-bit authentication tag, and authenticated format, campaign
+  namespace, map revision, checkpoint epoch/sequence and game revision. Only ciphertext,
+  nonce, tag, bounded non-secret metadata, and CAS version/fence are in the mock record.
+  The key is copied in process, never persisted. Tests use synthetic keys/seats only.
+  Metadata necessarily reveals checkpoint frequency and revision count; this is not
+  protection against provider-side traffic analysis.
+- Limits: 4 MiB uncompressed, 128 KiB encoded per envelope, two envelopes plus record
+  metadata. Reject oversized envelope, malformed base64, wrong key/campaign/map/schema,
+  corrupt tag or compressed payload, decompression output over the uncompressed bound,
+  revision mismatch and malformed campaign structures. Validate exact province set,
+  known owner/controller, playable seat/token/proof, distinct claimed nations, formation
+  locations/routes and key field types. Full semantic validation of every battle,
+  cargo, queue, command, treaty, and historical migration is not claimed; exact current
+  map revision only. A future integration needs a versioned migration and private-state
+  validation gate, not relaxed acceptance of future schema/map versions.
+- The provider interface is only atomic read(namespace) and
+  cas(namespace, expectedVersionOrNull, record). It must distinguish null as
+  genuinely absent from any failure. Initialization requires an explicit flag and
+  initial authoritative snapshot. Validate both current and previous before attempting
+  CAS claim; claim increments the writer epoch without rewriting the checkpoint.
+  Each dirty save atomically rotates current to previous and increments version.
+  A writer fenced by any later successful acquisition cannot commit stale state,
+  including a delayed shutdown. A failed read, lost response or corrupt current
+  never silently seeds a new game; explicit previous recovery is a separate choice
+  preserving the authenticated backup and advancing epoch. Restoration can rewind
+  to the previous verified revision only under that choice.
+- Lost CAS responses reconcile against exact record bytes: committed candidate is
+  acknowledged; unchanged prior record backs off; different record fences old writer.
+  Failed reconciliation makes that writer uncertain and stops further writes until
+  a fresh verified acquisition. Lost response during boot rejects startup; fresh
+  acquisition may safely supersede a committed claim. The mock models atomic
+  transitions; it is **not** evidence that an actual Redis REST command or another
+  provider is safe under failure.
+- The default dirty attempt cap is 120 seconds; clean state creates no writes.
+  Backoff is bounded (120 seconds to 15 minutes); a graceful close waits for one
+  pending save, then uses the newest dirty snapshot, with one permitted final attempt
+  outside the ordinary timer if not backing off. The caller is responsible for
+  driving interval calls and stopping gameplay before final capture. No live
+  application timers or signal handlers are changed. Real provider deadlines must
+  bound shutdown time. Fencing prevents stale *storage writes*, not simultaneous
+  gameplay acceptance; future integration must stop old instance writes/orders on
+  loss of authority and resolve deployment overlap explicitly.
+- At the maximum encoded payload, a full record replacement could transfer about
+  256 KiB per dirty attempt; 22,320 opportunities in a 31-day month at 120 seconds
+  is about 5.85 GB decimal before headers, reads, backup/recovery and retries.
+  Actual network shape depends on the atomic provider implementation. A 60-second
+  cadence at that worst case exceeds a nominal 10 GB allowance. The mock has
+  explicit operation and byte caps; it aborts before an over-budget write.
+  These are local test counters, not a verified account-wide monthly quota
+  mechanism. A real adapter must budget across process replacements, initialization,
+  traffic and retries and cut off safely without billing. Never add payment.
+- Authenticated ciphertext does not by itself prevent a hostile provider replaying
+  a whole previously valid record, including its metadata and CAS counter; durable
+  anti-rollback needs a separately trusted anchor/audit and owner-controlled backup.
+  The mock models an honest atomic provider with failures, not Byzantine behavior.
+  Real credential scoping, durable commit/atomic CAS, network/timeouts, backup and
+  key recovery, cross-instance lease, quotas, privacy and failure behavior all
+  require separate design review and owner-approved isolated testing.
+- The test harness creates an actual synthetic campaign on loopback, claims three
+  seats, sends a private message, marches and pauses an army, closes the unmodified
+  server, encrypts the authoritative save into mock, removes the original local
+  file, validates/decrypts into a new isolated local file, and starts the same
+  unmodified server. It verifies original token and join proof, preserved private
+  messages only for participants, paused movement/resume, new checkpoint and
+  previous exact snapshot. This simulates local-file loss; it does **not** recover
+  existing production campaigns or prove persistence across mock-process loss.
+
+Run node --test test/durable-checkpoint.test.js or the normal full source suite.
+The mock exists only in memory. No real remote integration or production rollout
+until the owner deliberately ends a campaign and separately approves setup.

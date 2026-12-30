@@ -1,0 +1,19 @@
+{
+  "sourceArchive": "https://naturalearth.s3.amazonaws.com/10m_physical/ne_10m_rivers_lake_centerlines.zip",
+  "sourceSha256": "ded71b01870855ccfe19b51f2ec14c9bb48fae23c0e9f3c11974d426433b5c38",
+  "license": "Public domain per https://www.naturalearthdata.com/about/terms-of-use/",
+  "scope": "Display-only long-established natural waterways, generalized modern centerlines, not surveyed 1780 channels or provincial boundaries. No gameplay water barrier or altered movement, political geography or ownership. Exact contiguous original vertices, bounded away from the Vyshny Volochyok canal and Mstino headworks and the lower Dnieper reservoir. Existing close-zoom river layer, non-interactive.",
+  "periodReferences": [
+    "https://journals.sagepub.com/doi/10.1177/08438714231169583",
+    "https://www.loc.gov/item/2009579473/",
+    "https://tile.loc.gov/storage-services/master/frd/frdcstdy/so/sovietunioncount00zick/sovietunioncount00zick.pdf#page=94"
+  ],
+  "replay": "Run scripts/map-geography/build-eastern-river-detail.py after scripts/map-geography/build-extra-hydrography.py: prior-alpha rivers.zip output-atlas. Only add the three source-authenticated river names. Source archive remains outside repository.",
+  "beforeBlob": "46286fe7bad7ab26fa1f83d879b041bf5f24e890",
+  "afterBlob": "5c748a3e9f4484a95ff0ac569c319e4eb8972a53",
+  "features": {
+    "Msta": {"record":776,"fid":775,"neId":1159129083,"sourceFeature":"River","part":0,"first":3,"last":185,"vertices":183,"sha256":"3ca2c831ec6f854cea18ab4a108f6840e96b859888ac3565a154bb3337b0e19e","regions":["novgorod","tver"]},
+    "Tvertsa": {"record":815,"fid":814,"neId":1159111585,"sourceFeature":"River","part":0,"first":9,"last":88,"vertices":80,"sha256":"5e330165b69686def9e645009fac0604a0147942e7c5cbf7c089964e339d2282","regions":["tver"]},
+    "Pripyat": {"record":894,"fid":893,"neId":1159120249,"sourceFeature":"River","part":0,"first":3,"last":130,"vertices":128,"sha256":"7808c7e32e5de8a803a2aef8b4caf1a480d185bff3d812d7c5fd5422da2f8ab3","regions":["grodno","vilnius","smolensk"]}
+  }
+}

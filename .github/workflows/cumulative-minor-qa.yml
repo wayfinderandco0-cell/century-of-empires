@@ -1,0 +1,93 @@
+name: Cumulative gameplay, newer natural boundaries and minor polity artwork verification
+on:
+  push:
+    branches: [dot/cumulative-minor-242]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: cumulative-minor-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  actual-mobile:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    timeout-minutes: 55
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Exact base, protected geography, combined source and real server persistence
+        run: |
+          git merge-base --is-ancestor 8770ecd6890c53a62d8a040494c874116907ed6f HEAD
+          git diff --exit-code 8770ecd6890c53a62d8a040494c874116907ed6f HEAD -- data/terrain-land-routes-1780.json data/land-travel-geography-1780.json public/assets/land/land-units-atlas.webp public/assets/land/land-units-atlas.json
+          node --test test/forced-pace.test.js test/veteran-experience.test.js test/recruitment-center.test.js test/routed-withdrawal.test.js test/news-gazette.test.js test/character-memorial.test.js test/combined-gameplay.test.js test/server-cpu-optimization.test.js test/command-continuity.test.js test/bandwidth-transport.test.js
+          node scripts/combined-gameplay-http-qa.cjs
+          node --test test/eastern-river-detail-1780.test.js test/extra-inland-hydrography-1780.test.js test/sourced-polity-portraits.test.js test/dk-supplemental-sprites.test.js test/sa-supplemental-sprites.test.js test/ch-supplemental-sprites.test.js test/vaga-luga-gameplay-seams-1780.test.js
+          node scripts/cumulative-minor-gameplay-http-qa.cjs
+      - name: Install browser
+        run: |
+          timeout 120 npm install --no-save --package-lock=false playwright
+          timeout 480 npx playwright install-deps ${{ matrix.engine }}
+          timeout 210 npx playwright install ${{ matrix.engine }}
+      - name: Existing mobile movement, combat, split, scroll and boot
+        env:
+          BANDWIDTH_ENGINE: ${{ matrix.engine }}
+        run: |
+          set -euo pipefail
+          export LOD_ENGINE="$BANDWIDTH_ENGINE" BOOT_ENGINE="$BANDWIDTH_ENGINE" DIRECTED_FIRE_ENGINE="$BANDWIDTH_ENGINE"
+          if [ "$BANDWIDTH_ENGINE" = webkit ]; then export LOD_ORIENTATION=portrait; else export LOD_ORIENTATION=landscape; fi
+          export BOOT_ORIENTATION="$LOD_ORIENTATION" DIRECTED_FIRE_ORIENTATION="$LOD_ORIENTATION"
+          export CONTINUITY_QA_OUT="$RUNNER_TEMP/combined/continuity" BOOT_QA_OUT="$RUNNER_TEMP/combined/boot" DIRECTED_FIRE_QA_OUT="$RUNNER_TEMP/combined/combat" SPLIT_QA_OUT="$RUNNER_TEMP/combined/split" COMMAND_LAYOUT_QA_OUT="$RUNNER_TEMP/combined/layout"
+          node scripts/bandwidth-browser-qa.cjs
+          node scripts/command-continuity-browser-qa.cjs
+          node scripts/split-formation-browser-qa.cjs
+          node scripts/command-layout-browser-qa.cjs
+          node scripts/directed-fire-browser-qa.cjs
+          node scripts/campaign-boot-browser-qa.cjs
+      - name: Actual combined feature controls and privacy
+        env:
+          ENGINE: ${{ matrix.engine }}
+        run: |
+          set -euo pipefail
+          export LOD_ENGINE="$ENGINE" CENTER_ENGINE="$ENGINE" MEMORIAL_QA_ENGINE="$ENGINE" GAZETTE_QA_ENGINE="$ENGINE"
+          if [ "$ENGINE" = webkit ]; then export LOD_ORIENTATION=portrait; else export LOD_ORIENTATION=landscape; fi
+          export PACE_QA_OUT="$RUNNER_TEMP/combined/pace" VETERAN_QA_OUT="$RUNNER_TEMP/combined/veteran" CENTER_QA_OUT="$RUNNER_TEMP/combined/recruitment" ROUTED_QA_OUT="$RUNNER_TEMP/combined/routed" MEMORIAL_QA_OUT="$RUNNER_TEMP/combined/memorial" COMBINED_QA_OUT="$RUNNER_TEMP/combined/pace-veteran"
+          node scripts/forced-pace-browser-qa.cjs
+          node scripts/veteran-experience-browser-qa.cjs
+          node scripts/recruitment-center-browser-qa.cjs
+          node scripts/routed-withdrawal-browser-qa.cjs
+          node scripts/news-gazette-browser-qa.cjs
+          node scripts/character-memorial-browser-qa.cjs
+          node scripts/combined-pace-veteran-browser-qa.cjs
+      - name: Map detail, historical portraits and national sprites together
+        env:
+          ENGINE: ${{ matrix.engine }}
+        run: |
+          set -euo pipefail
+          export MAP_ENGINE="$ENGINE" SOURCED_PORTRAIT_ENGINE="$ENGINE" DK_SPRITE_ENGINE="$ENGINE" SA_SPRITE_ENGINE="$ENGINE" CH_SPRITE_ENGINE="$ENGINE" MINOR_ROSTER_ENGINE="$ENGINE"
+          if [ "$ENGINE" = webkit ]; then export MAP_ORIENTATION=portrait; else export MAP_ORIENTATION=landscape; fi
+          export SOURCED_PORTRAIT_ORIENTATION="$MAP_ORIENTATION" MAP_QA_OUT="$RUNNER_TEMP/combined/map" SOURCED_PORTRAIT_QA_OUT="$RUNNER_TEMP/combined/portraits" DK_SPRITE_QA_OUT="$RUNNER_TEMP/combined/dk" SA_SPRITE_QA_OUT="$RUNNER_TEMP/combined/sa" CUMULATIVE_DK_QA_OUT="$RUNNER_TEMP/combined/dk-veteran" CH_SPRITE_QA_OUT="$RUNNER_TEMP/combined/ch" MINOR_ROSTER_QA_OUT="$RUNNER_TEMP/combined/minor-portraits" CUMULATIVE_MINOR_QA_OUT="$RUNNER_TEMP/combined/minor-veteran"
+          node scripts/extra-inland-hydrography-browser-qa.cjs
+          MAP_QA_OUT="$RUNNER_TEMP/combined/new-seams" node scripts/vaga-luga-gameplay-seams-browser-qa.cjs
+          node scripts/sourced-polity-portraits-browser-qa.cjs
+          node scripts/dk-supplemental-sprites-browser-qa.cjs
+          node scripts/sa-supplemental-sprites-browser-qa.cjs
+          node scripts/cumulative-dk-veteran-browser-qa.cjs
+          node scripts/ch-supplemental-sprites-browser-qa.cjs
+          node scripts/minor-historical-portraits-browser-qa.cjs
+          node scripts/cumulative-minor-veteran-browser-qa.cjs
+          if [ "$ENGINE" = webkit ]; then SAVOY_DYNASTY_QA_OUT="$RUNNER_TEMP/combined/savoy" node scripts/savoy-dynasty-browser-qa.cjs; fi
+          git diff --exit-code -- data/world.json data/route-atlas-1780.json public/index.html
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cumulative-minor-${{ matrix.engine }}
+          path: ${{ runner.temp }}/combined

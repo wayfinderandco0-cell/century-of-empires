@@ -1,0 +1,106 @@
+name: Natural Chalkidiki coastline and historical Salonika harbor arrival
+on:
+  push:
+    branches: [dot/salonika-chalkidiki-geography]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm test
+      - name: Independently replay pinned source and validate exact historic water approach
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends python3-gdal python3-pil python3-numpy python3-scipy
+          mkdir -p "$RUNNER_TEMP/prior" "$RUNNER_TEMP/source"
+          git fetch --depth=1 origin d20b12d19ec298669fb4a17dfa321360bcc9ad0c
+          git -C .. archive d20b12d19ec298669fb4a17dfa321360bcc9ad0c multiplayer-alpha/data | tar -x -C "$RUNNER_TEMP/prior"
+          curl -fL --retry 2 --max-time 120 https://naturalearth.s3.amazonaws.com/10m_physical/ne_10m_land.zip -o "$RUNNER_TEMP/source/land.zip"
+          /usr/bin/python3 scripts/map-geography/run-salonika.py "$RUNNER_TEMP/prior/multiplayer-alpha" "$RUNNER_TEMP/source/land.zip" "$RUNNER_TEMP/replay"
+          cmp data/world.json "$RUNNER_TEMP/replay/world.json"
+          cmp data/route-atlas-1780.json "$RUNNER_TEMP/replay/atlas.json"
+  map-mobile:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - engine: webkit
+            orientation: portrait
+          - engine: chromium
+            orientation: landscape
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install browser
+        run: |
+          timeout 120 npm install --no-save --package-lock=false playwright || timeout 120 npm install --no-save --package-lock=false playwright
+          timeout 120 bash -c 'while sudo fuser /var/lib/dpkg/lock-frontend >/dev/null 2>&1 || sudo fuser /var/lib/apt/lists/lock >/dev/null 2>&1; do sleep 5; done'
+          timeout 480 npx playwright install-deps ${{ matrix.engine }} || {
+            timeout 120 bash -c 'while sudo fuser /var/lib/dpkg/lock-frontend >/dev/null 2>&1 || sudo fuser /var/lib/apt/lists/lock >/dev/null 2>&1; do sleep 5; done'
+            timeout 480 npx playwright install-deps ${{ matrix.engine }}
+          }
+          timeout 210 npx playwright install ${{ matrix.engine }} || timeout 210 npx playwright install ${{ matrix.engine }}
+      - name: Actual prior/after, seven crowded harbor fleets, pause migration and two-way revised voyage
+        env:
+          MAP_ENGINE: ${{ matrix.engine }}
+          MAP_ORIENTATION: ${{ matrix.orientation }}
+          MAP_QA_OUT: ${{ runner.temp }}/salonika-chalkidiki
+        run: node scripts/salonika-chalkidiki-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: salonika-chalkidiki-${{ matrix.engine }}-${{ matrix.orientation }}
+          path: ${{ runner.temp }}/salonika-chalkidiki
+  command-mobile:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - engine: webkit
+            orientation: portrait
+          - engine: chromium
+            orientation: landscape
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install browser
+        run: |
+          timeout 120 npm install --no-save --package-lock=false playwright || timeout 120 npm install --no-save --package-lock=false playwright
+          timeout 120 bash -c 'while sudo fuser /var/lib/dpkg/lock-frontend >/dev/null 2>&1 || sudo fuser /var/lib/apt/lists/lock >/dev/null 2>&1; do sleep 5; done'
+          timeout 480 npx playwright install-deps ${{ matrix.engine }} || {
+            timeout 120 bash -c 'while sudo fuser /var/lib/dpkg/lock-frontend >/dev/null 2>&1 || sudo fuser /var/lib/apt/lists/lock >/dev/null 2>&1; do sleep 5; done'
+            timeout 480 npx playwright install-deps ${{ matrix.engine }}
+          }
+          timeout 210 npx playwright install ${{ matrix.engine }} || timeout 210 npx playwright install ${{ matrix.engine }}
+      - name: Existing map-first army and fleet orders
+        env:
+          LOD_ENGINE: ${{ matrix.engine }}
+          LOD_ORIENTATION: ${{ matrix.orientation }}
+          MOVING_QA_OUT: ${{ runner.temp }}/map-command
+        run: node scripts/map-context-orders-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: salonika-chalkidiki-command-${{ matrix.engine }}-${{ matrix.orientation }}
+          path: ${{ runner.temp }}/map-command

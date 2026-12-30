@@ -1,0 +1,117 @@
+{
+  "source": {
+    "url": "https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO2022/data/15s/15s_surface_elev_gtif/ETOPO_2022_v1_15s_N45W015_surface.tif",
+    "license": "CC0-1.0",
+    "doi": "https://doi.org/10.25921/fd45-gt74",
+    "sha256": "4accf0190b62f20c2adc1bf29bd4ee98ddd1be885745276f2476b0d941e0d195",
+    "dimensions": [
+      3600,
+      3600
+    ],
+    "nativeArcSeconds": 15,
+    "scope": "Measured physical relief only, not historic vegetation, political geography, waterways, roads or gameplay terrain."
+  },
+  "oldTiles": [
+    {
+      "index": 3,
+      "tile": {
+        "path": "/assets/map/douro-upland-relief-1780.webp",
+        "x": 112,
+        "y": 719,
+        "width": 74,
+        "height": 74,
+        "pixelWidth": 296,
+        "pixelHeight": 296,
+        "source": "etopo2022Douro",
+        "assetSha256": "74cbea85e96069d58bc28e38de5639d2783368360d9a34ff17c51062987e994d",
+        "note": "Source-pinned physical elevation gradient, warm highlights and muted green-gray shadows, feathered edge and low alpha; modern measured relief is a geographic proxy only, not historical land cover or infrastructure."
+      }
+    },
+    {
+      "index": 8,
+      "tile": {
+        "path": "/assets/map/iberian-central-uplands-1780.webp",
+        "x": 186,
+        "y": 726,
+        "width": 144,
+        "height": 92,
+        "pixelWidth": 432,
+        "pixelHeight": 276,
+        "source": "etopo2022Douro",
+        "assetSha256": "6dea22dba18ce97f77a0a84a902678141047edb467e595a91b2e546cbea20615",
+        "note": "Measured Central System, Iberian uplands, Montes de Toledo and northern Sierra Morena terrain; quiet warm highlights and muted shadows, 12-map-unit feather. Display only, not historic land cover, water channel, political or movement claim."
+      }
+    }
+  ],
+  "tiles": [
+    {
+      "path": "/assets/map/iberian-continuous-west-1780.webp",
+      "x": 88,
+      "y": 719,
+      "width": 98,
+      "height": 99,
+      "pixelWidth": 294,
+      "pixelHeight": 297,
+      "source": "etopo2022Douro",
+      "assetSha256": "cb9da098ebc520b16310ff0bceb22ef2aa0fb64f2f76669dc1aafa103c6a0787",
+      "note": "Continuous measured Iberian physical relief, shared gradient field and contiguous unfeathered interior join; visual only, no gameplay or historical land-cover changes.",
+      "detailOnly": true
+    },
+    {
+      "path": "/assets/map/iberian-continuous-central-1780.webp",
+      "x": 186,
+      "y": 719,
+      "width": 144,
+      "height": 99,
+      "pixelWidth": 432,
+      "pixelHeight": 297,
+      "source": "etopo2022Douro",
+      "assetSha256": "7714e90e2a1531150585396cbe5cd084a08660722893906fc62222a8da0af85f",
+      "note": "Continuous measured Iberian physical relief, shared gradient field and contiguous unfeathered interior join; visual only, no gameplay or historical land-cover changes.",
+      "detailOnly": true
+    }
+  ],
+  "serverPatch": [
+    "'/assets/map/iberian-central-uplands-1780.webp','/assets/map/iberian-continuous-west-1780.webp','/assets/map/iberian-continuous-central-1780.webp',",
+    "'/assets/map/iberian-central-uplands-1780.webp',"
+  ],
+  "blob": {
+    "atlas": {
+      "old": "87324c3841e4740f8b8607f7dd9b05c38772e683",
+      "new": "b715e5b7d1236e7914c3b4d79804b2a818d0807b"
+    },
+    "server": {
+      "old": "3cea84daa6d38234378a6e5f40ccbde1d60068d5",
+      "new": "fe2d9932a266b24903b392fbe0722df7869d18e5"
+    }
+  },
+  "unchanged": {
+    "data/world.json": "4093446438777a30efe6c0346813b4366fbf7707",
+    "data/terrain-land-routes-1780.json": "e384c92265b349e8b107b633ae0b32e7c693e038",
+    "data/land-travel-geography-1780.json": "ccf7ec6f457236266dc5a6b0f368b9b306e9b8fc",
+    "public/index.html": "aad0562fd242e033462b5d084304772106aec519"
+  },
+  "render": {
+    "bounds": [
+      88,
+      719,
+      242,
+      99
+    ],
+    "pixelScale": 3,
+    "exteriorFeather": 12,
+    "maximumAlpha": 48,
+    "outerAlpha": 0,
+    "interiorFeather": 0,
+    "sampleStep": 0.25,
+    "landSamples": 338232,
+    "oldCovered": 291003,
+    "newCovered": 338232,
+    "oldBytes": 174758,
+    "newBytes": 169912,
+    "tileBytes": [
+      59828,
+      110084
+    ]
+  }
+}

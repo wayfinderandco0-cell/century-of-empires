@@ -1,0 +1,7 @@
+'use strict';
+const assert=require('node:assert/strict'),crypto=require('node:crypto'),proof=require('../data/britain-relief-gap-1780-source.json'),blob=o=>{const b=Buffer.isBuffer(o)?o:Buffer.from(JSON.stringify(o,null,2)+'\n');return crypto.createHash('sha1').update(Buffer.concat([Buffer.from('blob '+b.length+'\0'),b])).digest('hex');};
+function preBritainReliefAtlas(o){if(!o.regionalRelief?.some(t=>proof.tiles.some(u=>u.path===t.path)))return o;assert.equal(blob(o),proof.blob.atlas.new);assert.deepEqual(o.regionalRelief.slice(-2),proof.tiles);const v={...o,regionalRelief:o.regionalRelief.slice(0,-2)};assert.equal(blob(v),proof.blob.atlas.old);return v;}
+const cumulative={"old":"97a57ba91d0032072578bdd924ac86cb9c65e65404c89b0f98c91a2ad2766471","new":"97386c686cf7dc29ce881e8a691f877df435cf52cdc623992dfd6c7058b80a2c"};
+const sha=s=>crypto.createHash('sha256').update(s).digest('hex');
+function preBritainReliefServer(input,{strict=true}={}){const s=input.toString(),[next,old]=proof.serverPatch;if(!s.includes(next))return input;const standalone=blob(Buffer.from(s))===proof.blob.server.new;if(strict&&!standalone)assert.equal(sha(s),cumulative.new,'Exact cumulative Britain source');assert.equal(s.split(next).length,2);const v=s.replace(next,old);if(strict){if(standalone)assert.equal(blob(Buffer.from(v)),proof.blob.server.old);else assert.equal(sha(v),cumulative.old,'Exact cumulative before Britain source');}return Buffer.isBuffer(input)?Buffer.from(v):v;}
+module.exports={proof,blob,cumulative,preBritainReliefAtlas,preBritainReliefServer};

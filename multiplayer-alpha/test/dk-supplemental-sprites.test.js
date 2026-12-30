@@ -16,3 +16,9 @@ test('malformed dimensions and transport errors fall back without perpetual retr
  const ctx={Image:Img,document:{},landAtlasNationKeys:{},landAtlasSprites:Object.create(null),landAtlasManifest:null,landAtlasImage:null,queueArtworkRender(){}};vm.createContext(ctx);vm.runInContext(body,ctx);
  assert.equal(ctx.landAtlasSprite('infantry','DK',1),null);img.naturalWidth=128;img.naturalHeight=384;img.onload();assert.equal(ctx.landAtlasSprite('infantry','DK',1),null);assert.equal(calls,1);
 });
+test('fog-visible but camera-hidden units do not load; panning requests only the newly visible nation once',()=>{
+ let overview=true;const requests=[];class Img{set src(x){requests.push(x)}}
+ const cam={x:0,y:0,w:100,h:100},groups=[{dataset:{army:'DK_1',mapX:'200',mapY:'200'}},{dataset:{army:'GB_1',mapX:'50',mapY:'50'}}],ctx={Image:Img,document:{},landAtlasNationKeys:{},landAtlasSprites:Object.create(null),landAtlasManifest:null,landAtlasImage:null,queueArtworkRender(){},mapOnlyOverview:()=>overview,mapUnitScale:()=>1,cam,state:{armies:{DK_1:{nation:'DK'},GB_1:{nation:'GB'},DK_hidden:{nation:'DK'}}},svg:{querySelectorAll:()=>groups}};vm.createContext(ctx);vm.runInContext(body,ctx);
+ assert.equal(ctx.landAtlasSprite('infantry','DK',1,false),null);assert.equal(ctx.supplementalLandVisible(50,50),false);ctx.requestVisibleSupplementalLandArt();assert.deepEqual(requests,[]);
+ overview=false;assert.equal(ctx.supplementalLandVisible(200,200),false);ctx.requestVisibleSupplementalLandArt();assert.deepEqual(requests,[]);cam.x=150;cam.y=150;assert.equal(ctx.supplementalLandVisible(200,200),true);ctx.requestVisibleSupplementalLandArt();ctx.requestVisibleSupplementalLandArt();assert.deepEqual(requests,['/assets/land/land-units-DK.webp']);
+});

@@ -1,0 +1,18 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),{proof,hash,blob,prePrussianWorld,prePrussianTerrain}=require('./prussian-baltic-coast-compat.cjs'),{makeWaterMask}=require('../scripts/generate-atlantic-access-1780.cjs'),world=require('../data/world.json'),old=prePrussianWorld(world),terrain=require('../data/terrain-land-routes-1780.json'),oldTerrain=prePrussianTerrain(terrain),by=new Map(world.regions.map(r=>[r.id,r])),ob=new Map(old.regions.map(r=>[r.id,r]));
+test('Prussian Baltic source rebuild exactly preserves all territories, anchors, resources, sovereignty, routes and unrelated source geometry',()=>{
+ assert.equal(blob(world),proof.blob.world.new);assert.equal(blob(old),proof.blob.world.old);assert.equal(blob(terrain),proof.blob.terrain.new);assert.equal(blob(oldTerrain),proof.blob.terrain.old);
+ assert.equal(world.regions.length,122);assert.deepEqual(world.regions.map(({path,...r})=>r),old.regions.map(({path,...r})=>r));assert.deepEqual(world.regions.filter(r=>!proof.oldPaths[r.id]),old.regions.filter(r=>!proof.oldPaths[r.id]));
+ assert.equal(proof.source.license,'Public domain');assert.deepEqual(proof.arcs.map(a=>a.sourceVertices),[143,62]);assert.deepEqual(proof.arcs.map(a=>a.renderVertices),[86,49]);assert.ok(proof.lostFalseDryArea>185&&proof.gainedDryArea>20);
+ const n=world.landPath.match(/M[^M]+/g),o=old.landPath.match(/M[^M]+/g);assert.deepEqual(n.map((x,i)=>x===o[i]?-1:i).filter(i=>i!==-1),[0]);assert.equal(hash(n[0]),proof.newRingHash);assert.equal(hash(o[0]),proof.oldRingHash);
+ for(const id of ['koenigsberg','stettin']){assert.equal(by.get(id).owner,'PR');assert.ok(!makeWaterMask(by.get(id).path)(by.get(id).x,by.get(id).y));assert.ok(!makeWaterMask(world.landPath)(by.get(id).x,by.get(id).y));}
+ for(const [f,h]of Object.entries(proof.unchanged))assert.equal(crypto.createHash('sha256').update(fs.readFileSync(path.join(__dirname,'../'+f))).digest('hex'),h,f);
+});
+test('restored source land is selectable at Curonian lagoon and Pomeranian false land is now unowned water; only the local dry road curve changes',()=>{
+ const {x,y,region}=proof.probeGained,wet=makeWaterMask(world.landPath),oldWet=makeWaterMask(old.landPath);assert.ok(oldWet(x,y)&&!wet(x,y));assert.ok(makeWaterMask(ob.get(region).path)(x,y)&&!makeWaterMask(by.get(region).path)(x,y));for(const r of world.regions)if(r.id!==region)assert.ok(makeWaterMask(r.path)(x,y));
+ const q=proof.probeLost;assert.ok(!oldWet(q.x,q.y)&&wet(q.x,q.y));for(const r of world.regions)assert.ok(makeWaterMask(r.path)(q.x,q.y));
+ assert.deepEqual(Object.keys(terrain.records),Object.keys(oldTerrain.records));assert.deepEqual(Object.keys(terrain.records).filter(k=>JSON.stringify(terrain.records[k])!==JSON.stringify(oldTerrain.records[k])),[proof.roadKey]);
+ const oldRoad=oldTerrain.records[proof.roadKey],road=terrain.records[proof.roadKey];assert.deepEqual({...road,waypoints:[],length:0},{...oldRoad,waypoints:[],length:0});assert.equal(road.waypoints.length,oldRoad.waypoints.length);for(let i=0;i<road.waypoints.length;i++){const p=road.waypoints[i],q=oldRoad.waypoints[i];assert.equal(p.x,q.x);assert.ok(p.y>=q.y&&p.y-q.y<=2+1e-9);}
+ assert.equal(oldRoad.length,159.15);assert.equal(road.length,159.36);
+});
+test('all 207 land roads, 124 sea lanes and 56 harbor approaches remain physically valid; no new local overlap, gap or sector identity change',()=>{const p=require('../scripts/validate-prussian-baltic.cjs');assert.equal(p.land,207);assert.equal(p.sea,124);assert.equal(p.badMask+p.badGap+p.badOwner+p.badOverlap,0);});

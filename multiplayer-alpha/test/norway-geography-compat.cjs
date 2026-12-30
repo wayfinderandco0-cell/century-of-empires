@@ -3,7 +3,7 @@
 // The current-map tests and real server do not use this compatibility fixture.
 const assert=require('node:assert/strict'),crypto=require('node:crypto'),proof=require('../data/norway-geography-1780-source.json');
 const blob=b=>crypto.createHash('sha1').update(Buffer.concat([Buffer.from('blob '+b.length+'\0'),b])).digest('hex'),bytes=o=>Buffer.from(JSON.stringify(o,null,2)+'\n');
-function preNorway(name,o){
+function preNorway(name,o){if(name==="terrain-land-routes-1780")o=require("./prussian-baltic-coast-compat.cjs").prePrussianTerrain(o);
  const h=proof.blob[name];if(!h)return require('./jutland-geography-compat.cjs').preJutland(name,o);
  let actual=blob(bytes(o));if(actual===h.old)return o;
  if(actual!==h.new){o=require('./jutland-geography-compat.cjs').preJutland(name,o);actual=blob(bytes(o));}

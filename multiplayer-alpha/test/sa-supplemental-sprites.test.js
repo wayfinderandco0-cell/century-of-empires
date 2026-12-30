@@ -10,7 +10,7 @@ test('SA nine national atlas cells are lazy, independent of DK and old atlas cac
  const urls=[];for(const [row,kind] of ['infantry','cavalry','artillery'].entries())for(let level=1;level<=3;level++){urls.push(context.landAtlasSprite(kind,'SA',level));assert.equal(draws.at(-1)[0],images[0]);assert.deepEqual(draws.at(-1).slice(1),[(level-1)*128+.5,row*128+.5,127,127,0,0,128,128]);}
  assert.equal(new Set(urls).size,9);assert.equal(draws.length,9);assert.equal(context.landAtlasSprite('cavalry','SA',3),urls[5]);assert.equal(context.landAtlasSprite('infantry','DK',1,false),null);assert.equal(requests.length,1);
  assert.equal(context.landAtlasSprite('infantry','DK',1),null);assert.deepEqual(requests,['/assets/land/land-units-SA.webp','/assets/land/land-units-DK.webp']);images[1].naturalWidth=images[1].naturalHeight=384;images[1].onload();const dk=context.landAtlasSprite('infantry','DK',1);assert.ok(!urls.includes(dk));assert.equal(draws.at(-1)[0],images[1]);assert.equal(context.landAtlasSprite('infantry','SA',1),urls[0]);assert.equal(context.landAtlasSprite('infantry','DK',1),dk);
- assert.ok(context.landAtlasSprite('infantry','GB',1));assert.equal(draws.at(-1)[0],context.landAtlasImage);assert.equal(context.landAtlasSprite('artillery','MT',1),null);assert.equal(requests.length,2);assert.equal(renders,2);
+ assert.ok(context.landAtlasSprite('infantry','GB',1));assert.equal(draws.at(-1)[0],context.landAtlasImage);assert.equal(context.landAtlasSprite('artillery','XX',1),null);assert.equal(requests.length,2);assert.equal(renders,2);
 });
 test('camera-visible SA-only request does not load unseen DK, and missing SA does not poison DK',()=>{
  let overview=true;const requests=[],images=[];class Img{set src(x){this.srcPath=x;requests.push(x);images.push(this)}}

@@ -9,7 +9,7 @@ test('DK lazily requests a single supplemental atlas and resolves all nine corre
  assert.equal(context.landAtlasSprite('infantry','DK',1),null);assert.equal(context.landAtlasSprite('cavalry','DK',3),null);assert.deepEqual(requests,['/assets/land/land-units-DK.webp']);created[0].naturalWidth=created[0].naturalHeight=384;created[0].onload();assert.equal(renders,1);
  const urls=[];for(const [row,kind] of ['infantry','cavalry','artillery'].entries())for(let level=1;level<=3;level++){urls.push(context.landAtlasSprite(kind,'DK',level));assert.deepEqual(draws.at(-1).slice(1),[(level-1)*128+.5,row*128+.5,127,127,0,0,128,128]);}
  assert.equal(new Set(urls).size,9);assert.equal(context.landAtlasSprite('cavalry','DK',3),urls[5]);assert.equal(draws.length,9);
- assert.ok(context.landAtlasSprite('infantry','GB',1));assert.equal(draws.at(-1)[0],context.landAtlasImage);assert.equal(context.landAtlasSprite('artillery','MA',1),null);assert.equal(requests.length,1);
+ assert.ok(context.landAtlasSprite('infantry','GB',1));assert.equal(draws.at(-1)[0],context.landAtlasImage);assert.equal(context.landAtlasSprite('artillery','XX',1),null);assert.equal(requests.length,1);
 });
 test('malformed dimensions and transport errors fall back without perpetual retries',()=>{
  let calls=0,img;class Img{set src(x){calls++;img=this;}}

@@ -55,18 +55,15 @@ def solve(p,q):
  return r
 def length(x):return sum(math.dist(p,q)for p,q in zip(x,x[1:]))
 # preserve all unchanged waypoints; choose local safe span containing old south/north strait passage.
-badkeys=['constantinople:naples','izmir:palermo','naples:salonika','palermo:salonika','izmir:naples','candia:naples','naples:ragusa','naples:venice']
+# Frozen, independently validated physical-source waypoints. The original fine-grid diagnostic remains above;
+# tie-breaking and raster-library differences can yield different equally valid bends. Replay exactly the
+# selected geometry and prove clearance using both current mask and independent raw source vectors.
+spec=[('constantinople:naples', (180, 184), [(722.5, 808.485), (722.0, 805.5), (722.2, 803.25), (722.85, 802.5), (722.85, 802.3), (721.02, 800.843)]), ('izmir:palermo', (144, 149), [(722.5, 808.382), (722.0, 805.5), (722.2, 803.2), (722.8, 802.6), (722.85, 802.45), (722.85, 802.3), (720.55, 801.85), (719.0, 801.8), (717.479, 802.5)]), ('naples:salonika', (29, 33), [(720.907, 800.708), (722.85, 802.3), (722.85, 802.65), (722.2, 803.3), (722.0, 805.7), (722.5, 808.285)]), ('palermo:salonika', (25, 30), [(717.348, 802.5), (719.7, 801.8), (720.6, 801.85), (722.85, 802.3), (722.85, 802.55), (722.2, 803.3), (722.0, 805.9), (722.5, 808.225)]), ('izmir:naples', (144, 148), [(722.5, 808.456), (722.0, 805.5), (722.2, 803.2), (722.85, 802.55), (722.85, 802.3), (721.003, 800.823)]), ('candia:naples', (121, 125), [(722.5, 808.251), (722.0, 805.6), (722.2, 803.2), (722.8, 802.6), (722.85, 802.45), (722.85, 802.3), (720.887, 800.686)]), ('naples:ragusa', (29, 33), [(720.907, 800.708), (722.85, 802.3), (722.85, 802.65), (722.2, 803.3), (722.0, 805.7), (722.5, 808.285)]), ('naples:venice', (29, 33), [(720.907, 800.708), (722.85, 802.3), (722.85, 802.65), (722.2, 803.3), (722.0, 805.7), (722.5, 808.285)])]
 changes=[]
-for k in badkeys:
- rec=a['sea'][k];orig=[(q['x'],q['y'])for q in rec['points']]
- near=[i for i,q in enumerate(orig)if 710<q[0]<733 and 794<q[1]<818]
- bad=[i for i in near if i<len(orig)-1 and i+1 in near and not clear(orig[i],orig[i+1])]
- if not bad:raise RuntimeError('missing affected span',k)
- i,j=bad[0],bad[-1]+1
- while i>0 and not safe(*orig[i]):i-=1
- while j<len(orig)-1 and not safe(*orig[j]):j+=1
- print(k,'span',i,j,'anchors',orig[i],orig[j],flush=True)
- route=solve(orig[i],orig[j]);print('real strait route',route,flush=True)
- result=orig[:i]+route+orig[j+1:]; rec['points']=[{'x':round(x,5),'y':round(y,5)}for x,y in result];rec['arcLengthProgress']=True;rec['notes']=(rec.get('notes')or'')+' Local Strait of Messina course corrected to actual source coast and dry mask; no new lane/port.'
- changes.append({'key':k,'oldLength':length(orig),'newLength':length(result),'oldSpan':[i,j],'newPoints':route})
+for key,(i,j),route in spec:
+ rec=a['sea'][key];orig=[(q['x'],q['y'])for q in rec['points']]
+ assert route[0]==orig[i] and route[-1]==orig[j],key
+ # Replay is verified against exact raw source vectors in the next script, and all current game-mask segments in source tests.
+ result=orig[:i]+route+orig[j+1:];rec['points']=[{'x':round(x,5),'y':round(y,5)}for x,y in result];rec['arcLengthProgress']=True;rec['notes']=(rec.get('notes')or'')+' Local Strait of Messina course corrected to actual source coast and dry mask; no new lane/port.'
+ changes.append({'key':key,'oldLength':length(orig),'newLength':length(result),'oldSpan':[i,j],'newPoints':route})
 json.dump(a,open(R+'/atlas.json','w'),indent=2);json.dump(changes,open(R+'/changes.json','w'),indent=2)

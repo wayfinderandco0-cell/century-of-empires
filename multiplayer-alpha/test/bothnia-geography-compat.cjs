@@ -4,6 +4,7 @@
 const assert=require('node:assert/strict'),crypto=require('node:crypto'),proof=require('../data/bothnia-geography-1780-source.json');
 const blob=b=>crypto.createHash('sha1').update(Buffer.concat([Buffer.from('blob '+b.length+'\0'),b])).digest('hex'),bytes=o=>Buffer.from(JSON.stringify(o,null,2)+'\n');
 function preBothnia(name,o){
+ o=require('./britain-geography-compat.cjs').preBritain(name,o);
  if(name==='route-atlas-1780')o=require('./map-integrated-compat.cjs').geographyOnly(o);
  const h=proof.blob[name];if(!h)return o;
  const actual=blob(bytes(o));if(actual===h.old)return o;

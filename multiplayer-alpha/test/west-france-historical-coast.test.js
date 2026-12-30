@@ -1,5 +1,5 @@
 'use strict';
-const test=require('node:test'),assert=require('node:assert/strict'),world=require('./epte-seam-compat.cjs').preEpteWorld(require('../data/world.json')),atlas=require('../data/route-atlas-1780.json'),terrain=require('../data/terrain-land-routes-1780.json'),proof=require('../data/west-france-historical-coast-source.json'),bristolProof=require('../data/deferred-naval-mapping-1780-source.json');
+const test=require('node:test'),assert=require('node:assert/strict'),world=require('./epte-seam-compat.cjs').preEpteWorld(require('./britain-geography-compat.cjs').preBritain('world',require('../data/world.json'))),atlas=require('./britain-geography-compat.cjs').preBritain('route-atlas-1780',require('../data/route-atlas-1780.json')),terrain=require('./britain-geography-compat.cjs').preBritain('terrain-land-routes-1780',require('../data/terrain-land-routes-1780.json')),proof=require('../data/west-france-historical-coast-source.json'),bristolProof=require('../data/deferred-naval-mapping-1780-source.json');
 const by=new Map(world.regions.map(r=>[r.id,r]));
 const rings=d=>d.split('M').filter(Boolean).map(s=>[...s.matchAll(/(-?[\d.]+),(-?[\d.]+)/g)].map(m=>[+m[1],+m[2]]));
 const windingCache=new WeakMap();

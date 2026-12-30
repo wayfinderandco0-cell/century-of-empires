@@ -1,0 +1,5 @@
+'use strict';
+const assert=require('node:assert/strict'),crypto=require('node:crypto'),proof=require('../data/inland-river-detail-1780-source.json'),blob=b=>{b=Buffer.isBuffer(b)?b:Buffer.from(JSON.stringify(b,null,2)+'\n');return crypto.createHash('sha1').update(Buffer.concat([Buffer.from('blob '+b.length+'\0'),b])).digest('hex');};
+function preDetailRiverAtlas(a){if(!a.hydrography?.detailRivers)return a;assert.equal(blob(a),proof.blob['data/route-atlas-1780.json'].new);const o={...a,hydrography:{...a.hydrography}};delete o.hydrography.detailRivers;delete o.hydrography.detailRiverSource;assert.equal(blob(o),proof.blob['data/route-atlas-1780.json'].old);return o;}
+function preDetailRiverHtml(v){let s=v.toString();if(!s.includes('id:\'atlasDetailRivers\''))return v;assert.equal(blob(Buffer.from(s)),proof.blob['public/index.html'].new);for(const [n,o]of proof.htmlPatches){assert.equal(s.split(n).length,2);s=s.replace(n,o);}assert.equal(blob(Buffer.from(s)),proof.blob['public/index.html'].old);return Buffer.isBuffer(v)?Buffer.from(s):s;}
+module.exports={proof,blob,preDetailRiverAtlas,preDetailRiverHtml};

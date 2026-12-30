@@ -19872,6 +19872,80 @@
       ],
       "length": 70.94,
       "direct": 66.75
+    },
+    "constantinople:varna": {
+      "from": "constantinople",
+      "to": "varna",
+      "validFromYear": 1780,
+      "source": "natural-earth-10m-coast-existing-corridor",
+      "confidence": "Existing lawful gameplay road, locally corrected to source dry geography; not a surveyed historic road. Local dry path adjusted to verified physical shoreline, within existing legal province pair; not a surveyed historical road.",
+      "waypoints": [
+        {
+          "x": 1044,
+          "y": 747.35
+        },
+        {
+          "x": 1037,
+          "y": 744.4
+        },
+        {
+          "x": 1031.5,
+          "y": 742
+        },
+        {
+          "x": 1027.7,
+          "y": 736
+        },
+        {
+          "x": 1015.4,
+          "y": 727
+        },
+        {
+          "x": 1015.2,
+          "y": 726.4
+        },
+        {
+          "x": 1015.2,
+          "y": 725.8
+        },
+        {
+          "x": 1026.6,
+          "y": 712
+        }
+      ],
+      "length": 61.23,
+      "direct": 43.95
+    },
+    "ankara:sinop": {
+      "from": "ankara",
+      "to": "sinop",
+      "validFromYear": 1780,
+      "source": "natural-earth-10m-coast-existing-corridor",
+      "confidence": "Existing lawful gameplay road, locally corrected to source dry geography; not a surveyed historic road. Local dry path adjusted to verified physical shoreline, within existing legal province pair; not a surveyed historical road.",
+      "waypoints": [
+        {
+          "x": 1168.1,
+          "y": 760.68
+        },
+        {
+          "x": 1172.315,
+          "y": 746.241
+        },
+        {
+          "x": 1183.001,
+          "y": 744.006
+        },
+        {
+          "x": 1204.6,
+          "y": 734.495
+        },
+        {
+          "x": 1206.2,
+          "y": 734.495
+        }
+      ],
+      "length": 73.57,
+      "direct": 68.62
     }
   },
   "deferred": {

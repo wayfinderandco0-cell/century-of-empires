@@ -1,0 +1,47 @@
+name: Actual diplomacy labels on fresh and restored campaigns
+on:
+  push:
+    branches: [dot/diplomacy-retired-polity-labels]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [webkit, chromium]
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Reproduce literal undefined on exact deployed baseline
+        env:
+          DIP_LABEL_ENGINE: ${{ matrix.engine }}
+          DIP_LABEL_EXPECT_UNDEFINED: '1'
+          DIP_LABEL_QA_OUT: ${{ runner.temp }}/diplomacy-labels/before
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/dip-before" 13edcbcd9b3c22894f716050bff1490acb4a55eb
+          ln -s "$PWD/node_modules" "$RUNNER_TEMP/dip-before/multiplayer-alpha/node_modules"
+          cp scripts/diplomacy-polity-labels-browser-qa.cjs "$RUNNER_TEMP/dip-before/multiplayer-alpha/scripts/"
+          cd "$RUNNER_TEMP/dip-before/multiplayer-alpha"
+          node scripts/diplomacy-polity-labels-browser-qa.cjs
+      - name: Verify real eliminated majors and minors show historical identities instead
+        env:
+          DIP_LABEL_ENGINE: ${{ matrix.engine }}
+          DIP_LABEL_QA_OUT: ${{ runner.temp }}/diplomacy-labels/after
+        run: node scripts/diplomacy-polity-labels-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: diplomacy-labels-${{ matrix.engine }}
+          path: ${{ runner.temp }}/diplomacy-labels

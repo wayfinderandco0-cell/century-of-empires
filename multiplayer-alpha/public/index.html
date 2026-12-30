@@ -263,7 +263,7 @@ function groundedPoint(info,x,y){
  return atlasLandFill($('ground')||$('landclipPath'),x,y);
 }
 function landTownReference(info){
- if(!info)return null;if(Object.hasOwn(info,'reference'))return info.reference;
+ if(!info)return null;if(hasOwn(info,'reference'))return info.reference;
  const p=info.r,explicit=world?.landAccessAnchors?.[p.id]||(p.id==='constantinople'?{x:1049.47,y:749.7}:null);if(explicit&&groundedPoint(info,explicit.x,explicit.y))return info.reference={x:explicit.x,y:explicit.y};if(groundedPoint(info,p.x,p.y))return info.reference={x:p.x,y:p.y};
  // A historically wet port anchor is not moved in game data. For artwork only, find its closest actual dry land in-region.
  for(let radius=.4;radius<=24;radius+=.4)for(let n=0;n<32;n++){const angle=n*Math.PI/16,x=p.x+Math.cos(angle)*radius,y=p.y+Math.sin(angle)*radius;if(groundedPoint(info,x,y))return info.reference={x,y};}

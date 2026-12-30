@@ -23,7 +23,7 @@ jobs:
           sudo apt-get install -y --no-install-recommends python3-gdal python3-pil python3-numpy python3-scipy
           mkdir -p "$RUNNER_TEMP/prior" "$RUNNER_TEMP/source"
           git fetch --depth=1 origin f61926192304883b31642233deac2d672fda8605
-          git archive f61926192304883b31642233deac2d672fda8605 multiplayer-alpha/data | tar -x -C "$RUNNER_TEMP/prior"
+          git -C .. archive f61926192304883b31642233deac2d672fda8605 multiplayer-alpha/data | tar -x -C "$RUNNER_TEMP/prior"
           curl -fL --retry 2 --max-time 120 https://naturalearth.s3.amazonaws.com/10m_physical/ne_10m_land.zip -o "$RUNNER_TEMP/source/land.zip"
           /usr/bin/python3 scripts/map-geography/run-iberia.py "$RUNNER_TEMP/prior/multiplayer-alpha" "$RUNNER_TEMP/source/land.zip" "$RUNNER_TEMP/replay"
           cmp data/world.json "$RUNNER_TEMP/replay/iberia-recut-world.json"

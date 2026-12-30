@@ -1,0 +1,96 @@
+name: Integrated geographic firing range and north Scotland source coastline
+on:
+  push:
+    branches: [dot/integrated-fire-scotland-224]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: integrated-fire-scotland-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  exact-source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Exact archived UI inverse and unchanged authoritative server
+        working-directory: multiplayer-alpha
+        run: |
+          test "$(git rev-parse HEAD^)" = da499a15e65932f13c0844516e5a23a56d36539c
+          git diff --exit-code HEAD^ HEAD -- server.js data/route-atlas-1780.json data/terrain-land-routes-1780.json data/land-travel-geography-1780.json public/assets
+          node --test test/fire-radius.test.js test/command-continuity.test.js test/extra-inland-hydrography-1780.test.js test/north-scotland-geography-1780.test.js
+          npm test
+  source-replay:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Rebuild exact source, ownership, and travel proof
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends python3-gdal
+          mkdir -p "$RUNNER_TEMP/source" "$RUNNER_TEMP/prior" "$RUNNER_TEMP/replay"
+          git fetch --depth=1 origin da499a15e65932f13c0844516e5a23a56d36539c
+          git -C .. archive da499a15e65932f13c0844516e5a23a56d36539c multiplayer-alpha/data multiplayer-alpha/public/index.html multiplayer-alpha/server.js | tar -x -C "$RUNNER_TEMP/prior"
+          curl -fL --retry 2 --max-time 120 https://naturalearth.s3.amazonaws.com/10m_physical/ne_10m_land.zip -o "$RUNNER_TEMP/source/land.zip"
+          /usr/bin/python3 scripts/map-geography/build-north-scotland.py "$RUNNER_TEMP/prior/multiplayer-alpha" "$RUNNER_TEMP/source/land.zip" "$RUNNER_TEMP/replay"
+          cmp data/world.json "$RUNNER_TEMP/replay/world.json"
+          cmp data/north-scotland-geography-1780-source.json "$RUNNER_TEMP/replay/north-scotland-geography-1780-source.json"
+          node --test test/north-scotland-geography-1780.test.js
+  mobile:
+    needs: exact-source
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+        group: [range-commands, scotland]
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Install browser
+        run: |
+          timeout 120 npm install --no-save --package-lock=false playwright || timeout 120 npm install --no-save --package-lock=false playwright
+          timeout 120 bash -c 'while sudo fuser /var/lib/dpkg/lock-frontend >/dev/null 2>&1 || sudo fuser /var/lib/apt/lists/lock >/dev/null 2>&1; do sleep 5; done'
+          timeout 480 npx playwright install-deps ${{ matrix.engine }} || {
+            timeout 120 bash -c 'while sudo fuser /var/lib/dpkg/lock-frontend >/dev/null 2>&1 || sudo fuser /var/lib/apt/lists/lock >/dev/null 2>&1; do sleep 5; done'
+            timeout 480 npx playwright install-deps ${{ matrix.engine }}
+          }
+          timeout 210 npx playwright install ${{ matrix.engine }} || timeout 210 npx playwright install ${{ matrix.engine }}
+      - name: Actual integrated map geometry, mobile commands and range behavior
+        env:
+          RANGE_ENGINE: ${{ matrix.engine }}
+          QA_GROUP: ${{ matrix.group }}
+        run: |
+          set -euo pipefail
+          if [ "$RANGE_ENGINE" = webkit ]; then export RANGE_ORIENTATION=portrait; else export RANGE_ORIENTATION=landscape; fi
+          export DIRECTED_FIRE_ENGINE="$RANGE_ENGINE" DIRECTED_FIRE_ORIENTATION="$RANGE_ORIENTATION"
+          export LOD_ENGINE="$RANGE_ENGINE" LOD_ORIENTATION="$RANGE_ORIENTATION"
+          export MAP_ENGINE="$RANGE_ENGINE" MAP_ORIENTATION="$RANGE_ORIENTATION"
+          export RANGE_QA_OUT="$RUNNER_TEMP/fire-radius/range" DIRECTED_FIRE_QA_OUT="$RUNNER_TEMP/fire-radius/combat"
+          export CONTINUITY_QA_OUT="$RUNNER_TEMP/fire-radius/continuity" MAP_QA_OUT="$RUNNER_TEMP/fire-radius/scotland"
+          case "$QA_GROUP" in
+            range-commands) node scripts/fire-radius-browser-qa.cjs; node scripts/command-continuity-browser-qa.cjs; node scripts/directed-fire-browser-qa.cjs ;;
+            scotland) node scripts/north-scotland-geography-browser-qa.cjs ;;
+            *) exit 2 ;;
+          esac
+          git -C .. diff --exit-code -- multiplayer-alpha/public/index.html multiplayer-alpha/server.js multiplayer-alpha/data
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: integrated-fire-scotland-${{ matrix.group }}-${{ matrix.engine }}
+          path: ${{ runner.temp }}/fire-radius

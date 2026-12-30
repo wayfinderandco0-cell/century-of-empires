@@ -2,7 +2,7 @@ import os
 exec(open(os.environ['MAP_PIPELINE']+'/bothnia-route-common.py').read())
 # Outer approach of documented Dalarö historical pilot/toll station; exact contemporary physical wet mask validated separately.
 port=(790.916,356.597);assert safe(*port)
-a['portApproaches']['stockholm']={**a['portApproaches']['stockholm'],'x':port[0],'y':port[1],'sources':['baltic1779','stockholmDalaro1636'],'note':'Water-only generalized approach near historical Dalarö pilot/toll corridor into Stockholm archipelago; not exact historic berth.'}
+a['portApproaches']['stockholm']={**a['portApproaches']['stockholm'],'x':port[0],'y':port[1],'sources':['baltic1779','stockholmDalaro1636'],'note':'Water-only generalized approach near historical Dalarö pilot/toll corridor into Stockholm archipelago; not exact historic berth. Historical gateway anchors docked map markers near this actual water access, rather than default far-offshore spacing.','historicalGateway':True,'stationaryWaterBox':{'minX':787,'maxX':801,'minY':351,'maxY':364}}
 a['sources']['stockholmDalaro1636']={'title':'Stockholm University and Swedish National Maritime archaeology evidence: Dalarö customs and pilot station from 1636','url':'https://www.historia.su.se/forskning/forskning-pagar/forskarnas-basta-semestertips-2023','corroboration':'https://www.vrak.se/siteassets/start-vrak/dokument/marinarkeologi/rapporter--publikationer/rapporter-2008/t_vrak_rapport_2008_1_va-ledningar-mellan-dalaro-och-dalaro-skans.pdf#page=8','notes':'Historical maritime entry to Stockholm; modern source geographic approximation of the wet access point, not an exact surveyed 1780 voyage.'}
 changed=[]
 for k,v in a['sea'].items():

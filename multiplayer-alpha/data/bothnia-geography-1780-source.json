@@ -19,7 +19,7 @@
     },
     "route-atlas-1780": {
       "old": "21561067729f8a986362a37c54c3de6912db1d89",
-      "new": "364d8cb1a142adc7909adfc572d07aa50eb58382"
+      "new": "855a5e69d340cf62b95311100d8105f6801dc3a8"
     },
     "terrain-land-routes-1780": {
       "old": "ad0987e1d9ba48ded5cf7d3c6645343fda90fe55",
@@ -6320,5 +6320,16 @@
     "falun": "a1ad5e90e4248b0f4fd47cb6074ace83add60e4ff755709ae507a42085097aaa",
     "uppsala": "c149137e72032795a302b6a81306e6cc6004291943c29e753bd18ce91780fb4b",
     "abo": "5a40e10e9b67c82a7f69583d1849813eedb9ce7d71a16a6751d8de0a84afeaca"
+  },
+  "stationaryGateway": {
+    "x": 790.916,
+    "y": 356.597,
+    "stationaryWaterBox": {
+      "minX": 787,
+      "maxX": 801,
+      "minY": 351,
+      "maxY": 364
+    },
+    "reason": "Existing historically constrained stationary rendering path (as Amsterdam) avoids generic distant ±13-unit footprint displacement in the real narrow archipelago; actual rendered sprite remains selectable and wet at anchor."
   }
 }

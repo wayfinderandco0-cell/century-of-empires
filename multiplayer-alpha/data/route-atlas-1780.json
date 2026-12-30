@@ -83097,7 +83097,14 @@
         "baltic1779",
         "stockholmDalaro1636"
       ],
-      "note": "Water-only generalized approach near historical Dalarö pilot/toll corridor into Stockholm archipelago; not exact historic berth."
+      "note": "Water-only generalized approach near historical Dalarö pilot/toll corridor into Stockholm archipelago; not exact historic berth. Historical gateway anchors docked map markers near this actual water access, rather than default far-offshore spacing.",
+      "historicalGateway": true,
+      "stationaryWaterBox": {
+        "minX": 787,
+        "maxX": 801,
+        "minY": 351,
+        "maxY": 364
+      }
     },
     "stettin": {
       "x": 687.5,

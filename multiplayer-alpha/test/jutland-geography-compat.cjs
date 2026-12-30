@@ -5,6 +5,7 @@ const assert=require('node:assert/strict'),crypto=require('node:crypto'),proof=r
 const blob=b=>crypto.createHash('sha1').update(Buffer.concat([Buffer.from('blob '+b.length+'\0'),b])).digest('hex'),bytes=o=>Buffer.from(JSON.stringify(o,null,2)+'\n');
 function preJutland(name,o){
  const h=proof.blob[name];if(!h)return o;
+ if(name==='route-atlas-1780')o=require('./nordic-baltic-relief-compat.cjs').preNordicAtlas(o);
  const actual=blob(bytes(o));if(actual===h.old)return o;
  assert.equal(actual,h.new,'exact current source for archival '+name);
  let v;

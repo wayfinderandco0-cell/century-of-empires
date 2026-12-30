@@ -1,0 +1,78 @@
+name: Command continuity exact mobile regressions
+on:
+  push:
+    branches: [dot/command-continuity-221]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: command-continuity-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  exact-source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Exact source and prior reversible proof
+        working-directory: multiplayer-alpha
+        run: |
+          test "$(git rev-parse HEAD^)" = 6c8a832548c9a9538e5da5fea1bc999862cf3c76
+          git diff --exit-code HEAD^ HEAD -- data public/assets
+          node --test test/command-continuity.test.js test/atomic-map-redirect.test.js
+          npm test
+  mobile:
+    needs: exact-source
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [continuity, commands, combat]
+        engine: [chromium, webkit]
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Install browser
+        run: |
+          timeout 120 npm install --no-save --package-lock=false playwright || timeout 120 npm install --no-save --package-lock=false playwright
+          timeout 120 bash -c 'while sudo fuser /var/lib/dpkg/lock-frontend >/dev/null 2>&1 || sudo fuser /var/lib/apt/lists/lock >/dev/null 2>&1; do sleep 5; done'
+          timeout 480 npx playwright install-deps ${{ matrix.engine }} || {
+            timeout 120 bash -c 'while sudo fuser /var/lib/dpkg/lock-frontend >/dev/null 2>&1 || sudo fuser /var/lib/apt/lists/lock >/dev/null 2>&1; do sleep 5; done'
+            timeout 480 npx playwright install-deps ${{ matrix.engine }}
+          }
+          timeout 210 npx playwright install ${{ matrix.engine }} || timeout 210 npx playwright install ${{ matrix.engine }}
+      - name: Actual isolated gameplay through mobile entry and map touch controls
+        env:
+          LOD_ENGINE: ${{ matrix.engine }}
+          QA_GROUP: ${{ matrix.group }}
+        run: |
+          set -euo pipefail
+          if [ "$LOD_ENGINE" = webkit ]; then export LOD_ORIENTATION=portrait; else export LOD_ORIENTATION=landscape; fi
+          export TARGET_ENGINE="$LOD_ENGINE" TARGET_ORIENTATION="$LOD_ORIENTATION"
+          export DIRECTED_FIRE_ENGINE="$LOD_ENGINE" DIRECTED_FIRE_ORIENTATION="$LOD_ORIENTATION"
+          export ALLIED_SIGHT_ENGINE="$LOD_ENGINE" ALLIED_SIGHT_ORIENTATION="$LOD_ORIENTATION"
+          export CONTINUITY_QA_OUT="$RUNNER_TEMP/command-continuity/race"
+          export MOVING_QA_OUT="$RUNNER_TEMP/command-continuity/movement"
+          export TARGET_QA_OUT="$RUNNER_TEMP/command-continuity/formation"
+          export DIRECTED_FIRE_QA_OUT="$RUNNER_TEMP/command-continuity/barrage"
+          export ALLIED_SIGHT_QA_OUT="$RUNNER_TEMP/command-continuity/allied"
+          case "$QA_GROUP" in
+            continuity) node scripts/command-continuity-browser-qa.cjs ;;
+            commands) node scripts/map-context-orders-browser-qa.cjs; node scripts/formal-allied-sight-browser-qa.cjs ;;
+            combat) node scripts/direct-formation-target-browser-qa.cjs; node scripts/directed-fire-browser-qa.cjs ;;
+            *) exit 2 ;;
+          esac
+          git -C .. diff --exit-code -- multiplayer-alpha/data multiplayer-alpha/public/index.html multiplayer-alpha/server.js
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: command-continuity-${{ matrix.group }}-${{ matrix.engine }}
+          path: ${{ runner.temp }}/command-continuity

@@ -1,0 +1,125 @@
+name: Integrated natural hydrography and command continuity
+on:
+  push:
+    branches: [dot/integrated-hydro-command-bc2fe91b]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: integrated-hydro-command-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  exact-source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Exact source and prior reversible proof
+        working-directory: multiplayer-alpha
+        run: |
+          test "$(git rev-parse HEAD^)" = bc2fe91b8cd3654762dfab3e2fc5508a28f558af
+          git diff --exit-code HEAD^ HEAD -- data/world.json data/terrain-land-routes-1780.json data/land-travel-geography-1780.json public/assets
+          node --test test/command-continuity.test.js test/atomic-map-redirect.test.js test/extra-inland-hydrography-1780.test.js
+          npm test
+  source-replay:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Independently reconstruct exact reviewed Natural Earth linework
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends python3-gdal
+          mkdir -p "$RUNNER_TEMP/source" "$RUNNER_TEMP/prior" "$RUNNER_TEMP/replay"
+          git fetch --depth=1 origin bc2fe91b8cd3654762dfab3e2fc5508a28f558af
+          git -C .. archive bc2fe91b8cd3654762dfab3e2fc5508a28f558af multiplayer-alpha/data/route-atlas-1780.json | tar -x -C "$RUNNER_TEMP/prior"
+          curl -fL --retry 2 --max-time 120 https://naturalearth.s3.amazonaws.com/10m_physical/ne_10m_rivers_lake_centerlines.zip -o "$RUNNER_TEMP/source/rivers.zip"
+          curl -fL --retry 2 --max-time 120 https://naturalearth.s3.amazonaws.com/10m_physical/ne_10m_lakes.zip -o "$RUNNER_TEMP/source/lakes.zip"
+          /usr/bin/python3 scripts/map-geography/build-extra-hydrography.py "$RUNNER_TEMP/prior/multiplayer-alpha" "$RUNNER_TEMP/source/rivers.zip" "$RUNNER_TEMP/source/lakes.zip" "$RUNNER_TEMP/replay"
+          cmp data/route-atlas-1780.json "$RUNNER_TEMP/replay/route-atlas-1780.json"
+          cmp data/extra-inland-hydrography-source.json "$RUNNER_TEMP/replay/extra-inland-hydrography-source.json"
+          node --test test/extra-inland-hydrography-1780.test.js
+  paired-90-day:
+    needs: exact-source
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Exact output and campaign state plus CPU scales using final integrated map
+        env:
+          COE_CPU_QUICK: '1'
+          COE_CPU_OUT: ${{ runner.temp }}/cpu-hydro-command-integrated.json
+        run: |
+          git show f61926192304883b31642233deac2d672fda8605:multiplayer-alpha/server.js > "$RUNNER_TEMP/server-206.js"
+          node scripts/server-cpu-benchmark.cjs "$RUNNER_TEMP/server-206.js" server.js 90 1782
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hydro-command-integrated-cpu-profile
+          path: ${{ runner.temp }}/cpu-hydro-command-integrated.json
+  mobile:
+    needs: exact-source
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [map-race, commands-combat]
+        engine: [chromium, webkit]
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Install browser
+        run: |
+          timeout 120 npm install --no-save --package-lock=false playwright || timeout 120 npm install --no-save --package-lock=false playwright
+          timeout 120 bash -c 'while sudo fuser /var/lib/dpkg/lock-frontend >/dev/null 2>&1 || sudo fuser /var/lib/apt/lists/lock >/dev/null 2>&1; do sleep 5; done'
+          timeout 480 npx playwright install-deps ${{ matrix.engine }} || {
+            timeout 120 bash -c 'while sudo fuser /var/lib/dpkg/lock-frontend >/dev/null 2>&1 || sudo fuser /var/lib/apt/lists/lock >/dev/null 2>&1; do sleep 5; done'
+            timeout 480 npx playwright install-deps ${{ matrix.engine }}
+          }
+          timeout 210 npx playwright install ${{ matrix.engine }} || timeout 210 npx playwright install ${{ matrix.engine }}
+      - name: Actual isolated gameplay through mobile entry and map touch controls
+        env:
+          LOD_ENGINE: ${{ matrix.engine }}
+          QA_GROUP: ${{ matrix.group }}
+        run: |
+          set -euo pipefail
+          if [ "$LOD_ENGINE" = webkit ]; then export LOD_ORIENTATION=portrait; else export LOD_ORIENTATION=landscape; fi
+          export TARGET_ENGINE="$LOD_ENGINE" TARGET_ORIENTATION="$LOD_ORIENTATION"
+          export DIRECTED_FIRE_ENGINE="$LOD_ENGINE" DIRECTED_FIRE_ORIENTATION="$LOD_ORIENTATION"
+          export ALLIED_SIGHT_ENGINE="$LOD_ENGINE" ALLIED_SIGHT_ORIENTATION="$LOD_ORIENTATION"
+          export CONTINUITY_QA_OUT="$RUNNER_TEMP/command-continuity/race"
+          export MAP_ENGINE="$LOD_ENGINE" MAP_ORIENTATION="$LOD_ORIENTATION" MAP_QA_OUT="$RUNNER_TEMP/command-continuity/hydrography"
+          export MOVING_QA_OUT="$RUNNER_TEMP/command-continuity/movement"
+          export TARGET_QA_OUT="$RUNNER_TEMP/command-continuity/formation"
+          export DIRECTED_FIRE_QA_OUT="$RUNNER_TEMP/command-continuity/barrage"
+          export ALLIED_SIGHT_QA_OUT="$RUNNER_TEMP/command-continuity/allied"
+          case "$QA_GROUP" in
+            map-race) node scripts/command-continuity-browser-qa.cjs; node scripts/extra-inland-hydrography-browser-qa.cjs ;;
+            commands-combat) node scripts/map-context-orders-browser-qa.cjs; node scripts/formal-allied-sight-browser-qa.cjs; node scripts/direct-formation-target-browser-qa.cjs; node scripts/directed-fire-browser-qa.cjs ;;
+            *) exit 2 ;;
+          esac
+          git -C .. diff --exit-code -- multiplayer-alpha/data multiplayer-alpha/public/index.html multiplayer-alpha/server.js
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: integrated-hydro-command-${{ matrix.group }}-${{ matrix.engine }}
+          path: ${{ runner.temp }}/command-continuity

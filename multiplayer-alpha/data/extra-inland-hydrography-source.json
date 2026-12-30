@@ -1,0 +1,204 @@
+{
+  "sourceArchives": {
+    "rivers": {
+      "url": "https://naturalearth.s3.amazonaws.com/10m_physical/ne_10m_rivers_lake_centerlines.zip",
+      "sha256": "ded71b01870855ccfe19b51f2ec14c9bb48fae23c0e9f3c11974d426433b5c38"
+    },
+    "lakes": {
+      "url": "https://naturalearth.s3.amazonaws.com/10m_physical/ne_10m_lakes.zip",
+      "sha256": "0803a06f9c3cb4671d89b68c48b142aad9366ba40f665245e12a913fbc61722a"
+    }
+  },
+  "sourceLicense": "Public domain, Natural Earth Terms of Use https://www.naturalearthdata.com/about/terms-of-use/",
+  "periodReferences": [
+    "https://www.davidrumsey.com/luna/servlet/detail/RUMSEY~8~1~252938~5518698%3ALe-Nord-De-L-europe-Contenant-Le-Da",
+    "https://www.davidrumsey.com/luna/servlet/detail/RUMSEY~8~1~252885~5518679%3AL-Europe---par-M-r-Bonne",
+    "https://www.loc.gov/resource/gdcwdl.wdl_11627/",
+    "https://deriv.nls.uk/dcn23/1276/3942/127639427.23.pdf#page=75"
+  ],
+  "scope": "Close-zoom cartographic illustration of long-established natural inland water features using generalized modern physical geography, not a surveyed 1780 coastline/shoreline. No new sea route, province ownership, movement rule, or gameplay water mask. Modern reservoirs/canals, road/anchor-conflicting lakes (including Vänern, Mälaren, Garda, Skadar) and known altered lake extent are omitted. Saimaa, Onega and Vättern are ancient natural basins; broad modern outlines are approximate, not a claim that reference year water levels were identical.",
+  "riverFeatures": {
+    "Khopyor": {
+      "fid": 903,
+      "neId": 1159120999,
+      "name": "Khopyor",
+      "scope": "Natural Don tributary; bounded reach avoids modern reservoirs.",
+      "sourceFeature": "River",
+      "parts": 1,
+      "vertices": 130
+    },
+    "Sukhona": {
+      "fid": 970,
+      "neId": 1159110571,
+      "name": "Sukhona",
+      "scope": "Middle/lower main river east of artificial Northern Dvina waterway entrance.",
+      "sourceFeature": "River",
+      "parts": 1,
+      "vertices": 54
+    },
+    "Onega River": {
+      "fid": 909,
+      "neId": 1159122185,
+      "name": "Onega",
+      "scope": "White Sea interior river; no canal or tidal mouth.",
+      "sourceFeature": "River",
+      "parts": 1,
+      "vertices": 26
+    },
+    "Velikaya": {
+      "fid": 905,
+      "neId": 1159121055,
+      "name": "Velikaya",
+      "scope": "Pskov natural river, away from lake mouth and urban bank.",
+      "sourceFeature": "River",
+      "parts": 2,
+      "vertices": 40
+    },
+    "Seim": {
+      "fid": 810,
+      "neId": 1159110525,
+      "name": "Seym",
+      "scope": "Western main river downstream of Kursk artificial cooling reservoir.",
+      "sourceFeature": "River",
+      "parts": 1,
+      "vertices": 33
+    },
+    "Struma": {
+      "fid": 809,
+      "neId": 1159110511,
+      "name": "Struma",
+      "scope": "Natural Kresna Gorge reach north of artificial Lake Kerkini and south of upper dam reach.",
+      "sourceFeature": "River",
+      "parts": 1,
+      "vertices": 13
+    },
+    "Tarn": {
+      "fid": 806,
+      "neId": 1159110479,
+      "name": "Tarn",
+      "scope": "Gorges du Tarn / upland natural river above modern downstream impoundments.",
+      "sourceFeature": "River",
+      "parts": 1,
+      "vertices": 13
+    },
+    "Muonio": {
+      "fid": 852,
+      "neId": 1159126741,
+      "name": "Muonio",
+      "scope": "Northern natural river above Torne junction; no out-of-map continuation.",
+      "sourceFeature": "River",
+      "parts": 1,
+      "vertices": 50
+    }
+  },
+  "lakeFeatures": {
+    "Ladoga": {
+      "fid": 472,
+      "neId": 1159113095,
+      "sourceFeature": "Lake",
+      "simplification": 0.24,
+      "rings": 13,
+      "vertices": 220,
+      "rawArea": 2056.0635,
+      "area": 2058.6569
+    },
+    "Onega": {
+      "fid": 481,
+      "neId": 1159113251,
+      "sourceFeature": "Lake",
+      "simplification": 0.24,
+      "rings": 4,
+      "vertices": 289,
+      "rawArea": 1229.2115,
+      "area": 1233.2833
+    },
+    "Saimaa": {
+      "fid": 484,
+      "neId": 1159113295,
+      "sourceFeature": "Lake",
+      "simplification": 0.24,
+      "rings": 10,
+      "vertices": 980,
+      "rawArea": 1175.2841,
+      "area": 1168.0135
+    },
+    "Peipus": {
+      "fid": 501,
+      "neId": 1159113563,
+      "sourceFeature": "Lake",
+      "simplification": 0.24,
+      "rings": 2,
+      "vertices": 36,
+      "rawArea": 283.127,
+      "area": 281.2386
+    },
+    "Vättern": {
+      "fid": 537,
+      "neId": 1159114173,
+      "sourceFeature": "Lake",
+      "simplification": 0.24,
+      "rings": 1,
+      "vertices": 54,
+      "rawArea": 196.2189,
+      "area": 196.1566
+    },
+    "Loch Ness": {
+      "fid": 624,
+      "neId": 1159115833,
+      "sourceFeature": "Lake",
+      "simplification": 0.06,
+      "rings": 1,
+      "vertices": 14,
+      "rawArea": 3.8882,
+      "area": 3.9172
+    },
+    "Võrtsjärv": {
+      "fid": 585,
+      "neId": 1159115043,
+      "sourceFeature": "Lake",
+      "simplification": 0.14,
+      "rings": 1,
+      "vertices": 20,
+      "rawArea": 27.5522,
+      "area": 27.4817
+    },
+    "Pielinen": {
+      "fid": 521,
+      "neId": 1159113873,
+      "sourceFeature": "Lake",
+      "simplification": 0.24,
+      "rings": 1,
+      "vertices": 97,
+      "rawArea": 157.9682,
+      "area": 157.0017
+    },
+    "Müritz": {
+      "fid": 732,
+      "neId": 1159117823,
+      "sourceFeature": "Lake",
+      "simplification": 0.06,
+      "rings": 1,
+      "vertices": 34,
+      "rawArea": 8.253,
+      "area": 8.243
+    },
+    "Schweriner": {
+      "fid": 733,
+      "neId": 1159117837,
+      "sourceFeature": "Lake",
+      "simplification": 0.06,
+      "rings": 1,
+      "vertices": 27,
+      "rawArea": 4.4649,
+      "area": 4.3613
+    }
+  },
+  "held": [
+    "Great Morava and Mureș: substantial engineering uncertainty",
+    "Vänern, Mälaren, Skadar, Garda, Øyeren and Bracciano: existing land path crosses source polygon",
+    "Constance, Balaton, Como and Pihkva: existing route/marker proximity",
+    "Vygozero, Pyaozero, Rybinsk and modern reservoir/canal geometry: avoid changed historical water extent",
+    "Hjälmaren and Lough Neagh: historic shoreline changes",
+    "IJsselmeer and Lauwersmeer: modern reclamation/closure"
+  ]
+}

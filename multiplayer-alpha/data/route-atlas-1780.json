@@ -12696,6 +12696,14 @@
       "doi": "10.25921/fd45-gt74",
       "license": "CC0-1.0",
       "method": "Single inverse-projected continuous terrain grid, cross-source bilinear sample then shade, split finished mosaic into 6 adjacent non-overlapping optional overlays. Visual physical-relief proxy only, not surveyed 1780 land cover."
+    },
+    "etopo2022WesternEurope": {
+      "title": "NOAA ETOPO 2022 15 Arc-Second Global Relief Model",
+      "url": "https://www.ncei.noaa.gov/products/etopo-global-relief-model",
+      "downloadBase": "https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO2022/data/15s/15s_surface_elev_gtif/",
+      "doi": "10.25921/fd45-gt74",
+      "license": "CC0-1.0",
+      "method": "Single inverse-projected continuous terrain grid then nonoverlapping split, no modern political, transport or land cover data; physical measured relief approximate 1780. Existing Amsterdam local reference center deliberately untouched and feather transition around it."
     }
   },
   "landmarks": [
@@ -85091,6 +85099,84 @@
       "source": "etopo2022NordicBaltic",
       "assetSha256": "d086ac9ade3bdb6d0b341cb791f41033338ddc33eb543846b92eeaa1693797b1",
       "note": "Continuous source-pinned Nordic-Baltic physical terrain, transparent feather at exterior only, noninteracting visual artwork.",
+      "detailOnly": true
+    },
+    {
+      "path": "/assets/map/western-europe-relief-11-1780.webp",
+      "x": 0,
+      "y": 470,
+      "width": 200,
+      "height": 125,
+      "pixelWidth": 600,
+      "pixelHeight": 375,
+      "source": "etopo2022WesternEurope",
+      "assetSha256": "82229f1942cf421b35396c8b0e973a84c4509316dfe0ccc0c026ea4c101e61f5",
+      "note": "Measured Western European physical terrain; contiguous shading; detail-only and visual. Exact Amsterdam benchmark center preserved.",
+      "detailOnly": true
+    },
+    {
+      "path": "/assets/map/western-europe-relief-12-1780.webp",
+      "x": 200,
+      "y": 470,
+      "width": 200,
+      "height": 125,
+      "pixelWidth": 600,
+      "pixelHeight": 375,
+      "source": "etopo2022WesternEurope",
+      "assetSha256": "dcfc3efce2e1b60afd3a25c0cc363c9f84b94d9079faae32df9a83af9adef715",
+      "note": "Measured Western European physical terrain; contiguous shading; detail-only and visual. Exact Amsterdam benchmark center preserved.",
+      "detailOnly": true
+    },
+    {
+      "path": "/assets/map/western-europe-relief-13-1780.webp",
+      "x": 400,
+      "y": 480,
+      "width": 150,
+      "height": 115,
+      "pixelWidth": 450,
+      "pixelHeight": 345,
+      "source": "etopo2022WesternEurope",
+      "assetSha256": "366229cb911c457c82bbb08d1efea836fed316e81ff9fff9a336a298be1dea0c",
+      "note": "Measured Western European physical terrain; contiguous shading; detail-only and visual. Exact Amsterdam benchmark center preserved.",
+      "detailOnly": true
+    },
+    {
+      "path": "/assets/map/western-europe-relief-21-1780.webp",
+      "x": 0,
+      "y": 595,
+      "width": 200,
+      "height": 124,
+      "pixelWidth": 600,
+      "pixelHeight": 372,
+      "source": "etopo2022WesternEurope",
+      "assetSha256": "36eff5e08dd828eee2fef28078843c41ce7d3cc25b292bcbc95f382abbd9d395",
+      "note": "Measured Western European physical terrain; contiguous shading; detail-only and visual. Exact Amsterdam benchmark center preserved.",
+      "detailOnly": true
+    },
+    {
+      "path": "/assets/map/western-europe-relief-22-1780.webp",
+      "x": 200,
+      "y": 595,
+      "width": 200,
+      "height": 124,
+      "pixelWidth": 600,
+      "pixelHeight": 372,
+      "source": "etopo2022WesternEurope",
+      "assetSha256": "7105c2200346849af283a6f2091a638950e8740d30803148ca051e22de023815",
+      "note": "Measured Western European physical terrain; contiguous shading; detail-only and visual. Exact Amsterdam benchmark center preserved.",
+      "detailOnly": true
+    },
+    {
+      "path": "/assets/map/western-europe-relief-23-1780.webp",
+      "x": 400,
+      "y": 595,
+      "width": 150,
+      "height": 124,
+      "pixelWidth": 450,
+      "pixelHeight": 372,
+      "source": "etopo2022WesternEurope",
+      "assetSha256": "df4d20be0d6c79a541eb9c138c13e23666aff389ad2f1753b289ed4b3f7fe473",
+      "note": "Measured Western European physical terrain; contiguous shading; detail-only and visual. Exact Amsterdam benchmark center preserved.",
       "detailOnly": true
     }
   ],

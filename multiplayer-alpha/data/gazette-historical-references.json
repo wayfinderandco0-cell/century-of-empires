@@ -1,0 +1,125 @@
+[
+  {
+    "id": "ruler_at_maria_theresa",
+    "name": "Maria Theresa",
+    "nation": "AT",
+    "death": "1780-11-29",
+    "sources": [
+      "https://www.habsburger.net/en/persons/habsburg-emperor/maria-theresa"
+    ]
+  },
+  {
+    "id": "historical_pr_frederick_william_ii",
+    "name": "Frederick William II",
+    "nation": "PR",
+    "death": "1797-11-16",
+    "sources": [
+      "https://www.deutsche-biographie.de/gnd11869362X.html"
+    ]
+  },
+  {
+    "id": "historical_pr_frederick_william_iii",
+    "name": "Frederick William III",
+    "nation": "PR",
+    "death": "1840-06-07",
+    "sources": [
+      "https://www.deutsche-biographie.de/gnd11869362X.html",
+      "https://www.deutsche-biographie.de/118535986.html"
+    ]
+  },
+  {
+    "id": "historical_at_leopold_ii",
+    "name": "Leopold II",
+    "nation": "AT",
+    "death": "1792-03-01",
+    "sources": [
+      "https://www.habsburger.net/en/persons/habsburg-emperor/joseph-ii",
+      "https://www.habsburger.net/en/persons/habsburg-emperor/leopold-ii"
+    ]
+  },
+  {
+    "id": "historical_at_francis",
+    "name": "Francis of Austria",
+    "nation": "AT",
+    "death": "1835-03-02",
+    "sources": [
+      "https://www.habsburger.net/en/persons/habsburg-emperor/franz-ii-i",
+      "https://www.habsburger.net/en/chapter/emperor-franz-iii-and-napoleon"
+    ]
+  },
+  {
+    "id": "historical_es_charles_iv",
+    "name": "Charles IV of Spain",
+    "nation": "ES",
+    "death": "1819-01-19",
+    "sources": [
+      "https://pares.cultura.gob.es/ParesBusquedas20/catalogo/autoridad/46854/imprimir",
+      "https://www.cervantesvirtual.com/portales/reyes_y_reinas_espana_contemporanea/carlos_iv_cronologia/",
+      "https://pares.cultura.gob.es/ParesBusquedas20/catalogo/autoridad/46890"
+    ]
+  },
+  {
+    "id": "historical_ru_paul_i",
+    "name": "Paul I of Russia",
+    "nation": "RU",
+    "death": "1801-03-23",
+    "sources": [
+      "https://static.prlib.ru/site_zemskiy_sobor/PavelI.html",
+      "https://www.prlib.ru/history/619588",
+      "https://www.getty.edu/vow/ULANFullDisplay?find=&nation=&page=&role=&subjectid=500354102"
+    ]
+  },
+  {
+    "id": "historical_es_ferdinand_vii",
+    "name": "Ferdinand VII of Spain",
+    "nation": "ES",
+    "death": "1833-09-29",
+    "sources": [
+      "https://pares.cultura.gob.es/ParesBusquedas20/catalogo/autoridad/46890",
+      "https://www.cervantesvirtual.com/portales/trienio_liberal/cronologia/",
+      "https://www.cervantesvirtual.com/portales/reyes_y_reinas_espana_contemporanea/fernando_vii_biografia/"
+    ]
+  },
+  {
+    "id": "historical_fr_louis_xviii",
+    "name": "Louis XVIII",
+    "nation": "FR",
+    "death": "1824-09-16",
+    "sources": [
+      "https://www.senat.fr/connaitre-le-senat/lhistoire-du-senat/dossiers-dhistoire/le-proces-du-marechal-ney/la-charte-constitutionnelle-du-4-juin-1814.html",
+      "https://www.assemblee-nationale.fr/gouv_parl/regimes.asp",
+      "https://en.chateauversailles.fr/discover/history/great-characters/louis-xviii",
+      "https://catalogue.bnf.fr/ark%3A/12148/cb12170342t"
+    ]
+  },
+  {
+    "id": "historical_ot_selim_iii",
+    "name": "Selim III",
+    "nation": "OT",
+    "death": "1808-07-28",
+    "sources": [
+      "https://islamansiklopedisi.org.tr/selim-iii",
+      "https://islamansiklopedisi.org.tr/mustafa-iv"
+    ]
+  },
+  {
+    "id": "historical_ot_mustafa_iv",
+    "name": "Mustafa IV",
+    "nation": "OT",
+    "death": "1808-11-17",
+    "sources": [
+      "https://islamansiklopedisi.org.tr/mustafa-iv",
+      "https://islamansiklopedisi.org.tr/mahmud-ii--osmanli"
+    ]
+  },
+  {
+    "id": "historical_ot_mahmud_ii",
+    "name": "Mahmud II",
+    "nation": "OT",
+    "death": "1839-06-28",
+    "sources": [
+      "https://islamansiklopedisi.org.tr/mahmud-ii--osmanli",
+      "https://islamansiklopedisi.org.tr/abdulmecid"
+    ]
+  }
+]

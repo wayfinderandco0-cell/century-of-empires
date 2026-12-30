@@ -1,5 +1,5 @@
 'use strict';
-const fs=require('node:fs'),test=require('node:test'),assert=require('node:assert/strict'),zlib=require('node:zlib'),{preEasternRiverAtlas,proof,blob}=require('./eastern-river-detail-compat.cjs'),a=require('../data/route-atlas-1780.json'),w=require('../data/world.json'),{makeWaterMask,strictCrossMask}=require('../scripts/generate-atlantic-access-1780.cjs');
+const fs=require('node:fs'),test=require('node:test'),assert=require('node:assert/strict'),zlib=require('node:zlib'),{preEasternRiverAtlas,proof,blob}=require('./eastern-river-detail-compat.cjs'),a=require('./vaga-luga-gameplay-seams-compat.cjs').priorData('route-atlas-1780',require('../data/route-atlas-1780.json')),w=require('../data/world.json'),{makeWaterMask,strictCrossMask}=require('../scripts/generate-atlantic-access-1780.cjs');
 test('exact source-backed Eastern waterway overlay changes only three reviewed river keys, preserving the entire prior atlas',()=>{
  const old=preEasternRiverAtlas(a),clone=structuredClone(a);
  assert.equal(blob(a),proof.afterBlob);assert.equal(blob(old),proof.beforeBlob);

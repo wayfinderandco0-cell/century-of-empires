@@ -27890,7 +27890,7 @@
         "gothenburgTrade"
       ],
       "confidence": "Period chart-informed new strategic lane; computed schematic coast geometry, not a documented or georeferenced historical track.",
-      "notes": "New user-requested Swedish connectivity using existing legal ports and period charts; water-only route, existing center-distance ETA and maritime rules unchanged; no modern canal.",
+      "notes": "New user-requested Swedish connectivity using existing legal ports and period charts; water-only route, existing center-distance ETA and maritime rules unchanged; no modern canal. Local water-only geometry revised against Natural Earth 1:10m source coast; original named route and historical references retained.",
       "points": [
         {
           "x": 262.5,
@@ -28565,16 +28565,8 @@
           "y": 393.163
         },
         {
-          "x": 594.592,
-          "y": 392.944
-        },
-        {
-          "x": 596.579,
-          "y": 392.769
-        },
-        {
-          "x": 598.569,
-          "y": 392.637
+          "x": 597.2,
+          "y": 392
         },
         {
           "x": 600.562,
@@ -28627,7 +28619,8 @@
       ],
       "validFromYear": 1780,
       "availabilityNote": "Playable from campaign start; period charts document navigation region, not a specific direct voyage.",
-      "sampleStep": 2
+      "sampleStep": 2,
+      "arcLengthProgress": true
     },
     "amsterdam:gothenburg": {
       "from": "amsterdam",
@@ -28648,7 +28641,7 @@
         "noordHolland1796"
       ],
       "confidence": "Period chart-informed strategic lane; computed schematic coast geometry, not a documented or georeferenced historical track.",
-      "notes": "Actual pre-modern Amsterdam approach through source-derived Zuiderzee/Marsdiep water. Open-sea portion computed on historical coast mask, no modern canal. Arc-length progression on this variable-density route; unchanged center-distance ETA.",
+      "notes": "Actual pre-modern Amsterdam approach through source-derived Zuiderzee/Marsdiep water. Open-sea portion computed on historical coast mask, no modern canal. Arc-length progression on this variable-density route; unchanged center-distance ETA. Local water-only geometry revised against Natural Earth 1:10m source coast; original named route and historical references retained.",
       "points": [
         {
           "x": 458,
@@ -29839,16 +29832,12 @@
           "y": 393.54
         },
         {
-          "x": 594.76,
-          "y": 393.13
+          "x": 596.2,
+          "y": 392.2
         },
         {
-          "x": 596.718,
-          "y": 392.816
-        },
-        {
-          "x": 598.692,
-          "y": 392.609
+          "x": 599.2,
+          "y": 392
         },
         {
           "x": 600.673,
@@ -34209,7 +34198,7 @@
         "noordHolland1796"
       ],
       "confidence": "Period chart-informed strategic lane; computed schematic coast geometry, not a documented or georeferenced historical track.",
-      "notes": "Actual pre-modern Amsterdam approach through source-derived Zuiderzee/Marsdiep water. Open-sea portion computed on historical coast mask, no modern canal. Arc-length progression on this variable-density route; unchanged center-distance ETA. Local water-only geometry revised against Natural Earth 1:10m source coast; original named route and historical references retained.",
+      "notes": "Actual pre-modern Amsterdam approach through source-derived Zuiderzee/Marsdiep water. Open-sea portion computed on historical coast mask, no modern canal. Arc-length progression on this variable-density route; unchanged center-distance ETA. Local water-only geometry revised against Natural Earth 1:10m source coast; original named route and historical references retained. Local water-only geometry revised against Natural Earth 1:10m source coast; original named route and historical references retained.",
       "points": [
         {
           "x": 458,
@@ -35532,16 +35521,16 @@
           "y": 393.477
         },
         {
-          "x": 594.564,
-          "y": 393.153
+          "x": 596.2,
+          "y": 392.2
         },
         {
-          "x": 596.026,
-          "y": 392.828
+          "x": 597.8,
+          "y": 392
         },
         {
-          "x": 597.488,
-          "y": 392.503
+          "x": 599,
+          "y": 392.6
         },
         {
           "x": 597.86,
@@ -35632,8 +35621,8 @@
           "y": 424.455
         },
         {
-          "x": 605.852,
-          "y": 425.908
+          "x": 606.8,
+          "y": 425.4
         },
         {
           "x": 606.215,
@@ -47436,7 +47425,7 @@
         "baltic1779"
       ],
       "confidence": "Period chart-informed strategic lane; verified manual schematic Skagerrak/Kattegat join, not a documented or georeferenced historical track.",
-      "notes": "Existing legal fallback now uses source-derived Amsterdam Zuiderzee/Marsdiep gateway, then North Sea and natural Skagerrak/Kattegat passages. Join between two verified offshore trajectories, no fictitious canal or stop. Arc-length progress only on flagged route; center-distance ETA unchanged. Local water-only geometry revised against Natural Earth 1:10m source coast; original named route and historical references retained.",
+      "notes": "Existing legal fallback now uses source-derived Amsterdam Zuiderzee/Marsdiep gateway, then North Sea and natural Skagerrak/Kattegat passages. Join between two verified offshore trajectories, no fictitious canal or stop. Arc-length progress only on flagged route; center-distance ETA unchanged. Local water-only geometry revised against Natural Earth 1:10m source coast; original named route and historical references retained. Local water-only geometry revised against Natural Earth 1:10m source coast; original named route and historical references retained.",
       "points": [
         {
           "x": 458,
@@ -48627,16 +48616,16 @@
           "y": 393.54
         },
         {
-          "x": 594.76,
-          "y": 393.13
+          "x": 596.2,
+          "y": 392.2
         },
         {
-          "x": 596.718,
-          "y": 392.816
+          "x": 597.8,
+          "y": 392
         },
         {
-          "x": 598.692,
-          "y": 392.609
+          "x": 599,
+          "y": 392.6
         },
         {
           "x": 599.7783,
@@ -61265,7 +61254,7 @@
         "faroeRoyalTrade1709"
       ],
       "confidence": "Period chart- and commerce-informed strategic lane on source/represented land mask; reconstructed water-only route, not an exact historical voyage.",
-      "notes": "New legal maritime corridor; dense 0.1 map-unit water validation and rounded bends, no modern canals. Existing center-distance gameplay ETA formula and arc-length rendering. Local water-only geometry revised against Natural Earth 1:10m source coast; original named route and historical references retained.",
+      "notes": "New legal maritime corridor; dense 0.1 map-unit water validation and rounded bends, no modern canals. Existing center-distance gameplay ETA formula and arc-length rendering. Local water-only geometry revised against Natural Earth 1:10m source coast; original named route and historical references retained. Local water-only geometry revised against Natural Earth 1:10m source coast; original named route and historical references retained.",
       "points": [
         {
           "x": 647.5,
@@ -61568,28 +61557,16 @@
           "y": 393.064
         },
         {
-          "x": 597.3822,
-          "y": 392.9393
+          "x": 598.8,
+          "y": 392.8
         },
         {
-          "x": 597.1206,
-          "y": 392.8174
+          "x": 599,
+          "y": 392.6
         },
         {
-          "x": 596.8575,
-          "y": 392.6983
-        },
-        {
-          "x": 596.593,
-          "y": 392.5821
-        },
-        {
-          "x": 596.3269,
-          "y": 392.4687
-        },
-        {
-          "x": 596.0594,
-          "y": 392.3581
+          "x": 597.8,
+          "y": 392
         },
         {
           "x": 595.7905,
@@ -67097,7 +67074,7 @@
         "copenhagenShipping18c"
       ],
       "confidence": "Period-informed strategic navigation corridor with actual water-only game geography; not a surveyed historical itinerary.",
-      "notes": "Reuses existing source-validated port approaches and historical regional water corridors, with smooth geographic waypoints. Movement ETA remains the existing center-distance formula. Iceland's trade remained a Danish crown monopoly in 1780: strategic navigability only, no claim of lawful foreign commercial service. Local water-only geometry revised against Natural Earth 1:10m source coast; original named route and historical references retained. Local water-only geometry revised against Natural Earth 1:10m source coast; original named route and historical references retained.",
+      "notes": "Reuses existing source-validated port approaches and historical regional water corridors, with smooth geographic waypoints. Movement ETA remains the existing center-distance formula. Iceland's trade remained a Danish crown monopoly in 1780: strategic navigability only, no claim of lawful foreign commercial service. Local water-only geometry revised against Natural Earth 1:10m source coast; original named route and historical references retained. Local water-only geometry revised against Natural Earth 1:10m source coast; original named route and historical references retained. Local water-only geometry revised against Natural Earth 1:10m source coast; original named route and historical references retained.",
       "sampleStep": 2.4,
       "arcLengthProgress": true,
       "length": 980.552,
@@ -67403,16 +67380,20 @@
           "y": 393.064
         },
         {
-          "x": 597.3822,
-          "y": 392.9393
+          "x": 598.8,
+          "y": 392.8
         },
         {
-          "x": 597.1206,
-          "y": 392.8174
+          "x": 599,
+          "y": 392.6
         },
         {
-          "x": 594.8111,
-          "y": 392.8525
+          "x": 597.8,
+          "y": 392
+        },
+        {
+          "x": 592.8,
+          "y": 392.6
         },
         {
           "x": 592.5015,

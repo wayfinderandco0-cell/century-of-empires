@@ -1,0 +1,5 @@
+'use strict';
+const assert=require('node:assert/strict'),crypto=require('node:crypto'),proof=require('../data/german-drainage-sectors-1780-source.json'),hash=s=>crypto.createHash('sha256').update(s).digest('hex'),blob=o=>{const b=Buffer.from(JSON.stringify(o,null,2)+'\n');return crypto.createHash('sha1').update(Buffer.concat([Buffer.from('blob '+b.length+'\0'),b])).digest('hex');};
+function preGermanRegion(r){return proof.newPathSha256[r.id]&&hash(r.path)===proof.newPathSha256[r.id]?{...r,path:proof.oldPaths[r.id]}:r;}
+function preGerman(name,o){const h=proof.blob[name];if(!h||blob(o)!==h.new)return o;let v;if(name==='world')v={...o,regions:o.regions.map(preGermanRegion)};else if(name==='route-atlas-1780'){v={...o,sources:{...o.sources}};assert.deepEqual(v.sources.bfgDrainageDivides2003,proof.source);delete v.sources.bfgDrainageDivides2003;}else throw Error(name);assert.equal(blob(v),h.old,'exact staged #212 historical source');return v;}
+module.exports={preGerman,preGermanRegion,proof,blob};

@@ -3,7 +3,7 @@ const fs=require('fs'),path=require('path'),assert=require('node:assert/strict')
 test('pinned real inland atlas addition inverts exactly and never changes old visual layer, terrain, routes, or gameplay geometry',()=>{
  const old=preExtraAtlas(atlas);assert.equal(blob(atlas),atlasAfter);assert.equal(blob(old),atlasBefore);assert.equal(blob(require('./command-continuity-compat.cjs').preCommandHtml(html)),htmlAfter);assert.equal(blob(preExtraHtml(html)),htmlBefore);
  assert.deepEqual(old.hydrography.rivers,atlas.hydrography.rivers);assert.deepEqual(old.hydrography.detailRivers,atlas.hydrography.detailRivers);assert.deepEqual(old.land,atlas.land);assert.deepEqual(old.sea,atlas.sea);assert.deepEqual(old.portApproaches,atlas.portApproaches);assert.deepEqual(old.regionalRelief,atlas.regionalRelief);assert.deepEqual(old.landmarks,atlas.landmarks);
- assert.equal(blob(fs.readFileSync(path.join(__dirname,'../data/world.json'))),require('./desna-gameplay-sector-compat.cjs').proof.blob.world.new);
+ assert.equal(blob(require('./north-scotland-geography-compat.cjs').preNorthScotlandWorld(require('../data/world.json'))),require('./desna-gameplay-sector-compat.cjs').proof.blob.world.new);
  assert.equal(blob(require('./command-continuity-compat.cjs').preCommandServer(fs.readFileSync(path.join(__dirname,'../server.js')))),'985f39bb6e14419defd293337a24584ec7597889');
 });
 test('10 source natural lake basins and 8 natural reaches, no artificial features, zero graph intersections, and only 13 KiB compressed extra geography',()=>{

@@ -25633,7 +25633,7 @@
         "northSea1777"
       ],
       "confidence": "Period chart-informed existing strategic lane; computed schematic coast geometry, not a documented or georeferenced historical track.",
-      "notes": "Smoothed water-only navigation through historical offshore approaches on the simplified game coastline. Existing legal lane and center-distance gameplay ETA retained; no modern canal added.",
+      "notes": "Smoothed water-only navigation through historical offshore approaches on the simplified game coastline. Existing legal lane and center-distance gameplay ETA retained; no modern canal added. Local water-only geometry revised against Natural Earth 1:10m source coast; original named route and historical references retained.",
       "referenceControlPoints": [
         {
           "x": 262.5,
@@ -26152,88 +26152,20 @@
           "y": 385.454
         },
         {
-          "x": 508.671,
-          "y": 385.037
+          "x": 508.6,
+          "y": 386.2
         },
         {
-          "x": 510.625,
-          "y": 384.621
+          "x": 529.6,
+          "y": 385.2
         },
         {
-          "x": 512.578,
-          "y": 384.205
+          "x": 538.2,
+          "y": 382.8
         },
         {
-          "x": 514.532,
-          "y": 383.788
-        },
-        {
-          "x": 516.486,
-          "y": 383.372
-        },
-        {
-          "x": 518.44,
-          "y": 382.956
-        },
-        {
-          "x": 520.393,
-          "y": 382.539
-        },
-        {
-          "x": 522.347,
-          "y": 382.123
-        },
-        {
-          "x": 524.301,
-          "y": 381.706
-        },
-        {
-          "x": 526.254,
-          "y": 381.29
-        },
-        {
-          "x": 528.208,
-          "y": 380.874
-        },
-        {
-          "x": 530.162,
-          "y": 380.457
-        },
-        {
-          "x": 532.116,
-          "y": 380.041
-        },
-        {
-          "x": 534.069,
-          "y": 379.625
-        },
-        {
-          "x": 536.023,
-          "y": 379.208
-        },
-        {
-          "x": 537.977,
-          "y": 378.792
-        },
-        {
-          "x": 539.931,
-          "y": 378.375
-        },
-        {
-          "x": 541.884,
-          "y": 377.959
-        },
-        {
-          "x": 543.838,
-          "y": 377.543
-        },
-        {
-          "x": 545.792,
-          "y": 377.126
-        },
-        {
-          "x": 547.746,
-          "y": 376.71
+          "x": 545.6,
+          "y": 379.2
         },
         {
           "x": 549.699,
@@ -26312,34 +26244,19 @@
           "y": 361.235
         },
         {
-          "x": 583.141,
-          "y": 359.987
+          "x": 589.8,
+          "y": 358.4
         },
         {
-          "x": 584.701,
-          "y": 358.739
-        },
-        {
-          "x": 586.261,
-          "y": 357.492
-        },
-        {
-          "x": 587.82,
-          "y": 356.244
-        },
-        {
-          "x": 589.38,
-          "y": 354.996
-        },
-        {
-          "x": 590.94,
-          "y": 353.748
+          "x": 590.4,
+          "y": 357.8
         },
         {
           "x": 592.5,
           "y": 352.5
         }
-      ]
+      ],
+      "arcLengthProgress": true
     },
     "london:norwich": {
       "from": "london",
@@ -67180,7 +67097,7 @@
         "copenhagenShipping18c"
       ],
       "confidence": "Period-informed strategic navigation corridor with actual water-only game geography; not a surveyed historical itinerary.",
-      "notes": "Reuses existing source-validated port approaches and historical regional water corridors, with smooth geographic waypoints. Movement ETA remains the existing center-distance formula. Iceland's trade remained a Danish crown monopoly in 1780: strategic navigability only, no claim of lawful foreign commercial service. Local water-only geometry revised against Natural Earth 1:10m source coast; original named route and historical references retained.",
+      "notes": "Reuses existing source-validated port approaches and historical regional water corridors, with smooth geographic waypoints. Movement ETA remains the existing center-distance formula. Iceland's trade remained a Danish crown monopoly in 1780: strategic navigability only, no claim of lawful foreign commercial service. Local water-only geometry revised against Natural Earth 1:10m source coast; original named route and historical references retained. Local water-only geometry revised against Natural Earth 1:10m source coast; original named route and historical references retained.",
       "sampleStep": 2.4,
       "arcLengthProgress": true,
       "length": 980.552,
@@ -67650,6 +67567,14 @@
           "y": 386.1058
         },
         {
+          "x": 508.4,
+          "y": 386.2
+        },
+        {
+          "x": 508,
+          "y": 386
+        },
+        {
           "x": 507.8327,
           "y": 385.6137
         },
@@ -67666,8 +67591,8 @@
           "y": 384.1374
         },
         {
-          "x": 498.5608,
-          "y": 383.6453
+          "x": 498.2,
+          "y": 384.2
         },
         {
           "x": 496.2428,

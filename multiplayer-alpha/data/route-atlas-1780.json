@@ -15815,6 +15815,20 @@
       "license": "Public domain per Natural Earth Terms of Use",
       "history": "https://www.geographiapolonica.pl/article/item/5366.html",
       "periodMapReference": "https://igrek.amzp.pl/details.php?id=11767747"
+    },
+    "bfgDrainageDivides2003": {
+      "title": "Hydrologischer Atlas von Deutschland / BfG (2003), Einzugsgebietsgrenzen-DE",
+      "attribution": "Hydrologischer Atlas von Deutschland/BfG, 2003 (retrieved 2026-12-30 UTC); game-sector adaptation by Century of Empires.",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "catalogUrl": "https://data.gov.de/suche/daten/einzugsgebietsgrenzen-de02baa",
+      "dataUrl": "https://geoportal.bafg.de/download/opendata/einzugsgebietsgrenzen/einzugsgebiete/Einzugsgebiete.zip",
+      "archiveSha256": "3c956af93531eec8041857c9afdd9c824b9bd963d2ec81955ffc9843d0e4d0d3",
+      "naturalContext": [
+        "https://www.fgg-weser.de/die-weser-und-ihr-ezg/topographie-und-geologie",
+        "https://lau.sachsen-anhalt.de/fachthemen/naturschutz/schutzgebiete-nach-landesrecht/landschaftsschutzgebiet-lsg/lsg32/harz"
+      ],
+      "adaptation": "Two same-owner strategic internal sectors align to shared source topographic catchment edges; approximate physical geography, not surveyed 1780 historical political or cadastral lines. No existing sovereign exterior, route, city or economic changes."
     }
   },
   "landmarks": [

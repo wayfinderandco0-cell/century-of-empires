@@ -1,0 +1,46 @@
+name: Dutch opening historical portrait mobile verification
+on:
+  push:
+    branches: [dot/dutch-portraits-250]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: dutch-portraits-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  actual-mobile:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Verify prior art, geography and exact archival proof
+        run: |
+          git merge-base --is-ancestor 1db4e2b47af80e8e55e2c9f949170556b327a1e6 HEAD
+          git diff --exit-code 1db4e2b47af80e8e55e2c9f949170556b327a1e6 HEAD -- data public/assets/land
+          node --test test/dutch-opening-portraits.test.js test/sourced-polity-portraits.test.js test/server-cpu-optimization.test.js test/bandwidth-transport.test.js test/ch-supplemental-sprites.test.js
+      - name: Install browser
+        run: |
+          timeout 120 npm install --no-save --package-lock=false playwright
+          timeout 480 npx playwright install-deps ${{ matrix.engine }}
+          timeout 210 npx playwright install ${{ matrix.engine }}
+      - name: Actual government and diplomatic reference cards, privacy and lazy art
+        env:
+          DUTCH_PORTRAIT_ENGINE: ${{ matrix.engine }}
+          DUTCH_PORTRAIT_QA_OUT: ${{ runner.temp }}/dutch-portraits
+        run: node scripts/dutch-opening-portraits-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dutch-portraits-${{ matrix.engine }}
+          path: ${{ runner.temp }}/dutch-portraits

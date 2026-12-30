@@ -21,13 +21,13 @@ jobs:
         working-directory: multiplayer-alpha
     steps:
       - uses: actions/checkout@v4
-        with: {fetch-depth: 2}
+        with: {fetch-depth: 0}
       - uses: actions/setup-node@v4
         with: {node-version: '22'}
       - name: Verify exact base and transport regressions
         run: |
-          test "$(git -C .. rev-parse HEAD^)" = aa6431d56c83dd9b0157174708cc3e77a8b0b379
-          git diff --exit-code HEAD^ HEAD -- data public/assets
+          git merge-base --is-ancestor aa6431d56c83dd9b0157174708cc3e77a8b0b379 HEAD
+          git diff --exit-code aa6431d56c83dd9b0157174708cc3e77a8b0b379 HEAD -- data public/assets
           node --test test/bandwidth-transport.test.js test/server-cpu-optimization.test.js
       - name: Install browser
         run: |

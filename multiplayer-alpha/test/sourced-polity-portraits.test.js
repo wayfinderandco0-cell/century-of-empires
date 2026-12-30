@@ -14,3 +14,11 @@ test('minor country reference cards show actual institutions with reputable sour
 });
 
 test('own government card and map star stay separate; no new startup or map artwork call',()=>{assert.match(html,/button\(panel,'Back to commanders',[\s\S]{0,140}appendOpeningLeadership\(panel,state\.player\.nation\)/);const map=html.split('\n').find(l=>l.startsWith('function appendMapCommanderArtwork('));assert.ok(map.includes("t.textContent='★'"));assert.ok(!map.includes('appendCharacterArtwork'));assert.equal(html.split('/assets/history/').length,2);});
+test('closed leadership details never assign a requestable portrait URL until explicitly opened, and do so once',()=>{
+ const writes=[],events=new Map();
+ const create=tag=>{const node={tag,tagName:tag.toUpperCase(),children:[],dataset:{},style:{},open:false,append(...nodes){this.children.push(...nodes)},setAttribute(k,v){this[k]=v},hasAttribute(k){return k==='src'&&!!this.src},addEventListener(k,fn){events.set(this,fn)},removeEventListener(k,fn){assert.equal(events.get(this),fn);events.delete(this)}};if(tag==='img'){let src;Object.defineProperty(node,'src',{get:()=>src,set(v){assert.equal(node.loading,'lazy','lazy set before the first src assignment');src=v;writes.push(v)}});}return node;};
+ const ctx={document:{createElement:create},localHistoricalPortrait:()=>null};vm.createContext(ctx);vm.runInContext(html.split('\n').filter(l=>l.startsWith('function appendCharacterArtwork(')).join('\n'),ctx);
+ const swiss=create('details'),morocco=create('details'),ordinary=create('section');ctx.appendCharacterArtwork(swiss,'ch_niklaus_friedrich_von_steiger','Swiss reference');ctx.appendCharacterArtwork(morocco,'ruler_ma','Moroccan ruler');assert.deepEqual(writes,[]);
+ const previous=events.get(swiss);previous();assert.deepEqual(writes,[]);swiss.open=true;previous();assert.deepEqual(writes,['/assets/history/ch_niklaus_friedrich_von_steiger.webp']);assert.equal(events.has(swiss),false);assert.equal(morocco.children[0].src,undefined);previous();assert.equal(writes.length,1);
+ ctx.appendCharacterArtwork(ordinary,'dk_wilhelm_von_huth','Commander');assert.equal(writes.at(-1),'/assets/history/dk_wilhelm_von_huth.webp');assert.equal(writes.length,2);
+});

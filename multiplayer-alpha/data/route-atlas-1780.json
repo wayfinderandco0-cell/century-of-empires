@@ -15870,6 +15870,15 @@
       "archiveSha256": "e547d749445eaa0964aba76738090ec88f5e63c4585122170f98c67a7ea922dc",
       "attribution": "Made with Natural Earth. Adapted for Century of Empires.",
       "historicalContext": "Period Bonne 1780 and Bellin 1764 Barbary charts preserve the existing modeled autonomous regencies; only physical coast detail refined, no new region or sovereignty, and western Oran/modern harbour or lake works omitted. Modern low-level geographic source is not an exact surveyed 1780 chart."
+    },
+    "naturalEarthSicilyStrait2026": {
+      "title": "Natural Earth 1:10m Physical Land v5.1.1",
+      "attribution": "Made with Natural Earth. Adapted by Century of Empires.",
+      "license": "Public domain",
+      "licenseUrl": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "dataUrl": "https://naturalearth.s3.amazonaws.com/10m_physical/ne_10m_land.zip",
+      "archiveSha256": "e547d749445eaa0964aba76738090ec88f5e63c4585122170f98c67a7ea922dc",
+      "adaptation": "Whole existing Palermo Sicily island ring uses original Natural Earth FID6 part23; all separate Calabria mainland, period ownership, gameplay routes/IDs and timing formula preserved. Eight existing sea lanes locally adjusted through actual source-and-mask Strait of Messina. Modern generalized physical source, not literal surveyed 1780 shoreline; historic Strait included in existing Sicily/Bellin route sources."
     }
   },
   "landmarks": [
@@ -26997,7 +27006,7 @@
         "med1764"
       ],
       "confidence": "Period chart-informed existing strategic lane; computed schematic coast geometry, not a documented or georeferenced historical track.",
-      "notes": "Smoothed water-only navigation through historical offshore approaches on the simplified game coastline. Existing legal lane and center-distance gameplay ETA retained; no modern canal added.",
+      "notes": "Smoothed water-only navigation through historical offshore approaches on the simplified game coastline. Existing legal lane and center-distance gameplay ETA retained; no modern canal added. Local Strait of Messina course corrected to actual source coast and dry mask; no new lane/port.",
       "referenceControlPoints": [
         {
           "x": 1052.5,
@@ -27736,16 +27745,20 @@
           "y": 808.485
         },
         {
-          "x": 722.5,
-          "y": 806.485
+          "x": 722,
+          "y": 805.5
         },
         {
-          "x": 722.487,
-          "y": 804.486
+          "x": 722.2,
+          "y": 803.25
         },
         {
-          "x": 722.056,
-          "y": 802.543
+          "x": 722.85,
+          "y": 802.5
+        },
+        {
+          "x": 722.85,
+          "y": 802.3
         },
         {
           "x": 721.02,
@@ -27867,7 +27880,8 @@
           "x": 682.5,
           "y": 757.5
         }
-      ]
+      ],
+      "arcLengthProgress": true
     },
     "izmir:palermo": {
       "from": "izmir",
@@ -27885,7 +27899,7 @@
         "med1764"
       ],
       "confidence": "Period chart-informed existing strategic lane; computed schematic coast geometry, not a documented or georeferenced historical track.",
-      "notes": "Smoothed water-only navigation through historical offshore approaches on the simplified game coastline. Existing legal lane and center-distance gameplay ETA retained; no modern canal added.",
+      "notes": "Smoothed water-only navigation through historical offshore approaches on the simplified game coastline. Existing legal lane and center-distance gameplay ETA retained; no modern canal added. Local Strait of Messina course corrected to actual source coast and dry mask; no new lane/port.",
       "referenceControlPoints": [
         {
           "x": 1002.5,
@@ -28480,20 +28494,32 @@
           "y": 808.382
         },
         {
-          "x": 722.5,
-          "y": 806.383
+          "x": 722,
+          "y": 805.5
         },
         {
-          "x": 722.465,
-          "y": 804.386
+          "x": 722.2,
+          "y": 803.2
         },
         {
-          "x": 721.436,
-          "y": 802.775
+          "x": 722.8,
+          "y": 802.6
         },
         {
-          "x": 719.478,
-          "y": 802.5
+          "x": 722.85,
+          "y": 802.45
+        },
+        {
+          "x": 722.85,
+          "y": 802.3
+        },
+        {
+          "x": 720.55,
+          "y": 801.85
+        },
+        {
+          "x": 719,
+          "y": 801.8
         },
         {
           "x": 717.479,
@@ -28599,7 +28625,8 @@
           "x": 667.5,
           "y": 802.5
         }
-      ]
+      ],
+      "arcLengthProgress": true
     },
     "barcelona:valencia": {
       "from": "barcelona",
@@ -30288,7 +30315,7 @@
         "aegean1682"
       ],
       "confidence": "Period chart-informed existing strategic lane; computed schematic coast geometry, not a documented or georeferenced historical track.",
-      "notes": "Existing route follows water around southern Italian and Greek schematic coastline; avoids anachronistic Corinth Canal. Aegean chart evidence not exact voyage. Exact existing legal lane and center-distance gameplay ETA retained.",
+      "notes": "Existing route follows water around southern Italian and Greek schematic coastline; avoids anachronistic Corinth Canal. Aegean chart evidence not exact voyage. Exact existing legal lane and center-distance gameplay ETA retained. Local Strait of Messina course corrected to actual source coast and dry mask; no new lane/port.",
       "referenceControlPoints": [
         {
           "x": 682.5,
@@ -30423,16 +30450,20 @@
           "y": 800.708
         },
         {
-          "x": 721.986,
-          "y": 802.375
+          "x": 722.85,
+          "y": 802.3
         },
         {
-          "x": 722.471,
-          "y": 804.299
+          "x": 722.85,
+          "y": 802.65
         },
         {
-          "x": 722.5,
-          "y": 806.291
+          "x": 722.2,
+          "y": 803.3
+        },
+        {
+          "x": 722,
+          "y": 805.7
         },
         {
           "x": 722.5,
@@ -31002,7 +31033,8 @@
           "x": 902.5,
           "y": 767.5
         }
-      ]
+      ],
+      "arcLengthProgress": true
     },
     "edinburgh:gothenburg": {
       "from": "edinburgh",
@@ -41723,7 +41755,7 @@
         "sicily1750"
       ],
       "confidence": "Period chart-informed strategic lane; computed schematic coast geometry, not a documented or georeferenced historical track.",
-      "notes": "New historical-navigation corridor with existing legal ports, unchanged center-distance ETA and no modern canals.",
+      "notes": "New historical-navigation corridor with existing legal ports, unchanged center-distance ETA and no modern canals. Local Strait of Messina course corrected to actual source coast and dry mask; no new lane/port.",
       "points": [
         {
           "x": 667.5,
@@ -41830,20 +41862,28 @@
           "y": 802.5
         },
         {
-          "x": 719.341,
-          "y": 802.5
+          "x": 719.7,
+          "y": 801.8
         },
         {
-          "x": 721.308,
-          "y": 802.715
+          "x": 720.6,
+          "y": 801.85
         },
         {
-          "x": 722.442,
-          "y": 804.24
+          "x": 722.85,
+          "y": 802.3
         },
         {
-          "x": 722.5,
-          "y": 806.231
+          "x": 722.85,
+          "y": 802.55
+        },
+        {
+          "x": 722.2,
+          "y": 803.3
+        },
+        {
+          "x": 722,
+          "y": 805.9
         },
         {
           "x": 722.5,
@@ -42416,7 +42456,8 @@
       ],
       "validFromYear": 1780,
       "availabilityNote": "Playable from campaign start; period chart and trade contexts do not assert an exact direct voyage.",
-      "sampleStep": 2
+      "sampleStep": 2,
+      "arcLengthProgress": true
     },
     "koenigsberg:st_petersburg": {
       "from": "koenigsberg",
@@ -44569,7 +44610,7 @@
         "aegean1682"
       ],
       "confidence": "Period chart-informed strategic lane; computed schematic coast geometry, not a documented or georeferenced historical track.",
-      "notes": "New historical-navigation corridor with existing legal ports, unchanged center-distance ETA and no modern canals.",
+      "notes": "New historical-navigation corridor with existing legal ports, unchanged center-distance ETA and no modern canals. Local Strait of Messina course corrected to actual source coast and dry mask; no new lane/port.",
       "points": [
         {
           "x": 1002.5,
@@ -45152,16 +45193,20 @@
           "y": 808.456
         },
         {
-          "x": 722.5,
-          "y": 806.457
+          "x": 722,
+          "y": 805.5
         },
         {
-          "x": 722.486,
-          "y": 804.459
+          "x": 722.2,
+          "y": 803.2
         },
         {
-          "x": 722.047,
-          "y": 802.518
+          "x": 722.85,
+          "y": 802.55
+        },
+        {
+          "x": 722.85,
+          "y": 802.3
         },
         {
           "x": 721.003,
@@ -45286,7 +45331,8 @@
       ],
       "validFromYear": 1780,
       "availabilityNote": "Playable from campaign start; period chart and trade contexts do not assert an exact direct voyage.",
-      "sampleStep": 2
+      "sampleStep": 2,
+      "arcLengthProgress": true
     },
     "salonika:venice": {
       "from": "salonika",
@@ -59833,7 +59879,7 @@
         "bellinCrete1764"
       ],
       "confidence": "Period chart-informed strategic lane; computed schematic coast geometry, not a documented or georeferenced historical track.",
-      "notes": "Source-water strategic maritime connection between historically charted offshore approaches. Actual center-distance ETA unchanged.",
+      "notes": "Source-water strategic maritime connection between historically charted offshore approaches. Actual center-distance ETA unchanged. Local Strait of Messina course corrected to actual source coast and dry mask; no new lane/port.",
       "points": [
         {
           "x": 957.5,
@@ -60324,16 +60370,24 @@
           "y": 808.251
         },
         {
-          "x": 722.5,
-          "y": 806.258
+          "x": 722,
+          "y": 805.6
         },
         {
-          "x": 722.468,
-          "y": 804.267
+          "x": 722.2,
+          "y": 803.2
         },
         {
-          "x": 721.972,
-          "y": 802.347
+          "x": 722.8,
+          "y": 802.6
+        },
+        {
+          "x": 722.85,
+          "y": 802.45
+        },
+        {
+          "x": 722.85,
+          "y": 802.3
         },
         {
           "x": 720.887,
@@ -60467,7 +60521,8 @@
         }
       ],
       "availabilityNote": "New strategic historical island port connection.",
-      "sampleStep": 2
+      "sampleStep": 2,
+      "arcLengthProgress": true
     },
     "candia:larnaca": {
       "from": "candia",
@@ -81421,7 +81476,7 @@
         1780
       ],
       "confidence": "Period-informed strategic navigation within actual source geography; inferred not surveyed itinerary.",
-      "notes": "Uses existing verified port coordinates and geographic coastal waters. Existing center-distance travel ETA unchanged. Strategic Adriatic–Ionian passage around the Strait of Otranto, not an exact charted voyage.",
+      "notes": "Uses existing verified port coordinates and geographic coastal waters. Existing center-distance travel ETA unchanged. Strategic Adriatic–Ionian passage around the Strait of Otranto, not an exact charted voyage. Local Strait of Messina course corrected to actual source coast and dry mask; no new lane/port.",
       "sampleStep": 2.4,
       "arcLengthProgress": true,
       "length": 248.976,
@@ -81547,16 +81602,20 @@
           "y": 800.708
         },
         {
-          "x": 721.986,
-          "y": 802.375
+          "x": 722.85,
+          "y": 802.3
         },
         {
-          "x": 722.471,
-          "y": 804.299
+          "x": 722.85,
+          "y": 802.65
         },
         {
-          "x": 722.5,
-          "y": 806.291
+          "x": 722.2,
+          "y": 803.3
+        },
+        {
+          "x": 722,
+          "y": 805.7
         },
         {
           "x": 722.5,
@@ -84553,7 +84612,7 @@
         1780
       ],
       "confidence": "Existing legal maritime lane now physically mapped on verified water corridor; inferred strategic geometry, not surveyed itinerary.",
-      "notes": "Existing legal lane uses source-verified historical Strait of Gibraltar or Strait of Otranto geographic water corridors; prior endpoint approach and travel rules unchanged.",
+      "notes": "Existing legal lane uses source-verified historical Strait of Gibraltar or Strait of Otranto geographic water corridors; prior endpoint approach and travel rules unchanged. Local Strait of Messina course corrected to actual source coast and dry mask; no new lane/port.",
       "arcLengthProgress": true,
       "sampleStep": 2.4,
       "length": 341.568,
@@ -84679,16 +84738,20 @@
           "y": 800.708
         },
         {
-          "x": 721.986,
-          "y": 802.375
+          "x": 722.85,
+          "y": 802.3
         },
         {
-          "x": 722.471,
-          "y": 804.299
+          "x": 722.85,
+          "y": 802.65
         },
         {
-          "x": 722.5,
-          "y": 806.291
+          "x": 722.2,
+          "y": 803.3
+        },
+        {
+          "x": 722,
+          "y": 805.7
         },
         {
           "x": 722.5,

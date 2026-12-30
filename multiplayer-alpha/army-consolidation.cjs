@@ -4,6 +4,7 @@ function provinceArmyAssignments(armies, includeDetached=false) {
   const buckets = new Map(), assignments = new Map();
   for (const a of Object.values(armies)) {
     if (!a || a.shipType || a.status !== 'stationed' || a.troops <= 0 || (!includeDetached && a.detached) || a.route?.length) continue;
+    if (a.detached) { assignments.set(a.id,'detached:'+JSON.stringify([a.nation,a.location,a.groupId||a.id])); continue; }
     const key = JSON.stringify([a.nation,a.location]);
     if (!buckets.has(key)) buckets.set(key,[]);
     buckets.get(key).push(a);

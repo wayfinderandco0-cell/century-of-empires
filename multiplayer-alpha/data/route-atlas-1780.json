@@ -15829,6 +15829,22 @@
         "https://lau.sachsen-anhalt.de/fachthemen/naturschutz/schutzgebiete-nach-landesrecht/landschaftsschutzgebiet-lsg/lsg32/harz"
       ],
       "adaptation": "Two same-owner strategic internal sectors align to shared source topographic catchment edges; approximate physical geography, not surveyed 1780 historical political or cadastral lines. No existing sovereign exterior, route, city or economic changes."
+    },
+    "bdTopageNaturalNetworkDivides2026": {
+      "title": "IGN/OFB/SANDRE BD TOPAGE 2026, topographic catchment network",
+      "attribution": "Source: IGN / OFB / SANDRE, BD TOPAGE 2026 topographic catchments (retrieved 2026-12-30 UTC), adapted by Century of Empires.",
+      "license": "Licence Ouverte/Open Licence 2.0",
+      "licenseUrl": "https://www.etalab.gouv.fr/wp-content/uploads/2017/04/ETALAB-Licence-Ouverte-v2.0.pdf",
+      "catalogUrl": "https://www.data.gouv.fr/datasets/bassins-versant-topographiques-metropole-2026-bd-topage-r",
+      "dataUrl": "https://services.sandre.eaufrance.fr/telechargement/geo/ETH/BDTopage/2026/BassinVersantTopographique/BassinVersantTopographique_FXX-shp.zip",
+      "archiveSha256": "e2f89b84f22cc0dd9b3d90863c36345f76eb24bdbf42b6715c749aedc2148d33",
+      "naturalContext": [
+        "https://www.gesteau.fr/sage/mayenne",
+        "https://www.orne.fr/sites/default/files/2024-04/diagnostic_vulnerabilite_orne.pdf#page=31",
+        "https://www.eptb-vienne.fr/wp-content/uploads/2024/02/Synthese_EI_SAGE_CREUSE_VF.pdf#page=4",
+        "https://www.gesteau.fr/sage/alagnon"
+      ],
+      "adaptation": "Six same-owner strategic internal boundary sections follow shared original source topographic drainage edges, excluding named artificial/altered features and known major modern engineering zones. Not surveyed 1780 cadastral/political lines. No existing sovereign exterior, routes, settlements or economic changes."
     }
   },
   "landmarks": [

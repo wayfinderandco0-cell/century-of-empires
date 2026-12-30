@@ -1,0 +1,106 @@
+name: French natural drainage sectors network and movement
+on:
+  push:
+    branches: [dot/french-network-divides]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm test
+      - name: Independently replay pinned Open Licence 2.0 official French topographic natural drainage networks
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends python3-gdal python3-pil python3-numpy python3-scipy
+          mkdir -p "$RUNNER_TEMP/prior" "$RUNNER_TEMP/source"
+          git fetch --depth=1 origin 2627aaf3394ad9c2006aeb5085136190090447e6
+          git -C .. archive 2627aaf3394ad9c2006aeb5085136190090447e6 multiplayer-alpha/data | tar -x -C "$RUNNER_TEMP/prior"
+          curl -fL --retry 2 --max-time 120 https://services.sandre.eaufrance.fr/telechargement/geo/ETH/BDTopage/2026/BassinVersantTopographique/BassinVersantTopographique_FXX-shp.zip -o "$RUNNER_TEMP/source/france-watersheds.zip"
+          /usr/bin/python3 scripts/map-geography/build-french-network-divides.py "$RUNNER_TEMP/prior/multiplayer-alpha" "$RUNNER_TEMP/source/france-watersheds.zip" "$RUNNER_TEMP/replay"
+          cmp data/world.json "$RUNNER_TEMP/replay/french-network-world.json"
+          cmp data/route-atlas-1780.json "$RUNNER_TEMP/replay/french-network-atlas.json"
+  map-mobile:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - engine: webkit
+            orientation: portrait
+          - engine: chromium
+            orientation: landscape
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install browser
+        run: |
+          timeout 120 npm install --no-save --package-lock=false playwright || timeout 120 npm install --no-save --package-lock=false playwright
+          timeout 120 bash -c 'while sudo fuser /var/lib/dpkg/lock-frontend >/dev/null 2>&1 || sudo fuser /var/lib/apt/lists/lock >/dev/null 2>&1; do sleep 5; done'
+          timeout 480 npx playwright install-deps ${{ matrix.engine }} || {
+            timeout 120 bash -c 'while sudo fuser /var/lib/dpkg/lock-frontend >/dev/null 2>&1 || sudo fuser /var/lib/apt/lists/lock >/dev/null 2>&1; do sleep 5; done'
+            timeout 480 npx playwright install-deps ${{ matrix.engine }}
+          }
+          timeout 210 npx playwright install ${{ matrix.engine }} || timeout 210 npx playwright install ${{ matrix.engine }}
+      - name: Actual source geography prior/after, selected new region and capture
+        env:
+          MAP_ENGINE: ${{ matrix.engine }}
+          MAP_ORIENTATION: ${{ matrix.orientation }}
+          MAP_QA_OUT: ${{ runner.temp }}/french-network-divides
+        run: node scripts/french-network-divides-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: french-network-divides-${{ matrix.engine }}-${{ matrix.orientation }}
+          path: ${{ runner.temp }}/french-network-divides
+  command-mobile:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - engine: webkit
+            orientation: portrait
+          - engine: chromium
+            orientation: landscape
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install browser
+        run: |
+          timeout 120 npm install --no-save --package-lock=false playwright || timeout 120 npm install --no-save --package-lock=false playwright
+          timeout 120 bash -c 'while sudo fuser /var/lib/dpkg/lock-frontend >/dev/null 2>&1 || sudo fuser /var/lib/apt/lists/lock >/dev/null 2>&1; do sleep 5; done'
+          timeout 480 npx playwright install-deps ${{ matrix.engine }} || {
+            timeout 120 bash -c 'while sudo fuser /var/lib/dpkg/lock-frontend >/dev/null 2>&1 || sudo fuser /var/lib/apt/lists/lock >/dev/null 2>&1; do sleep 5; done'
+            timeout 480 npx playwright install-deps ${{ matrix.engine }}
+          }
+          timeout 210 npx playwright install ${{ matrix.engine }} || timeout 210 npx playwright install ${{ matrix.engine }}
+      - name: Existing map-first army and fleet orders
+        env:
+          LOD_ENGINE: ${{ matrix.engine }}
+          LOD_ORIENTATION: ${{ matrix.orientation }}
+          MOVING_QA_OUT: ${{ runner.temp }}/map-command
+        run: node scripts/map-context-orders-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: french-network-divides-command-${{ matrix.engine }}-${{ matrix.orientation }}
+          path: ${{ runner.temp }}/map-command

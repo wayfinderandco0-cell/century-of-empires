@@ -1,5 +1,5 @@
 'use strict';
-const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),world=require('../data/world.json'),atlas=require('../data/route-atlas-1780.json'),proof=require('../data/regional-naval-access-1780-source.json'),{buildAtlanticRoutes}=require('../scripts/generate-atlantic-access-1780.cjs');
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),world=require('./sicily-strait-compat.cjs').preSicily('world',require('../data/world.json')),atlas=require('./sicily-strait-compat.cjs').preSicily('route-atlas-1780',require('../data/route-atlas-1780.json')),proof=require('../data/regional-naval-access-1780-source.json'),{buildAtlanticRoutes}=require('../scripts/generate-atlantic-access-1780.cjs');
 const server=fs.readFileSync(path.join(__dirname,'../server.js'),'utf8'),lanes=JSON.parse(server.match(/const SEA_LANES=(\[\[.*?\]\])/)[1]),pair=(a,b)=>[a,b].sort().join(':');
 test('three regional source lanes preserve prior120 legal/116 mapped and existing naval timing',()=>{
  assert.equal(proof.priorLegalLanes.length,120);assert.equal(proof.priorMappedKeys.length,116);assert.deepEqual(lanes.slice(0,120),proof.priorLegalLanes);assert.ok(lanes.length>=123);assert.ok(Object.keys(atlas.sea).length>=119);

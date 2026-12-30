@@ -1,0 +1,46 @@
+name: Minor polity historical portrait mobile verification
+on:
+  push:
+    branches: [dot/minor-roster-240]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: minor-roster-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  actual-mobile:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Verify prior art, geography and exact archival proof
+        run: |
+          git merge-base --is-ancestor 02bf8c8ca4c27cd4c2da7b189ae04efb0b05a378 HEAD
+          git diff --exit-code 02bf8c8ca4c27cd4c2da7b189ae04efb0b05a378 HEAD -- data public/assets/land
+          node --test test/sourced-polity-portraits.test.js test/server-cpu-optimization.test.js test/bandwidth-transport.test.js test/ch-supplemental-sprites.test.js
+      - name: Install browser
+        run: |
+          timeout 120 npm install --no-save --package-lock=false playwright
+          timeout 480 npx playwright install-deps ${{ matrix.engine }}
+          timeout 210 npx playwright install ${{ matrix.engine }}
+      - name: Actual government and diplomatic reference cards, privacy and lazy art
+        env:
+          MINOR_ROSTER_ENGINE: ${{ matrix.engine }}
+          MINOR_ROSTER_QA_OUT: ${{ runner.temp }}/minor-roster
+        run: node scripts/minor-historical-portraits-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: minor-roster-${{ matrix.engine }}
+          path: ${{ runner.temp }}/minor-roster

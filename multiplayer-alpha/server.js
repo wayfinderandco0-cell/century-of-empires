@@ -5,6 +5,8 @@ const http=require('node:http');
 const fs=require('node:fs');
 const path=require('node:path');
 const crypto=require('node:crypto');
+const {gzipSync}=require('node:zlib');
+const {encodeStateFrame}=require('./stream-patch.cjs');
 const {provinceArmyAssignments}=require('./army-consolidation.cjs');
 const {planDevelopment:planAiDevelopment,fundingPlan:aiFundingPlan,materialFloor:aiMaterialFloor}=require('./ai-development.cjs');
 const {observedThreats:aiObservedThreats,donorAllowed:aiDonorAllowed,defensiveNeeds:aiDefensiveNeeds,pickDefense:aiPickDefense,chooseEmptyMuster:aiChooseEmptyMuster,pickSynchronized:aiPickSynchronized}=require('./ai-land-strategy.cjs');
@@ -53,6 +55,8 @@ WORLD.playableNations=[...playableNations];WORLD.aiOnlyNations=Object.fromEntrie
 // Only public, immutable geography is cacheable. Hash the exact normalized map/route data.
 const WORLD_VERSION=crypto.createHash('sha256').update(JSON.stringify(WORLD)).digest('hex');
 const WORLD_DOCUMENT=JSON.stringify({...WORLD,worldVersion:WORLD_VERSION});
+const WORLD_GZIP=gzipSync(WORLD_DOCUMENT);
+function acceptsGzip(req){const parts=String(req.headers['accept-encoding']||'').toLowerCase().split(',').map(s=>s.trim().split(';'));const entry=parts.find(p=>p[0]==='gzip')||parts.find(p=>p[0]==='*');return !!entry&&!entry.slice(1).some(p=>/^\s*q\s*=\s*0(?:\.0*)?\s*$/.test(p));}
 const GAME_HTML_TEMPLATE=fs.readFileSync(path.join(__dirname,'public','index.html'),'utf8');
 // Historical campaign roster: provisional gameplay eligibility years, not appointment dates.
 const HISTORICAL_COMMANDERS={
@@ -1651,12 +1655,12 @@ const server=http.createServer(async(req,res)=>{
  let url;try{url=new URL(req.url,'http://local.invalid')}catch(e){respond(res,400,{error:'Bad URL'});return}
  const p=url.pathname,token=req.headers.authorization?.replace(/^Bearer\s+/i,'')||url.searchParams.get('token')||'';
  if(req.method==='GET'&&p==='/health'){respond(res,200,{ok:true,revision:game.revision,players:Object.keys(game.players).length,persistence:{mode:REDIS_URL?'remote':'local',remoteSynced:REDIS_URL?remoteRevision===game.revision:null}});return}
- if(req.method==='GET'&&p==='/api/world'){const exact=url.searchParams.get('version')===WORLD_VERSION,etag='"'+WORLD_VERSION+'"',cache=exact?'public,max-age=31536000,immutable':'no-store';if(exact&&req.headers['if-none-match']===etag){res.writeHead(304,{'cache-control':cache,etag});res.end();return;}res.writeHead(200,{'content-type':'application/json; charset=utf-8','cache-control':cache,etag,'x-content-type-options':'nosniff'});res.end(WORLD_DOCUMENT);return;}
+ if(req.method==='GET'&&p==='/api/world'){const exact=url.searchParams.get('version')===WORLD_VERSION,gzip=acceptsGzip(req),etag='"'+WORLD_VERSION+(gzip?'-gzip':'')+'"',cache=exact?'public,max-age=31536000,immutable':'no-store';if(exact&&req.headers['if-none-match']===etag){res.writeHead(304,{'cache-control':cache,etag,vary:'Accept-Encoding'});res.end();return;}const body=gzip?WORLD_GZIP:WORLD_DOCUMENT;res.writeHead(200,{'content-type':'application/json; charset=utf-8','cache-control':cache,etag,vary:'Accept-Encoding','content-length':Buffer.byteLength(body),...(gzip?{'content-encoding':'gzip'}:{}),'x-content-type-options':'nosniff'});res.end(body);return;}
  if(req.method==='GET'&&p==='/api/state'){respond(res,200,stateView(token));return}
  if(req.method==='GET'&&p==='/api/events'){
   res.writeHead(200,{'content-type':'text/event-stream','cache-control':'no-cache, no-transform','connection':'keep-alive','x-accel-buffering':'no'});
-  res.write('retry: 2200\n\n');const client={res,token};listeners.add(client);
-  req.on('close',()=>listeners.delete(client));res.write('event: state\ndata: '+JSON.stringify(stateView(token))+'\n\n');return;
+  res.write('retry: 2200\n\n');const client={res,token,compact:url.searchParams.get('delta')==='1'};listeners.add(client);
+  req.on('close',()=>listeners.delete(client));sendStateFrame(client,JSON.stringify(stateView(token)));return;
  }
  if(req.method==='POST'&&p==='/api/quit'){
   try{const msg=await readBody(req);if(msg.confirm!==true)throw Error('Confirm leaving the campaign.');const seat=humanCampaignSeat(game.players,token);if(!seat)throw Error('No active campaign seat.');
@@ -1700,7 +1704,10 @@ const server=http.createServer(async(req,res)=>{
   try{const data=fs.readFileSync(path.join(__dirname,'public',p.slice(1)));res.writeHead(200,{'content-type':p.endsWith('.webp')?'image/webp':'text/html; charset=utf-8','content-length':data.length,'cache-control':'no-cache','x-content-type-options':'nosniff'});res.end(req.method==='HEAD'?undefined:data)}catch(e){respond(res,404,{error:'Historical flag asset unavailable'})}return;
  }
  if(req.method==='GET'&&/^\/assets\/naval\/(transport|frigate|line)\.webp$/.test(p)){
-  try{const data=fs.readFileSync(path.join(__dirname,'public',p.slice(1)));res.writeHead(200,{'content-type':'image/webp','cache-control':'no-cache','x-content-type-options':'nosniff'});res.end(data)}catch(e){respond(res,404,{error:'Naval asset unavailable'})}return;
+  try{const data=fs.readFileSync(path.join(__dirname,'public',p.slice(1))),etag='"'+crypto.createHash('sha256').update(data).digest('hex')+'"',cache='no-cache';if(req.headers['if-none-match']===etag){res.writeHead(304,{'cache-control':cache,etag});res.end();return;}res.writeHead(200,{'content-type':'image/webp','content-length':data.length,'cache-control':cache,etag,'x-content-type-options':'nosniff'});res.end(data)}catch(e){respond(res,404,{error:'Naval asset unavailable'})}return;
+ }
+ if(['GET','HEAD'].includes(req.method)&&['/assets/history/ruler_dk.webp','/assets/history/dk_wilhelm_von_huth.webp','/assets/history/ruler_sa.webp','/assets/history/ruler_mt.webp','/assets/history/sa_victor_emmanuel.webp','/assets/history/sa_carlo_felice.webp','/assets/history/ruler_ma.webp','/assets/history/ch_niklaus_friedrich_von_steiger.webp','/assets/history/rg_rudjer_boscovich.webp','/assets/history/ruler_nl.webp','/assets/history/zoutman.webp','/assets/history/ruler_sw.webp','/assets/history/ehrensvard.webp'].includes(p)){
+  try{const data=fs.readFileSync(path.join(__dirname,'public',p.slice(1))),etag='"'+crypto.createHash('sha256').update(data).digest('hex')+'"',cache='no-cache';if(req.headers['if-none-match']===etag){res.writeHead(304,{'cache-control':cache,etag});res.end();return;}res.writeHead(200,{'content-type':'image/webp','content-length':data.length,'cache-control':cache,etag,'x-content-type-options':'nosniff'});res.end(req.method==='HEAD'?undefined:data)}catch(e){respond(res,404,{error:'Historical portrait unavailable'})}return;
  }
  if(['GET','HEAD'].includes(req.method)&&p.startsWith('/assets/portraits/')){
   const atlas=p.slice('/assets/portraits/'.length);
@@ -1719,8 +1726,8 @@ const server=http.createServer(async(req,res)=>{
  if(['GET','HEAD'].includes(req.method)&&/^\/assets\/land\/fallback\/(?:infantry|cavalry|artillery|(?:infantry|cavalry)-(?:PR|FR|GB|AT|RU|ES|OT))\.webp$/.test(p)){
   try{const data=fs.readFileSync(path.join(__dirname,'public',p.slice(1))),etag='"'+crypto.createHash('sha256').update(data).digest('hex')+'"';if(req.headers['if-none-match']===etag){res.writeHead(304,{'cache-control':'public,max-age=3600',etag});res.end();return;}res.writeHead(200,{'content-type':'image/webp','content-length':data.length,'cache-control':'public,max-age=3600',etag,'x-content-type-options':'nosniff'});res.end(req.method==='HEAD'?undefined:data);}catch{respond(res,404,{error:'Land formation artwork unavailable'});}return;
  }
- if(req.method==='GET'&&['/assets/land/land-units-atlas.webp','/assets/land/land-units-atlas.json'].includes(p)){
-  try{const data=fs.readFileSync(path.join(__dirname,'public',p.slice(1)));res.writeHead(200,{'content-type':p.endsWith('.webp')?'image/webp':'application/json; charset=utf-8','cache-control':'no-cache','x-content-type-options':'nosniff'});res.end(data)}catch(e){respond(res,404,{error:'Land atlas unavailable'})}return;
+ if(req.method==='GET'&&['/assets/land/land-units-atlas.webp','/assets/land/land-units-atlas.json','/assets/land/land-units-DK.webp','/assets/land/land-units-SA.webp','/assets/land/land-units-CH.webp','/assets/land/land-units-MA.webp','/assets/land/land-units-MT.webp','/assets/land/land-units-RG.webp'].includes(p)){
+  try{const data=fs.readFileSync(path.join(__dirname,'public',p.slice(1))),etag='"'+crypto.createHash('sha256').update(data).digest('hex')+'"',cache='no-cache';if(req.headers['if-none-match']===etag){res.writeHead(304,{'cache-control':cache,etag});res.end();return;}res.writeHead(200,{'content-type':p.endsWith('.webp')?'image/webp':'application/json; charset=utf-8','content-length':data.length,'cache-control':cache,etag,'x-content-type-options':'nosniff'});res.end(data)}catch(e){respond(res,404,{error:'Land atlas unavailable'})}return;
  }
  if(req.method==='GET'&&['/','/index.html'].includes(p)){
   // This is public availability as of this HTML response, never an authenticated state or credential.
@@ -1728,10 +1735,17 @@ const server=http.createServer(async(req,res)=>{
   const roster={revision:game.revision,date:dateLabel(),worldVersion:WORLD_VERSION,nations:active,playableNations:playable,aiOnlyNations:WORLD.aiOnlyNations,colors:COLORS,players:Object.values(game.players).map(({nation})=>({nation}))};
   const safe=JSON.stringify(roster).replace(/</g,'\\u003c').replace(/\u2028/g,'\\u2028').replace(/\u2029/g,'\\u2029');
   const file=GAME_HTML_TEMPLATE.replace('<script type="application/json" id="publicLobbyBootstrap">{}</script>','<script type="application/json" id="publicLobbyBootstrap">'+safe+'</script>');
-  res.writeHead(200,{'content-type':'text/html; charset=utf-8','cache-control':'no-store','x-content-type-options':'nosniff'});res.end(file);return;
+  const gzip=acceptsGzip(req),body=gzip?gzipSync(file,{level:1}):file;res.writeHead(200,{'content-type':'text/html; charset=utf-8','cache-control':'no-store',vary:'Accept-Encoding','content-length':Buffer.byteLength(body),...(gzip?{'content-encoding':'gzip'}:{}),'x-content-type-options':'nosniff'});res.end(body);return;
  }
  respond(res,404,{error:'Not found'});
 });
+// Compact frames are negotiated explicitly; older clients keep complete frames.
+function sendStateFrame(c,payload){
+ if(c.res.writableLength>262144){listeners.delete(c);c.res.destroy();return;}
+ if(!c.compact){c.res.write('event: state\ndata: '+payload+'\n\n');return;}
+ const next=encodeStateFrame(payload,c.previous,c.sequence);
+ c.res.write(next.wire);c.previous=next.current;c.sequence=next.sequence;
+}
 // Serialize only response frames that have recipients. Keep the same event cadence,
 // token-specific state, and shared anonymous frame; never cache across ticks.
 function broadcastStateFrame(){
@@ -1739,7 +1753,7 @@ function broadcastStateFrame(){
  if(!game.marketStock)marketView();
  if(!listeners.size)return;
  let anonymous;
- for(const c of listeners){try{const payload=c.token?JSON.stringify(stateView(c.token)):(anonymous??=JSON.stringify(stateView('')));c.res.write('event: state\ndata: '+payload+'\n\n')}catch(e){listeners.delete(c)}}
+ for(const c of listeners){try{const payload=c.token?JSON.stringify(stateView(c.token)):(anonymous??=JSON.stringify(stateView('')));sendStateFrame(c,payload)}catch(e){listeners.delete(c)}}
 }
 let timer;
 async function boot(){if(Boolean(REDIS_URL)!==Boolean(REDIS_TOKEN))throw Error('Incomplete remote storage configuration');if(REDIS_URL){const stored=await redis(['GET',SAVE_KEY]);if(stored!==null){const restored=JSON.parse(stored);if(restored.version!==1||!restored.armies||!restored.players||!restored.provinces)throw Error('Invalid remote campaign');game=restored;remoteRevision=game.revision;}else{await redis(['SET',SAVE_KEY,JSON.stringify(game)]);remoteRevision=game.revision;}}

@@ -1,0 +1,46 @@
+name: Sardinia-Savoy national sprite mobile verification
+on:
+  push:
+    branches: [dot/savoy-sprites-232]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: savoy-sprites-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  actual-mobile:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Verify exact unchanged original artwork and geography
+        run: |
+          git merge-base --is-ancestor e5f3b6eea7b0edf4214962342e1204c34da2b3f9 HEAD
+          git diff --exit-code e5f3b6eea7b0edf4214962342e1204c34da2b3f9 HEAD -- data public/assets/land/land-units-DK.webp public/assets/land/land-units-atlas.webp public/assets/land/land-units-atlas.json
+          node --test test/sa-supplemental-sprites.test.js test/dk-supplemental-sprites.test.js test/bandwidth-transport.test.js test/server-cpu-optimization.test.js
+      - name: Install browser
+        run: |
+          timeout 120 npm install --no-save --package-lock=false playwright
+          timeout 480 npx playwright install-deps ${{ matrix.engine }}
+          timeout 210 npx playwright install ${{ matrix.engine }}
+      - name: Nine real unit sprites, allied visibility, original art and lazy loading
+        env:
+          SA_SPRITE_ENGINE: ${{ matrix.engine }}
+          SA_SPRITE_QA_OUT: ${{ runner.temp }}/savoy-sprites
+        run: node scripts/sa-supplemental-sprites-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: savoy-sprites-${{ matrix.engine }}
+          path: ${{ runner.temp }}/savoy-sprites

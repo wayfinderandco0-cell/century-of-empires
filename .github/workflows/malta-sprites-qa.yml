@@ -1,0 +1,46 @@
+name: Maltese national sprite mobile verification
+on:
+  push:
+    branches: [dot/malta-sprites-246]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: malta-sprites-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  actual-mobile:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Verify exact unchanged original artwork and geography
+        run: |
+          git merge-base --is-ancestor 291599d6ea103b6643715e3c958e2e387d3c9c13 HEAD
+          git diff --exit-code 291599d6ea103b6643715e3c958e2e387d3c9c13 HEAD -- data public/assets/land/land-units-MA.webp public/assets/land/land-units-CH.webp public/assets/land/land-units-SA.webp public/assets/land/land-units-DK.webp public/assets/land/land-units-atlas.webp public/assets/land/land-units-atlas.json
+          node --test test/mt-supplemental-sprites.test.js test/ma-supplemental-sprites.test.js test/ch-supplemental-sprites.test.js test/sa-supplemental-sprites.test.js test/dk-supplemental-sprites.test.js test/bandwidth-transport.test.js test/server-cpu-optimization.test.js
+      - name: Install browser
+        run: |
+          timeout 120 npm install --no-save --package-lock=false playwright
+          timeout 480 npx playwright install-deps ${{ matrix.engine }}
+          timeout 210 npx playwright install ${{ matrix.engine }}
+      - name: Nine real unit sprites, allied visibility, original art and lazy loading
+        env:
+          MT_SPRITE_ENGINE: ${{ matrix.engine }}
+          MT_SPRITE_QA_OUT: ${{ runner.temp }}/malta-sprites
+        run: node scripts/mt-supplemental-sprites-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: malta-sprites-${{ matrix.engine }}
+          path: ${{ runner.temp }}/malta-sprites

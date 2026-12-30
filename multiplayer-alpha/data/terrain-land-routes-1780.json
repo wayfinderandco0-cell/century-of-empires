@@ -1176,91 +1176,43 @@
       "from": "bordeaux",
       "to": "nantes",
       "validFromYear": 1780,
-      "source": "etopo2022-regional-grid",
-      "confidence": "Terrain-guided strategic path within existing adjacent territories; inferred, not surveyed historical road",
+      "source": "source-cassini-named-places-dry-coast",
+      "confidence": "Generalized dry path through historically documented named towns within existing legal province pair, not a surveyed road or new crossing.",
       "waypoints": [
         {
-          "x": 314.568,
-          "y": 674.673
+          "x": 321.6,
+          "y": 679.8
         },
         {
-          "x": 313.622,
-          "y": 673.54
+          "x": 322.6,
+          "y": 677.6
         },
         {
-          "x": 312.854,
-          "y": 672.311
+          "x": 319.0953,
+          "y": 662.8167
         },
         {
-          "x": 312.263,
-          "y": 670.989
+          "x": 310.9134,
+          "y": 659.0397
         },
         {
-          "x": 311.849,
-          "y": 669.571
+          "x": 307,
+          "y": 655
         },
         {
-          "x": 308.151,
-          "y": 652.929
+          "x": 306.2027,
+          "y": 654.6502
         },
         {
-          "x": 307.733,
-          "y": 651.515
+          "x": 307.4,
+          "y": 652.8
         },
         {
-          "x": 307.132,
-          "y": 650.202
-        },
-        {
-          "x": 306.347,
-          "y": 648.99
-        },
-        {
-          "x": 305.379,
-          "y": 647.879
-        },
-        {
-          "x": 299.356,
-          "y": 641.856
-        },
-        {
-          "x": 298.544,
-          "y": 640.88
-        },
-        {
-          "x": 297.964,
-          "y": 639.808
-        },
-        {
-          "x": 297.616,
-          "y": 638.639
-        },
-        {
-          "x": 297.5,
-          "y": 637.375
-        },
-        {
-          "x": 297.5,
-          "y": 633.001
-        },
-        {
-          "x": 297.473,
-          "y": 632.798
-        },
-        {
-          "x": 297.393,
-          "y": 632.691
-        },
-        {
-          "x": 297.26,
-          "y": 632.679
-        },
-        {
-          "x": 297.073,
-          "y": 632.763
+          "x": 307.4,
+          "y": 651.6
         }
       ],
-      "length": 56.57,
+      "length": 59.55,
       "direct": 53.22
     },
     "bordeaux:rouen": {
@@ -1268,7 +1220,7 @@
       "to": "rouen",
       "validFromYear": 1780,
       "source": "etopo2022-regional-grid",
-      "confidence": "Terrain-guided strategic path within existing adjacent territories; inferred, not surveyed historical road",
+      "confidence": "Terrain-guided strategic path within existing adjacent territories; inferred, not surveyed historical road Local dry path adjusted to verified physical shoreline, within existing legal province pair; not a surveyed historic route.",
       "waypoints": [
         {
           "x": 320.115,
@@ -1279,16 +1231,12 @@
           "y": 678.086
         },
         {
-          "x": 320.23,
-          "y": 677.582
+          "x": 321,
+          "y": 679.8
         },
         {
-          "x": 320.459,
-          "y": 677.119
-        },
-        {
-          "x": 320.804,
-          "y": 676.696
+          "x": 321.4,
+          "y": 680
         },
         {
           "x": 353.763,
@@ -1391,7 +1339,7 @@
           "y": 618.763
         }
       ],
-      "length": 110.32,
+      "length": 113.11,
       "direct": 102.57
     },
     "bordeaux:zaragoza": {
@@ -1470,9 +1418,14 @@
       "to": "orleans",
       "validFromYear": 1780,
       "source": "etopo2022-regional-grid",
-      "confidence": "Terrain-guided strategic path within existing adjacent territories; inferred, not surveyed historical road",
-      "waypoints": [],
-      "length": 87.09,
+      "confidence": "Terrain-guided strategic path within existing adjacent territories; inferred, not surveyed historical road Local dry path adjusted to verified physical shoreline, within existing legal province pair; not a surveyed historic route.",
+      "waypoints": [
+        {
+          "x": 321.6,
+          "y": 679.8
+        }
+      ],
+      "length": 87.11,
       "direct": 87.09
     },
     "toulouse:zaragoza": {
@@ -10118,91 +10071,51 @@
       "from": "bilbao",
       "to": "bordeaux",
       "validFromYear": 1780,
-      "source": "etopo2022-regional-grid",
-      "confidence": "Terrain-guided strategic path within existing adjacent territories; inferred, not surveyed historical road",
+      "source": "period-basque-route-1780-source-coast",
+      "confidence": "Generalized dry path through historically documented named towns within existing legal province pair, not a surveyed road or new crossing.",
       "waypoints": [
         {
-          "x": 262.349,
-          "y": 710.413
+          "x": 284,
+          "y": 710.8
         },
         {
-          "x": 262.443,
-          "y": 710.232
+          "x": 285.624,
+          "y": 710.0336
         },
         {
-          "x": 262.572,
-          "y": 710.103
+          "x": 287.2,
+          "y": 710.2
         },
         {
-          "x": 262.738,
-          "y": 710.026
+          "x": 290.3348,
+          "y": 709.6529
         },
         {
-          "x": 262.94,
-          "y": 710
+          "x": 293.558,
+          "y": 708.7505
         },
         {
-          "x": 286.263,
-          "y": 710
+          "x": 295.2,
+          "y": 708.2
         },
         {
-          "x": 286.859,
-          "y": 709.945
+          "x": 298.1696,
+          "y": 706.7934
         },
         {
-          "x": 287.409,
-          "y": 709.781
+          "x": 308.682,
+          "y": 702.5865
         },
         {
-          "x": 287.915,
-          "y": 709.508
+          "x": 307.9134,
+          "y": 694.8015
         },
         {
-          "x": 288.375,
-          "y": 709.125
-        },
-        {
-          "x": 289.381,
-          "y": 708.119
-        },
-        {
-          "x": 289.707,
-          "y": 707.848
-        },
-        {
-          "x": 290.064,
-          "y": 707.655
-        },
-        {
-          "x": 290.454,
-          "y": 707.539
-        },
-        {
-          "x": 290.875,
-          "y": 707.5
-        },
-        {
-          "x": 291.625,
-          "y": 707.5
-        },
-        {
-          "x": 292.047,
-          "y": 707.462
-        },
-        {
-          "x": 292.439,
-          "y": 707.348
-        },
-        {
-          "x": 292.8,
-          "y": 707.159
-        },
-        {
-          "x": 293.131,
-          "y": 706.893
+          "x": 315.649,
+          "y": 685.2525
         }
       ],
-      "length": 70.49,
+      "length": 74.8,
       "direct": 65.74
     },
     "bilbao:madrid": {
@@ -15892,7 +15805,7 @@
       "to": "venice",
       "validFromYear": 1780,
       "source": "etopo2022-regional-grid",
-      "confidence": "Terrain-guided strategic path within existing adjacent territories; inferred, not surveyed historical road",
+      "confidence": "Terrain-guided strategic path within existing adjacent territories; inferred, not surveyed historical road Local dry path adjusted to verified physical shoreline, within existing legal province pair; not a surveyed historical road.",
       "waypoints": [
         {
           "x": 646.495,
@@ -15975,44 +15888,16 @@
           "y": 697.879
         },
         {
-          "x": 640.619,
-          "y": 690.619
+          "x": 641.6,
+          "y": 692.8
         },
         {
-          "x": 640.348,
-          "y": 690.293
+          "x": 641,
+          "y": 692.2
         },
         {
-          "x": 640.155,
-          "y": 689.936
-        },
-        {
-          "x": 640.039,
-          "y": 689.546
-        },
-        {
-          "x": 640,
-          "y": 689.125
-        },
-        {
-          "x": 640,
-          "y": 688.375
-        },
-        {
-          "x": 639.961,
-          "y": 687.954
-        },
-        {
-          "x": 639.845,
-          "y": 687.564
-        },
-        {
-          "x": 639.652,
-          "y": 687.207
-        },
-        {
-          "x": 639.381,
-          "y": 686.881
+          "x": 639.4,
+          "y": 689.2
         },
         {
           "x": 638.375,
@@ -16055,7 +15940,7 @@
           "y": 672.886
         }
       ],
-      "length": 75.22,
+      "length": 75.27,
       "direct": 67.92
     },
     "naples:rome": {
@@ -17333,7 +17218,7 @@
       "to": "lisbon",
       "validFromYear": 1780,
       "source": "etopo2022-regional-grid",
-      "confidence": "Terrain-guided strategic path within existing adjacent territories; inferred, not surveyed historical road",
+      "confidence": "Terrain-guided strategic path within existing adjacent territories; inferred, not surveyed historical road Local dry path adjusted to verified physical shoreline, within existing legal province pair; not a surveyed historic route.",
       "waypoints": [
         {
           "x": 114.428,
@@ -17374,9 +17259,13 @@
         {
           "x": 111.106,
           "y": 789.724
+        },
+        {
+          "x": 108.8,
+          "y": 792.4
         }
       ],
-      "length": 33.33,
+      "length": 33.44,
       "direct": 32.01
     },
     "coimbra:porto": {
@@ -17384,7 +17273,7 @@
       "to": "porto",
       "validFromYear": 1780,
       "source": "etopo2022-regional-grid",
-      "confidence": "Terrain-guided strategic path within existing adjacent territories; inferred, not surveyed historical road",
+      "confidence": "Terrain-guided strategic path within existing adjacent territories; inferred, not surveyed historical road Local dry path adjusted to verified physical shoreline, within existing legal province pair; not a surveyed historic route.",
       "waypoints": [
         {
           "x": 121.774,
@@ -17399,16 +17288,16 @@
           "y": 759.855
         },
         {
-          "x": 120.111,
-          "y": 758.464
+          "x": 122.4,
+          "y": 758
+        },
+        {
+          "x": 120.6,
+          "y": 750.4
         },
         {
           "x": 120,
-          "y": 757
-        },
-        {
-          "x": 120,
-          "y": 750.487
+          "y": 750.2
         },
         {
           "x": 120.027,
@@ -17427,7 +17316,7 @@
           "y": 750.221
         }
       ],
-      "length": 20.55,
+      "length": 22.17,
       "direct": 17.73
     },
     "coimbra:evora": {
@@ -18124,7 +18013,7 @@
       "to": "lisbon",
       "validFromYear": 1780,
       "source": "etopo2022-regional-grid",
-      "confidence": "Terrain-guided strategic path within existing adjacent territories; inferred, not surveyed historical road",
+      "confidence": "Terrain-guided strategic path within existing adjacent territories; inferred, not surveyed historical road Local dry path adjusted to verified physical shoreline, within existing legal province pair; not a surveyed historic route.",
       "waypoints": [
         {
           "x": 128.737,
@@ -18165,9 +18054,21 @@
         {
           "x": 123.763,
           "y": 794.965
+        },
+        {
+          "x": 117.4,
+          "y": 787.6
+        },
+        {
+          "x": 113.2,
+          "y": 788.4
+        },
+        {
+          "x": 108.8,
+          "y": 792.4
         }
       ],
-      "length": 31.28,
+      "length": 37.8,
       "direct": 30.6
     },
     "braganca:porto": {
@@ -19971,6 +19872,80 @@
       ],
       "length": 70.94,
       "direct": 66.75
+    },
+    "constantinople:varna": {
+      "from": "constantinople",
+      "to": "varna",
+      "validFromYear": 1780,
+      "source": "natural-earth-10m-coast-existing-corridor",
+      "confidence": "Existing lawful gameplay road, locally corrected to source dry geography; not a surveyed historic road. Local dry path adjusted to verified physical shoreline, within existing legal province pair; not a surveyed historical road.",
+      "waypoints": [
+        {
+          "x": 1044,
+          "y": 747.35
+        },
+        {
+          "x": 1037,
+          "y": 744.4
+        },
+        {
+          "x": 1031.5,
+          "y": 742
+        },
+        {
+          "x": 1027.7,
+          "y": 736
+        },
+        {
+          "x": 1015.4,
+          "y": 727
+        },
+        {
+          "x": 1015.2,
+          "y": 726.4
+        },
+        {
+          "x": 1015.2,
+          "y": 725.8
+        },
+        {
+          "x": 1026.6,
+          "y": 712
+        }
+      ],
+      "length": 61.23,
+      "direct": 43.95
+    },
+    "ankara:sinop": {
+      "from": "ankara",
+      "to": "sinop",
+      "validFromYear": 1780,
+      "source": "natural-earth-10m-coast-existing-corridor",
+      "confidence": "Existing lawful gameplay road, locally corrected to source dry geography; not a surveyed historic road. Local dry path adjusted to verified physical shoreline, within existing legal province pair; not a surveyed historical road.",
+      "waypoints": [
+        {
+          "x": 1168.1,
+          "y": 760.68
+        },
+        {
+          "x": 1172.315,
+          "y": 746.241
+        },
+        {
+          "x": 1183.001,
+          "y": 744.006
+        },
+        {
+          "x": 1204.6,
+          "y": 734.495
+        },
+        {
+          "x": 1206.2,
+          "y": 734.495
+        }
+      ],
+      "length": 73.57,
+      "direct": 68.62
     }
   },
   "deferred": {

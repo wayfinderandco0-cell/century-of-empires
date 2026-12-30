@@ -1,0 +1,125 @@
+name: Consolidated held map source and actual mobile QA
+on:
+  push:
+    branches: [dot/map-hold-integrated]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Verify exact runtime tree and full current suite
+        run: |
+          git fetch --depth=1 origin ca90d76cc4c1d0d6c7a176a9a125c8d7f4c294b1
+          git -C .. diff --exit-code ca90d76cc4c1d0d6c7a176a9a125c8d7f4c294b1 -- multiplayer-alpha
+          npm test
+      - name: Independently replay all seven held map source stages against exact tested historical and final bytes
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends python3-gdal python3-pil python3-numpy python3-scipy
+          mkdir -p "$RUNNER_TEMP/source"
+          curl -fL --retry 2 --max-time 120 https://naturalearth.s3.amazonaws.com/10m_physical/ne_10m_land.zip -o "$RUNNER_TEMP/source/land.zip"
+          curl -fL --retry 2 --max-time 120 https://naturalearth.s3.amazonaws.com/10m_physical/ne_10m_rivers_lake_centerlines.zip -o "$RUNNER_TEMP/source/rivers.zip"
+          curl -fL --retry 2 --max-time 120 https://geoportal.bafg.de/download/opendata/einzugsgebietsgrenzen/einzugsgebiete/Einzugsgebiete.zip -o "$RUNNER_TEMP/source/catchments.zip"
+          printf '%s  %s\n' e547d749445eaa0964aba76738090ec88f5e63c4585122170f98c67a7ea922dc "$RUNNER_TEMP/source/land.zip" ded71b01870855ccfe19b51f2ec14c9bb48fae23c0e9f3c11974d426433b5c38 "$RUNNER_TEMP/source/rivers.zip" 3c956af93531eec8041857c9afdd9c824b9bd963d2ec81955ffc9843d0e4d0d3 "$RUNNER_TEMP/source/catchments.zip" | sha256sum -c -
+          stage() {
+            local id="$1" prior="$2" candidate="$3" builder="$4" input="$5"
+            shift 5
+            local dir="$RUNNER_TEMP/stages/$id"
+            mkdir -p "$dir/prior" "$dir/expected" "$dir/replay"
+            git fetch --depth=1 origin "$prior"
+            git fetch --depth=1 origin "$candidate"
+            git -C .. archive "$prior" multiplayer-alpha/data | tar -x -C "$dir/prior"
+            git -C .. archive "$candidate" multiplayer-alpha/data | tar -x -C "$dir/expected"
+            /usr/bin/python3 "scripts/map-geography/$builder" "$dir/prior/multiplayer-alpha" "$RUNNER_TEMP/source/$input" "$dir/replay"
+            while [ "$#" -gt 0 ]; do
+              cmp "$dir/expected/multiplayer-alpha/data/$1" "$dir/replay/$2"
+              shift 2
+            done
+            echo "$id exact independent source replay verified"
+          }
+          stage 207 f61926192304883b31642233deac2d672fda8605 28ebfbaf79c1114564eca865182da7050fc66bb9 run-iberia.py land.zip world.json iberia-recut-world.json route-atlas-1780.json iberia-atlas-candidate.json terrain-land-routes-1780.json iberia-terrain-candidate.json
+          stage 208 28ebfbaf79c1114564eca865182da7050fc66bb9 58c4dff5d20a986a9213790c4b9826f50ba70c46 run-italy-albania.py land.zip world.json italy-recut-world.json terrain-land-routes-1780.json italy-terrain-candidate.json
+          stage 209 58c4dff5d20a986a9213790c4b9826f50ba70c46 6cfeb773937fc923608fccbcc6e3eab5974be203 run-anatolia.py land.zip world.json blacksea-recut-world.json route-atlas-1780.json blacksea-atlas-candidate.json terrain-land-routes-1780.json blacksea-terrain-candidate.json
+          stage 210 6cfeb773937fc923608fccbcc6e3eab5974be203 311db3ea5ac6660ecbff4241f9feab65cb2d25ab build-middle-vistula.py rivers.zip world.json vistula-world-candidate.json route-atlas-1780.json vistula-atlas-candidate.json
+          stage 211 311db3ea5ac6660ecbff4241f9feab65cb2d25ab 8d219b5f4ab9aa5768a4068f9ce65a29b4858aba run-polar-maghreb.py land.zip world.json polar-maghreb-recut-world.json
+          stage 212 8d219b5f4ab9aa5768a4068f9ce65a29b4858aba 1f685a9a2f49dd5a2ccfa42fc1f01885b1fce85e build-inland-river-detail.py rivers.zip route-atlas-1780.json inland-river-detail-atlas.json
+          stage 213 1f685a9a2f49dd5a2ccfa42fc1f01885b1fce85e ca90d76cc4c1d0d6c7a176a9a125c8d7f4c294b1 build-german-divides.py catchments.zip world.json german-divides-world.json route-atlas-1780.json german-divides-atlas.json
+          cmp data/world.json "$RUNNER_TEMP/stages/213/replay/german-divides-world.json"
+          cmp data/route-atlas-1780.json "$RUNNER_TEMP/stages/213/replay/german-divides-atlas.json"
+          cmp data/terrain-land-routes-1780.json "$RUNNER_TEMP/stages/209/replay/blacksea-terrain-candidate.json"
+  map-mobile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [atlantic-italy, eastern-polar, inland-rivers, command]
+        engine: [chromium, webkit]
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install browser
+        run: |
+          timeout 120 npm install --no-save --package-lock=false playwright || timeout 120 npm install --no-save --package-lock=false playwright
+          timeout 120 bash -c 'while sudo fuser /var/lib/dpkg/lock-frontend >/dev/null 2>&1 || sudo fuser /var/lib/apt/lists/lock >/dev/null 2>&1; do sleep 5; done'
+          timeout 480 npx playwright install-deps ${{ matrix.engine }} || {
+            timeout 120 bash -c 'while sudo fuser /var/lib/dpkg/lock-frontend >/dev/null 2>&1 || sudo fuser /var/lib/apt/lists/lock >/dev/null 2>&1; do sleep 5; done'
+            timeout 480 npx playwright install-deps ${{ matrix.engine }}
+          }
+          timeout 210 npx playwright install ${{ matrix.engine }} || timeout 210 npx playwright install ${{ matrix.engine }}
+      - name: Actual final combined map journeys, captures, source views and command interactions
+        env:
+          MAP_ENGINE: ${{ matrix.engine }}
+          LOD_ENGINE: ${{ matrix.engine }}
+          QA_GROUP: ${{ matrix.group }}
+        run: |
+          set -euo pipefail
+          if [ "$MAP_ENGINE" = webkit ]; then export MAP_ORIENTATION=portrait; else export MAP_ORIENTATION=landscape; fi
+          export LOD_ORIENTATION="$MAP_ORIENTATION"
+          run_case() {
+            export MAP_QA_OUT="$RUNNER_TEMP/held-map/$1"
+            node "scripts/$2"
+            git -C .. diff --exit-code -- multiplayer-alpha/data multiplayer-alpha/public/index.html multiplayer-alpha/server.js
+          }
+          case "$QA_GROUP" in
+            atlantic-italy)
+              run_case 207 iberia-geography-browser-qa.cjs
+              run_case 208 italy-albania-geography-browser-qa.cjs
+              ;;
+            eastern-polar)
+              run_case 209 anatolia-geography-browser-qa.cjs
+              run_case 211 polar-maghreb-geography-browser-qa.cjs
+              ;;
+            inland-rivers)
+              run_case 210 middle-vistula-gameplay-sector-browser-qa.cjs
+              run_case 212 inland-river-detail-browser-qa.cjs
+              run_case 213 german-drainage-sectors-browser-qa.cjs
+              ;;
+            command)
+              export MOVING_QA_OUT="$RUNNER_TEMP/held-map/command"
+              node scripts/map-context-orders-browser-qa.cjs
+              git -C .. diff --exit-code -- multiplayer-alpha/data multiplayer-alpha/public/index.html multiplayer-alpha/server.js
+              ;;
+            *) exit 2 ;;
+          esac
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: held-map-${{ matrix.group }}-${{ matrix.engine }}
+          path: ${{ runner.temp }}/held-map

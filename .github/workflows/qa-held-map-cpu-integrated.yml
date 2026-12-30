@@ -1,0 +1,114 @@
+name: Held map plus server CPU exact integrated QA
+on:
+  push:
+    branches: [dot/held-map-cpu-integration-206]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: held-map-cpu-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  exact-tree:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - name: Ensure exact previously tested map and server blobs
+        run: |
+          set -euo pipefail
+          map=a2a92215d9d540a65ced1e5145ff90025d545569
+          cpu=409a83425bfd3b3bfdd4514539eb4491a9154f7c
+          test "$(git rev-parse "$map^{tree}")" = 8a3c7ea9342faba09f61dd8ffbe3a92fe96001e7
+          test "$(git rev-parse "$cpu^{tree}")" = f46219402eb96ba224b755bc42955c9ebda84b61
+          git diff --exit-code "$map" HEAD -- multiplayer-alpha/data multiplayer-alpha/public multiplayer-alpha/scripts/map-geography
+          git diff --exit-code "$cpu" HEAD -- multiplayer-alpha/server.js multiplayer-alpha/scripts/server-cpu-benchmark.cjs multiplayer-alpha/test/server-cpu-compat.cjs multiplayer-alpha/test/server-cpu-optimization.test.js
+          test "$(git rev-parse HEAD:multiplayer-alpha/server.js)" = 985f39bb6e14419defd293337a24584ec7597889
+          git diff --name-only "$map" HEAD
+  paired-90-day:
+    needs: exact-tree
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Exact output and campaign state plus CPU scales using final integrated map
+        env:
+          COE_CPU_QUICK: '1'
+          COE_CPU_OUT: ${{ runner.temp }}/cpu-integrated.json
+        run: |
+          git show f61926192304883b31642233deac2d672fda8605:multiplayer-alpha/server.js > "$RUNNER_TEMP/server-206.js"
+          node scripts/server-cpu-benchmark.cjs "$RUNNER_TEMP/server-206.js" server.js 90 1782
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: held-integrated-cpu-profile
+          path: ${{ runner.temp }}/cpu-integrated.json
+  mobile:
+    needs: exact-tree
+    runs-on: ubuntu-24.04
+    timeout-minutes: 24
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [regional, commands]
+        engine: [chromium, webkit]
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Install browser
+        run: |
+          timeout 120 npm install --no-save --package-lock=false playwright || timeout 120 npm install --no-save --package-lock=false playwright
+          timeout 120 bash -c 'while sudo fuser /var/lib/dpkg/lock-frontend >/dev/null 2>&1 || sudo fuser /var/lib/apt/lists/lock >/dev/null 2>&1; do sleep 5; done'
+          timeout 480 npx playwright install-deps ${{ matrix.engine }} || {
+            timeout 120 bash -c 'while sudo fuser /var/lib/dpkg/lock-frontend >/dev/null 2>&1 || sudo fuser /var/lib/apt/lists/lock >/dev/null 2>&1; do sleep 5; done'
+            timeout 480 npx playwright install-deps ${{ matrix.engine }}
+          }
+          timeout 210 npx playwright install ${{ matrix.engine }} || timeout 210 npx playwright install ${{ matrix.engine }}
+      - name: Actual game entry, regional coastline, river, crossing and harbor; actual orders and fog privacy
+        env:
+          MAP_ENGINE: ${{ matrix.engine }}
+          LOD_ENGINE: ${{ matrix.engine }}
+          ALLIED_SIGHT_ENGINE: ${{ matrix.engine }}
+          QA_GROUP: ${{ matrix.group }}
+        run: |
+          set -euo pipefail
+          if [ "$MAP_ENGINE" = webkit ]; then export MAP_ORIENTATION=portrait; else export MAP_ORIENTATION=landscape; fi
+          export LOD_ORIENTATION="$MAP_ORIENTATION"
+          export ALLIED_SIGHT_ORIENTATION="$MAP_ORIENTATION"
+          run_case() {
+            export MAP_QA_OUT="$RUNNER_TEMP/held-integrated/$1"
+            node "scripts/$2"
+            git -C .. diff --exit-code -- multiplayer-alpha/data multiplayer-alpha/public/index.html multiplayer-alpha/server.js
+          }
+          case "$QA_GROUP" in
+            regional)
+              run_case iberia iberia-geography-browser-qa.cjs
+              run_case sicily sicily-strait-integrated-browser-qa.cjs
+              run_case salonika salonika-chalkidiki-browser-qa.cjs
+              run_case desna desna-gameplay-sector-browser-qa.cjs
+              ;;
+            commands)
+              export MOVING_QA_OUT="$RUNNER_TEMP/held-integrated/command"
+              node scripts/map-context-orders-browser-qa.cjs
+              export ALLIED_SIGHT_QA_OUT="$RUNNER_TEMP/held-integrated/allied"
+              node scripts/formal-allied-sight-browser-qa.cjs
+              git -C .. diff --exit-code -- multiplayer-alpha/data multiplayer-alpha/public/index.html multiplayer-alpha/server.js
+              ;;
+            *) exit 2 ;;
+          esac
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: held-integrated-${{ matrix.group }}-${{ matrix.engine }}
+          path: ${{ runner.temp }}/held-integrated

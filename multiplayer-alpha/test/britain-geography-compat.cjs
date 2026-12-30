@@ -6,5 +6,5 @@ function preBritain(name,o){if(name==='route-atlas-1780')o=require('./central-ea
 function historicalRoad(v){const m=v.regions.find(r=>r.id==='manchester'),n=v.regions.find(r=>r.id==='norwich');assert.ok(m.neighbors.includes(n.id)&&n.neighbors.includes(m.id));assert.ok(!m.landNeighbors.includes(n.id)&&!n.landNeighbors.includes(m.id));for(const r of [m,n])r.landNeighbors=r.neighbors.filter(x=>x===(r===m?n.id:m.id)||r.landNeighbors.includes(x));return v;}
 const hash=s=>crypto.createHash('sha256').update(s).digest('hex');
 function preBritainRegion(r){r=require('./french-don-gameplay-seams-compat.cjs').preFrenchDonRegion(r);if(proof.newPathSha256[r.id]&&hash(r.path)===proof.newPathSha256[r.id])return {...r,path:proof.oldPaths[r.id]};return r;}
-function preBritainLand(d){if(hash(d)!==proof.landPathSha256.new)return d;const g=proof.ground,v=d.slice(0,g.prefix)+g.old+d.slice(d.length-g.suffix);assert.equal(hash(v),proof.landPathSha256.old);return v;}
+function preBritainLand(d){d=require("./iberia-geography-compat.cjs").preIberiaLand(d);if(hash(d)!==proof.landPathSha256.new)return d;const g=proof.ground,v=d.slice(0,g.prefix)+g.old+d.slice(d.length-g.suffix);assert.equal(hash(v),proof.landPathSha256.old);return v;}
 module.exports={preBritain,preBritainRegion,preBritainLand,historicalRoad,blob,proof};

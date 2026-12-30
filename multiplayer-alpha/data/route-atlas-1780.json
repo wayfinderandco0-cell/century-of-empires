@@ -92265,6 +92265,32 @@
       "assetSha256": "af31a64000f3d337d579a2881564ce820d84cc8f213925c4212603df9b7e0f53",
       "note": "Continuous measured physical terrain; detail-only, existing geographic ownership layers unchanged.",
       "detailOnly": true
+    },
+    {
+      "path": "/assets/map/donegal-relief-gap-1780.webp",
+      "x": 110,
+      "y": 440,
+      "width": 50,
+      "height": 30,
+      "pixelWidth": 150,
+      "pixelHeight": 90,
+      "source": "etopo2022",
+      "assetSha256": "ccc30dcb27b31d5c5e9019e67d5f7ecf672e1a320eeb0b8211f13d3859ecfd12",
+      "note": "Restrained measured physical relief in previously uncovered British Isles area; visual only, no terrain-rule or historical boundary claim.",
+      "detailOnly": true
+    },
+    {
+      "path": "/assets/map/eastern-britain-relief-gap-1780.webp",
+      "x": 290,
+      "y": 390,
+      "width": 22,
+      "height": 80,
+      "pixelWidth": 66,
+      "pixelHeight": 240,
+      "source": "etopo2022",
+      "assetSha256": "16821c861c67e385165d8779e101ae6485c87dd6e2c06c072aa3e22d1bb6ab19",
+      "note": "Restrained measured physical relief in previously uncovered British Isles area; visual only, no terrain-rule or historical boundary claim.",
+      "detailOnly": true
     }
   ],
   "viewport": {

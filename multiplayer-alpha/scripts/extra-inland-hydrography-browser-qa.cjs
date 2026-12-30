@@ -15,6 +15,8 @@ function beforeHydrographyAtlas(a){
   assert.deepEqual(a.regionalRelief[index],proof.tiles[i]);
   v.regionalRelief[index]=proof.tiles[i];
  }
+ const britain=require('../test/britain-relief-gap-compat.cjs').proof;
+ if(a.regionalRelief.some(t=>britain.tiles.some(u=>u.path===t.path))){assert.deepEqual(a.regionalRelief.slice(-2),britain.tiles);v.regionalRelief.push(...britain.tiles);}
  assert.deepEqual(v.regionalRelief,a.regionalRelief);
  return v;
 }

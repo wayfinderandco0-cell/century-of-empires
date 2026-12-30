@@ -12688,6 +12688,14 @@
       "sha256": "4accf0190b62f20c2adc1bf29bd4ee98ddd1be885745276f2476b0d941e0d195",
       "sha256East": "86f7ba59e904807fee7e035ada1ad8e761fd89d658574e91efa9e0e727f8d5d0",
       "geography": "https://nepa.unep.net/siouxfalls/publications/Africa_Mountains_Atlas.pdf#page=36"
+    },
+    "etopo2022NordicBaltic": {
+      "title": "NOAA ETOPO 2022 15 Arc-Second Global Relief Model",
+      "url": "https://www.ncei.noaa.gov/products/etopo-global-relief-model",
+      "downloadBase": "https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO2022/data/15s/15s_surface_elev_gtif/",
+      "doi": "10.25921/fd45-gt74",
+      "license": "CC0-1.0",
+      "method": "Single inverse-projected continuous terrain grid, cross-source bilinear sample then shade, split finished mosaic into 6 adjacent non-overlapping optional overlays. Visual physical-relief proxy only, not surveyed 1780 land cover."
     }
   },
   "landmarks": [
@@ -85006,6 +85014,84 @@
       "source": "etopo2022Douro",
       "assetSha256": "6dea22dba18ce97f77a0a84a902678141047edb467e595a91b2e546cbea20615",
       "note": "Measured Central System, Iberian uplands, Montes de Toledo and northern Sierra Morena terrain; quiet warm highlights and muted shadows, 12-map-unit feather. Display only, not historic land cover, water channel, political or movement claim."
+    },
+    {
+      "path": "/assets/map/nordic-baltic-relief-11-1780.webp",
+      "x": 400,
+      "y": 0,
+      "width": 230,
+      "height": 240,
+      "pixelWidth": 690,
+      "pixelHeight": 720,
+      "source": "etopo2022NordicBaltic",
+      "assetSha256": "cefd3edcb3d43a760d4f523a4e63b07ad085a702336058f19447d2695d1c6cf2",
+      "note": "Continuous source-pinned Nordic-Baltic physical terrain, transparent feather at exterior only, noninteracting visual artwork.",
+      "detailOnly": true
+    },
+    {
+      "path": "/assets/map/nordic-baltic-relief-12-1780.webp",
+      "x": 630,
+      "y": 0,
+      "width": 250,
+      "height": 240,
+      "pixelWidth": 750,
+      "pixelHeight": 720,
+      "source": "etopo2022NordicBaltic",
+      "assetSha256": "7dafe7d46aa0bc69fa9f5372a38efade75bea43a85baa53320f7c551493bac2c",
+      "note": "Continuous source-pinned Nordic-Baltic physical terrain, transparent feather at exterior only, noninteracting visual artwork.",
+      "detailOnly": true
+    },
+    {
+      "path": "/assets/map/nordic-baltic-relief-13-1780.webp",
+      "x": 880,
+      "y": 0,
+      "width": 240,
+      "height": 240,
+      "pixelWidth": 720,
+      "pixelHeight": 720,
+      "source": "etopo2022NordicBaltic",
+      "assetSha256": "4e2e1e431bd8230220f0cc338dea1680723c4bccdeb1c0bd0ccab6a74c122ccf",
+      "note": "Continuous source-pinned Nordic-Baltic physical terrain, transparent feather at exterior only, noninteracting visual artwork.",
+      "detailOnly": true
+    },
+    {
+      "path": "/assets/map/nordic-baltic-relief-21-1780.webp",
+      "x": 400,
+      "y": 240,
+      "width": 230,
+      "height": 240,
+      "pixelWidth": 690,
+      "pixelHeight": 720,
+      "source": "etopo2022NordicBaltic",
+      "assetSha256": "e208054a3ce7e6e48aa7c0d3849c3e2383f16ae4dbb09f36772331a7674460fe",
+      "note": "Continuous source-pinned Nordic-Baltic physical terrain, transparent feather at exterior only, noninteracting visual artwork.",
+      "detailOnly": true
+    },
+    {
+      "path": "/assets/map/nordic-baltic-relief-22-1780.webp",
+      "x": 630,
+      "y": 240,
+      "width": 250,
+      "height": 240,
+      "pixelWidth": 750,
+      "pixelHeight": 720,
+      "source": "etopo2022NordicBaltic",
+      "assetSha256": "06839bc98fbe77f94de329b84b857dfd33becce5800033b9822d6e7050290011",
+      "note": "Continuous source-pinned Nordic-Baltic physical terrain, transparent feather at exterior only, noninteracting visual artwork.",
+      "detailOnly": true
+    },
+    {
+      "path": "/assets/map/nordic-baltic-relief-23-1780.webp",
+      "x": 880,
+      "y": 240,
+      "width": 240,
+      "height": 240,
+      "pixelWidth": 720,
+      "pixelHeight": 720,
+      "source": "etopo2022NordicBaltic",
+      "assetSha256": "d086ac9ade3bdb6d0b341cb791f41033338ddc33eb543846b92eeaa1693797b1",
+      "note": "Continuous source-pinned Nordic-Baltic physical terrain, transparent feather at exterior only, noninteracting visual artwork.",
+      "detailOnly": true
     }
   ],
   "viewport": {

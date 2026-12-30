@@ -1,6 +1,6 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
-const world=require('../data/world.json'),atlas=require('../data/route-atlas-1780.json'),terrain=require('../data/terrain-land-routes-1780.json'),geo=require('../data/land-travel-geography-1780.json');
+const world=require('../data/world.json'),atlas=require('./nordic-baltic-relief-compat.cjs').preNordicAtlas(require('../data/route-atlas-1780.json')),terrain=require('../data/terrain-land-routes-1780.json'),geo=require('../data/land-travel-geography-1780.json');
 const {preJutland:priorData,proof}=require('./jutland-geography-compat.cjs'),{makeWaterMask,strictCrossMask}=require('../scripts/generate-atlantic-access-1780.cjs'),{applyLandTravelGeography,landAccessPoint}=require('../land-travel-geography.cjs');
 const before=priorData('world',world),oldAtlas=priorData('route-atlas-1780',atlas),oldTerrain=priorData('terrain-land-routes-1780',terrain),oldGeo=priorData('land-travel-geography-1780',geo);
 const pair=(a,b)=>[a,b].sort().join(':'),points=d=>[...d.matchAll(/(-?[\d.]+),(-?[\d.]+)/g)].map(m=>[+m[1],+m[2]]);

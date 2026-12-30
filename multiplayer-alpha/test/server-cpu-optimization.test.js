@@ -22,7 +22,41 @@ globalThis.qa={fresh:()=>{game=fresh();migrateTerritoryState(game,WORLD);initial
  assert.equal(src.split(boundary).length,2);vm.createContext(ctx);vm.runInContext(src.replace(boundary,bridge),ctx,{filename:file});return ctx.qa;
 }
 function paired(){const before=load(prior),after=load(source),snapshot=before.fresh();before.set(snapshot);after.set(snapshot);return {before,after,reset:s=>{before.set(s);after.set(s)},snapshot};}
-const both=(p,fn)=>{let a=fn(p.before),b=fn(p.after);assert.equal(JSON.stringify(a),JSON.stringify(b));return b;};
+// The exact #206 source inverse predates the explicitly added Gazette and
+// memorial schema. Preserve byte equality for every OLD key and SSE delimiter,
+// while checking these new fields independently (not blanket normalization).
+function projectJournalView(raw){
+ const v=JSON.parse(raw);
+ assert.deepEqual(v.characterMemorials,[],'this historical CPU fixture has no deceased characters');
+ assert.deepEqual(v.gazette,[],'this historical CPU fixture has no major public dispatches');
+ delete v.characterMemorials;delete v.gazette;
+ return JSON.stringify(v);
+}
+function compareCPUArchive(before,after){
+ if(typeof before!=='string'||typeof after!=='string'){assert.equal(JSON.stringify(before),JSON.stringify(after));return;}
+ const old=JSON.parse(before),now=JSON.parse(after);
+ if(old&&Object.hasOwn(old,'player')){assert.equal(projectJournalView(after),before);return;}
+ if(old&&Array.isArray(old.writes)){
+  const prefix='event: state\ndata: ',suffix='\n\n';
+  now.writes=now.writes.map(([token,frame])=>{
+   assert.ok(frame.startsWith(prefix)&&frame.endsWith(suffix),'SSE event name and delimiters unchanged');
+   return [token,prefix+projectJournalView(frame.slice(prefix.length,-suffix.length))+suffix];
+  });
+  assert.equal(JSON.stringify(now),before);return;
+ }
+ if(old&&old.version===1&&Object.hasOwn(now,'gazette')){
+  // Actual victory/elimination events from this fixture are public journal
+  // additions; all old scores, state, and ordinary log bytes must remain exact.
+  const expected=old.log.filter(e=>e.message.startsWith('EMPIRE FALLEN:')||
+   (old.winner?.type==='solo'&&e.message===old.winner.name+' won the campaign!'))
+   .map(e=>({at:e.at,message:e.message,art:'occupation',campaignDay:0}));
+  assert.deepEqual(now.gazette,expected);
+  delete now.gazette;
+  assert.equal(JSON.stringify(now),before);return;
+ }
+ assert.equal(after,before);
+}
+const both=(p,fn)=>{let a=fn(p.before),b=fn(p.after);compareCPUArchive(a,b);return b;};
 test('Exact optimization inverse retains #206 server blob; all prior historical proof checks remain unchanged',()=>assert.equal(blob(prior),'cc7af69a82454f1d2ab7291121c46aadcc536037'));
 test('Per-view state is byte-equivalent for anonymous, invalid token and separate authenticated nations; no private cross-view data',()=>{
  const p=paired();const state=JSON.parse(p.snapshot);state.alliances=[['GB','FR']];state.wars=[['GB','ES'],['PR','AT']];state.treaties=[{from:'GB',to:'PT',type:'trade'}];state.marketStock={food:450,iron:500,timber:550};state.messages=[{id:'private',from:'GB',to:'FR',recipients:['GB','FR'],recipientSeats:['scope-GB'],text:'private QA only',at:clock}];state.tradeOffers=[{id:'trade',from:'GB',to:'PR',resource:'food',amount:10,price:15,expires:5}];state.nationalReports={GB:[{seq:1,message:'private Britain report'}],PR:[{seq:2,message:'private Prussia report'}]};p.reset(JSON.stringify(state));

@@ -1,0 +1,44 @@
+name: Historically grounded commerce AI verification
+on:
+  push:
+    branches: [dot/commerce-pilot-242]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: commerce-pilot-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  commerce-qa:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Exact base, unchanged geography, pilot engine and HTTP gates
+        run: |
+          git merge-base --is-ancestor 8770ecd6890c53a62d8a040494c874116907ed6f HEAD
+          git diff --exit-code 8770ecd6890c53a62d8a040494c874116907ed6f HEAD -- data public
+          node --test test/ai-commercial-pilot.test.js test/ai-trade-partnerships.test.js test/combined-gameplay.test.js test/server-cpu-optimization.test.js
+      - name: Install browser engines
+        run: |
+          timeout 120 npm install --no-save --package-lock=false playwright
+          timeout 720 npx playwright install-deps chromium webkit
+          timeout 240 npx playwright install chromium webkit
+      - name: Existing real mobile diplomatic consent and minor-polity gameplay
+        env:
+          MINOR_QA_OUT: ${{ runner.temp }}/commerce/minors
+          DIPLOMACY_QA_OUT: ${{ runner.temp }}/commerce/diplomacy
+        run: |
+          node scripts/diplomacy-decisions-browser-qa.cjs
+          node scripts/ai-minor-polities-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: commerce-pilot-checks
+          path: ${{ runner.temp }}/commerce

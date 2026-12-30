@@ -1,7 +1,7 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict');
 const {preKalugaRegion}=require('./kaluga-seam-compat.cjs');
-const world=require('../data/world.json'),source=require('../data/inland-seam-oka-1780.json');
+const world=require('./french-don-gameplay-seams-compat.cjs').preFrenchDon('world',require('../data/world.json')),source=require('../data/inland-seam-oka-1780.json');
 const before=[{"id":"moscow","name":"Moscow","owner":"RU","lat":55.75,"lon":37.62,"x":1267.44,"y":442.84,"path":"M1465.83,92.98 L1482.86,90.54 L1488.86,78.93 L1481.77,68.59 L1465.83,92.98Z M1237.18,442.84 L1253.82,461.66 L1291.01,461.66 L1469.51,116.36 L1464.35,113.17 L1464.20,95.48 L1237.18,442.84Z","terrain":"forest","resource":"timber","neighbors":["tver","kaluga","tula","ryazan"]},{"id":"tula","name":"Tula","owner":"RU","lat":54.19,"lon":37.62,"x":1267.44,"y":480.48,"path":"M1248.65,642.82 L1262.61,637.28 L1282.40,635.65 L1304.66,632.37 L1305.31,636.82 L1268.77,645.08 L1282.64,653.04 L1279.77,655.35 L1333.95,677.18 L1291.01,461.66 L1253.82,461.66 L1216.17,629.74 L1248.65,642.82Z","terrain":"forest","resource":"timber","neighbors":["moscow","kaluga","ryazan","ankara"]}];
 const parse=d=>d.split('Z').filter(Boolean).map(r=>[...r.matchAll(/(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/g)].map(q=>[+q[1],+q[2]]));
 const area=ps=>ps.reduce((s,p)=>s+Math.abs(p.slice(1).reduce((a,q,i)=>a+p[i][0]*q[1]-q[0]*p[i][1],0))/2,0);

@@ -84,6 +84,10 @@
     "copenhagen": {
       "x": 646.06,
       "y": 444.26
+    },
+    "stockholm": {
+      "x": 782.73,
+      "y": 350.38
     }
   },
   "waypointOverrides": {

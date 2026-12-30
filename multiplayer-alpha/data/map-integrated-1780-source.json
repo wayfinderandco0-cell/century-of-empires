@@ -1,0 +1,12 @@
+{
+  "base": "1af2bf04812aceb3a82b7e5aae4a8c06aae10416",
+  "testedGeography": "fed7b95ac10bc275bd0d24ab61b668dfc676bf18",
+  "testedNordic": "727e92bf080250d7764593b479ecf5d058758e7d",
+  "testedWestern": "316dcac5cf90037d97df7f1b077163528c8b9579",
+  "atlas": {
+    "combined": "0f44b4693ecf6c9391fdd9494bd18795f30ce9f3",
+    "geographyOnly": "855a5e69d340cf62b95311100d8105f6801dc3a8",
+    "reliefOnly": "f9ca7b0b70c135072cc8f2429afe4a64ed1dc12b",
+    "withoutWestern": "b7cb0f0f1bfa3da2e039ee2cf9c3d6ed40287fac"
+  }
+}

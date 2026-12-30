@@ -4,8 +4,9 @@
 const assert=require('node:assert/strict'),crypto=require('node:crypto'),proof=require('../data/jutland-geography-1780-source.json');
 const blob=b=>crypto.createHash('sha1').update(Buffer.concat([Buffer.from('blob '+b.length+'\0'),b])).digest('hex'),bytes=o=>Buffer.from(JSON.stringify(o,null,2)+'\n');
 function preJutland(name,o){
- const h=proof.blob[name];if(!h)return o;
- const actual=blob(bytes(o));if(actual===h.old)return o;
+ const h=proof.blob[name];if(!h)return require('./bothnia-geography-compat.cjs').preBothnia(name,o);
+ let actual=blob(bytes(o));if(actual===h.old)return o;
+ if(actual!==h.new){o=require('./bothnia-geography-compat.cjs').preBothnia(name,o);actual=blob(bytes(o));}
  assert.equal(actual,h.new,'exact current source for archival '+name);
  let v;
  if(name==='world'){const g=proof.ground;v={...o,landPath:o.landPath.slice(0,g.prefix)+g.old+o.landPath.slice(o.landPath.length-g.suffix),regions:o.regions.map(r=>proof.oldPaths[r.id]?{...r,path:proof.oldPaths[r.id]}:r)};}

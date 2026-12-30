@@ -55,5 +55,5 @@ const patches=[
     "function blockadedPorts(){return [...PORTS].filter(id=>Object.values(game.fleets||{}).some(f=>f.location===id&&!f.route.length&&nationWars(f.nation,game.provinces[id].controller)&&!allied(f.nation,game.provinces[id].controller)));}"
   ]
 ];
-function preCpuServer(input){const buffer=Buffer.isBuffer(input);let text=input.toString();if(!text.includes('// Serialize only response frames that have recipients.'))return input;for(const [next,prior] of patches){assert.equal(text.split(next).length,2,'Exact CPU patch occurs once');text=text.replace(next,prior);}return buffer?Buffer.from(text):text;}
+function preCpuServer(input){input=require("./command-continuity-compat.cjs").preCommandServer(input);const buffer=Buffer.isBuffer(input);let text=input.toString();if(!text.includes('// Serialize only response frames that have recipients.'))return input;for(const [next,prior] of patches){assert.equal(text.split(next).length,2,'Exact CPU patch occurs once');text=text.replace(next,prior);}return buffer?Buffer.from(text):text;}
 module.exports={preCpuServer};

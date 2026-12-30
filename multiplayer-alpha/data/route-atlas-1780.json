@@ -22966,7 +22966,7 @@
         "med1764"
       ],
       "confidence": "Period chart-informed existing strategic lane; computed schematic coast geometry, not a documented or georeferenced historical track.",
-      "notes": "Smoothed water-only navigation through historical offshore approaches on the simplified game coastline. Existing legal lane and center-distance gameplay ETA retained; no modern canal added.",
+      "notes": "Smoothed water-only navigation through historical offshore approaches on the simplified game coastline. Existing legal lane and center-distance gameplay ETA retained; no modern canal added. Local water-only path around corrected physical Anatolian coast; existing port approaches unchanged.",
       "referenceControlPoints": [
         {
           "x": 1052.5,
@@ -23177,12 +23177,12 @@
           "y": 798.803
         },
         {
-          "x": 986.378,
-          "y": 800.769
+          "x": 984.8,
+          "y": 802.2
         },
         {
-          "x": 986.706,
-          "y": 802.734
+          "x": 985,
+          "y": 802.8
         },
         {
           "x": 987.096,
@@ -23224,7 +23224,8 @@
           "x": 1002.5,
           "y": 812.5
         }
-      ]
+      ],
+      "arcLengthProgress": true
     },
     "constantinople:salonika": {
       "from": "constantinople",
@@ -57804,7 +57805,7 @@
         "bellinCrete1764"
       ],
       "confidence": "Period chart-informed strategic lane; computed schematic coast geometry, not a documented or georeferenced historical track.",
-      "notes": "Source-water strategic maritime connection between historically charted offshore approaches. Actual center-distance ETA unchanged.",
+      "notes": "Source-water strategic maritime connection between historically charted offshore approaches. Actual center-distance ETA unchanged. Local water-only path around corrected physical Anatolian coast; existing port approaches unchanged.",
       "points": [
         {
           "x": 1002.5,
@@ -57835,12 +57836,16 @@
           "y": 821.835
         },
         {
-          "x": 1011.213,
-          "y": 823.391
+          "x": 1009.4,
+          "y": 823.8
         },
         {
-          "x": 1012.457,
-          "y": 824.947
+          "x": 1010.2,
+          "y": 825.4
+        },
+        {
+          "x": 1010.6,
+          "y": 825.6
         },
         {
           "x": 1013.702,
@@ -58194,7 +58199,8 @@
         }
       ],
       "availabilityNote": "New strategic historical island port connection.",
-      "sampleStep": 2
+      "sampleStep": 2,
+      "arcLengthProgress": true
     },
     "bergen:torshavn": {
       "from": "bergen",

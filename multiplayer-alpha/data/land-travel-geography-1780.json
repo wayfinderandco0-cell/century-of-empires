@@ -74,6 +74,14 @@
       "via": [
         "uppsala"
       ]
+    },
+    "manchester:norwich": {
+      "kind": "reroute",
+      "via": [
+        "oxford",
+        "london"
+      ],
+      "reason": "Source-corrected Wash estuary separates these current gameplay sectors; use existing lawful dry routes via Oxford and London. Historical roads through adjacent towns not modeled as new edges."
     }
   },
   "landAccessAnchors": {

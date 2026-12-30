@@ -1,7 +1,7 @@
 'use strict';
 const {preIberianRegion}=require('./iberian-compat.cjs');
 const test=require('node:test'),assert=require('node:assert/strict');
-const world=require('../data/world.json'),atlas=require('../data/route-atlas-1780.json'),terrain=require('../data/terrain-land-routes-1780.json'),proof=require('../data/minor-polities-ch-rg-source.json'),{migrateTerritoryState,baseProvinceYield}=require('../territory-expansion');
+const world=require('./britain-geography-compat.cjs').preBritain('world',require('../data/world.json')),atlas=require('./britain-geography-compat.cjs').preBritain('route-atlas-1780',require('../data/route-atlas-1780.json')),terrain=require('./britain-geography-compat.cjs').preBritain('terrain-land-routes-1780',require('../data/terrain-land-routes-1780.json')),proof=require('../data/minor-polities-ch-rg-source.json'),{migrateTerritoryState,baseProvinceYield}=require('../territory-expansion');
 const by=new Map(world.regions.map(r=>[r.id,r]));
 function rings(path){return (path.match(/M[^Z]+Z/g)||[]).map(r=>[...r.matchAll(/(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/g)].map(m=>[+m[1],+m[2]]))}
 function inside(p,rs){let n=0;for(const q of rs){let c=false;for(let i=0,j=q.length-1;i<q.length;j=i++)if((q[i][1]>p[1])!==(q[j][1]>p[1])&&p[0]<(q[j][0]-q[i][0])*(p[1]-q[i][1])/(q[j][1]-q[i][1])+q[i][0])c=!c;if(c)n++;}return n%2===1}

@@ -1,6 +1,6 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),crypto=require('node:crypto'),path=require('node:path');
-const w=require('../data/world.json'),a=require('../data/route-atlas-1780.json'),pilot=require('../data/coast-pilot-west-scotland.json');
+const w=require('./britain-geography-compat.cjs').preBritain('world',require('../data/world.json')),a=require('./britain-geography-compat.cjs').preBritain('route-atlas-1780',require('../data/route-atlas-1780.json')),pilot=require('../data/coast-pilot-west-scotland.json');
 function parse(path){return path.split('M').filter(Boolean).map(s=>Array.from(s.matchAll(/(-?[\d.]+),(-?[\d.]+)/g),m=>[+m[1],+m[2]])).map(p=>({p,minX:Math.min(...p.map(q=>q[0])),maxX:Math.max(...p.map(q=>q[0])),minY:Math.min(...p.map(q=>q[1])),maxY:Math.max(...p.map(q=>q[1]))}));}
 function inside(rings,x,y){let n=0;for(const r of rings){if(x<r.minX||x>r.maxX||y<r.minY||y>r.maxY)continue;for(let i=0,j=r.p.length-1;i<r.p.length;j=i++){let a=r.p[j],b=r.p[i],cross=(b[0]-a[0])*(y-a[1])-(x-a[0])*(b[1]-a[1]);if(a[1]<=y&&b[1]>y&&cross>0)n++;if(a[1]>y&&b[1]<=y&&cross<0)n--;}}return n!==0;}
 test('West Scotland physical coast is identical in world and gameplay region, with no newly mismatched ownership areas',()=>{

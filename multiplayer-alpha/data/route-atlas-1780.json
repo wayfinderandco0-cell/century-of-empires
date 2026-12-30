@@ -12710,6 +12710,12 @@
       "doi": "10.25921/fd45-gt74",
       "license": "CC0-1.0",
       "method": "Single inverse-projected continuous terrain grid then nonoverlapping split, no modern political, transport or land cover data; physical measured relief approximate 1780. Existing Amsterdam local reference center deliberately untouched and feather transition around it."
+    },
+    "leith1780": {
+      "title": "Historic Environment Scotland: Leith harbour and Firth ports defended in 1780",
+      "url": "https://portal.historicenvironment.scot/apex/f?p=1505:300::::VIEWTYPE,VIEWREF:designation,LB27221",
+      "corroboration": "https://blog.historicenvironment.scot/2018/09/john-paul-jones/",
+      "notes": "Generalized historical harbor access based on current physical water mask; not exact surveyed 1780 voyage."
     }
   },
   "landmarks": [
@@ -13896,7 +13902,7 @@
         "thames1781"
       ],
       "confidence": "Period chart-informed existing strategic lane; computed schematic coast geometry, not a documented or georeferenced historical track.",
-      "notes": "Smoothed water-only navigation between historical offshore port approaches on the simplified game coastline. Exact existing legal lane and center-distance gameplay ETA retained; no modern canal or route added.",
+      "notes": "Smoothed water-only navigation between historical offshore port approaches on the simplified game coastline. Exact existing legal lane and center-distance gameplay ETA retained; no modern canal or route added. Local water-only geometry revised to the source-based coast of southern Great Britain and historical Leith/Great Yarmouth approaches.",
       "points": [
         {
           "x": 367.5,
@@ -13907,28 +13913,20 @@
           "y": 543.903
         },
         {
-          "x": 370.306,
-          "y": 545.306
+          "x": 370.8,
+          "y": 544.6
         },
         {
-          "x": 371.661,
-          "y": 546.75
+          "x": 369.8,
+          "y": 549.2
         },
         {
-          "x": 370.928,
-          "y": 548.286
+          "x": 369,
+          "y": 550.2
         },
         {
-          "x": 369.154,
-          "y": 549.173
-        },
-        {
-          "x": 367.379,
-          "y": 550.061
-        },
-        {
-          "x": 365.604,
-          "y": 550.948
+          "x": 368.2,
+          "y": 550.6
         },
         {
           "x": 363.83,
@@ -13943,8 +13941,12 @@
           "y": 553.61
         },
         {
-          "x": 358.505,
-          "y": 554.497
+          "x": 359.2,
+          "y": 555.2
+        },
+        {
+          "x": 358.2,
+          "y": 555.4
         },
         {
           "x": 356.731,
@@ -14217,7 +14219,8 @@
           "y": 572.5
         }
       ],
-      "availabilityNote": "Existing strategic connection, no additional port or legal topology introduced."
+      "availabilityNote": "Existing strategic connection, no additional port or legal topology introduced.",
+      "arcLengthProgress": true
     },
     "plymouth:rouen": {
       "from": "plymouth",
@@ -14476,7 +14479,7 @@
         "seine1788"
       ],
       "confidence": "Period chart-informed existing strategic lane; computed schematic coast geometry, not a documented or georeferenced historical track.",
-      "notes": "Smoothed water-only navigation between historical offshore port approaches on the simplified game coastline. Exact existing legal lane and center-distance gameplay ETA retained; no modern canal or route added.",
+      "notes": "Smoothed water-only navigation between historical offshore port approaches on the simplified game coastline. Exact existing legal lane and center-distance gameplay ETA retained; no modern canal or route added. Local water-only geometry revised to the source-based coast of southern Great Britain and historical Leith/Great Yarmouth approaches.",
       "points": [
         {
           "x": 367.5,
@@ -14487,8 +14490,8 @@
           "y": 543.903
         },
         {
-          "x": 370.306,
-          "y": 545.306
+          "x": 370.8,
+          "y": 544.6
         },
         {
           "x": 371.663,
@@ -14613,7 +14616,8 @@
           "y": 582.5
         }
       ],
-      "availabilityNote": "Existing strategic connection, no additional port or legal topology introduced."
+      "availabilityNote": "Existing strategic connection, no additional port or legal topology introduced.",
+      "arcLengthProgress": true
     },
     "amsterdam:london": {
       "from": "amsterdam",
@@ -15616,7 +15620,7 @@
         "dublin1800"
       ],
       "confidence": "Period chart-informed existing strategic lane; computed schematic coast geometry, not a documented or georeferenced historical track.",
-      "notes": "Smoothed water-only navigation between historical offshore port approaches on the simplified game coastline. Exact existing legal lane and center-distance gameplay ETA retained; no modern canal or route added.",
+      "notes": "Smoothed water-only navigation between historical offshore port approaches on the simplified game coastline. Exact existing legal lane and center-distance gameplay ETA retained; no modern canal or route added. Local water-only geometry revised to the source-based coast of southern Great Britain and historical Leith/Great Yarmouth approaches.",
       "points": [
         {
           "x": 187.5,
@@ -15771,8 +15775,12 @@
           "y": 573.297
         },
         {
-          "x": 193.962,
-          "y": 573.792
+          "x": 193.4,
+          "y": 574.2
+        },
+        {
+          "x": 195.6,
+          "y": 574.4
         },
         {
           "x": 195.892,
@@ -15865,7 +15873,8 @@
           "y": 572.5
         }
       ],
-      "availabilityNote": "Existing strategic connection, no additional port or legal topology introduced."
+      "availabilityNote": "Existing strategic connection, no additional port or legal topology introduced.",
+      "arcLengthProgress": true
     },
     "copenhagen:stockholm": {
       "from": "copenhagen",
@@ -25618,7 +25627,7 @@
         "northSea1777"
       ],
       "confidence": "Period chart-informed existing strategic lane; computed schematic coast geometry, not a documented or georeferenced historical track.",
-      "notes": "Smoothed water-only navigation through historical offshore approaches on the simplified game coastline. Existing legal lane and center-distance gameplay ETA retained; no modern canal added. Local water-only geometry revised against Natural Earth 1:10m source coast; original named route and historical references retained.",
+      "notes": "Smoothed water-only navigation through historical offshore approaches on the simplified game coastline. Existing legal lane and center-distance gameplay ETA retained; no modern canal added. Local water-only geometry revised against Natural Earth 1:10m source coast; original named route and historical references retained. Local water-only geometry revised to the source-based coast of southern Great Britain and historical Leith/Great Yarmouth approaches.",
       "referenceControlPoints": [
         {
           "x": 262.5,
@@ -25633,24 +25642,16 @@
       "sampleStep": 2,
       "points": [
         {
-          "x": 262.5,
-          "y": 437.5
+          "x": 259.5909,
+          "y": 435.6694
         },
         {
-          "x": 264.454,
-          "y": 437.084
+          "x": 266,
+          "y": 434.8
         },
         {
-          "x": 266.407,
-          "y": 436.667
-        },
-        {
-          "x": 268.361,
-          "y": 436.251
-        },
-        {
-          "x": 270.315,
-          "y": 435.835
+          "x": 272,
+          "y": 435.2
         },
         {
           "x": 272.269,
@@ -26260,7 +26261,7 @@
         "yarmouthHistoric"
       ],
       "confidence": "Period chart-informed existing strategic lane; computed schematic coast geometry, not a documented or georeferenced historical track.",
-      "notes": "Thames mouth to Great Yarmouth offshore maritime gateway for inland Norwich; River Yare transshipment is not modeled, no modern Norwich sea canal. Exact existing legal lane and center-distance gameplay ETA retained.",
+      "notes": "Thames mouth to Great Yarmouth offshore maritime gateway for inland Norwich; River Yare transshipment is not modeled, no modern Norwich sea canal. Exact existing legal lane and center-distance gameplay ETA retained. Local water-only geometry revised to the source-based coast of southern Great Britain and historical Leith/Great Yarmouth approaches.",
       "referenceControlPoints": [
         {
           "x": 367.5,
@@ -26323,18 +26324,15 @@
           "y": 523.298
         },
         {
-          "x": 377.498,
-          "y": 521.403
+          "x": 378.8,
+          "y": 520.2
         },
         {
-          "x": 377.5,
-          "y": 519.451
-        },
-        {
-          "x": 377.5,
-          "y": 517.5
+          "x": 379.0956,
+          "y": 517.8575
         }
-      ]
+      ],
+      "arcLengthProgress": true
     },
     "edinburgh:norwich": {
       "from": "edinburgh",
@@ -26351,7 +26349,7 @@
         "yarmouthHistoric"
       ],
       "confidence": "Period chart-informed existing strategic lane; computed schematic coast geometry, not a documented or georeferenced historical track.",
-      "notes": "Firth of Forth to Great Yarmouth offshore maritime gateway for inland Norwich; no later canal. Exact existing legal lane and center-distance gameplay ETA retained.",
+      "notes": "Firth of Forth to Great Yarmouth offshore maritime gateway for inland Norwich; no later canal. Exact existing legal lane and center-distance gameplay ETA retained. Local water-only geometry revised to the source-based coast of southern Great Britain and historical Leith/Great Yarmouth approaches.",
       "referenceControlPoints": [
         {
           "x": 262.5,
@@ -26366,32 +26364,16 @@
       "availabilityNote": "Existing strategic connection, no additional legal topology introduced.",
       "points": [
         {
-          "x": 262.5,
-          "y": 437.5
+          "x": 259.5909,
+          "y": 435.6694
         },
         {
-          "x": 264.495,
-          "y": 437.5
+          "x": 266,
+          "y": 434.8
         },
         {
-          "x": 266.489,
-          "y": 437.5
-        },
-        {
-          "x": 268.484,
-          "y": 437.5
-        },
-        {
-          "x": 270.478,
-          "y": 437.5
-        },
-        {
-          "x": 272.473,
-          "y": 437.5
-        },
-        {
-          "x": 274.467,
-          "y": 437.5
+          "x": 271.6,
+          "y": 435.2
         },
         {
           "x": 276.462,
@@ -26662,10 +26644,11 @@
           "y": 515.505
         },
         {
-          "x": 377.5,
-          "y": 517.5
+          "x": 379.0956,
+          "y": 517.8575
         }
-      ]
+      ],
+      "arcLengthProgress": true
     },
     "dublin:glasgow": {
       "from": "dublin",
@@ -27875,27 +27858,19 @@
         "gothenburgTrade"
       ],
       "confidence": "Period chart-informed new strategic lane; computed schematic coast geometry, not a documented or georeferenced historical track.",
-      "notes": "New user-requested Swedish connectivity using existing legal ports and period charts; water-only route, existing center-distance ETA and maritime rules unchanged; no modern canal. Local water-only geometry revised against Natural Earth 1:10m source coast; original named route and historical references retained.",
+      "notes": "New user-requested Swedish connectivity using existing legal ports and period charts; water-only route, existing center-distance ETA and maritime rules unchanged; no modern canal. Local water-only geometry revised against Natural Earth 1:10m source coast; original named route and historical references retained. Local water-only geometry revised to the source-based coast of southern Great Britain and historical Leith/Great Yarmouth approaches.",
       "points": [
         {
-          "x": 262.5,
-          "y": 437.5
+          "x": 259.5909,
+          "y": 435.6694
         },
         {
-          "x": 264.477,
-          "y": 437.234
+          "x": 266,
+          "y": 434.8
         },
         {
-          "x": 266.453,
-          "y": 436.969
-        },
-        {
-          "x": 268.43,
-          "y": 436.703
-        },
-        {
-          "x": 270.407,
-          "y": 436.438
+          "x": 269.8,
+          "y": 435
         },
         {
           "x": 272.384,
@@ -30826,7 +30801,7 @@
         "noordHolland1796"
       ],
       "confidence": "Period chart-informed strategic lane; computed schematic coast geometry, not a documented or georeferenced historical track.",
-      "notes": "Actual pre-modern Amsterdam approach through source-derived Zuiderzee/Marsdiep water. Open-sea portion computed on historical coast mask, no modern canal. Arc-length progression on this variable-density route; unchanged center-distance ETA. | Source coastline pilot: only affected western France route geometry regenerated; prior approach endpoints and naval ETA rules unchanged.",
+      "notes": "Actual pre-modern Amsterdam approach through source-derived Zuiderzee/Marsdiep water. Open-sea portion computed on historical coast mask, no modern canal. Arc-length progression on this variable-density route; unchanged center-distance ETA. | Source coastline pilot: only affected western France route geometry regenerated; prior approach endpoints and naval ETA rules unchanged. Local water-only geometry revised to the source-based coast of southern Great Britain and historical Leith/Great Yarmouth approaches.",
       "points": [
         {
           "x": 458,
@@ -31773,8 +31748,8 @@
           "y": 549.615
         },
         {
-          "x": 367.688,
-          "y": 550.417
+          "x": 368.8,
+          "y": 550.4
         },
         {
           "x": 365.863,
@@ -31793,8 +31768,12 @@
           "y": 553.629
         },
         {
-          "x": 358.564,
-          "y": 554.432
+          "x": 359.2,
+          "y": 555.2
+        },
+        {
+          "x": 358.2,
+          "y": 555.4
         },
         {
           "x": 356.739,
@@ -32379,7 +32358,7 @@
         "noordHolland1796"
       ],
       "confidence": "Period chart-informed strategic lane; computed schematic coast geometry, not a documented or georeferenced historical track.",
-      "notes": "Actual pre-modern Amsterdam approach through source-derived Zuiderzee/Marsdiep water. Open-sea portion computed on historical coast mask, no modern canal. Arc-length progression on this variable-density route; unchanged center-distance ETA.",
+      "notes": "Actual pre-modern Amsterdam approach through source-derived Zuiderzee/Marsdiep water. Open-sea portion computed on historical coast mask, no modern canal. Arc-length progression on this variable-density route; unchanged center-distance ETA. Local water-only geometry revised to the source-based coast of southern Great Britain and historical Leith/Great Yarmouth approaches.",
       "points": [
         {
           "x": 458,
@@ -33326,8 +33305,8 @@
           "y": 549.633
         },
         {
-          "x": 367.645,
-          "y": 550.436
+          "x": 368.8,
+          "y": 550.4
         },
         {
           "x": 365.819,
@@ -33346,8 +33325,12 @@
           "y": 553.649
         },
         {
-          "x": 358.516,
-          "y": 554.453
+          "x": 359.2,
+          "y": 555.2
+        },
+        {
+          "x": 358.2,
+          "y": 555.4
         },
         {
           "x": 356.691,
@@ -36356,7 +36339,7 @@
         "irishCoast1775"
       ],
       "confidence": "Period chart-informed strategic lane; computed schematic coast geometry, not a documented or georeferenced historical track.",
-      "notes": "New historical-navigation corridor with existing legal ports, unchanged center-distance ETA and no modern canals.",
+      "notes": "New historical-navigation corridor with existing legal ports, unchanged center-distance ETA and no modern canals. Local water-only geometry revised to the source-based coast of southern Great Britain and historical Leith/Great Yarmouth approaches.",
       "points": [
         {
           "x": 212.5,
@@ -36387,12 +36370,16 @@
           "y": 458.852
         },
         {
-          "x": 208.085,
-          "y": 460.744
+          "x": 206.4,
+          "y": 460.8
         },
         {
-          "x": 207.455,
-          "y": 462.636
+          "x": 206.2,
+          "y": 461
+        },
+        {
+          "x": 206,
+          "y": 463
         },
         {
           "x": 206.824,
@@ -36623,12 +36610,8 @@
           "y": 573.101
         },
         {
-          "x": 193.447,
-          "y": 573.687
-        },
-        {
-          "x": 195.402,
-          "y": 574.08
+          "x": 193.4,
+          "y": 574.2
         },
         {
           "x": 197.357,
@@ -36709,7 +36692,8 @@
       ],
       "validFromYear": 1780,
       "availabilityNote": "Playable from campaign start; period chart and trade contexts do not assert an exact direct voyage.",
-      "sampleStep": 2
+      "sampleStep": 2,
+      "arcLengthProgress": true
     },
     "dublin:lisbon": {
       "from": "dublin",
@@ -38166,35 +38150,19 @@
         "maas1666"
       ],
       "confidence": "Period chart-informed strategic lane; computed schematic coast geometry, not a documented or georeferenced historical track.",
-      "notes": "New historical-navigation corridor with existing legal ports, unchanged center-distance ETA and no modern canals.",
+      "notes": "New historical-navigation corridor with existing legal ports, unchanged center-distance ETA and no modern canals. Local water-only geometry revised to the source-based coast of southern Great Britain and historical Leith/Great Yarmouth approaches.",
       "points": [
         {
-          "x": 262.5,
-          "y": 437.5
+          "x": 259.5909,
+          "y": 435.6694
         },
         {
-          "x": 264.488,
-          "y": 437.5
+          "x": 266,
+          "y": 434.8
         },
         {
-          "x": 266.475,
-          "y": 437.5
-        },
-        {
-          "x": 268.463,
-          "y": 437.5
-        },
-        {
-          "x": 270.451,
-          "y": 437.5
-        },
-        {
-          "x": 272.438,
-          "y": 437.5
-        },
-        {
-          "x": 274.426,
-          "y": 437.5
+          "x": 271.6,
+          "y": 435.2
         },
         {
           "x": 276.414,
@@ -38575,7 +38543,8 @@
       ],
       "validFromYear": 1780,
       "availabilityNote": "Playable from campaign start; period chart and trade contexts do not assert an exact direct voyage.",
-      "sampleStep": 2
+      "sampleStep": 2,
+      "arcLengthProgress": true
     },
     "palermo:salonika": {
       "from": "palermo",
@@ -73236,30 +73205,22 @@
         "faroeRoyalTrade1709"
       ],
       "confidence": "Period-informed strategic navigation corridor with actual water-only game geography; not a surveyed historical itinerary.",
-      "notes": "Reuses existing source-validated port approaches and historical regional water corridors, with smooth geographic waypoints. Movement ETA remains the existing center-distance formula.",
+      "notes": "Reuses existing source-validated port approaches and historical regional water corridors, with smooth geographic waypoints. Movement ETA remains the existing center-distance formula. Local water-only geometry revised to the source-based coast of southern Great Britain and historical Leith/Great Yarmouth approaches.",
       "sampleStep": 2.4,
       "arcLengthProgress": true,
       "length": 265.548,
       "points": [
         {
-          "x": 262.5,
-          "y": 437.5
+          "x": 259.5909,
+          "y": 435.6694
         },
         {
-          "x": 264.785,
-          "y": 437.2478
+          "x": 266,
+          "y": 434.8
         },
         {
-          "x": 267.07,
-          "y": 436.9955
-        },
-        {
-          "x": 269.355,
-          "y": 436.7433
-        },
-        {
-          "x": 271.6401,
-          "y": 436.491
+          "x": 272,
+          "y": 435.2
         },
         {
           "x": 273.9251,
@@ -73785,7 +73746,7 @@
         "copenhagenShipping18c"
       ],
       "confidence": "Period-informed strategic navigation corridor with actual water-only game geography; not a surveyed historical itinerary.",
-      "notes": "Reuses existing source-validated port approaches and historical regional water corridors, with smooth geographic waypoints. Movement ETA remains the existing center-distance formula.",
+      "notes": "Reuses existing source-validated port approaches and historical regional water corridors, with smooth geographic waypoints. Movement ETA remains the existing center-distance formula. Local water-only geometry revised to the source-based coast of southern Great Britain and historical Leith/Great Yarmouth approaches.",
       "sampleStep": 2.4,
       "arcLengthProgress": true,
       "length": 234.515,
@@ -74259,24 +74220,16 @@
           "y": 436.2388
         },
         {
-          "x": 271.6401,
-          "y": 436.491
+          "x": 269.2,
+          "y": 435
         },
         {
-          "x": 269.355,
-          "y": 436.7433
+          "x": 261.2,
+          "y": 434.8
         },
         {
-          "x": 267.07,
-          "y": 436.9955
-        },
-        {
-          "x": 264.785,
-          "y": 437.2478
-        },
-        {
-          "x": 262.5,
-          "y": 437.5
+          "x": 259.5909,
+          "y": 435.6694
         }
       ]
     },
@@ -82593,7 +82546,7 @@
         "bristolPhysicalLand10m"
       ],
       "confidence": "Period-informed strategic navigation around Cornwall through actual historic channel; not a surveyed voyage.",
-      "notes": "Existing verified outer King Road and Plymouth port approach; traverses natural Bristol Channel, Irish Sea/Celtic Sea around Cornwall, no artificial harbor or modern canal. Existing center-distance ETA rule unchanged despite true geographic detour. Shared source Bristol channel approach uses exact corrected corner clearance.",
+      "notes": "Existing verified outer King Road and Plymouth port approach; traverses natural Bristol Channel, Irish Sea/Celtic Sea around Cornwall, no artificial harbor or modern canal. Existing center-distance ETA rule unchanged despite true geographic detour. Shared source Bristol channel approach uses exact corrected corner clearance. Local water-only geometry revised to the source-based coast of southern Great Britain and historical Leith/Great Yarmouth approaches.",
       "arcLengthProgress": true,
       "sampleStep": 2.4,
       "length": 154.664,
@@ -82939,8 +82892,12 @@
           "y": 573.297
         },
         {
-          "x": 193.962,
-          "y": 573.792
+          "x": 193.4,
+          "y": 574.2
+        },
+        {
+          "x": 195.6,
+          "y": 574.4
         },
         {
           "x": 195.892,
@@ -83339,17 +83296,25 @@
       "note": "Offshore approach on schematic map; no exact historical port entrance location claimed."
     },
     "edinburgh": {
-      "x": 262.5,
-      "y": 437.5,
+      "x": 259.5909,
+      "y": 435.6694,
       "validFromYear": 1780,
       "sources": [
-        "northSea1777"
+        "northSea1777",
+        "leith1780"
       ],
-      "note": "Schematic Forth offshore approach, not exact historical berth."
+      "note": "Water-only generalized Firth of Forth access to historical Leith harbour; not exact 1780 berth.",
+      "historicalGateway": true,
+      "stationaryWaterBox": {
+        "minX": 252,
+        "maxX": 272,
+        "minY": 426,
+        "maxY": 440
+      }
     },
     "norwich": {
-      "x": 377.5,
-      "y": 517.5,
+      "x": 379.0956,
+      "y": 517.8575,
       "validFromYear": 1780,
       "sources": [
         "channel1770",
@@ -83357,7 +83322,14 @@
         "yarmouth1764",
         "yarmouthHistoric"
       ],
-      "note": "Thames mouth to Great Yarmouth offshore maritime gateway for inland Norwich; River Yare transshipment is not modeled, no modern Norwich sea canal."
+      "note": "Water-only generalized North Sea offshore approach outside historical Great Yarmouth; River Yare transshipment remains unmodeled.",
+      "historicalGateway": true,
+      "stationaryWaterBox": {
+        "minX": 376,
+        "maxX": 388,
+        "minY": 508,
+        "maxY": 526
+      }
     },
     "glasgow": {
       "x": 212.5,

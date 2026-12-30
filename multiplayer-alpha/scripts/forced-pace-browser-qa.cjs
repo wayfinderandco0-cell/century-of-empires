@@ -14,15 +14,22 @@ async function tapProvince(id){const point=await page.waitForFunction(id=>{const
 async function screenshot(name){await page.screenshot({path:path.join(out,name+'.png')});}
 async function run(){
  await start();const token=(await req('/api/join',{nation:'GB',name:'Isolated forced pace QA'})).token;
+ // A fresh campaign has no navy. Use the existing isolated save/restart fixture pattern,
+ // with a genuine non-empty cargo so the original cargo preservation assertion is meaningful.
+ await stop();const save=path.join(dir,'campaign.json'),fixture=JSON.parse(fs.readFileSync(save,'utf8'));
+ const donor=Object.values(fixture.armies).find(a=>a.nation==='GB'&&a.location==='london');assert.ok(donor&&donor.troops>4);
+ donor.troops-=4;const cargo={id:'GB_pace_qa_cargo',nation:'GB',location:'plymouth',troops:4,morale:100,unitType:'infantry',unitLevel:1,status:'stationed',route:[],arriveAt:0,departAt:0,origin:null,detached:true};
+ fixture.fleets??={};fixture.fleets.GB_pace_qa_ship={id:'GB_pace_qa_ship',nation:'GB',location:'plymouth',shipType:'transport',hp:65,route:[],arriveAt:0,cargo};
+ fs.writeFileSync(save,JSON.stringify(fixture));await start();
  const initial=await state(token),army=Object.values(initial.armies).find(a=>a.nation==='GB'&&a.location==='london');assert.ok(army);
- const ship=Object.values(initial.fleets).find(f=>f.nation==='GB');assert.ok(ship);
+ const ship=initial.fleets.GB_pace_qa_ship;assert.ok(ship);assert.equal(ship.cargo?.troops,4);
  await order(token,{action:'march',army:army.id,destination:'oxford'});await order(token,{action:'pause_movement',army:army.id});
  const shipDestination=ship.location==='london'?'plymouth':'london';await order(token,{action:ship.fleetGroup?'fleet_group_sail':'sail',fleet:ship.id,destination:shipDestination});await order(token,{action:'pause_movement',fleet:ship.id});
  const engineName=process.env.LOD_ENGINE||'webkit',engine=engineName==='webkit'?webkit:chromium,orientation=process.env.LOD_ORIENTATION||'portrait',viewport=orientation==='portrait'?{width:390,height:844}:{width:844,height:390};browser=await engine.launch({headless:true});const ctx=await browser.newContext({viewport,isMobile:true,hasTouch:true,deviceScaleFactor:2});await ctx.addInitScript(t=>localStorage.setItem('coe_alpha_token',t),token);page=await ctx.newPage();const errors=[],orders=[];page.on('pageerror',e=>errors.push(e.message));page.on('dialog',d=>d.accept());page.on('request',r=>{if(r.url().endsWith('/api/order')&&r.method()==='POST')orders.push(r.postDataJSON());});
  try{
  for(const [kind,id,name,collection] of [['army',army.id,'Forced March','armies'],['fleet',ship.id,'Full Sail','fleets']]){
  await page.goto(base,{waitUntil:'domcontentloaded'});await page.locator('#lobby').waitFor({state:'hidden'});const marker=page.locator('[data-'+kind+'="'+id+'"]');await marker.waitFor({state:'attached'});const point=await marker.evaluate(g=>({x:+g.dataset.mapX,y:+g.dataset.mapY}));await zoomPoint(point.x,point.y,180);if(await page.locator('.mapLegend[open]').count())await page.locator('.mapLegend summary').tap();await tapFormation('[data-'+kind+'="'+id+'"]');
- const before=(await state(token))[collection][id];const b=page.getByRole('button',{name:new RegExp('^'+name)});assert.equal(await b.count(),1);await b.tap();const active=await until(async()=>{const a=(await state(token))[collection][id];return a?.forcedPace?a:null;});
+ const before=(await state(token))[collection][id];const b=page.getByRole('button',{name:new RegExp('^'+name)});await b.waitFor({state:'visible'});assert.equal(await b.count(),1);await b.tap();const active=await until(async()=>{const a=(await state(token))[collection][id];return a?.forcedPace?a:null;});
  assert.equal(active.pausedAt,before.pausedAt);assert.ok(active.arriveAt<before.arriveAt);assert.deepEqual(active.route,before.route);if(kind==='fleet')assert.deepEqual(active.cargo,before.cargo);
  await page.getByRole('button',{name:/^Normal pace/}).waitFor();await screenshot(kind+'-forced-pace');
  await page.getByRole('button',{name:/^Normal pace/}).tap();await until(async()=>!(await state(token))[collection][id].forcedPace);const normal=(await state(token))[collection][id];assert.ok(Math.abs(normal.arriveAt-before.arriveAt)<1);assert.equal(normal.pausedAt,before.pausedAt);

@@ -1706,6 +1706,9 @@ const server=http.createServer(async(req,res)=>{
  if(req.method==='GET'&&/^\/assets\/naval\/(transport|frigate|line)\.webp$/.test(p)){
   try{const data=fs.readFileSync(path.join(__dirname,'public',p.slice(1))),etag='"'+crypto.createHash('sha256').update(data).digest('hex')+'"',cache='no-cache';if(req.headers['if-none-match']===etag){res.writeHead(304,{'cache-control':cache,etag});res.end();return;}res.writeHead(200,{'content-type':'image/webp','content-length':data.length,'cache-control':cache,etag,'x-content-type-options':'nosniff'});res.end(data)}catch(e){respond(res,404,{error:'Naval asset unavailable'})}return;
  }
+ if(['GET','HEAD'].includes(req.method)&&['/assets/history/ruler_dk.webp','/assets/history/dk_wilhelm_von_huth.webp','/assets/history/ruler_sa.webp','/assets/history/ruler_mt.webp','/assets/history/sa_victor_emmanuel.webp','/assets/history/sa_carlo_felice.webp'].includes(p)){
+  try{const data=fs.readFileSync(path.join(__dirname,'public',p.slice(1))),etag='"'+crypto.createHash('sha256').update(data).digest('hex')+'"',cache='no-cache';if(req.headers['if-none-match']===etag){res.writeHead(304,{'cache-control':cache,etag});res.end();return;}res.writeHead(200,{'content-type':'image/webp','content-length':data.length,'cache-control':cache,etag,'x-content-type-options':'nosniff'});res.end(req.method==='HEAD'?undefined:data)}catch(e){respond(res,404,{error:'Historical portrait unavailable'})}return;
+ }
  if(['GET','HEAD'].includes(req.method)&&p.startsWith('/assets/portraits/')){
   const atlas=p.slice('/assets/portraits/'.length);
   if(!portraitAtlasNames.has(atlas)){respond(res,404,{error:'Portrait asset unavailable'});return;}
@@ -1723,7 +1726,7 @@ const server=http.createServer(async(req,res)=>{
  if(['GET','HEAD'].includes(req.method)&&/^\/assets\/land\/fallback\/(?:infantry|cavalry|artillery|(?:infantry|cavalry)-(?:PR|FR|GB|AT|RU|ES|OT))\.webp$/.test(p)){
   try{const data=fs.readFileSync(path.join(__dirname,'public',p.slice(1))),etag='"'+crypto.createHash('sha256').update(data).digest('hex')+'"';if(req.headers['if-none-match']===etag){res.writeHead(304,{'cache-control':'public,max-age=3600',etag});res.end();return;}res.writeHead(200,{'content-type':'image/webp','content-length':data.length,'cache-control':'public,max-age=3600',etag,'x-content-type-options':'nosniff'});res.end(req.method==='HEAD'?undefined:data);}catch{respond(res,404,{error:'Land formation artwork unavailable'});}return;
  }
- if(req.method==='GET'&&['/assets/land/land-units-atlas.webp','/assets/land/land-units-atlas.json'].includes(p)){
+ if(req.method==='GET'&&['/assets/land/land-units-atlas.webp','/assets/land/land-units-atlas.json','/assets/land/land-units-DK.webp'].includes(p)){
   try{const data=fs.readFileSync(path.join(__dirname,'public',p.slice(1))),etag='"'+crypto.createHash('sha256').update(data).digest('hex')+'"',cache='no-cache';if(req.headers['if-none-match']===etag){res.writeHead(304,{'cache-control':cache,etag});res.end();return;}res.writeHead(200,{'content-type':p.endsWith('.webp')?'image/webp':'application/json; charset=utf-8','content-length':data.length,'cache-control':cache,etag,'x-content-type-options':'nosniff'});res.end(data)}catch(e){respond(res,404,{error:'Land atlas unavailable'})}return;
  }
  if(req.method==='GET'&&['/','/index.html'].includes(p)){

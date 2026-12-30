@@ -1,7 +1,24 @@
 'use strict';
 // Actual local game entry, isolated save and HTTP actions. No production joins or writes.
 const {chromium,webkit}=require('playwright'),{spawn}=require('node:child_process'),{once}=require('node:events'),fs=require('node:fs'),os=require('node:os'),path=require('node:path'),assert=require('node:assert/strict'),{preExtraAtlas,preExtraHtmlOnly}=require('../test/extra-inland-hydrography-compat.cjs');
-const engineName=process.env.MAP_ENGINE||'webkit',orientation=process.env.MAP_ORIENTATION||'portrait',viewport=orientation==='portrait'?{width:390,height:844}:{width:844,height:390},root=path.join(__dirname,'..'),dir=fs.mkdtempSync(path.join(os.tmpdir(),'coe-extra-inland-')),save=path.join(dir,'campaign.json'),out=process.env.MAP_QA_OUT||path.join(dir,'screens'),base='http://127.0.0.1:18986',names=['world','route-atlas-1780','terrain-land-routes-1780','land-travel-geography-1780','html'],files=Object.fromEntries(names.map(n=>[n,n==='html'?path.join(root,'public/index.html'):path.join(root,'data',n+'.json')])),current=Object.fromEntries(names.map(n=>[n,fs.readFileSync(files[n])])),old={...current,'route-atlas-1780':Buffer.from(JSON.stringify(preExtraAtlas(JSON.parse(current['route-atlas-1780'])),null,2)+'\n'),html:preExtraHtmlOnly(current.html)},world=JSON.parse(current.world),atlas=JSON.parse(current['route-atlas-1780']),beforeWorld=JSON.parse(old.world),extra=atlas.hydrography.extraInlandDetail,tokens={},sleep=ms=>new Promise(r=>setTimeout(r,ms));fs.mkdirSync(out,{recursive:true});let server,browser,ctx,page,errors=[],assets=[];
+// Keep the independently approved terrain artwork identical in the before/after
+// hydrography fixture. The source inverse still validates the exact legacy atlas;
+// restore only the two proven relief replacements, not any other atlas property.
+function beforeHydrographyAtlas(a){
+ const older=preExtraAtlas(a);
+ const {proof}=require('../test/iberian-continuous-relief-compat.cjs');
+ if(!a.regionalRelief?.some(t=>proof.tiles.some(u=>u.path===t.path)))return older;
+ const v={...older,regionalRelief:older.regionalRelief.slice()};
+ for(let i=0;i<proof.oldTiles.length;i++){
+  const {index,tile}=proof.oldTiles[i];
+  assert.deepEqual(v.regionalRelief[index],tile);
+  assert.deepEqual(a.regionalRelief[index],proof.tiles[i]);
+  v.regionalRelief[index]=proof.tiles[i];
+ }
+ assert.deepEqual(v.regionalRelief,a.regionalRelief);
+ return v;
+}
+const engineName=process.env.MAP_ENGINE||'webkit',orientation=process.env.MAP_ORIENTATION||'portrait',viewport=orientation==='portrait'?{width:390,height:844}:{width:844,height:390},root=path.join(__dirname,'..'),dir=fs.mkdtempSync(path.join(os.tmpdir(),'coe-extra-inland-')),save=path.join(dir,'campaign.json'),out=process.env.MAP_QA_OUT||path.join(dir,'screens'),base='http://127.0.0.1:18986',names=['world','route-atlas-1780','terrain-land-routes-1780','land-travel-geography-1780','html'],files=Object.fromEntries(names.map(n=>[n,n==='html'?path.join(root,'public/index.html'):path.join(root,'data',n+'.json')])),current=Object.fromEntries(names.map(n=>[n,fs.readFileSync(files[n])])),old={...current,'route-atlas-1780':Buffer.from(JSON.stringify(beforeHydrographyAtlas(JSON.parse(current['route-atlas-1780'])),null,2)+'\n'),html:preExtraHtmlOnly(current.html)},world=JSON.parse(current.world),atlas=JSON.parse(current['route-atlas-1780']),beforeWorld=JSON.parse(old.world),extra=atlas.hydrography.extraInlandDetail,tokens={},sleep=ms=>new Promise(r=>setTimeout(r,ms));fs.mkdirSync(out,{recursive:true});let server,browser,ctx,page,errors=[],assets=[];
 async function until(fn,label,timeout=50000){const at=Date.now();while(Date.now()-at<timeout){const x=await fn();if(x)return x;await sleep(150);}throw Error('Timed out: '+label);}
 async function req(route,body,nation){const r=await fetch(base+route,{method:body?'POST':'GET',headers:{...(body?{'content-type':'application/json'}:{}),...(nation?{authorization:'Bearer '+tokens[nation]}:{})},...(body?{body:JSON.stringify(body)}:{})});const d=await r.json();assert.ok(r.ok,JSON.stringify({route,d}));return d;}
 const state=n=>req('/api/state',null,n),order=(n,b)=>req('/api/order',b,n);

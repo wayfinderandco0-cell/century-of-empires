@@ -12688,6 +12688,12 @@
       "sha256": "4accf0190b62f20c2adc1bf29bd4ee98ddd1be885745276f2476b0d941e0d195",
       "sha256East": "86f7ba59e904807fee7e035ada1ad8e761fd89d658574e91efa9e0e727f8d5d0",
       "geography": "https://nepa.unep.net/siouxfalls/publications/Africa_Mountains_Atlas.pdf#page=36"
+    },
+    "stockholmDalaro1636": {
+      "title": "Stockholm University and Swedish National Maritime archaeology evidence: Dalarö customs and pilot station from 1636",
+      "url": "https://www.historia.su.se/forskning/forskning-pagar/forskarnas-basta-semestertips-2023",
+      "corroboration": "https://www.vrak.se/siteassets/start-vrak/dokument/marinarkeologi/rapporter--publikationer/rapporter-2008/t_vrak_rapport_2008_1_va-ledningar-mellan-dalaro-och-dalaro-skans.pdf#page=8",
+      "notes": "Historical maritime entry to Stockholm; modern source geographic approximation of the wet access point, not an exact surveyed 1780 voyage."
     }
   },
   "landmarks": [
@@ -15857,7 +15863,7 @@
         "baltic1779"
       ],
       "confidence": "Period chart-informed existing strategic lane; computed schematic coast geometry, not a documented or georeferenced historical track.",
-      "notes": "Smoothed water-only navigation between historical offshore port approaches on the simplified game coastline. Exact existing legal lane and center-distance gameplay ETA retained; no modern canal or route added. Local water-only geometry revised against Natural Earth 1:10m source coast; original named route and historical references retained.",
+      "notes": "Smoothed water-only navigation between historical offshore port approaches on the simplified game coastline. Exact existing legal lane and center-distance gameplay ETA retained; no modern canal or route added. Local water-only geometry revised against Natural Earth 1:10m source coast; original named route and historical references retained. Local water-only geometry revised to the source-based Swedish/Finnish Baltic coast and historic Dalarö approach.",
       "points": [
         {
           "x": 647.5,
@@ -16244,24 +16250,12 @@
           "y": 360.737
         },
         {
-          "x": 783.107,
-          "y": 359.09
+          "x": 784.6,
+          "y": 360.4
         },
         {
-          "x": 784.205,
-          "y": 357.442
-        },
-        {
-          "x": 785.303,
-          "y": 355.795
-        },
-        {
-          "x": 786.402,
-          "y": 354.147
-        },
-        {
-          "x": 787.5,
-          "y": 352.5
+          "x": 790.916,
+          "y": 356.597
         }
       ],
       "referenceControlPoints": [
@@ -16289,7 +16283,7 @@
         "baltic1779"
       ],
       "confidence": "Period chart-informed existing strategic lane; computed schematic coast geometry, not a documented or georeferenced historical track.",
-      "notes": "Smoothed water-only navigation between historical offshore port approaches on the simplified game coastline. Exact existing legal lane and center-distance gameplay ETA retained; no modern canal or route added.",
+      "notes": "Smoothed water-only navigation between historical offshore port approaches on the simplified game coastline. Exact existing legal lane and center-distance gameplay ETA retained; no modern canal or route added. Local water-only geometry revised to the source-based Swedish/Finnish Baltic coast and historic Dalarö approach.",
       "points": [
         {
           "x": 687.5,
@@ -16426,6 +16420,10 @@
         {
           "x": 727.487,
           "y": 435.517
+        },
+        {
+          "x": 728.8,
+          "y": 434
         },
         {
           "x": 728.699,
@@ -16608,8 +16606,8 @@
           "y": 364.631
         },
         {
-          "x": 783.226,
-          "y": 363.056
+          "x": 783.2,
+          "y": 362.8
         },
         {
           "x": 784.438,
@@ -16624,16 +16622,8 @@
           "y": 358.328
         },
         {
-          "x": 787.495,
-          "y": 356.475
-        },
-        {
-          "x": 787.5,
-          "y": 354.487
-        },
-        {
-          "x": 787.5,
-          "y": 352.5
+          "x": 790.916,
+          "y": 356.597
         }
       ],
       "referenceControlPoints": [
@@ -16646,7 +16636,8 @@
           "y": 352.5
         }
       ],
-      "availabilityNote": "Existing strategic connection, no additional port or legal topology introduced."
+      "availabilityNote": "Existing strategic connection, no additional port or legal topology introduced.",
+      "arcLengthProgress": true
     },
     "copenhagen:gothenburg": {
       "from": "copenhagen",
@@ -16798,7 +16789,7 @@
         "baltic1779"
       ],
       "confidence": "Period chart-informed existing strategic lane; computed schematic coast geometry, not a documented or georeferenced historical track.",
-      "notes": "Smoothed water-only navigation between historical offshore port approaches on the simplified game coastline. Exact existing legal lane and center-distance gameplay ETA retained; no modern canal or route added.",
+      "notes": "Smoothed water-only navigation between historical offshore port approaches on the simplified game coastline. Exact existing legal lane and center-distance gameplay ETA retained; no modern canal or route added. Local water-only geometry revised to the source-based Swedish/Finnish Baltic coast and historic Dalarö approach.",
       "points": [
         {
           "x": 957.5,
@@ -16807,6 +16798,10 @@
         {
           "x": 955.539,
           "y": 327.892
+        },
+        {
+          "x": 955.6,
+          "y": 328
         },
         {
           "x": 953.578,
@@ -16829,20 +16824,12 @@
           "y": 329.853
         },
         {
-          "x": 943.772,
-          "y": 330.246
+          "x": 941.2,
+          "y": 332.4
         },
         {
-          "x": 941.811,
-          "y": 330.638
-        },
-        {
-          "x": 939.85,
-          "y": 331.03
-        },
-        {
-          "x": 937.889,
-          "y": 331.422
+          "x": 937.2,
+          "y": 332.4
         },
         {
           "x": 935.927,
@@ -17113,12 +17100,16 @@
           "y": 350.616
         },
         {
-          "x": 803.412,
-          "y": 350.825
+          "x": 803,
+          "y": 351.2
         },
         {
-          "x": 801.423,
-          "y": 351.034
+          "x": 800.8,
+          "y": 351.2
+        },
+        {
+          "x": 799.8,
+          "y": 351
         },
         {
           "x": 799.434,
@@ -17133,20 +17124,20 @@
           "y": 351.663
         },
         {
-          "x": 793.467,
-          "y": 351.872
+          "x": 796.4,
+          "y": 352.2
         },
         {
-          "x": 791.478,
-          "y": 352.081
+          "x": 796.4,
+          "y": 352.4
         },
         {
-          "x": 789.489,
-          "y": 352.291
+          "x": 795.4,
+          "y": 353
         },
         {
-          "x": 787.5,
-          "y": 352.5
+          "x": 790.916,
+          "y": 356.597
         }
       ],
       "referenceControlPoints": [
@@ -17159,7 +17150,8 @@
           "y": 352.5
         }
       ],
-      "availabilityNote": "Existing strategic connection, no additional port or legal topology introduced."
+      "availabilityNote": "Existing strategic connection, no additional port or legal topology introduced.",
+      "arcLengthProgress": true
     },
     "marseille:naples": {
       "from": "marseille",
@@ -22391,7 +22383,7 @@
         "kronstadt1780"
       ],
       "confidence": "Period chart-informed existing strategic lane; computed schematic coast geometry, not a documented or georeferenced historical track.",
-      "notes": "Smoothed water-only navigation through historical offshore approaches on the simplified game coastline. Existing legal lane and center-distance gameplay ETA retained; no modern canal added.",
+      "notes": "Smoothed water-only navigation through historical offshore approaches on the simplified game coastline. Existing legal lane and center-distance gameplay ETA retained; no modern canal added. Local water-only geometry revised to the source-based Swedish/Finnish Baltic coast and historic Dalarö approach.",
       "referenceControlPoints": [
         {
           "x": 1052.5,
@@ -22906,42 +22898,19 @@
           "y": 351.147
         },
         {
-          "x": 803.44,
-          "y": 351.297
+          "x": 804,
+          "y": 352.2
         },
         {
-          "x": 801.447,
-          "y": 351.447
+          "x": 797.4,
+          "y": 353.6
         },
         {
-          "x": 799.455,
-          "y": 351.598
-        },
-        {
-          "x": 797.462,
-          "y": 351.748
-        },
-        {
-          "x": 795.47,
-          "y": 351.898
-        },
-        {
-          "x": 793.477,
-          "y": 352.049
-        },
-        {
-          "x": 791.485,
-          "y": 352.199
-        },
-        {
-          "x": 789.492,
-          "y": 352.35
-        },
-        {
-          "x": 787.5,
-          "y": 352.5
+          "x": 790.916,
+          "y": 356.597
         }
-      ]
+      ],
+      "arcLengthProgress": true
     },
     "constantinople:izmir": {
       "from": "constantinople",
@@ -29907,7 +29876,7 @@
         "petersburg1744"
       ],
       "confidence": "Period chart-informed new strategic lane; computed schematic coast geometry, not a documented or georeferenced historical track.",
-      "notes": "New user-requested Swedish connectivity using existing legal ports and period charts; water-only route, existing center-distance ETA and maritime rules unchanged; no modern canal.",
+      "notes": "New user-requested Swedish connectivity using existing legal ports and period charts; water-only route, existing center-distance ETA and maritime rules unchanged; no modern canal. Local water-only geometry revised to the source-based Swedish/Finnish Baltic coast and historic Dalarö approach.",
       "points": [
         {
           "x": 842.5,
@@ -30138,25 +30107,34 @@
           "y": 359.5
         },
         {
-          "x": 790.25,
-          "y": 357.75
+          "x": 790,
+          "y": 359.2
         },
         {
-          "x": 789.333,
-          "y": 356
+          "x": 789.4,
+          "y": 358.8
         },
         {
-          "x": 788.417,
-          "y": 354.25
+          "x": 789.2,
+          "y": 358.4
         },
         {
-          "x": 787.5,
-          "y": 352.5
+          "x": 789.6,
+          "y": 357.6
+        },
+        {
+          "x": 790.4,
+          "y": 356.8
+        },
+        {
+          "x": 790.916,
+          "y": 356.597
         }
       ],
       "validFromYear": 1780,
       "availabilityNote": "Playable from campaign start; period charts document navigation region, not a specific direct voyage.",
-      "sampleStep": 2
+      "sampleStep": 2,
+      "arcLengthProgress": true
     },
     "helsinki:stettin": {
       "from": "helsinki",
@@ -39883,7 +39861,7 @@
         "northSea1777"
       ],
       "confidence": "Period chart-informed strategic lane; computed schematic coast geometry, not a documented or georeferenced historical track.",
-      "notes": "New historical-navigation corridor with existing legal ports, unchanged center-distance ETA and no modern canals. Local water-only geometry revised against Natural Earth 1:10m source coast; original named route and historical references retained.",
+      "notes": "New historical-navigation corridor with existing legal ports, unchanged center-distance ETA and no modern canals. Local water-only geometry revised against Natural Earth 1:10m source coast; original named route and historical references retained. Local water-only geometry revised to the source-based Swedish/Finnish Baltic coast and historic Dalarö approach.",
       "points": [
         {
           "x": 622.5,
@@ -40386,24 +40364,12 @@
           "y": 360.778
         },
         {
-          "x": 783.085,
-          "y": 359.122
+          "x": 784.6,
+          "y": 360.4
         },
         {
-          "x": 784.189,
-          "y": 357.467
-        },
-        {
-          "x": 785.293,
-          "y": 355.811
-        },
-        {
-          "x": 786.396,
-          "y": 354.156
-        },
-        {
-          "x": 787.5,
-          "y": 352.5
+          "x": 790.916,
+          "y": 356.597
         }
       ],
       "validFromYear": 1780,
@@ -66751,7 +66717,7 @@
         "aboPost1749"
       ],
       "confidence": "Period chart- and commerce-informed strategic lane on source/represented land mask; reconstructed water-only route, not an exact historical voyage.",
-      "notes": "New legal maritime corridor; dense 0.1 map-unit water validation and rounded bends, no modern canals. Existing center-distance gameplay ETA formula and arc-length rendering.",
+      "notes": "New legal maritime corridor; dense 0.1 map-unit water validation and rounded bends, no modern canals. Existing center-distance gameplay ETA formula and arc-length rendering. Local water-only geometry revised to the source-based Swedish/Finnish Baltic coast and historic Dalarö approach.",
       "points": [
         {
           "x": 886.78,
@@ -66934,6 +66900,10 @@
           "y": 344.9931
         },
         {
+          "x": 810,
+          "y": 345.4
+        },
+        {
           "x": 809.7524,
           "y": 345.5293
         },
@@ -66950,44 +66920,24 @@
           "y": 347.1379
         },
         {
-          "x": 802.9055,
-          "y": 347.6741
+          "x": 803.2,
+          "y": 347
         },
         {
-          "x": 801.1938,
-          "y": 348.2103
+          "x": 802.6,
+          "y": 347.2
         },
         {
-          "x": 799.4821,
-          "y": 348.7466
+          "x": 798.4,
+          "y": 352
         },
         {
-          "x": 797.7703,
-          "y": 349.2828
+          "x": 791.6,
+          "y": 356.4
         },
         {
-          "x": 796.0586,
-          "y": 349.819
-        },
-        {
-          "x": 794.3469,
-          "y": 350.3552
-        },
-        {
-          "x": 792.6352,
-          "y": 350.8914
-        },
-        {
-          "x": 790.9234,
-          "y": 351.4276
-        },
-        {
-          "x": 789.2117,
-          "y": 351.9638
-        },
-        {
-          "x": 787.5,
-          "y": 352.5
+          "x": 790.916,
+          "y": 356.597
         }
       ],
       "referenceControlPoints": [
@@ -74516,7 +74466,7 @@
         "northSea1777"
       ],
       "confidence": "Period-informed strategic navigation corridor with actual water-only game geography; not a surveyed historical itinerary.",
-      "notes": "Reuses existing source-validated port approaches and historical regional water corridors, with smooth geographic waypoints. Movement ETA remains the existing center-distance formula. Southern Baltic route around Falsterbo, no modern canal. Local water-only geometry revised against Natural Earth 1:10m source coast; original named route and historical references retained.",
+      "notes": "Reuses existing source-validated port approaches and historical regional water corridors, with smooth geographic waypoints. Movement ETA remains the existing center-distance formula. Southern Baltic route around Falsterbo, no modern canal. Local water-only geometry revised against Natural Earth 1:10m source coast; original named route and historical references retained. Local water-only geometry revised to the source-based Swedish/Finnish Baltic coast and historic Dalarö approach.",
       "sampleStep": 2.4,
       "arcLengthProgress": true,
       "length": 194.454,
@@ -74978,24 +74928,32 @@
           "y": 363.4315
         },
         {
-          "x": 785.7533,
-          "y": 361.2452
+          "x": 789,
+          "y": 361.4
         },
         {
-          "x": 786.19,
-          "y": 359.0589
+          "x": 790,
+          "y": 360.2
         },
         {
-          "x": 786.6267,
-          "y": 356.8726
+          "x": 790,
+          "y": 359.4
         },
         {
-          "x": 787.0633,
-          "y": 354.6863
+          "x": 789.2,
+          "y": 358.4
         },
         {
-          "x": 787.5,
-          "y": 352.5
+          "x": 789.6,
+          "y": 357.6
+        },
+        {
+          "x": 790.4,
+          "y": 356.8
+        },
+        {
+          "x": 790.916,
+          "y": 356.597
         }
       ]
     },
@@ -83132,13 +83090,21 @@
       "note": "Schematic offshore approach to historical port, not exact river channel or berth."
     },
     "stockholm": {
-      "x": 787.5,
-      "y": 352.5,
+      "x": 790.916,
+      "y": 356.597,
       "validFromYear": 1780,
       "sources": [
-        "baltic1779"
+        "baltic1779",
+        "stockholmDalaro1636"
       ],
-      "note": "Schematic offshore approach to historical port, not exact river channel or berth."
+      "note": "Water-only generalized approach near historical Dalarö pilot/toll corridor into Stockholm archipelago; not exact historic berth. Historical gateway anchors docked map markers near this actual water access, rather than default far-offshore spacing.",
+      "historicalGateway": true,
+      "stationaryWaterBox": {
+        "minX": 787,
+        "maxX": 801,
+        "minY": 351,
+        "maxY": 364
+      }
     },
     "stettin": {
       "x": 687.5,

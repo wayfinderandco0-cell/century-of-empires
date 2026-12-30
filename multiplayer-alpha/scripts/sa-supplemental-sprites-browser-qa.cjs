@@ -27,31 +27,37 @@ async function run(){
  for(const c of Object.values(initial.commanders||{}))if(c.nation==='SA'){delete c.army;delete c.fleet;}
  // DK prior artwork check uses the real Aalborg mainland seat, not Copenhagen's potentially compact island marker.
  initial.armies.DK_1.location='aalborg';for(const c of Object.values(initial.commanders||{}))if(c.army==='DK_1')c.location='aalborg';
- initial.alliances??=[];if(!initial.alliances.some(a=>a.includes('DK')&&a.includes('SA')))initial.alliances.push(['DK','SA']);
+ initial.alliances=(initial.alliances||[]).filter(a=>!(a.includes('DK')&&a.includes('SA')));
  // SA has only Turin and Cagliari; use the one mainland site in nine isolated campaigns.
  // Do not expect multiple allied formations in the same province to display as separate sprites.
- async function fixture(u){
-  await stop();const snapshot=structuredClone(initial);
+ async function fixture(u,allied=true){
+  await stop();const snapshot=structuredClone(initial);if(allied)snapshot.alliances.push(['DK','SA']);
   snapshot.armies[u.id]={id:u.id,nation:'SA',location:u.site,troops:12,morale:100,route:[],status:'stationed',unitType:u.kind,unitLevel:u.level,origin:null,departAt:0,arriveAt:0};
   fs.writeFileSync(save,JSON.stringify(snapshot));await start();
-  const d=await state(dk),p=await state(pr);assert.ok(d.alliances.some(a=>a.includes('DK')&&a.includes('SA')));assert.equal(d.provinces.turin.controller,'SA');assert.equal(d.armies[u.id].unitLevel,u.level);assert.equal(d.armies[u.id].unitType,u.kind);assert.equal(d.armies[u.id].location,u.site);assert.equal(d.armies[u.id].nation,'SA');assert.ok(!p.armies[u.id],'unallied Prussia unexpectedly receives distant hidden SA fixture');
+  const d=await state(dk),p=await state(pr);assert.equal(d.alliances.some(a=>a.includes('DK')&&a.includes('SA')),allied);assert.equal(d.provinces.turin.controller,'SA');if(allied){assert.equal(d.armies[u.id].unitLevel,u.level);assert.equal(d.armies[u.id].unitType,u.kind);assert.equal(d.armies[u.id].location,u.site);assert.equal(d.armies[u.id].nation,'SA');}else assert.ok(!d.armies[u.id],'unallied DK unexpectedly receives distant hidden SA fixture');assert.ok(!p.armies[u.id],'unallied Prussia unexpectedly receives distant hidden SA fixture');
  }
- await fixture(units[0]);
+ await fixture(units[0],false);
  const p=(await state(pr)).armies.PR_1,d=(await state(dk)).armies.DK_1;assert.ok(p&&d);
  const ref=a=>({id:a.id,kind:a.unitType||'infantry',row:kinds.indexOf(a.unitType||'infantry'),level:a.unitLevel||1,site:a.location}),original=ref(p),previous=ref(d);
  const http={};for(const [tag,url]of [['SA',asset],['DK',dkAsset]]){const r=await fetch(base+url);assert.equal(r.status,200);assert.match(r.headers.get('content-type'),/^image\/webp/);const etag=r.headers.get('etag');assert.ok(etag);assert.equal((await r.arrayBuffer()).byteLength,fs.statSync(path.join(root,'public',url)).size);assert.equal((await fetch(base+url,{headers:{'if-none-match':etag}})).status,304);http[tag]={etag,status304:true};}assert.equal((await fetch(base+'/assets/land/land-units-XX.webp')).status,404);
  for(const [name,engine,viewport]of [['chromium-landscape',chromium,{width:844,height:390}],['webkit-portrait',webkit,{width:390,height:844}]].filter(x=>!process.env.SA_SPRITE_ENGINE||x[0].startsWith(process.env.SA_SPRITE_ENGINE))){
-  let ctx=await open(engine,viewport,pr),saRequests=0,dkRequests=0,errors=[];const watch=()=>{page.on('request',r=>{if(r.url()===base+asset)saRequests++;if(r.url()===base+dkAsset)dkRequests++;});page.on('pageerror',e=>errors.push(e.message));};
+  await fixture(units[0],false);let ctx=await open(engine,viewport,pr),saRequests=0,dkRequests=0,errors=[];const watch=()=>{page.on('request',r=>{if(r.url()===base+asset)saRequests++;if(r.url()===base+dkAsset)dkRequests++;});page.on('pageerror',e=>errors.push(e.message));};
   async function enter(){await page.goto(base,{waitUntil:'domcontentloaded'});await page.locator('#lobby').waitFor({state:'hidden'});await wide();}
   watch();await enter();await zoom(original.site);const originalArt=await checkCell(original,'PR');assert.ok(originalArt.onScreen,JSON.stringify(originalArt));assert.equal(saRequests,0,'SA atlas requested for unrelated Prussian scene');assert.equal(dkRequests,0,'DK atlas requested for unrelated Prussian scene');assert.deepEqual(errors,[]);await close(ctx);
-  // Verify DK is unchanged even with SA alliance in same session.
-  ctx=await open(engine,viewport,dk);saRequests=0;dkRequests=0;errors=[];watch();await enter();await page.waitForTimeout(500);assert.equal(saRequests,0);assert.equal(dkRequests,0);await zoom(previous.site);const previousArt=await checkCell(previous,'DK');assert.ok(previousArt.onScreen,JSON.stringify(previousArt));assert.equal(saRequests,0,'SA atlas incorrectly requested while viewing DK');assert.equal(dkRequests,1);assert.deepEqual(errors,[]);await close(ctx);
-  const cells=[],requestCounts=[];
+  // Unallied control: hidden SA must never fetch while viewing DK. Portrait intermediate
+  // regional zoom can genuinely include Turin when allied, so test coexistence separately.
+  ctx=await open(engine,viewport,dk);saRequests=0;dkRequests=0;errors=[];watch();await enter();await page.waitForTimeout(500);assert.equal(saRequests,0);assert.equal(dkRequests,0);await zoom(previous.site);const previousArt=await checkCell(previous,'DK');assert.ok(previousArt.onScreen,JSON.stringify(previousArt));assert.equal(saRequests,0,'Fog-hidden SA atlas incorrectly requested while viewing unallied DK');assert.equal(dkRequests,1);assert.deepEqual(errors,[]);await close(ctx);
+  const cells=[],requestCounts=[];let coexistence=null;
   for(const u of units){
     await fixture(u);ctx=await open(engine,viewport,dk);saRequests=0;dkRequests=0;errors=[];watch();await enter();await page.waitForTimeout(500);assert.equal(saRequests,0,'SA atlas downloaded at overview '+u.id);assert.equal(dkRequests,0,'DK atlas downloaded at overview '+u.id);
-    await zoom(u.site);console.log('Checking '+name+' '+u.id+' '+u.site);const c={...u,...await checkCell(u,'SA')};assert.ok(c.onScreen,'sprite was not visible: '+JSON.stringify(c));cells.push(c);console.log(JSON.stringify(c));assert.equal(saRequests,1,'SA atlas requested more than once '+u.id);assert.ok(dkRequests<=1,'DK atlas duplicated '+u.id);assert.deepEqual(errors,[]);requestCounts.push({SA:saRequests,DK:dkRequests});await page.screenshot({path:path.join(out,name+'-'+u.kind+'-'+u.level+'.png')});await close(ctx);
+    await zoom(u.site);console.log('Checking '+name+' '+u.id+' '+u.site);const c={...u,...await checkCell(u,'SA')};assert.ok(c.onScreen,'sprite was not visible: '+JSON.stringify(c));cells.push(c);console.log(JSON.stringify(c));assert.equal(saRequests,1,'SA atlas requested more than once '+u.id);assert.ok(dkRequests<=1,'DK atlas duplicated '+u.id);assert.deepEqual(errors,[]);await page.screenshot({path:path.join(out,name+'-'+u.kind+'-'+u.level+'.png')});
+    if(u===units.at(-1)){// Both national sheets must remain distinct in one actual allied context.
+      await wide();await zoom(previous.site);const dkAgain=await checkCell(previous,'DK');assert.ok(dkAgain.onScreen);assert.equal(dkAgain.hash,previousArt.hash);
+      await wide();await zoom(u.site);const saAgain=await checkCell(u,'SA');assert.ok(saAgain.onScreen);assert.equal(saAgain.hash,c.hash);assert.notEqual(saAgain.hash,dkAgain.hash);assert.equal(saRequests,1);assert.equal(dkRequests,1);assert.deepEqual(errors,[]);coexistence={SA:saAgain.hash,DK:dkAgain.hash};
+    }
+    requestCounts.push({SA:saRequests,DK:dkRequests});await close(ctx);
   }
-  assert.equal(cells.length,9);assert.equal(new Set(cells.map(c=>c.hash)).size,9);results.push({name,originalArt,previousArt,cells,requestCounts});
+  assert.equal(cells.length,9);assert.equal(new Set(cells.map(c=>c.hash)).size,9);assert.ok(coexistence);results.push({name,originalArt,previousArt,cells,requestCounts,coexistence});
  }
  fs.writeFileSync(path.join(out,'results.json'),JSON.stringify({http,unknown404:true,results},null,2));console.log('PASS '+out);
 }

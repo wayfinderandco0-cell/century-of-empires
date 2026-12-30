@@ -15805,7 +15805,7 @@
       "to": "venice",
       "validFromYear": 1780,
       "source": "etopo2022-regional-grid",
-      "confidence": "Terrain-guided strategic path within existing adjacent territories; inferred, not surveyed historical road",
+      "confidence": "Terrain-guided strategic path within existing adjacent territories; inferred, not surveyed historical road Local dry path adjusted to verified physical shoreline, within existing legal province pair; not a surveyed historical road.",
       "waypoints": [
         {
           "x": 646.495,
@@ -15888,44 +15888,16 @@
           "y": 697.879
         },
         {
-          "x": 640.619,
-          "y": 690.619
+          "x": 641.6,
+          "y": 692.8
         },
         {
-          "x": 640.348,
-          "y": 690.293
+          "x": 641,
+          "y": 692.2
         },
         {
-          "x": 640.155,
-          "y": 689.936
-        },
-        {
-          "x": 640.039,
-          "y": 689.546
-        },
-        {
-          "x": 640,
-          "y": 689.125
-        },
-        {
-          "x": 640,
-          "y": 688.375
-        },
-        {
-          "x": 639.961,
-          "y": 687.954
-        },
-        {
-          "x": 639.845,
-          "y": 687.564
-        },
-        {
-          "x": 639.652,
-          "y": 687.207
-        },
-        {
-          "x": 639.381,
-          "y": 686.881
+          "x": 639.4,
+          "y": 689.2
         },
         {
           "x": 638.375,
@@ -15968,7 +15940,7 @@
           "y": 672.886
         }
       ],
-      "length": 75.22,
+      "length": 75.27,
       "direct": 67.92
     },
     "naples:rome": {

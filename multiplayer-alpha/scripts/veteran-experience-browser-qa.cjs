@@ -17,7 +17,7 @@ async function run(){
  await start();const token=(await req('/api/join',{nation:'GB',name:'Veteran QA'})).token;
  await stop();const save=path.join(dir,'campaign.json'),g=JSON.parse(fs.readFileSync(save));
  const a=Object.values(g.armies).find(a=>a.nation==='GB'&&a.location==='london');assert.ok(a);a.battleExperience=3;
- const ship={id:'veteran_ship',nation:'GB',shipType:'frigate',location:'london',route:[],arriveAt:0,hp:100,battleExperience:6};g.fleets={...(g.fleets||{}),[ship.id]:ship};
+ const ship={id:'veteran_ship',nation:'GB',shipType:'frigate',location:'plymouth',route:[],arriveAt:0,hp:100,battleExperience:6};g.fleets={...(g.fleets||{}),[ship.id]:ship};
  // Keep the visible friendly land stack uniform and foreign reports untouched.
  for(const a of Object.values(g.armies).filter(a=>a.nation==='GB'&&a.location==='london'))a.battleExperience=3;
  fs.writeFileSync(save,JSON.stringify(g));await start();
@@ -25,10 +25,10 @@ async function run(){
  await page.goto(base,{waitUntil:'domcontentloaded'});await page.locator('#lobby').waitFor({state:'hidden'});await page.waitForTimeout(500);
  assert.equal(await page.locator('[data-veteran-stripes]').count(),0,'strategic overview has no added stripes');
  const point=()=>page.locator('[data-army="'+a.id+'"]').evaluate(g=>({x:+g.dataset.mapX,y:+g.dataset.mapY}));
- const p=await point();await zoomPoint(p.x,p.y,230);if(await page.locator('.mapLegend[open]').count())await page.locator('.mapLegend summary').tap();
+ const p=await point();await zoomPoint(p.x,p.y,115);if(await page.locator('.mapLegend[open]').count())await page.locator('.mapLegend summary').tap();
  const marker=page.locator('[data-army="'+a.id+'"] [data-veteran-stripes="2"]');await marker.waitFor({state:'visible'});await tapFormation('[data-army="'+a.id+'"]');
- await page.getByText(/Battle experience: 2 stripes · \+6% combat/).first().waitFor({state:'visible'});await screenshot(name+'-land-veteran');
- await page.getByRole('button',{name:'Dismiss',exact:true}).tap();const fleet=page.locator('[data-fleet="'+ship.id+'"]');await fleet.locator('[data-veteran-stripes="3"]').waitFor({state:'visible'});await tapFormation('[data-fleet="'+ship.id+'"]');await page.getByText(/Battle experience: 3 stripes · \+10% combat/).first().waitFor({state:'visible'});await screenshot(name+'-naval-veteran');
+ await page.locator('.mapCommandHint').filter({hasText:/Battle experience: 2 stripes · \+6% combat/}).waitFor({state:'visible'});await screenshot(name+'-land-veteran');
+ await page.getByRole('button',{name:'Dismiss',exact:true}).tap();await page.reload({waitUntil:'domcontentloaded'});await page.locator('#lobby').waitFor({state:'hidden'});const fleet=page.locator('[data-fleet="'+ship.id+'"]');await fleet.waitFor({state:'attached'});const fp=await fleet.evaluate(g=>({x:+g.dataset.mapX,y:+g.dataset.mapY}));await zoomPoint(fp.x,fp.y,115);if(await page.locator('.mapLegend[open]').count())await page.locator('.mapLegend summary').tap();await fleet.locator('[data-veteran-stripes="3"]').waitFor({state:'visible'});await tapFormation('[data-fleet="'+ship.id+'"]');await page.locator('.mapCommandHint').filter({hasText:/Battle experience: 3 stripes · \+10% combat/}).waitFor({state:'visible'});await screenshot(name+'-naval-veteran');
  assert.deepEqual(errors,[]);console.log(JSON.stringify({engine:name,army:a.id,ship:ship.id,out}));
 }
-run().catch(e=>{console.error(e);process.exitCode=1}).finally(async()=>{await browser?.close();await stop();});
+run().catch(async e=>{console.error(e);fs.writeFileSync(path.join(out,'failure.json'),JSON.stringify({message:e.message,stack:e.stack},null,2));if(page)try{await page.screenshot({path:path.join(out,'failure.png'),timeout:5000})}catch{}process.exitCode=1}).finally(async()=>{await browser?.close();await stop();});

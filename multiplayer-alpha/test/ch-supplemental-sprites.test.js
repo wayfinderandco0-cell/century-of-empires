@@ -12,7 +12,7 @@ test('CH nine unique cells, only on demand, independent from DK, SA and original
  assert.equal(new Set(urls).size,9);assert.equal(draws.length,9);assert.equal(context.landAtlasSprite('cavalry','CH',3),urls[5]);
  for(const [i,tag]of ['SA','DK'].entries()){assert.equal(context.landAtlasSprite('infantry',tag,1),null);images[i+1].naturalWidth=images[i+1].naturalHeight=384;images[i+1].onload();const data=context.landAtlasSprite('infantry',tag,1);assert.ok(!urls.includes(data));assert.equal(draws.at(-1)[0],images[i+1]);assert.equal(context.landAtlasSprite('infantry','CH',1),urls[0]);}
  assert.deepEqual(requests,['/assets/land/land-units-CH.webp','/assets/land/land-units-SA.webp','/assets/land/land-units-DK.webp']);
- assert.ok(context.landAtlasSprite('infantry','GB',1));assert.equal(draws.at(-1)[0],context.landAtlasImage);assert.equal(context.landAtlasSprite('artillery','RG',1),null);assert.equal(requests.length,3);assert.equal(renders,3);
+ assert.ok(context.landAtlasSprite('infantry','GB',1));assert.equal(draws.at(-1)[0],context.landAtlasImage);assert.equal(context.landAtlasSprite('artillery','XX',1),null);assert.equal(requests.length,3);assert.equal(renders,3);
 });
 test('CH only visible camera requests, failure does not poison other nations',()=>{
  let overview=true;const requests=[],images=[];class Img{set src(x){this.srcPath=x;requests.push(x);images.push(this)}}

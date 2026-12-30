@@ -1,7 +1,7 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const html=fs.readFileSync(path.join(__dirname,'../public/index.html'),'utf8');
-const names=['withMapPixels','mapScreenPixels','mapMarkerScale','mapUnitScale','broadArmyStackView','mapOnlyOverview','cameraRatio','mapExtent','cameraHeight','settlementMarkerScale','markerScaleFor','zoomTo','zoomFromAnchor','pan'];
+const names=['withMapPixels','mapScreenPixels','mapMarkerScale','mapUnitScale','broadArmyStackView','mapOnlyOverview','veteranMapDetail','cameraRatio','mapExtent','cameraHeight','settlementMarkerScale','markerScaleFor','zoomTo','zoomFromAnchor','pan'];
 const declarations=html.split('\n').filter(line=>names.some(name=>line.startsWith('function '+name+'('))).join('\n');
 function setup(){let scale=.25,reads=0;const attrs={};const c={svg:{clientWidth:390,clientHeight:650,getScreenCTM(){reads++;return {a:scale,b:0}},setAttribute(k,v){attrs[k]=v}},cam:{x:0,y:-90,w:1500,h:1015},world:null,state:null,render(){},updateMapScale(){},scheduleProvinceLabelLayout(){}};vm.createContext(c);vm.runInContext('let mapZoomAnchor=null,mapPixelScope=null,dragPanInverse=null;\n'+declarations,c);return {c,attrs,scale(s){scale=s},reads(){return reads}};}
 test('armies and fleets grow in screen pixels as the map zooms; fixed UI stays compact',()=>{

@@ -1,0 +1,40 @@
+name: Exact older and latest actual map comparison
+on:
+  pull_request:
+    branches: [main]
+jobs:
+  comparison:
+    if: github.head_ref == 'qa/overnight-map-comparison'
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: qa
+      - uses: actions/checkout@v4
+        with:
+          ref: ee179dc3b6ac1cac667377cb58309bc86ad8cc41
+          path: before
+      - uses: actions/checkout@v4
+        with:
+          ref: 1cfdd6e2f2a035a00a59dc14b120a3d638e917c2
+          path: latest
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          test "$(git -C before rev-parse HEAD)" = ee179dc3b6ac1cac667377cb58309bc86ad8cc41
+          test "$(git -C latest rev-parse HEAD)" = 1cfdd6e2f2a035a00a59dc14b120a3d638e917c2
+          cd qa/multiplayer-alpha
+          timeout 120 npm install --no-save --package-lock=false playwright || timeout 120 npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium
+      - run: |
+          export COMPARISON_OUT="$RUNNER_TEMP/map-comparison"
+          BUILD_ROOT="$GITHUB_WORKSPACE/before/multiplayer-alpha" BUILD_LABEL=before BUILD_HTML_BLOB=5cbfa2921893d14c584a5ea19121285353e91c0c node qa/multiplayer-alpha/scripts/overnight-map-comparison-qa.cjs
+          BUILD_ROOT="$GITHUB_WORKSPACE/latest/multiplayer-alpha" BUILD_LABEL=latest BUILD_HTML_BLOB=d8f6fe6dacdacf388487233ba3992aa10d070857 node qa/multiplayer-alpha/scripts/overnight-map-comparison-qa.cjs
+          node -e 'const a=require(process.env.COMPARISON_OUT+"/before-proof.json"),b=require(process.env.COMPARISON_OUT+"/latest-proof.json"),assert=require("node:assert/strict");for(const id of Object.keys(a.cameras)){const av=a.cameras[id].view.split(" ").map(Number),bv=b.cameras[id].view.split(" ").map(Number);assert.ok(av.every((x,i)=>Math.abs(x-bv[i])<.05),id+" camera mismatch: "+av+" vs "+bv);assert.deepEqual(a.cameras[id].mapSize,b.cameras[id].mapSize,id)}'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: actual-overnight-map-comparison
+          path: ${{ runner.temp }}/map-comparison

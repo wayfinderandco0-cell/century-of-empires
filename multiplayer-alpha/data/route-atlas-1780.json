@@ -15845,6 +15845,31 @@
         "https://www.gesteau.fr/sage/alagnon"
       ],
       "adaptation": "Six same-owner strategic internal boundary sections follow shared original source topographic drainage edges, excluding named artificial/altered features and known major modern engineering zones. Not surveyed 1780 cadastral/political lines. No existing sovereign exterior, routes, settlements or economic changes."
+    },
+    "environmentAgencyNaturalDividesCycle1": {
+      "title": "Environment Agency WFD River Waterbody Catchments Cycle 1",
+      "attribution": "Contains Environment Agency information © Environment Agency and/or database rights 2017; contains Ordnance Survey data © Crown copyright and database rights 2013; based on digital spatial data licensed from Centre for Ecology & Hydrology, © NERC (CEH). Adapted by Century of Empires.",
+      "license": "Open Government Licence",
+      "licenseUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "catalogUrl": "https://www.data.gov.uk/dataset/15edb3ad-1517-412b-97a2-539d62d6ad34/wfd-river-waterbody-catchments-cycle-1",
+      "dataUrl": "https://environment.data.gov.uk/api/file/download?fileDataSetId=6068e229-70ec-4492-9919-dbcac27ea1b4&fileName=WFD_River_Waterbody_Catchments_Cycle_1.shp.zip",
+      "archiveSha256": "b83f2ea01747068f1d1c661e024ede248add6751f0fbe7f50ccfd3b37bbbe05c",
+      "naturalContext": [
+        "https://assets.publishing.service.gov.uk/media/643fec6f8b86bb0013f1b549/6.5b_-_LVIA_pt2_Redacted.pdf#page=12",
+        "https://environment.data.gov.uk/catchment-planning/OperationalCatchment/3424",
+        "https://www.northwarks.gov.uk/downloads/file/2052/6-14-national-character-area-nca-97#page=6",
+        "https://www.northwarks.gov.uk/downloads/file/1179/arwickshire-landscape-guidelines-1993-arden-landscape-character-area#page=5"
+      ],
+      "adaptation": "Two same-owner strategic internal boundaries follow genuine shared topographic drainage data away from known modern artificial features; not surveyed 1780 political borders. No existing sovereign exterior, roads, towns or economy changes."
+    },
+    "naturalEarthMaghrebMainland2026": {
+      "title": "Natural Earth 1:10m Physical Land v5.1.1",
+      "license": "Public domain",
+      "licenseUrl": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "dataUrl": "https://naturalearth.s3.amazonaws.com/10m_physical/ne_10m_land.zip",
+      "archiveSha256": "e547d749445eaa0964aba76738090ec88f5e63c4585122170f98c67a7ea922dc",
+      "attribution": "Made with Natural Earth. Adapted for Century of Empires.",
+      "historicalContext": "Period Bonne 1780 and Bellin 1764 Barbary charts preserve the existing modeled autonomous regencies; only physical coast detail refined, no new region or sovereignty, and western Oran/modern harbour or lake works omitted. Modern low-level geographic source is not an exact surveyed 1780 chart."
     }
   },
   "landmarks": [

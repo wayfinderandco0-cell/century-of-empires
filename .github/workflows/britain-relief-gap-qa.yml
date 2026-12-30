@@ -1,0 +1,55 @@
+name: Northern British Isles relief coverage verification
+on:
+  push:
+    branches: [dot/britain-relief-gap-255]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: britain-relief-gap-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  actual-mobile:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Verify exact protected source and current geography
+        run: |
+          test "$(git hash-object data/world.json)" = 4093446438777a30efe6c0346813b4366fbf7707
+          test "$(git hash-object data/terrain-land-routes-1780.json)" = e384c92265b349e8b107b633ae0b32e7c693e038
+          test "$(git hash-object data/land-travel-geography-1780.json)" = ccf7ec6f457236266dc5a6b0f368b9b306e9b8fc
+          test "$(git hash-object public/index.html)" = aad0562fd242e033462b5d084304772106aec519
+          test "$(git hash-object public/assets/map/scotland-relief-pilot.webp)" = f9e26112582727b45e6e6d48483009c883f9f099
+          test "$(git hash-object data/route-atlas-1780.json)" = b45143c6b8b72fb7fb7917f8d58535be42788c81
+          test "$(git hash-object server.js)" = c924412a403eefaad89290666cdcf460b8de2d6b
+          node --test test/britain-relief-gap-1780.test.js test/iberian-continuous-relief-1780.test.js test/iberian-upland-seams-1780.test.js test/iberian-central-uplands-relief.test.js test/inland-douro-alpine-pilot.test.js test/central-eastern-relief-1780.test.js test/vaga-luga-gameplay-seams-1780.test.js
+      - name: Install browser
+        run: |
+          timeout 120 npm install --no-save --package-lock=false playwright
+          timeout 480 npx playwright install-deps ${{ matrix.engine }}
+          timeout 210 npx playwright install ${{ matrix.engine }}
+      - name: Actual prior relief and current British Isles terrain, touch, capture and reload
+        env:
+          MAP_ENGINE: ${{ matrix.engine }}
+        run: |
+          set -euo pipefail
+          if [ "$MAP_ENGINE" = webkit ]; then export MAP_ORIENTATION=portrait; else export MAP_ORIENTATION=landscape; fi
+          MAP_QA_OUT="$RUNNER_TEMP/britain-relief-gap/prior-seams" node scripts/iberian-continuous-relief-browser-qa.cjs
+          MAP_QA_OUT="$RUNNER_TEMP/britain-relief-gap/new-relief" node scripts/britain-relief-gap-browser-qa.cjs
+          git diff --exit-code -- data/world.json data/route-atlas-1780.json data/terrain-land-routes-1780.json data/land-travel-geography-1780.json server.js public/index.html
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: britain-relief-gap-${{ matrix.engine }}
+          path: ${{ runner.temp }}/britain-relief-gap

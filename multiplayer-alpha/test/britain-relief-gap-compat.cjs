@@ -1,0 +1,5 @@
+'use strict';
+const assert=require('node:assert/strict'),crypto=require('node:crypto'),proof=require('../data/britain-relief-gap-1780-source.json'),blob=o=>{const b=Buffer.isBuffer(o)?o:Buffer.from(JSON.stringify(o,null,2)+'\n');return crypto.createHash('sha1').update(Buffer.concat([Buffer.from('blob '+b.length+'\0'),b])).digest('hex');};
+function preBritainReliefAtlas(o){if(!o.regionalRelief?.some(t=>proof.tiles.some(u=>u.path===t.path)))return o;assert.equal(blob(o),proof.blob.atlas.new);assert.deepEqual(o.regionalRelief.slice(-2),proof.tiles);const v={...o,regionalRelief:o.regionalRelief.slice(0,-2)};assert.equal(blob(v),proof.blob.atlas.old);return v;}
+function preBritainReliefServer(input){const s=input.toString(),[next,old]=proof.serverPatch;if(!s.includes(next))return input;assert.equal(blob(Buffer.from(s)),proof.blob.server.new);assert.equal(s.split(next).length,2);const v=s.replace(next,old);assert.equal(blob(Buffer.from(v)),proof.blob.server.old);return Buffer.isBuffer(input)?Buffer.from(v):v;}
+module.exports={proof,blob,preBritainReliefAtlas,preBritainReliefServer};

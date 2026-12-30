@@ -27,5 +27,5 @@ const patches=[
     "game.wars=game.wars.filter(w=>!(w.includes(nation)&&w.includes(target)));game.peaceOffers=game.peaceOffers.filter(o=>!(o.from===nation&&o.to===target));"
   ]
 ];
-function preAiStalemateServer(content){const buffer=Buffer.isBuffer(content);let text=content.toString();if(!text.includes('// Peace intelligence uses only public ownership/control and encounters witnessed by both sides.'))return content;for(const [next,prior] of patches){assert.equal(text.split(next).length,2,'Exact AI peace delta must occur once');text=text.replace(next,prior);}return buffer?Buffer.from(text):text;}
+function preAiStalemateServer(content){content=require('./nordic-baltic-relief-compat.cjs').preNordicServer(content);const buffer=Buffer.isBuffer(content);let text=content.toString();if(!text.includes('// Peace intelligence uses only public ownership/control and encounters witnessed by both sides.'))return content;for(const [next,prior] of patches){assert.equal(text.split(next).length,2,'Exact AI peace delta must occur once');text=text.replace(next,prior);}return buffer?Buffer.from(text):text;}
 module.exports={preAiStalemateServer};

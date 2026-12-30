@@ -1,0 +1,58 @@
+name: Gameplay polish mobile verification
+on:
+  push:
+    branches: [dot/gameplay-polish-230]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: gameplay-polish-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  actual-mobile:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Verify exact base and transport regressions
+        run: |
+          git merge-base --is-ancestor aa6431d56c83dd9b0157174708cc3e77a8b0b379 HEAD
+          git diff --exit-code aa6431d56c83dd9b0157174708cc3e77a8b0b379 HEAD -- data public/assets
+          node --test test/bandwidth-transport.test.js test/server-cpu-optimization.test.js test/mechanics-polish.test.js test/london-army.test.js
+      - name: Install browser
+        run: |
+          timeout 120 npm install --no-save --package-lock=false playwright
+          timeout 120 bash -c 'while sudo fuser /var/lib/dpkg/lock-frontend >/dev/null 2>&1 || sudo fuser /var/lib/apt/lists/lock >/dev/null 2>&1; do sleep 5; done'
+          timeout 480 npx playwright install-deps ${{ matrix.engine }}
+          timeout 210 npx playwright install ${{ matrix.engine }}
+      - name: Actual compact transport and map controls
+        env:
+          BANDWIDTH_ENGINE: ${{ matrix.engine }}
+        run: |
+          set -euo pipefail
+          export LOD_ENGINE="$BANDWIDTH_ENGINE" BOOT_ENGINE="$BANDWIDTH_ENGINE" DIRECTED_FIRE_ENGINE="$BANDWIDTH_ENGINE"
+          if [ "$BANDWIDTH_ENGINE" = webkit ]; then export LOD_ORIENTATION=portrait; else export LOD_ORIENTATION=landscape; fi
+          export BOOT_ORIENTATION="$LOD_ORIENTATION" DIRECTED_FIRE_ORIENTATION="$LOD_ORIENTATION"
+          export CONTINUITY_QA_OUT="$RUNNER_TEMP/transport/continuity" BOOT_QA_OUT="$RUNNER_TEMP/transport/boot" DIRECTED_FIRE_QA_OUT="$RUNNER_TEMP/transport/combat"
+          node scripts/bandwidth-browser-qa.cjs
+          node scripts/command-continuity-browser-qa.cjs
+          export SPLIT_QA_OUT="$RUNNER_TEMP/transport/split" COMMAND_LAYOUT_QA_OUT="$RUNNER_TEMP/transport/layout"
+          node scripts/split-formation-browser-qa.cjs
+          node scripts/command-layout-browser-qa.cjs
+          node scripts/directed-fire-browser-qa.cjs
+          node scripts/campaign-boot-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gameplay-polish-${{ matrix.engine }}
+          path: ${{ runner.temp }}/transport

@@ -1,0 +1,50 @@
+name: Natural Central Prussian upland boundary verification
+on:
+  push:
+    branches: [dot/prussian-uplands-241]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: prussian-uplands-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  actual-mobile:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Verify exact topology, protected gameplay and source chain
+        run: |
+          git merge-base --is-ancestor ef9aadd31bd5b17afd47329e722f00fa8642d61d HEAD
+          git diff --exit-code ef9aadd31bd5b17afd47329e722f00fa8642d61d HEAD -- server.js public/index.html public/assets data/route-atlas-1780.json data/terrain-land-routes-1780.json data/land-travel-geography-1780.json
+          node --test test/prussian-uplands-seams-1780.test.js test/vaga-luga-gameplay-seams-1780.test.js test/prussian-baltic-coast-1780.test.js test/north-scotland-geography-1780.test.js
+      - name: Install browser
+        run: |
+          timeout 120 npm install --no-save --package-lock=false playwright
+          timeout 480 npx playwright install-deps ${{ matrix.engine }}
+          timeout 210 npx playwright install ${{ matrix.engine }}
+      - name: Actual prior and new territory hit tests, capture, road ETA, fog, save migration
+        env:
+          MAP_ENGINE: ${{ matrix.engine }}
+        run: |
+          set -euo pipefail
+          if [ "$MAP_ENGINE" = webkit ]; then export MAP_ORIENTATION=portrait; else export MAP_ORIENTATION=landscape; fi
+          MAP_QA_OUT="$RUNNER_TEMP/prussian-uplands/prior-seams" node scripts/vaga-luga-gameplay-seams-browser-qa.cjs
+          MAP_QA_OUT="$RUNNER_TEMP/prussian-uplands/new-seams" node scripts/prussian-uplands-seams-browser-qa.cjs
+          git diff --exit-code -- data/world.json data/route-atlas-1780.json public/index.html
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: prussian-uplands-${{ matrix.engine }}
+          path: ${{ runner.temp }}/prussian-uplands

@@ -1,0 +1,50 @@
+name: Natural Bulgarian upland boundary verification
+on:
+  push:
+    branches: [dot/balkan-upland-244]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: balkan-upland-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  actual-mobile:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Verify exact topology, protected gameplay and source chain
+        run: |
+          git merge-base --is-ancestor 819d43a343b7fb48c25bb63e10b4d6b9caaba24c HEAD
+          git diff --exit-code 819d43a343b7fb48c25bb63e10b4d6b9caaba24c HEAD -- server.js public/index.html public/assets data/route-atlas-1780.json data/terrain-land-routes-1780.json data/land-travel-geography-1780.json
+          node --test test/balkan-upland-seam-1780.test.js test/prussian-uplands-seams-1780.test.js test/vaga-luga-gameplay-seams-1780.test.js test/prussian-baltic-coast-1780.test.js test/north-scotland-geography-1780.test.js
+      - name: Install browser
+        run: |
+          timeout 120 npm install --no-save --package-lock=false playwright
+          timeout 480 npx playwright install-deps ${{ matrix.engine }}
+          timeout 210 npx playwright install ${{ matrix.engine }}
+      - name: Actual prior and new territory hit tests, capture, road ETA, fog, save migration
+        env:
+          MAP_ENGINE: ${{ matrix.engine }}
+        run: |
+          set -euo pipefail
+          if [ "$MAP_ENGINE" = webkit ]; then export MAP_ORIENTATION=portrait; else export MAP_ORIENTATION=landscape; fi
+          MAP_QA_OUT="$RUNNER_TEMP/balkan-upland/prior-seams" node scripts/prussian-uplands-seams-browser-qa.cjs
+          MAP_QA_OUT="$RUNNER_TEMP/balkan-upland/new-seams" node scripts/balkan-upland-seam-browser-qa.cjs
+          git diff --exit-code -- data/world.json data/route-atlas-1780.json public/index.html
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: balkan-upland-${{ matrix.engine }}
+          path: ${{ runner.temp }}/balkan-upland

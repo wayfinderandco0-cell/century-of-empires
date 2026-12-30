@@ -609,7 +609,7 @@ function arrangeMapCommandDock(host,toolbar,u,targeted,field){
  const ids=new Set((u.shipType?[u]:provinceArmyMembers(u)).flatMap(a=>[a.commander,...(a.commanderIds||[])].filter(Boolean)));for(const l of state.commanders||[])if(ids.has(l.id)||l.army===u.id||l.fleet===u.id)badge('★ '+l.name);
  if(typeof veteranRank==='function'&&veteranRank(u.battleExperience||0).stripes)badge(veteranText(u));
  if(composition.children.length)header.append(composition);
- const mark=(b,role,icon)=>{if(b){b.dataset.unitQuick=role;b.dataset.unitIcon=icon;}};
+ const mark=(b,role,icon)=>{if(b){b.dataset.unitQuick=role;b.dataset.unitIcon=icon;b.setAttribute('aria-label',b.textContent);}};
  if(targeted){for(const b of [...extra,...host.children]){if(b.textContent==='Cancel target')mark(b,'cancel','×');if(b.hasAttribute('data-add-target'))mark(b,'target','+');}return;}
  if(!more||field){return;}
  const buttons=[...host.children].filter(e=>e.tagName==='BUTTON'&&e.hasAttribute('data-map-action')&&!e.disabled),used=new Set();

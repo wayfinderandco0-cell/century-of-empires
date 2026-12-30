@@ -1,0 +1,53 @@
+name: Historical portrait mobile verification
+on:
+  push:
+    branches: [dot/historical-portraits-230]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: historical-portraits-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  actual-mobile:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Verify exact base and transport regressions
+        run: |
+          git merge-base --is-ancestor aa6431d56c83dd9b0157174708cc3e77a8b0b379 HEAD
+          git diff --exit-code 0fbe18642f9b44cd11c3872cbc76988bb6d1ffa9 HEAD -- data/world.json data/terrain-map.json data/route-atlas-1780.json
+          node --test test/sourced-polity-portraits.test.js test/portrait-roster-coverage.test.js test/portrait-source-priority.test.js test/dk-supplemental-sprites.test.js
+      - name: Install browser
+        run: |
+          timeout 120 npm install --no-save --package-lock=false playwright
+          timeout 120 bash -c 'while sudo fuser /var/lib/dpkg/lock-frontend >/dev/null 2>&1 || sudo fuser /var/lib/apt/lists/lock >/dev/null 2>&1; do sleep 5; done'
+          timeout 480 npx playwright install-deps ${{ matrix.engine }}
+          timeout 210 npx playwright install ${{ matrix.engine }}
+      - name: Actual compact transport and map controls
+        env:
+          BANDWIDTH_ENGINE: ${{ matrix.engine }}
+        run: |
+          set -euo pipefail
+          export SOURCED_PORTRAIT_ENGINE="$BANDWIDTH_ENGINE" SOURCED_PORTRAIT_QA_OUT="$RUNNER_TEMP/transport/portraits"
+          if [ "$BANDWIDTH_ENGINE" = webkit ]; then export SOURCED_PORTRAIT_ORIENTATION=portrait; else export SOURCED_PORTRAIT_ORIENTATION=landscape; fi
+          node scripts/sourced-polity-portraits-browser-qa.cjs
+          export DK_SPRITE_ENGINE="$BANDWIDTH_ENGINE" DK_SPRITE_QA_OUT="$RUNNER_TEMP/transport/dk-sprites"
+          node scripts/dk-supplemental-sprites-browser-qa.cjs
+          if [ "$BANDWIDTH_ENGINE" = webkit ]; then SAVOY_DYNASTY_QA_OUT="$RUNNER_TEMP/transport/savoy" node scripts/savoy-dynasty-browser-qa.cjs; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: historical-portraits-${{ matrix.engine }}
+          path: ${{ runner.temp }}/transport

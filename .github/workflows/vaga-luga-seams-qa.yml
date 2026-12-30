@@ -1,0 +1,50 @@
+name: Natural Vaga and Luga gameplay boundaries mobile verification
+on:
+  push:
+    branches: [dot/vaga-luga-seams-237]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: vaga-luga-seams-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  actual-mobile:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Validate exact natural seam, protected gameplay and historical proof
+        run: |
+          git merge-base --is-ancestor db41411e224652ccd73a35c2f6db669c2434c0f2 HEAD
+          git diff --exit-code db41411e224652ccd73a35c2f6db669c2434c0f2 HEAD -- server.js public/index.html public/assets data/terrain-land-routes-1780.json data/land-travel-geography-1780.json
+          node --test test/vaga-luga-gameplay-seams-1780.test.js test/eastern-river-detail-1780.test.js test/extra-inland-hydrography-1780.test.js test/command-continuity.test.js test/prussian-baltic-coast-1780.test.js
+      - name: Install browser
+        run: |
+          timeout 120 npm install --no-save --package-lock=false playwright
+          timeout 480 npx playwright install-deps ${{ matrix.engine }}
+          timeout 210 npx playwright install ${{ matrix.engine }}
+      - name: Actual before and after map, route, capture, fog and restart
+        env:
+          MAP_ENGINE: ${{ matrix.engine }}
+        run: |
+          set -euo pipefail
+          if [ "$MAP_ENGINE" = webkit ]; then export MAP_ORIENTATION=portrait; else export MAP_ORIENTATION=landscape; fi
+          MAP_QA_OUT="$RUNNER_TEMP/vaga-luga/previous-rivers" node scripts/extra-inland-hydrography-browser-qa.cjs
+          MAP_QA_OUT="$RUNNER_TEMP/vaga-luga/new-seams" node scripts/vaga-luga-gameplay-seams-browser-qa.cjs
+          git diff --exit-code -- data/world.json data/route-atlas-1780.json public/index.html
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: vaga-luga-${{ matrix.engine }}
+          path: ${{ runner.temp }}/vaga-luga

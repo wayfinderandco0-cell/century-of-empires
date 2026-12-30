@@ -1,0 +1,50 @@
+name: Eastern inland river detail mobile verification
+on:
+  push:
+    branches: [dot/eastern-river-detail-231]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: eastern-river-detail-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  actual-mobile:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Verify unchanged game rules and historical geography
+        run: |
+          git merge-base --is-ancestor 2beec47fb1d8a3add27c5c5272e5c7ffb9a870a4 HEAD
+          git diff --exit-code 2beec47fb1d8a3add27c5c5272e5c7ffb9a870a4 HEAD -- server.js public/index.html public/assets data/world.json data/terrain-land-routes-1780.json data/land-travel-geography-1780.json
+          node --test test/eastern-river-detail-1780.test.js test/extra-inland-hydrography-1780.test.js test/command-continuity.test.js test/fire-radius.test.js
+      - name: Install browser
+        run: |
+          timeout 120 npm install --no-save --package-lock=false playwright
+          timeout 480 npx playwright install-deps ${{ matrix.engine }}
+          timeout 210 npx playwright install ${{ matrix.engine }}
+      - name: Actual before/after geography and capture checks
+        env:
+          MAP_ENGINE: ${{ matrix.engine }}
+          MAP_QA_OUT: ${{ runner.temp }}/eastern-rivers
+        run: |
+          set -euo pipefail
+          if [ "$MAP_ENGINE" = webkit ]; then export MAP_ORIENTATION=portrait; else export MAP_ORIENTATION=landscape; fi
+          node scripts/extra-inland-hydrography-browser-qa.cjs
+          git diff --exit-code -- data/route-atlas-1780.json public/index.html
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: eastern-rivers-${{ matrix.engine }}
+          path: ${{ runner.temp }}/eastern-rivers

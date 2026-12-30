@@ -1,0 +1,6 @@
+'use strict';
+const assert=require('node:assert/strict'),crypto=require('node:crypto'),proof=require('../data/iberian-continuous-relief-1780-source.json'),blob=o=>{const b=Buffer.isBuffer(o)?o:Buffer.from(JSON.stringify(o,null,2)+'\n');return crypto.createHash('sha1').update(Buffer.concat([Buffer.from('blob '+b.length+'\0'),b])).digest('hex');};
+const britain=require('./britain-relief-gap-compat.cjs');
+function preContinuousReliefAtlas(o){o=britain.preBritainReliefAtlas(o);if(!o.regionalRelief?.some(t=>proof.tiles.some(u=>u.path===t.path)))return o;assert.equal(blob(o),proof.blob.atlas.new);const v={...o,regionalRelief:o.regionalRelief.slice()};for(let i=0;i<proof.oldTiles.length;i++){const {index,tile}=proof.oldTiles[i];assert.deepEqual(v.regionalRelief[index],proof.tiles[i]);v.regionalRelief[index]=tile;}assert.equal(blob(v),proof.blob.atlas.old);return v;}
+function preContinuousReliefServer(input){input=britain.preBritainReliefServer(input);const s=input.toString(),[next,old]=proof.serverPatch;if(!s.includes(next))return input;assert.equal(blob(Buffer.from(s)),proof.blob.server.new);assert.equal(s.split(next).length,2);const v=s.replace(next,old);assert.equal(blob(Buffer.from(v)),proof.blob.server.old);return Buffer.isBuffer(input)?Buffer.from(v):v;}
+module.exports={proof,blob,preContinuousReliefAtlas,preContinuousReliefServer};

@@ -1,0 +1,66 @@
+name: Geographic artillery and naval firing-range mobile QA
+on:
+  push:
+    branches: [dot/fire-range-224]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: fire-range-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  exact-source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Exact archived UI inverse and unchanged authoritative server
+        working-directory: multiplayer-alpha
+        run: |
+          test "$(git rev-parse HEAD^)" = da499a15e65932f13c0844516e5a23a56d36539c
+          git diff --exit-code HEAD^ HEAD -- server.js data public/assets
+          node --test test/fire-radius.test.js test/command-continuity.test.js test/extra-inland-hydrography-1780.test.js
+          npm test
+  mobile:
+    needs: exact-source
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Install browser
+        run: |
+          timeout 120 npm install --no-save --package-lock=false playwright || timeout 120 npm install --no-save --package-lock=false playwright
+          timeout 120 bash -c 'while sudo fuser /var/lib/dpkg/lock-frontend >/dev/null 2>&1 || sudo fuser /var/lib/apt/lists/lock >/dev/null 2>&1; do sleep 5; done'
+          timeout 480 npx playwright install-deps ${{ matrix.engine }} || {
+            timeout 120 bash -c 'while sudo fuser /var/lib/dpkg/lock-frontend >/dev/null 2>&1 || sudo fuser /var/lib/apt/lists/lock >/dev/null 2>&1; do sleep 5; done'
+            timeout 480 npx playwright install-deps ${{ matrix.engine }}
+          }
+          timeout 210 npx playwright install ${{ matrix.engine }} || timeout 210 npx playwright install ${{ matrix.engine }}
+      - name: Compare real old and new range geometry, then existing directed-fire gameplay
+        env:
+          RANGE_ENGINE: ${{ matrix.engine }}
+        run: |
+          set -euo pipefail
+          if [ "$RANGE_ENGINE" = webkit ]; then export RANGE_ORIENTATION=portrait; else export RANGE_ORIENTATION=landscape; fi
+          export DIRECTED_FIRE_ENGINE="$RANGE_ENGINE" DIRECTED_FIRE_ORIENTATION="$RANGE_ORIENTATION"
+          export RANGE_QA_OUT="$RUNNER_TEMP/fire-radius/range" DIRECTED_FIRE_QA_OUT="$RUNNER_TEMP/fire-radius/combat"
+          node scripts/fire-radius-browser-qa.cjs
+          node scripts/directed-fire-browser-qa.cjs
+          git -C .. diff --exit-code -- multiplayer-alpha/public/index.html multiplayer-alpha/server.js multiplayer-alpha/data
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fire-radius-${{ matrix.engine }}
+          path: ${{ runner.temp }}/fire-radius

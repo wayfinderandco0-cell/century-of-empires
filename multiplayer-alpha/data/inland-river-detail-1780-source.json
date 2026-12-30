@@ -1,0 +1,35 @@
+{
+  "blob": {
+    "public/index.html": {
+      "old": "c11eecf24ec54ad1ebb16a05968905d927d8bf0d",
+      "new": "8f12b36aeddc50263ab196d9ed9be18b0eddcffe"
+    },
+    "data/route-atlas-1780.json": {
+      "old": "cea8386dd2497c485618093dd0090838262ec555",
+      "new": "30f5376302d43d3511f2ecba228f2bdd16d5de45"
+    },
+    "data/world.json": {
+      "old": "c03e3d3b7b04506a8aec66eb709feda23b7e7a3a",
+      "new": "c03e3d3b7b04506a8aec66eb709feda23b7e7a3a"
+    },
+    "server.js": {
+      "old": "cc7af69a82454f1d2ab7291121c46aadcc536037",
+      "new": "cc7af69a82454f1d2ab7291121c46aadcc536037"
+    }
+  },
+  "htmlPatches": [
+    [
+      "const riverLayer=$('rivers');if(riverLayer)riverLayer.style.opacity=cam.w>1000?'.5':cam.w>700?'.72':'.94';const details=$('atlasDetailRivers');if(details){const show=cam.w<=480?'':'none';if(details.style.display!==show)details.style.display=show;}",
+      "const riverLayer=$('rivers');if(riverLayer)riverLayer.style.opacity=cam.w>1000?'.5':cam.w>700?'.72':'.94';"
+    ],
+    [
+      "\n const details=el('g',{id:'atlasDetailRivers','pointer-events':'none','aria-hidden':'true',style:cam.w<=480?'':'display:none'},riverLayer);for(const [name,parts] of Object.entries(atlas.hydrography?.detailRivers||{})){const d=parts.map(part=>part.map((p,i)=>(i?'L':'M')+p.join(',')).join(' ')).join(' ');if(!d)continue;el('path',{d,fill:'none',stroke:'#537d86','stroke-width':.65,'stroke-opacity':.70,'stroke-linejoin':'round','stroke-linecap':'round','vector-effect':'non-scaling-stroke','pointer-events':'none','data-detail-river':name,'aria-hidden':'true'},details);}\n}\nfunction renderAtlasLandmarks(){",
+      "\n}\nfunction renderAtlasLandmarks(){"
+    ]
+  ],
+  "sourceSha256": "ded71b01870855ccfe19b51f2ec14c9bb48fae23c0e9f3c11974d426433b5c38",
+  "featureCount": 16,
+  "partCount": 19,
+  "vertexCount": 610,
+  "maxWidth": 480
+}

@@ -1,0 +1,133 @@
+{
+  "diagnosticOnly": true,
+  "approach": [
+    954.4788987854251,
+    328.7852247655039
+  ],
+  "approachLonLat": [
+    24.997,
+    60.115999999999985
+  ],
+  "sourceWindow": [
+    24.55,
+    60.0002,
+    25.65,
+    60.38
+  ],
+  "obstacleClearanceMapUnits": 0.035,
+  "gridStep": 0.07,
+  "routes": {
+    "helsinki:stockholm": {
+      "joinIndex": 8,
+      "join": [
+        941.2,
+        332.4
+      ],
+      "newLocal": [
+        [
+          954.478899,
+          328.785225
+        ],
+        [
+          943.516194,
+          332.17831
+        ],
+        [
+          941.2,
+          332.4
+        ]
+      ],
+      "oldLocalLength": 17.36558942084863,
+      "newLocalLength": 13.802576426682535,
+      "directionFromHelsinki": true
+    },
+    "helsinki:koenigsberg": {
+      "joinIndex": 5,
+      "join": [
+        948.947,
+        332.632
+      ],
+      "newLocal": [
+        [
+          954.478899,
+          328.785225
+        ],
+        [
+          952.126194,
+          330.49831
+        ],
+        [
+          948.947,
+          332.632
+        ]
+      ],
+      "oldLocalLength": 9.974529556944429,
+      "newLocalLength": 6.739131838891932,
+      "directionFromHelsinki": true
+    },
+    "helsinki:st_petersburg": {
+      "joinIndex": 3,
+      "join": [
+        963.438,
+        327.813
+      ],
+      "newLocal": [
+        [
+          954.478899,
+          328.785225
+        ],
+        [
+          963.438,
+          327.813
+        ]
+      ],
+      "oldLocalLength": 5.94624375462547,
+      "newLocalLength": 9.011698816963182,
+      "directionFromHelsinki": true
+    },
+    "helsinki:stettin": {
+      "joinIndex": 5,
+      "join": [
+        948.901,
+        332.596
+      ],
+      "newLocal": [
+        [
+          954.478899,
+          328.785225
+        ],
+        [
+          952.196194,
+          330.42831
+        ],
+        [
+          948.901,
+          332.596
+        ]
+      ],
+      "oldLocalLength": 9.995600038136333,
+      "newLocalLength": 6.756815377902671,
+      "directionFromHelsinki": true
+    },
+    "abo:helsinki": {
+      "joinIndex": 4,
+      "join": [
+        949.5622,
+        332.3978
+      ],
+      "newLocal": [
+        [
+          954.478899,
+          328.785225
+        ],
+        [
+          949.5622,
+          332.3978
+        ]
+      ],
+      "oldLocalLength": 9.327224329040765,
+      "newLocalLength": 6.101198797899964,
+      "directionFromHelsinki": true
+    }
+  }
+}

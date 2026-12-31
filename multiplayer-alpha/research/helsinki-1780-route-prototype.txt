@@ -1,0 +1,9 @@
+approach 24.997 60.116 clearance 0.3922315269271621 wet True
+approach 25.02 60.117 clearance 0.3076639047718965 wet True
+approach 24.985 60.13 clearance 0.21252357058105315 wet True
+approach 25.07 60.105 clearance 0.028611053251392835 wet False
+helsinki:stockholm join (941.2, 332.4) original local 17.3656 candidate local 13.8026 clearance 0.05249 waypoints 3 tail preserved 79
+helsinki:koenigsberg join (948.947, 332.632) original local 9.9745 candidate local 6.7391 clearance 0.03926 waypoints 3 tail preserved 87
+helsinki:st_petersburg join (963.438, 327.813) original local 5.9462 candidate local 9.0117 clearance 0.04751 waypoints 2 tail preserved 46
+helsinki:stettin join (948.901, 332.596) original local 9.9956 candidate local 6.7568 clearance 0.03572 waypoints 3 tail preserved 153
+abo:helsinki join (949.5622, 332.3978) original local 9.3272 candidate local 6.1012 clearance 0.04205 waypoints 2 tail preserved 49

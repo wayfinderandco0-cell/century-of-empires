@@ -1,0 +1,39 @@
+approach 24.997 60.116 clearance 0.3922315269271621 wet True
+approach 25.02 60.117 clearance 0.3076639047718965 wet True
+approach 24.985 60.13 clearance 0.21252357058105315 wet True
+approach 25.07 60.105 clearance 0.028611053251392835 wet False
+helsinki:stockholm join (941.2, 332.4) original local 17.3656 candidate local 13.8026 clearance 0.05249 waypoints 3 tail preserved 79
+helsinki:koenigsberg join (948.947, 332.632) original local 9.9745 candidate local 6.7391 clearance 0.03926 waypoints 3 tail preserved 87
+helsinki:st_petersburg join (963.438, 327.813) original local 5.9462 candidate local 9.0117 clearance 0.04751 waypoints 2 tail preserved 46
+helsinki:stettin join (948.901, 332.596) original local 9.9956 candidate local 6.7568 clearance 0.03572 waypoints 3 tail preserved 153
+abo:helsinki join (949.5622, 332.3978) original local 9.3272 candidate local 6.1012 clearance 0.04205 waypoints 2 tail preserved 49
+W1 1.88263 (24.888068, 60.174257) touch chart edge 1.26696
+W2 0.98736 (25.117026, 60.188834) touch chart edge 2.29204
+W3 0.39673 (24.804541, 60.158014) touch chart edge 0.0
+W4 0.37731 (25.025844, 60.158596) touch chart edge 3.88216
+W5 0.31541 (25.091667, 60.199662) touch chart edge 2.88242
+W6 0.28554 (25.282279, 60.252972) touch chart edge 0.0
+W7 0.11991 (25.02714, 60.18217) touch chart edge 3.69488
+W8 0.11461 (25.193501, 60.205493) touch chart edge 2.15467
+W9 0.0912 (24.966601, 60.176192) touch chart edge 3.88048
+W10 0.07025 (24.98625, 60.208409) touch chart edge 2.97531
+W11 0.05287 (24.894167, 60.276296) touch chart edge 1.16227
+W12 0.04196 (24.962351, 60.162179) touch chart edge 4.10742
+W13 0.02454 (25.229167, 60.31128) touch chart edge 0.2544
+W14 0.02348 (24.93375, 60.180504) touch chart edge 3.85729
+W15 0.02301 (25.052083, 60.188001) touch chart edge 3.69488
+L1 0.44533 (25.0475, 60.144687) touch chart edge 3.45814
+L2 0.33536 (24.826591, 60.179671) touch chart edge 1.04334
+L3 0.27868 (25.012917, 60.195498) touch chart edge 3.09989
+L4 0.27261 (25.232917, 60.22715) touch chart edge 0.91882
+L5 0.25737 (25.1825, 60.222153) touch chart edge 2.17915
+L6 0.20742 (25.075, 60.164678) touch chart edge 4.13009
+L7 0.17959 (25.109167, 60.157181) touch chart edge 3.5428
+L8 0.17404 (25.202925, 60.237979) touch chart edge 1.76593
+L9 0.13146 (25.231667, 60.214656) touch chart edge 0.83617
+L10 0.09858 (25.056442, 60.172175) touch chart edge 3.98818
+L11 0.08845 (25.050417, 60.100539) touch chart edge 2.41643
+L12 0.07658 (25.0025, 60.13594) touch chart edge 3.38865
+L13 0.07585 (24.851667, 60.179671) touch chart edge 1.94878
+L14 0.06796 (24.7825, 60.132192) touch chart edge 0.21323
+L15 0.06559 (24.98375, 60.143854) touch chart edge 3.59712

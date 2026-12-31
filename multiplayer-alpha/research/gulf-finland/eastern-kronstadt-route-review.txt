@@ -1,0 +1,5 @@
+approach [1073.562186234818, 333.1106770140141] length 21.10221944057213 clearance 0.06169757701236495 points 3
+helsinki:st_petersburg point count 49 old/new length 98.1969 119.2696 land overlap 0.0 new tail clearance 0.08276
+st_petersburg:stockholm point count 128 old/new length 263.4381 284.5387 land overlap 0.0 new tail clearance 0.05664
+koenigsberg:st_petersburg point count 138 old/new length 272.8354 293.9358 land overlap 0.0 new tail clearance 0.05634
+road revised wet overlap 0.0

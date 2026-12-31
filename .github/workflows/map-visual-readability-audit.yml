@@ -1,0 +1,39 @@
+name: Map visual readability audit in actual mobile
+on:
+  push:
+    branches: [dot/map-readability-audit-263]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  visual:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Install actual mobile browser
+        run: |
+          timeout 120 npm install --no-save --package-lock=false playwright
+          timeout 600 npx playwright install-deps ${{ matrix.engine }}
+          timeout 240 npx playwright install ${{ matrix.engine }}
+      - name: Audit zoomed map across twelve regions
+        env:
+          LOD_ENGINE: ${{ matrix.engine }}
+        run: |
+          export LOD_ORIENTATION=landscape; if [ "$LOD_ENGINE" = webkit ]; then export LOD_ORIENTATION=portrait; fi
+          export VISUAL_QA_OUT="$RUNNER_TEMP/map-readability"
+          timeout 600 node scripts/map-visual-readability-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: map-readability-${{ matrix.engine }}
+          path: ${{ runner.temp }}/map-readability

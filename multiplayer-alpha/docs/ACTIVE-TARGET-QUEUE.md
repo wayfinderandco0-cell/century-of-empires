@@ -1,0 +1,5 @@
+# Add Target to an existing course
+
+Select a moving army or fleet, choose Add Target, then tap a province or marked port. When paused, Add Target is secondary under More so Resume, pace and Recall retain the existing quick slots. Preview shows the old endpoint and the new endpoint; Execute appends the new path without replacing the current route, teleporting, resuming a paused unit, changing morale/cargo, or adding an unexpected declaration of war. Cancel restores the original selection. Direct map movement remains a redirect when Add Target is not armed.
+
+New neutral border crossings are not appended: arrange passage or deliberately declare war first. Existing approved neutral route prefix must retain its exact outstanding consent. The server compares the entire original course and proposed added legs to the latest authoritative route and applies an atomic update only to eligible synchronized formations. Pursuit, retreat, transfer and actual battle locks remain. Initial multi-port chaining before sailing is a separate follow-up.

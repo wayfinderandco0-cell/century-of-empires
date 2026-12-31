@@ -20,7 +20,20 @@ const hash=s=>crypto.createHash('sha256').update(s).digest('hex');
 // The production artwork caches are lexical bindings inside the client IIFE, not window globals.
 // Independently decode exact local atlas bytes as data URI, not a second game URL request.
 async function expectedAtlasCell(u,nation){const supplemental=['DK','SA','CH'].includes(nation),assetPath=nation==='CH'?asset:nation==='SA'?saAsset:nation==='DK'?dkAsset:'/assets/land/land-units-atlas.webp',source='data:image/webp;base64,'+fs.readFileSync(path.join(root,'public',assetPath)).toString('base64'),e=supplemental?{x:(u.level-1)*128,y:u.row*128,w:128,h:128}:JSON.parse(fs.readFileSync(path.join(root,'public/assets/land/land-units-atlas.json'),'utf8'))['prussia/'+u.kind+'-'+u.level];assert.ok(e,'Missing reference atlas cell');return page.evaluate(async({source,e,supplemental})=>{const img=new Image();await new Promise((yes,no)=>{img.onload=yes;img.onerror=no;img.src=source;});const w=supplemental?384:1536,h=supplemental?384:1152;if(img.naturalWidth!==w||img.naturalHeight!==h)throw Error('Reference atlas dimensions');const c=document.createElement('canvas');c.width=c.height=128;c.getContext('2d').drawImage(img,e.x+.5,e.y+.5,e.w-1,e.h-1,0,0,128,128);return c.toDataURL('image/png');},{source,e,supplemental});}
-async function checkCell(u,nation){const expected=await expectedAtlasCell(u,nation),sel='[data-army="'+u.id+'"] [data-formation-sprite="land"]';await page.waitForFunction(({sel,expected})=>[...document.querySelectorAll(sel)].some(n=>n.getAttribute('href')===expected),{sel,expected});const details=await page.locator(sel).first().evaluate(n=>{const g=n.closest('[data-army]'),r=n.getBoundingClientRect(),map=document.querySelector('#atlas').getBoundingClientRect();return {href:n.getAttribute('href'),width:r.width,height:r.height,onScreen:r.width>0&&r.height>0&&r.right>map.left&&r.left<map.right&&r.bottom>map.top&&r.top<map.bottom,tag:n.getAttribute('data-formation-sprite'),id:g.dataset.army,tooltip:g.querySelector('title')?.textContent};});assert.equal(details.href,expected);assert.equal(details.tag,'land');return {...details,href:undefined,hash:hash(expected)};}
+async function checkCell(u,nation,requireOnScreen=true){
+ const expected=await expectedAtlasCell(u,nation),sel='[data-army="'+u.id+'"] [data-formation-sprite="land"]';
+ const details=await page.waitForFunction(({sel,expected,requireOnScreen})=>{
+  const map=document.querySelector('#atlas')?.getBoundingClientRect();if(!map)return false;
+  for(const n of document.querySelectorAll(sel)){
+   if(n.getAttribute('href')!==expected)continue;
+   const g=n.closest('[data-army]'),r=n.getBoundingClientRect(),style=getComputedStyle(n),onScreen=r.width>0&&r.height>0&&r.right>map.left&&r.left<map.right&&r.bottom>map.top&&r.top<map.bottom&&style.display!=='none'&&style.visibility!=='hidden';
+   if(requireOnScreen&&!onScreen)continue;
+   return {href:n.getAttribute('href'),width:r.width,height:r.height,onScreen,tag:n.getAttribute('data-formation-sprite'),id:g.dataset.army,tooltip:g.querySelector('title')?.textContent};
+  }
+  return false;
+ },{sel,expected,requireOnScreen},{timeout:15000}).then(h=>h.jsonValue());
+ assert.equal(details.href,expected);assert.equal(details.tag,'land');assert.equal(details.id,u.id);if(requireOnScreen)assert.ok(details.onScreen,JSON.stringify(details));return {...details,href:undefined,hash:hash(expected)};
+}
 
 async function run(){
  await start();const dk=(await req('/api/join',{nation:'DK',name:'Swiss sprite and private veteran QA'})).token;await stop();

@@ -1,0 +1,87 @@
+{
+  "source": {
+    "url": "https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO2022/data/15s/15s_surface_elev_gtif/ETOPO_2022_v1_15s_N60W015_surface.tif",
+    "license": "CC0-1.0",
+    "doi": "https://doi.org/10.25921/fd45-gt74",
+    "sha256": "195d7c9235fe4ffe3eb6271a0b3d25ad4ebc2be17b33ee8e76ce8d67fa8f41dc",
+    "dimensions": [
+      3600,
+      3600
+    ],
+    "nativeArcSeconds": 15,
+    "scope": "Measured modern physical relief only; no historical vegetation, political or gameplay boundary claim."
+  },
+  "tiles": [
+    {
+      "path": "/assets/map/donegal-relief-gap-1780.webp",
+      "x": 110,
+      "y": 440,
+      "width": 50,
+      "height": 30,
+      "pixelWidth": 150,
+      "pixelHeight": 90,
+      "source": "etopo2022",
+      "assetSha256": "ccc30dcb27b31d5c5e9019e67d5f7ecf672e1a320eeb0b8211f13d3859ecfd12",
+      "note": "Restrained measured physical relief in previously uncovered British Isles area; visual only, no terrain-rule or historical boundary claim.",
+      "detailOnly": true
+    },
+    {
+      "path": "/assets/map/eastern-britain-relief-gap-1780.webp",
+      "x": 290,
+      "y": 390,
+      "width": 22,
+      "height": 80,
+      "pixelWidth": 66,
+      "pixelHeight": 240,
+      "source": "etopo2022",
+      "assetSha256": "16821c861c67e385165d8779e101ae6485c87dd6e2c06c072aa3e22d1bb6ab19",
+      "note": "Restrained measured physical relief in previously uncovered British Isles area; visual only, no terrain-rule or historical boundary claim.",
+      "detailOnly": true
+    }
+  ],
+  "serverPatch": [
+    "'/assets/map/iberian-continuous-central-1780.webp','/assets/map/donegal-relief-gap-1780.webp','/assets/map/eastern-britain-relief-gap-1780.webp',",
+    "'/assets/map/iberian-continuous-central-1780.webp',"
+  ],
+  "blob": {
+    "atlas": {
+      "old": "b715e5b7d1236e7914c3b4d79804b2a818d0807b",
+      "new": "b45143c6b8b72fb7fb7917f8d58535be42788c81"
+    },
+    "server": {
+      "old": "fe2d9932a266b24903b392fbe0722df7869d18e5",
+      "new": "c924412a403eefaad89290666cdcf460b8de2d6b"
+    }
+  },
+  "unchanged": {
+    "data/world.json": "4093446438777a30efe6c0346813b4366fbf7707",
+    "data/terrain-land-routes-1780.json": "e384c92265b349e8b107b633ae0b32e7c693e038",
+    "data/land-travel-geography-1780.json": "ccf7ec6f457236266dc5a6b0f368b9b306e9b8fc",
+    "public/index.html": "aad0562fd242e033462b5d084304772106aec519",
+    "public/assets/map/scotland-relief-pilot.webp": "f9e26112582727b45e6e6d48483009c883f9f099"
+  },
+  "render": {
+    "bounds": [
+      110,
+      365,
+      202,
+      105
+    ],
+    "pixelScale": 3,
+    "feather": 8,
+    "maximumAlpha": [
+      45,
+      15
+    ],
+    "outerAlpha": 0,
+    "landSamples": 128703,
+    "oldCovered": 117527,
+    "newCovered": 128703,
+    "sampleStep": 0.25,
+    "tileBytes": [
+      5190,
+      2158
+    ],
+    "newBytes": 7348
+  }
+}

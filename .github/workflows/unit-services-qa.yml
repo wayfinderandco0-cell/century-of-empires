@@ -25,7 +25,7 @@ jobs:
           timeout 120 npm install --no-save --package-lock=false playwright
           timeout 600 npx playwright install-deps ${{ matrix.engine }}
           timeout 240 npx playwright install ${{ matrix.engine }}
-      - name: Exercise paid reinforcement, group, merge, load, unload and fleet split
+      - name: Exercise reinforcement, group, merge, cargo, fleet split and multi-army orders
         env:
           LOD_ENGINE: ${{ matrix.engine }}
         run: |
@@ -33,7 +33,7 @@ jobs:
           export LOD_ORIENTATION=landscape; if [ "$LOD_ENGINE" = webkit ]; then export LOD_ORIENTATION=portrait; fi
           mkdir -p "$RUNNER_TEMP/services"
           failed=0
-          for scenario in land load fleet; do
+          for scenario in land load fleet batch batch-group; do
             export UNIT_SERVICE_CASE="$scenario" SERVICE_QA_OUT="$RUNNER_TEMP/services/$scenario"
             if timeout 360 node scripts/unit-service-browser-qa.cjs > "$RUNNER_TEMP/services/$scenario.log" 2>&1; then echo "PASS $scenario"; else echo "FAIL $scenario"; tail -40 "$RUNNER_TEMP/services/$scenario.log"; failed=1; fi
           done

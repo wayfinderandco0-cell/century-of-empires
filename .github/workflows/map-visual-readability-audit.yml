@@ -1,7 +1,7 @@
 name: Map visual readability audit in actual mobile
 on:
   push:
-    branches: [dot/map-readability-audit-263, dot/map-label-readability-263]
+    branches: [dot/map-readability-audit-263, dot/map-label-readability-263, dot/marmara-gulf-pilot-264]
   workflow_dispatch:
 permissions:
   contents: read
@@ -18,8 +18,14 @@ jobs:
         working-directory: multiplayer-alpha
     steps:
       - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
       - uses: actions/setup-node@v4
         with: {node-version: '22'}
+      - name: Verify exact protected map data and connected shore pilot
+        if: github.ref_name == 'dot/marmara-gulf-pilot-264'
+        run: |
+          git diff --exit-code 3e22026c7877816752fa509b977e7f1e8125ab45 HEAD -- data/route-atlas-1780.json data/terrain-land-routes-1780.json data/land-travel-geography-1780.json data/jutland-road-1780.json data/continental-road-additions-1780.json server.js public/index.html
+          node --test test/marmara-gulf-pilot.test.js
       - name: Install actual mobile browser
         run: |
           timeout 120 npm install --no-save --package-lock=false playwright

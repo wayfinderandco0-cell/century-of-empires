@@ -1,0 +1,27 @@
+BASELINE DIAGNOSTIC extent (22.0, 59.35, 30.35, 60.6)
+source modern land 3283.807 game land 3426.522 game land on modern water 353.587 modern land absent from game 210.872 map units squared (not 1780 proof)
+
+SHEET west lon RMS deg 0.003447625270230777 lat linear RMS deg 0.001109760410662943 lat Mercator RMS deg 0.003155779473494349 selected linear
+lon leave-one-out RMS 0.005469357437733992
+lat leave-one-out RMS 0.0013585989095507357
+Hanko peninsula tip chart ruler estimate (23.0692, 60.2451) reference (22.94, 59.81) approx residual km 48.92
+Tallinn old city chart ruler estimate (24.7873, 59.6438) reference (24.75, 59.44) approx residual km 22.76
+Helsinki town chart ruler estimate (25.2059, 60.4598) reference (24.95, 60.17) approx residual km 35.2
+Porvoo town chart ruler estimate (25.9563, 60.611) reference (25.66, 60.39) approx residual km 29.48
+
+SHEET east lon RMS deg 0.003076031198164145 lat linear RMS deg 0.0004165797305005307 lat Mercator RMS deg 0.0032704865801602666 selected linear
+lon leave-one-out RMS 0.004916956724996969
+lat leave-one-out RMS 0.0005183833471546354
+Hogland island centre chart ruler estimate (27.1189, 60.1753) reference (27.0, 60.05) approx residual km 15.42
+Kronstadt island eastern tip chart ruler estimate (29.9053, 59.9984) reference (29.78, 59.99) approx residual km 7.03
+Narva river mouth chart ruler estimate (28.1239, 59.529) reference (28.04, 59.46) approx residual km 9.02
+Hamina fort chart ruler estimate (27.4522, 60.6656) reference (27.2, 60.57) approx residual km 17.4
+Vyborg town chart ruler estimate (28.9759, 60.7678) reference (28.73, 60.71) approx residual km 14.84
+Petersburg delta chart ruler estimate (30.368, 59.9427) reference (30.24, 59.94) approx residual km 7.13
+modern dry overlap helsinki:stockholm 0.368 of 76.006
+modern dry overlap helsinki:st_petersburg 1.299 of 98.197
+modern dry overlap st_petersburg:stockholm 0.424 of 172.817
+modern dry overlap koenigsberg:st_petersburg 0.587 of 140.084
+modern dry overlap abo:stockholm 1.866 of 6.924
+modern dry overlap abo:helsinki 7.055 of 85.154
+NOT FOR PLAYABLE GEOMETRY: ruler fit only, independent controls approximate; chart residuals and historic shoreline must be assessed.

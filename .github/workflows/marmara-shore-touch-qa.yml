@@ -1,7 +1,7 @@
 name: Actual Marmara shoreline and port order
 on:
   push:
-    branches: [dot/marmara-shore-touch-264]
+    branches: [dot/marmara-shore-touch-264, dot/helsinki-shore-pilot-265]
   workflow_dispatch:
 permissions:
   contents: read

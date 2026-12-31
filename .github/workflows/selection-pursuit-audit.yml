@@ -1,7 +1,7 @@
 name: Selection switch and pursuit cancellation actual mobile audit
 on:
   push:
-    branches: [dot/selection-pursuit-audit-263, dot/initial-naval-target-262, dot/map-label-readability-263, dot/marmara-gulf-pilot-264]
+    branches: [dot/selection-pursuit-audit-263, dot/initial-naval-target-262, dot/map-label-readability-263, dot/marmara-gulf-pilot-264, dot/helsinki-shore-pilot-265]
   workflow_dispatch:
 permissions:
   contents: read

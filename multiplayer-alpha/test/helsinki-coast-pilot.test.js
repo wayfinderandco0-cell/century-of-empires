@@ -41,3 +41,17 @@ test('real fleet position function aligns new docked and both-direction route en
  for(const p of [idle,go,arrive]){assert.ok(Math.abs(p.x-target.x)<1e-6,k);assert.ok(Math.abs(p.y-target.y)<1e-6,k);}
  }
 });
+
+test('new actual server and client dock changes reverse exactly to the qualified #263 runtime',()=>{const {preHelsinkiRuntime,runtimePatches}=require('./helsinki-coast-compat.cjs');for(const name of ['server.js','public/index.html']){const s=fs.readFileSync(require('node:path').join(__dirname,'..',name));assert.equal(hash(s),runtimePatches[name][2]);assert.equal(hash(preHelsinkiRuntime(s,name)),runtimePatches[name][3]);}const client=fs.readFileSync(require('node:path').join(__dirname,'../public/index.html'),'utf8'),fn=client.split('\n').find(s=>s.startsWith('function navalStationaryPoint('));assert.ok(fn);const ctx={world:{routeAtlas:a,landAccessAnchors:{}},find:id=>w.regions.find(p=>p.id===id)};vm.createContext(ctx);vm.runInContext(fn,ctx);const p=ctx.navalStationaryPoint('helsinki');assert.equal(p.x,a.portApproaches.helsinki.x);assert.equal(p.y,a.portApproaches.helsinki.y);const other=ctx.navalStationaryPoint('abo');assert.equal(other.x,ctx.find('abo').x);assert.equal(other.y,ctx.find('abo').y);});
+
+test('actual current complete geometry: dense unmodified historical validator checks all routes on the NEW shore and exact revised sample count',()=>{const {makeWaterMask,strictCrossMask}=require('../scripts/generate-atlantic-access-1780.cjs'),world=w,atlas=a,terrain=require('../data/terrain-land-routes-1780.json'),server=script;
+const pair=(a,b)=>[a,b].sort().join(':');
+const seaOnly=JSON.parse(server.match(/const seaOnly=(\[\[.*?\]\]);/)[1].replaceAll("'",'"')),blocked=new Set(seaOnly.map(e=>pair(...e)));
+const v=structuredClone(world);for(const r of v.regions)r.neighbors=r.neighbors.filter(id=>!blocked.has(pair(r.id,id)));v.landWaypoints={...(v.splitRouteWaypoints||{}),'helsinki:stockholm':[{x:960,y:100},{x:810,y:100}]};applyLandTravelGeography(v);
+const wet=makeWaterMask(v.landPath),cross=strictCrossMask(v.landPath),by=new Map(v.regions.map(r=>[r.id,r])),seen=new Set();
+function sample(pts,step,fn){let n=0;for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i],c=Math.max(1,Math.ceil(Math.hypot(a.x-b.x,a.y-b.y)/step));for(let j=0;j<=c;j++){n++;fn(a.x+(b.x-a.x)*j/c,a.y+(b.y-a.y)*j/c);}}return n;}
+let badSea=[],badRoad=[],sampleSea=0,sampleLand=0;
+for(const [key,rec]of Object.entries(atlas.sea)){let bad=0;for(let i=1;i<rec.points.length;i++)bad+=cross(rec.points[i-1],rec.points[i]).length;sampleSea+=sample(rec.points,.04,(x,y)=>{if(!wet(x,y))bad++});if(bad)badSea.push([key,bad]);}
+for(const r of v.regions)for(const id of r.landNeighbors){const key=pair(r.id,id);if(seen.has(key))continue;seen.add(key);const [from,to]=key.split(':'),a=landAccessPoint(v,by.get(from)),b=landAccessPoint(v,by.get(to)),record=atlas.land[key]||terrain.records[key],via=record?(record.from===from?record.waypoints:record.waypoints.slice().reverse()):v.landWaypoints[key]||[],aw=makeWaterMask(a.path),bw=makeWaterMask(b.path),pts=[a,...via,b];let bad=0;for(let i=1;i<pts.length;i++)bad+=cross(pts[i-1],pts[i]).length;sampleLand+=sample(pts,.04,(x,y)=>{if(wet(x,y)||aw(x,y)&&bw(x,y))bad++});if(bad)badRoad.push([key,bad]);}
+
+assert.equal(sampleSea,666326);assert.equal(sampleLand,384813);assert.equal(seen.size,207);assert.equal(Object.keys(atlas.sea).length,124);assert.deepEqual(badSea,[]);assert.deepEqual(badRoad,[]);});

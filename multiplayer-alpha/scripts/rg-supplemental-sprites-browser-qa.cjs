@@ -20,10 +20,26 @@ const hash=s=>crypto.createHash('sha256').update(s).digest('hex');
 // The production artwork caches are lexical bindings inside the client IIFE, not window globals.
 // Independently decode exact local atlas bytes as data URI, not a second game URL request.
 async function expectedAtlasCell(u,nation){const supplemental=['DK','SA','CH','MA','MT','RG'].includes(nation),assetPath=nation==='RG'?asset:nation==='MT'?mtAsset:nation==='MA'?maAsset:nation==='CH'?chAsset:nation==='SA'?saAsset:nation==='DK'?dkAsset:'/assets/land/land-units-atlas.webp',source='data:image/webp;base64,'+fs.readFileSync(path.join(root,'public',assetPath)).toString('base64'),e=supplemental?{x:(u.level-1)*128,y:u.row*128,w:128,h:128}:JSON.parse(fs.readFileSync(path.join(root,'public/assets/land/land-units-atlas.json'),'utf8'))['prussia/'+u.kind+'-'+u.level];assert.ok(e,'Missing reference atlas cell');return page.evaluate(async({source,e,supplemental})=>{const img=new Image();await new Promise((yes,no)=>{img.onload=yes;img.onerror=no;img.src=source;});const w=supplemental?384:1536,h=supplemental?384:1152;if(img.naturalWidth!==w||img.naturalHeight!==h)throw Error('Reference atlas dimensions');const c=document.createElement('canvas');c.width=c.height=128;c.getContext('2d').drawImage(img,e.x+.5,e.y+.5,e.w-1,e.h-1,0,0,128,128);return c.toDataURL('image/png');},{source,e,supplemental});}
-async function checkCell(u,nation){const expected=await expectedAtlasCell(u,nation),sel='[data-army="'+u.id+'"] [data-formation-sprite="land"]';await page.waitForFunction(({sel,expected})=>[...document.querySelectorAll(sel)].some(n=>n.getAttribute('href')===expected),{sel,expected});const details=await page.locator(sel).first().evaluate(n=>{const g=n.closest('[data-army]'),r=n.getBoundingClientRect(),map=document.querySelector('#atlas').getBoundingClientRect();return {href:n.getAttribute('href'),width:r.width,height:r.height,onScreen:r.width>0&&r.height>0&&r.right>map.left&&r.left<map.right&&r.bottom>map.top&&r.top<map.bottom,tag:n.getAttribute('data-formation-sprite'),id:g.dataset.army,tooltip:g.querySelector('title')?.textContent};});assert.equal(details.href,expected);assert.equal(details.tag,'land');return {...details,href:undefined,hash:hash(expected)};}
+// Pan/zoom redraws the SVG asynchronously; read the exact atlas cell and its layout in
+// the same poll. A compact coastal marker can intentionally hide the full art,
+// but every mainland assertion must observe a real on-screen sprite, not just href.
+async function checkCell(u,nation,requireOnScreen=true){
+ const expected=await expectedAtlasCell(u,nation),sel='[data-army="'+u.id+'"] [data-formation-sprite="land"]';
+ const details=await page.waitForFunction(({sel,expected,requireOnScreen})=>{
+  const map=document.querySelector('#atlas')?.getBoundingClientRect();if(!map)return false;
+  for(const n of document.querySelectorAll(sel)){
+   if(n.getAttribute('href')!==expected)continue;
+   const g=n.closest('[data-army]'),r=n.getBoundingClientRect(),style=getComputedStyle(n),onScreen=r.width>0&&r.height>0&&r.right>map.left&&r.left<map.right&&r.bottom>map.top&&r.top<map.bottom&&style.display!=='none'&&style.visibility!=='hidden';
+   if(requireOnScreen&&!onScreen)continue;
+   return {href:n.getAttribute('href'),width:r.width,height:r.height,onScreen,tag:n.getAttribute('data-formation-sprite'),id:g.dataset.army,tooltip:g.querySelector('title')?.textContent};
+  }
+  return false;
+ },{sel,expected,requireOnScreen},{timeout:15000}).then(h=>h.jsonValue());
+ assert.equal(details.href,expected);assert.equal(details.tag,'land');if(requireOnScreen)assert.ok(details.onScreen,JSON.stringify(details));return {...details,href:undefined,hash:hash(expected)};
+}
 
 async function verifyHome(u){
- const cell=await checkCell(u,'RG');
+ const cell=await checkCell(u,'RG',false);
  const gsel='[data-army="'+u.id+'"]';
  const info=await page.waitForFunction(({gsel,site})=>{const g=document.querySelector(gsel),ground=document.querySelector('#ground'),region=document.querySelector('#territories [data-province="'+site+'"]');if(!g||!ground||!region||!g.dataset.landGrounding||g.dataset.landGrounding==='unavailable')return false;
  const x=+g.dataset.mapX,y=+g.dataset.mapY,s=+g.dataset.landScale,token=g.dataset.landGrounding==='token',dry=(n,x,y)=>n.isPointInFill(new DOMPoint(x,y));
@@ -78,7 +94,7 @@ async function run(){
       await wide();await zoom(sa.site);const saArt=await checkCell(sa,'SA');assert.ok(saArt.onScreen);
       await wide();await zoom(ch.site);const chArt=await checkCell(ch,'CH');assert.ok(chArt.onScreen);
       await wide();await zoom(ma.site);const maArt=await checkCell(ma,'MA');assert.ok(maArt.onScreen);
-      await wide();await zoom(mt.site,40);const mtArt=await checkCell(mt,'MT'); // Valletta may use compact marker; exact cell href still verified.
+      await wide();await zoom(mt.site,40);const mtArt=await checkCell(mt,'MT',false); // Valletta may use compact marker; exact cell href still verified.
       await wide();await zoom(mainland(u).site);const rgAgain=await checkCell(mainland(u),'RG');assert.ok(rgAgain.onScreen);assert.equal(rgAgain.hash,c.hash);assert.equal(new Set([rgAgain.hash,mtArt.hash,maArt.hash,chArt.hash,saArt.hash,dkAgain.hash]).size,6);assert.deepEqual(reqs,{RG:1,MT:1,MA:1,CH:1,SA:1,DK:1});assert.deepEqual(errors,[]);coexistence={RG:rgAgain.hash,MT:mtArt.hash,MA:maArt.hash,CH:chArt.hash,SA:saArt.hash,DK:dkAgain.hash};
     }
     requestCounts.push({...reqs});await close(ctx);

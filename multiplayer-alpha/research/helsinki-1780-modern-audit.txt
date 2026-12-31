@@ -1,0 +1,35 @@
+coast extent area 113.89138755841756 game land area 50.74024392797933 Helsinki region area 50.740244168448335 difference 7.593579821339304e-07
+native 10m classified via dominant 100m cells: (378, 630) source CRS EPSG:4326 step | 0.00, 0.00, 24.76|
+| 0.00,-0.00, 60.32|
+| 0.00, 0.00, 1.00|
+modern land area 49.584000733421945 false land (modern water) 5.039875450658987 missing land (modern land) 3.8836322561015617
+sea corridor helsinki:stockholm local length 9.11976 modern land overlap 1.66939 current ground overlap 0.0
+  conflict start/end lonlat (25.11747, np.float64(60.16196)) (25.10622, np.float64(60.15996))
+  conflict start/end lonlat (25.10289, np.float64(60.15937)) (25.09623, np.float64(60.15818))
+  conflict start/end lonlat (25.0661, np.float64(60.15281)) (25.06457, np.float64(60.15254))
+  conflict start/end lonlat (25.06143, np.float64(60.15198)) (25.03098, np.float64(60.14283))
+  conflict start/end lonlat (25.0044, np.float64(60.13951)) (24.99959, np.float64(60.1389))
+  conflict start/end lonlat (24.99876, np.float64(60.1388)) (24.99459, np.float64(60.13828))
+sea corridor helsinki:koenigsberg local length 8.32221 modern land overlap 0.43674 current ground overlap 0.0
+  conflict start/end lonlat (25.11839, np.float64(60.16196)) (25.10749, np.float64(60.15614))
+  conflict start/end lonlat (25.10706, np.float64(60.15591)) (25.10593, np.float64(60.15531))
+  conflict start/end lonlat (25.09789, np.float64(60.15101)) (25.09706, np.float64(60.15057))
+  conflict start/end lonlat (25.09348, np.float64(60.14866)) (25.09206, np.float64(60.1479))
+  conflict start/end lonlat (25.07623, np.float64(60.13944)) (25.0754, np.float64(60.13899))
+sea corridor helsinki:st_petersburg local length 4.23831 modern land overlap 0.22063 current ground overlap 0.0
+  conflict start/end lonlat (25.12705, np.float64(60.16183)) (25.12872, np.float64(60.16175))
+  conflict start/end lonlat (25.22452, np.float64(60.15726)) (25.22785, np.float64(60.15711))
+  conflict start/end lonlat (25.28395, np.float64(60.15448)) (25.28783, np.float64(60.15429))
+sea corridor helsinki:stettin local length 8.39906 modern land overlap 0.43481 current ground overlap 0.0
+  conflict start/end lonlat (25.11838, np.float64(60.16196)) (25.10735, np.float64(60.15614))
+  conflict start/end lonlat (25.10706, np.float64(60.15599)) (25.10578, np.float64(60.15531))
+  conflict start/end lonlat (25.09789, np.float64(60.15115)) (25.09706, np.float64(60.15071))
+  conflict start/end lonlat (25.09317, np.float64(60.14866)) (25.09206, np.float64(60.14807))
+  conflict start/end lonlat (25.07623, np.float64(60.13971)) (25.0754, np.float64(60.13927))
+sea corridor abo:helsinki local length 8.15385 modern land overlap 0.43367 current ground overlap 0.0
+  conflict start/end lonlat (25.09206, np.float64(60.14748)) (25.0942, np.float64(60.14866))
+  conflict start/end lonlat (25.09722, np.float64(60.15032)) (25.09789, np.float64(60.15069))
+  conflict start/end lonlat (25.1063, np.float64(60.15531)) (25.10706, np.float64(60.15573))
+  conflict start/end lonlat (25.10781, np.float64(60.15614)) (25.1184, np.float64(60.16196))
+helsinki city (24.939771391247547, np.float64(60.16975494795709)) game land True modern land True distance modern land 0.0
+helsinki port approach (25.11885042455911, np.float64(60.162210523232524)) game land False modern land False distance modern land 0.006847103733207405

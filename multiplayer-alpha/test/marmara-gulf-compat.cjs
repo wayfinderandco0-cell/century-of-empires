@@ -7,6 +7,7 @@ function invert(s,p){
  assert.ok(r);const run=r+' '+p.islandRings;assert.equal(hash(run),p.candidateRingSha256);assert.equal(s.split(run).length,2);
  const old=r.replace(p.newEdge,p.oldEdge);assert.equal(hash(old),p.baseRingSha256);const v=s.replace(run,old);assert.equal(hash(v),p.beforeSha256);return v;
 }
-function preMarmaraRegion(r){return r.id==='constantinople'&&hash(r.path)===proof.region.afterSha256?{...r,path:invert(r.path,proof.region)}:r;}
-function preMarmaraWorld(o){if(hash(o.landPath)!==proof.ground.afterSha256)return o;const v={...o,landPath:invert(o.landPath,proof.ground),regions:o.regions.map(preMarmaraRegion)};assert.equal(blob(v),proof.baseWorldBlob);return v;}
+const {preHelsinkiWorld,preHelsinkiRegion}=require('./helsinki-coast-compat.cjs');
+function preMarmaraRegion(r){r=preHelsinkiRegion(r);return r.id==='constantinople'&&hash(r.path)===proof.region.afterSha256?{...r,path:invert(r.path,proof.region)}:r;}
+function preMarmaraWorld(o){o=preHelsinkiWorld(o);if(hash(o.landPath)!==proof.ground.afterSha256)return o;const v={...o,landPath:invert(o.landPath,proof.ground),regions:o.regions.map(preMarmaraRegion)};assert.equal(blob(v),proof.baseWorldBlob);return v;}
 module.exports={proof,hash,blob,preMarmaraWorld,preMarmaraRegion};

@@ -1,7 +1,8 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs');
 const {proof,hash,blob,preMarmaraWorld,preMarmaraRegion}=require('./marmara-gulf-compat.cjs');
-const current=require('../data/world.json'),atlas=require('../data/route-atlas-1780.json'),terrain=require('../data/terrain-land-routes-1780.json').records,engine=fs.readFileSync(require.resolve('../server.js'),'utf8');
+const {preHelsinkiWorld,preHelsinkiAtlas}=require('./helsinki-coast-compat.cjs');
+const current=preHelsinkiWorld(require('../data/world.json')),atlas=preHelsinkiAtlas(require('../data/route-atlas-1780.json')),terrain=require('../data/terrain-land-routes-1780.json').records,engine=fs.readFileSync(require.resolve('../server.js'),'utf8');
 const {applyLandTravelGeography,landAccessPoint}=require('../land-travel-geography.cjs');
 const pair=(a,b)=>[a,b].sort().join(':');
 function graph(w){

@@ -19600,6 +19600,17 @@
       "year": 1779,
       "url": "https://www.eng.travelogues.gr/item.php?view=52385",
       "notes": "Contemporary maritime geography supports natural Thermaic approaches."
+    },
+    "helsinkiRecon1780": {
+      "title": "Helsinki City historical reconnaissance map, 1780–82 (Swedish War Archives)",
+      "url": "https://kartta.hel.fi/paikkatietohakemisto/pth/?id=465",
+      "corroboration": "https://historia.hel.fi/en/ilmiot/heading-out-to-sea-and-into-the-wide-world/a-tricky-route-from-the-sea-to-the-city",
+      "notes": "Approximate historical georeferencing and archival visual corroboration only; does not supply exact modern raster geometry."
+    },
+    "helsinkiWorldCover": {
+      "title": "ESA WorldCover 10 m 2021 v200 (generalized physical shoreline corroboration)",
+      "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N60E024_Map.tif",
+      "notes": "CC BY 4.0. © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. Not proof of 1780 exact shoreline; archival corroboration and generalized 0.025 map-unit tolerance."
     }
   },
   "landmarks": [
@@ -23695,42 +23706,44 @@
         1779
       ],
       "sources": [
-        "baltic1779"
+        "baltic1779",
+        "helsinkiRecon1780",
+        "helsinkiWorldCover"
       ],
       "confidence": "Period chart-informed existing strategic lane; computed schematic coast geometry, not a documented or georeferenced historical track.",
-      "notes": "Smoothed water-only navigation between historical offshore port approaches on the simplified game coastline. Exact existing legal lane and center-distance gameplay ETA retained; no modern canal or route added. Local water-only geometry revised to the source-based Swedish/Finnish Baltic coast and historic Dalarö approach.",
+      "notes": "Smoothed water-only navigation between historical offshore port approaches on the simplified game coastline. Exact existing legal lane and center-distance gameplay ETA retained; no modern canal or route added. Local water-only geometry revised to the source-based Swedish/Finnish Baltic coast and historic Dalarö approach. Local Helsinki offshore approach and prefix refined; external tail and city-distance ETA unchanged; generalized navigable water, not historical scheduled route.",
       "points": [
         {
-          "x": 957.5,
-          "y": 327.5
+          "x": 954.478899,
+          "y": 328.785225
         },
         {
-          "x": 955.539,
-          "y": 327.892
+          "x": 952.651781,
+          "y": 329.350739
         },
         {
-          "x": 955.6,
-          "y": 328
+          "x": 950.824664,
+          "y": 329.916253
         },
         {
-          "x": 953.578,
-          "y": 328.284
+          "x": 948.997546,
+          "y": 330.481768
         },
         {
-          "x": 951.617,
-          "y": 328.677
+          "x": 947.170429,
+          "y": 331.047282
         },
         {
-          "x": 949.655,
-          "y": 329.069
+          "x": 945.343312,
+          "y": 331.612796
         },
         {
-          "x": 947.694,
-          "y": 329.461
+          "x": 943.516194,
+          "y": 332.17831
         },
         {
-          "x": 945.733,
-          "y": 329.853
+          "x": 942.358097,
+          "y": 332.289155
         },
         {
           "x": 941.2,
@@ -24051,8 +24064,8 @@
       ],
       "referenceControlPoints": [
         {
-          "x": 957.5,
-          "y": 327.5
+          "x": 954.478899,
+          "y": 328.785225
         },
         {
           "x": 787.5,
@@ -28666,14 +28679,16 @@
       "sources": [
         "baltic1779",
         "petersburg1744",
-        "kronstadt1780"
+        "kronstadt1780",
+        "helsinkiRecon1780",
+        "helsinkiWorldCover"
       ],
       "confidence": "Period chart-informed existing strategic lane; computed schematic coast geometry, not a documented or georeferenced historical track.",
-      "notes": "Smoothed water-only navigation through historical offshore approaches on the simplified game coastline. Existing legal lane and center-distance gameplay ETA retained; no modern canal added.",
+      "notes": "Smoothed water-only navigation through historical offshore approaches on the simplified game coastline. Existing legal lane and center-distance gameplay ETA retained; no modern canal added. Local Helsinki offshore approach and prefix refined; external tail and city-distance ETA unchanged; generalized navigable water, not historical scheduled route.",
       "referenceControlPoints": [
         {
-          "x": 957.5,
-          "y": 327.5
+          "x": 954.478899,
+          "y": 328.785225
         },
         {
           "x": 842.5,
@@ -28684,24 +28699,24 @@
       "sampleStep": 2,
       "points": [
         {
-          "x": 957.5,
-          "y": 327.5
+          "x": 954.478899,
+          "y": 328.785225
         },
         {
-          "x": 955.789,
-          "y": 328.526
+          "x": 953.302547,
+          "y": 329.641768
         },
         {
-          "x": 954.079,
-          "y": 329.553
+          "x": 952.126194,
+          "y": 330.49831
         },
         {
-          "x": 952.368,
-          "y": 330.579
+          "x": 951.066463,
+          "y": 331.20954
         },
         {
-          "x": 950.658,
-          "y": 331.605
+          "x": 950.006731,
+          "y": 331.92077
         },
         {
           "x": 948.947,
@@ -29066,14 +29081,16 @@
       "sources": [
         "baltic1779",
         "petersburg1744",
-        "kronstadt1780"
+        "kronstadt1780",
+        "helsinkiRecon1780",
+        "helsinkiWorldCover"
       ],
       "confidence": "Period chart-informed existing strategic lane; computed schematic coast geometry, not a documented or georeferenced historical track.",
-      "notes": "Smoothed water-only navigation through historical offshore approaches on the simplified game coastline. Existing legal lane and center-distance gameplay ETA retained; no modern canal added.",
+      "notes": "Smoothed water-only navigation through historical offshore approaches on the simplified game coastline. Existing legal lane and center-distance gameplay ETA retained; no modern canal added. Local Helsinki offshore approach and prefix refined; external tail and city-distance ETA unchanged; generalized navigable water, not historical scheduled route.",
       "referenceControlPoints": [
         {
-          "x": 957.5,
-          "y": 327.5
+          "x": 954.478899,
+          "y": 328.785225
         },
         {
           "x": 1052.5,
@@ -29084,16 +29101,16 @@
       "sampleStep": 2,
       "points": [
         {
-          "x": 957.5,
-          "y": 327.5
+          "x": 954.478899,
+          "y": 328.785225
         },
         {
-          "x": 959.479,
-          "y": 327.604
+          "x": 957.465266,
+          "y": 328.46115
         },
         {
-          "x": 961.458,
-          "y": 327.708
+          "x": 960.451633,
+          "y": 328.137075
         },
         {
           "x": 963.438,
@@ -37007,30 +37024,32 @@
       ],
       "sources": [
         "baltic1779",
-        "petersburg1744"
+        "petersburg1744",
+        "helsinkiRecon1780",
+        "helsinkiWorldCover"
       ],
       "confidence": "Period chart-informed new strategic lane; computed schematic coast geometry, not a documented or georeferenced historical track.",
-      "notes": "New user-requested Swedish connectivity using existing legal ports and period charts; water-only route, existing center-distance ETA and maritime rules unchanged; no modern canal.",
+      "notes": "New user-requested Swedish connectivity using existing legal ports and period charts; water-only route, existing center-distance ETA and maritime rules unchanged; no modern canal. Local Helsinki offshore approach and prefix refined; external tail and city-distance ETA unchanged; generalized navigable water, not historical scheduled route.",
       "points": [
         {
-          "x": 957.5,
-          "y": 327.5
+          "x": 954.478899,
+          "y": 328.785225
         },
         {
-          "x": 955.78,
-          "y": 328.519
+          "x": 953.337546,
+          "y": 329.606768
         },
         {
-          "x": 954.061,
-          "y": 329.538
+          "x": 952.196194,
+          "y": 330.42831
         },
         {
-          "x": 952.341,
-          "y": 330.557
+          "x": 951.097796,
+          "y": 331.150873
         },
         {
-          "x": 950.621,
-          "y": 331.576
+          "x": 949.999398,
+          "y": 331.873437
         },
         {
           "x": 948.901,
@@ -84907,7 +84926,9 @@
       "sources": [
         "baltic1779",
         "aboPost1749",
-        "turkuPortHistory18c"
+        "turkuPortHistory18c",
+        "helsinkiRecon1780",
+        "helsinkiWorldCover"
       ],
       "sourceYears": [
         1764,
@@ -84916,10 +84937,10 @@
         1780
       ],
       "confidence": "Period-informed strategic navigation within actual source geography; inferred not surveyed itinerary.",
-      "notes": "Uses existing verified port coordinates and geographic coastal waters. Existing center-distance travel ETA unchanged. Strategic water-only offshore archipelago route between Finnish ports under Swedish rule, not a claim of a scheduled eighteenth-century service.",
+      "notes": "Uses existing verified port coordinates and geographic coastal waters. Existing center-distance travel ETA unchanged. Strategic water-only offshore archipelago route between Finnish ports under Swedish rule, not a claim of a scheduled eighteenth-century service. Local Helsinki offshore approach and prefix refined; external tail and city-distance ETA unchanged; generalized navigable water, not historical scheduled route.",
       "sampleStep": 2.4,
       "arcLengthProgress": true,
-      "length": 88.38,
+      "length": 85.153898,
       "points": [
         {
           "x": 886.78,
@@ -85118,20 +85139,20 @@
           "y": 332.3978
         },
         {
-          "x": 951.5467,
-          "y": 331.1733
+          "x": 950.791375,
+          "y": 331.494656
         },
         {
-          "x": 953.5311,
-          "y": 329.9489
+          "x": 952.02055,
+          "y": 330.591513
         },
         {
-          "x": 955.5156,
-          "y": 328.7244
+          "x": 953.249724,
+          "y": 329.688369
         },
         {
-          "x": 957.5,
-          "y": 327.5
+          "x": 954.478899,
+          "y": 328.785225
         }
       ]
     },
@@ -90005,13 +90026,23 @@
       "note": "Schematic offshore approach to historical port, not exact river channel or berth."
     },
     "helsinki": {
-      "x": 957.5,
-      "y": 327.5,
+      "x": 954.478899,
+      "y": 328.785225,
       "validFromYear": 1780,
       "sources": [
-        "baltic1779"
+        "baltic1779",
+        "helsinkiRecon1780",
+        "helsinkiWorldCover"
       ],
-      "note": "Schematic offshore approach to historical port, not exact river channel or berth."
+      "note": "Generalized offshore approach south of historical Helsinki archipelago, corroborated by the 1780–82 reconnaissance map and period harbour history. Not an exact historic berth. Docked position and display use this shared navigable point; province anchor and travel time unchanged.",
+      "historicalGateway": true,
+      "stationaryAtApproach": true,
+      "stationaryWaterBox": {
+        "minX": 953.4,
+        "maxX": 957.2,
+        "minY": 328.5,
+        "maxY": 331.2
+      }
     },
     "marseille": {
       "x": 467.5,

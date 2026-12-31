@@ -1,0 +1,44 @@
+name: Selection switch and pursuit cancellation actual mobile audit
+on:
+  push:
+    branches: [dot/selection-pursuit-audit-263]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  mobile:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Install actual mobile browser
+        run: |
+          timeout 120 npm install --no-save --package-lock=false playwright
+          timeout 600 npx playwright install-deps ${{ matrix.engine }}
+          timeout 240 npx playwright install ${{ matrix.engine }}
+      - name: Real selected unit switching and cancellation
+        env:
+          LOD_ENGINE: ${{ matrix.engine }}
+        run: |
+          set -uo pipefail
+          export LOD_ORIENTATION=landscape; if [ "$LOD_ENGINE" = webkit ]; then export LOD_ORIENTATION=portrait; fi
+          export APPEND_QA_OUT="$RUNNER_TEMP/selection-pursuit/append" NAVAL_TARGET_ENGINE="$LOD_ENGINE" NAVAL_TARGET_ORIENTATION="$LOD_ORIENTATION" NAVAL_TARGET_QA_OUT="$RUNNER_TEMP/selection-pursuit/pursuit"
+          mkdir -p "$RUNNER_TEMP/selection-pursuit"
+          failed=0
+          if timeout 360 node scripts/active-target-browser-qa.cjs > "$RUNNER_TEMP/selection-pursuit/append.log" 2>&1; then echo "PASS selection switching and route drafts"; else echo "FAIL selection switching"; tail -45 "$RUNNER_TEMP/selection-pursuit/append.log"; failed=1; fi
+          if timeout 420 node scripts/naval-visible-contact-browser-qa.cjs > "$RUNNER_TEMP/selection-pursuit/pursuit.log" 2>&1; then echo "PASS pursuit and cancellation"; else echo "FAIL pursuit or cancellation"; tail -45 "$RUNNER_TEMP/selection-pursuit/pursuit.log"; failed=1; fi
+          exit "$failed"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: selection-pursuit-${{ matrix.engine }}
+          path: ${{ runner.temp }}/selection-pursuit

@@ -1,7 +1,7 @@
 name: Special unit actions actual mobile audit
 on:
   push:
-    branches: [dot/initial-naval-target-262]
+    branches: [dot/initial-naval-target-262, dot/map-label-readability-263]
   workflow_dispatch:
 permissions:
   contents: read

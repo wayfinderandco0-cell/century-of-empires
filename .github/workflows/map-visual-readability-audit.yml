@@ -1,7 +1,7 @@
 name: Map visual readability audit in actual mobile
 on:
   push:
-    branches: [dot/map-readability-audit-263]
+    branches: [dot/map-readability-audit-263, dot/map-label-readability-263]
   workflow_dispatch:
 permissions:
   contents: read

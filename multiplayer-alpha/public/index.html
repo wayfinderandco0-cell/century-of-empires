@@ -495,7 +495,7 @@ function layoutProvinceLabelsFrame(){
  for(const e of measurable){if(e.unit)continue;const bounds=e.t.getBBox();if(!(bounds.width>0&&bounds.height>0))continue;e.unit={w:bounds.width/e.fontSize,h:bounds.height/e.fontSize,top:(bounds.y-e.y)/e.fontSize,left:(bounds.x-e.x)/e.fontSize};e.cache[e.mode]=e.unit;provinceLabelMetrics.set(e.t,e.cache);}
  for(const e of measurable){const {t,x,y,id,important,capital,fontSize,unit}=e;if(!unit){t.style.display='none';continue;}const w=unit.w*fontSize,h=unit.h*fontSize,top=unit.top*fontSize,left=unit.left*fontSize;
   const slots=[[7,3,'start'],[-7,3,'end'],[0,-7,'middle'],[0,13,'middle'],[11,-7,'start'],[-11,-7,'end'],[11,13,'start'],[-11,13,'end']];
-  if(detail||important)for(const r of [18,27,39,53,68,87,108])slots.push([r,3,'start'],[-r,3,'end'],[0,-r,'middle'],[0,r,'middle'],[r,-r*.6,'start'],[-r,-r*.6,'end'],[r,r*.6,'start'],[-r,r*.6,'end']);
+  const offsets=detail||important?[18,27,39,53,68,87,108]:!overview&&(capital||cam.w<=360)?[18,27,39,53]:[];for(const r of offsets)slots.push([r,3,'start'],[-r,3,'end'],[0,-r,'middle'],[0,r,'middle'],[r,-r*.6,'start'],[-r,-r*.6,'end'],[r,r*.6,'start'],[-r,r*.6,'end']);
   let best=null;for(const [dx,dy,anchor] of slots){let bx=x+dx/px,by=y+dy/px;const l0=left-(anchor==='middle'?w/2:anchor==='end'?w:0);let l=bx+l0,tt=by+top;
    if(l<map.l)bx+=map.l-l;if(l+w>map.r)bx-=l+w-map.r;if(tt<map.t)by+=map.t-tt;if(tt+h>map.b)by-=tt+h-map.b;
    l=bx+l0;tt=by+top;const box={l:l-pad,r:l+w+pad,t:tt-pad,b:tt+h+pad};const conflict=placed.reduce((n,q)=>n+overlap(box,q),0)*30+reserved.reduce((n,q)=>n+overlap(box,q),0)*3;

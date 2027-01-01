@@ -1,0 +1,40 @@
+name: Cached baked period map actual mobile parity preview
+on:
+  push:
+    branches: [dot/atlas-period-baked-jan1]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  mobile:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Validate exact color, opacity and source file hashes
+        run: |
+          python -m pip install --quiet --disable-pip-version-check pillow numpy
+          python scripts/verify-period-baked.py
+      - name: Actual mobile browser
+        run: |
+          npm install --no-save --package-lock=false playwright
+          timeout 600 npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Actual V6 runtime-filter versus baked same-camera period atlas
+        env:
+          WOODLAND_QA_ENGINE: ${{ matrix.engine }}
+          WOODLAND_QA_OUT: ${{ runner.temp }}/baked
+        run: node scripts/atlas-period-baked-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() }}
+        with:
+          name: period-baked-preview-${{ matrix.engine }}
+          path: ${{ runner.temp }}/baked

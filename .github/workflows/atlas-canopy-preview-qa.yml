@@ -1,0 +1,36 @@
+name: Atlas painted canopy visual preview
+on:
+  push:
+    branches: [dot/atlas-canopy-jan1]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  mobile:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    timeout-minutes: 18
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Actual mobile browser
+        run: |
+          npm install --no-save --package-lock=false playwright
+          timeout 600 npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Compare exact #286 woodland icons against shaded organic canopy
+        env:
+          WOODLAND_QA_ENGINE: ${{ matrix.engine }}
+          WOODLAND_QA_OUT: ${{ runner.temp }}/canopy
+        run: node scripts/atlas-woodland-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() }}
+        with:
+          name: canopy-preview-${{ matrix.engine }}
+          path: ${{ runner.temp }}/canopy

@@ -1061,6 +1061,92 @@ function aiMobilizeCapitalSurplus(nation,observation,visible,land){
  land.orderedArmies.add(pick.a.id);
  return land.command({action:'march',army:mobile.id,destination:pick.t.id,attack:pick.t.attack});
 }
+// A sustained visible occupied homeland objective is a campaign, not a
+// reflex attack. Gather a credible reserve-aware force with ordinary orders.
+function aiHomeFoothold(nation,day,observation,visible,knownArmies,land,strategicPlan,doctrine){
+ if(humanControlsNation(nation)||game.supplyShortages?.[nation]||game.provinces[CAPITALS[nation]]?.controller!==nation)return null;
+ const id=strategicPlan?.objective,p=game.provinces[id],enemy=p?.controller;
+ if(!id||!p||p.owner!==nation||enemy===nation||!visible.has(id)||game.battles?.[id]||land.destinations.has(id)||!nationWars(nation,enemy)||allied(nation,enemy)||protectedTreaty(nation,enemy))return null;
+ const review=game.aiWarReviews?.[aiWarKey(nation,enemy)];
+ if(!review||day-review.lastActivityDay<3)return null;
+ // Do not divert resources or troops from a direct or unrelated emergency.
+ if(aiLandNeeds(nation,observation).some(t=>t.direct||t.sources.some(s=>s!==id)))return null;
+ const known=knownArmies(),defenders=known.filter(a=>a.location===id&&a.troops>0&&nationWars(nation,a.nation));
+ if(!defenders.length||defenders.some(a=>!['stationed','routed'].includes(a.status)||allied(nation,a.nation)||protectedTreaty(nation,a.nation)))return null;
+ const fronts=landTravelNeighbors(id).filter(x=>game.provinces[x]?.controller===nation&&game.provinces[x]?.owner===nation&&x!==CAPITALS[nation]&&!game.battles?.[x]&&!observation.threats.some(t=>t.id===x&&(t.direct||t.sources.some(s=>s!==id))));
+ if(!fronts.length)return null;
+ const resistance=defenders.reduce((v,a)=>v+aiLandDefensePower(a),0)*terrainDefense(id)*(1+(p.fort||0)*.25);
+ const required=resistance*Math.max(1.5,doctrine.ratio)+8;
+ const units=Object.values(game.armies).filter(a=>a.nation===nation),home=units.filter(a=>a.status==='stationed'&&game.provinces[a.location]?.controller===nation);
+ const total=home.reduce((v,a)=>v+a.troops,0),reserve=Math.max(12,Math.ceil(units.reduce((v,a)=>v+a.troops,0)*doctrine.reserve));
+ const ready=home.filter(a=>a.troops>=8&&a.morale>=75&&!a.route?.length&&!a.fieldRetreat&&!a.routedWithdrawal&&!a.battleJoin&&!a.allyDefenseSupport&&!a.targetPursuit&&!a.transfer&&!(a.transferUntil>Date.now())&&!a.bombardTarget&&!a.supportTarget&&!land.orderedArmies.has(a.id)&&!game.battles?.[a.location]);
+ const attacks=ready.filter(a=>fronts.includes(a.location)&&land.canDispatch({action:'march',army:a.id,destination:id,attack:true})).map(a=>({a,attack:aiLandAttackPower(a),stage:a.location,front:true}));
+ // Only existing legal own roads and surplus donors free of other front
+ // threats can prepare at our staging area. No distant enemy private plans.
+ const donors=[];
+ for(const a of ready.filter(a=>!fronts.includes(a.location)&&!observation.threats.some(t=>t.id===a.location)&&(a.location===CAPITALS[nation]||!landTravelNeighbors(a.location).some(x=>nationWars(nation,game.provinces[x]?.controller)&&x!==id)))){
+  // Rear, including a genuine whole surplus at the capital. Leave all
+  // normal reserve checks in force; a partial split is unnecessary here.
+  const options=fronts.map(stage=>{const route=aiScopedLandRoute(nation,a.location,stage,false);return route&&route.every(x=>game.provinces[x]?.controller===nation)&&land.canDispatch({action:'march',army:a.id,destination:stage,attack:false})?{stage,eta:aiLandEta(nation,a,route,visible)}:null;}).filter(Boolean).sort((a,b)=>a.eta-b.eta||a.stage.localeCompare(b.stage));
+  if(options.length)donors.push({a,attack:aiLandAttackPower(a),...options[0],front:false});
+ }
+ const potential=[...attacks,...donors];
+ // Compute optimistic upper bound only for deciding whether to rebuild
+ // sustainable capacity, never for authorizing a march.
+ let budget=Math.max(0,total-reserve),upper=0;for(const x of potential.slice().sort((a,b)=>b.attack/b.a.troops-a.attack/a.a.troops||a.a.id.localeCompare(b.a.id))){const n=Math.min(budget,x.a.troops);upper+=x.attack*n/x.a.troops;budget-=n;if(budget<=0)break;}
+ return {id,fronts,required,attacks,donors,total,reserve,shortfall:Math.max(0,required-upper)};
+}
+function aiPickHomeMuster(options,required,legal){
+ const sorted=options.slice().sort((x,y)=>y.attack-x.attack||Number(y.front)-Number(x.front)||x.a.id.localeCompare(y.a.id)).slice(0,12);
+ // Restrict the home campaign to a small group. Search a bounded shortlist,
+ // not every army in the world. A candidate must satisfy combined reserves.
+ let checks=0;const maxChecks=256;
+ for(let size=2;size<=6&&checks<maxChecks;size++){
+  const search=(at,group,power)=>{
+   if(checks>=maxChecks)return null;
+   if(group.length===size){if(power<required)return null;checks++;return legal(group)?group:null;}
+   const n=size-group.length;if(sorted.length-at<n||power+sorted.slice(at,at+n).reduce((v,x)=>v+x.attack,0)<required)return null;
+   for(let i=at;i<=sorted.length-n&&checks<maxChecks;i++){const r=search(i+1,[...group,sorted[i]],power+sorted[i].attack);if(r)return r;}
+   return null;
+  };
+  const found=search(0,[],0);if(found)return found;
+ }
+ return [];
+}
+function aiCoordinateHomeMuster(nation,muster,land){
+ if(!muster)return false;
+ const {id,attacks,donors,required,total,reserve}=muster;
+ // Existing one-army assaults remain responsible for clearly sufficient
+ // solitary formations; this function is specifically group preparation.
+ if(attacks.some(x=>x.attack>=required&&total-x.a.troops>=reserve))return false;
+ const attackMsg=group=>({action:new Set(group.map(x=>x.a.location)).size===1?'march_group':'march_sync',armies:group.map(x=>x.a.id),destination:id,attack:true});
+ const legal=group=>{
+  if(total-group.reduce((v,x)=>v+x.a.troops,0)<reserve)return false;
+  const fronts=group.filter(x=>x.front);
+  if(fronts.length&&!land.canDispatch(attackMsg(fronts)))return false;
+  for(const origin of new Set(group.filter(x=>!x.front).map(x=>x.a.location))){
+   const leaving=group.filter(x=>!x.front&&x.a.location===origin);
+   // A cohort from one rear origin must depart legally together; cannot
+   // accumulate individually permissible deployments beyond the reserve.
+   if(new Set(leaving.map(x=>x.stage)).size!==1)return false;
+   if(!land.canDispatch({action:'march_group',armies:leaving.map(x=>x.a.id),destination:leaving[0].stage,attack:false}))return false;
+  }
+  return true;
+ };
+ const actual=aiPickHomeMuster(attacks,required,legal);
+ if(actual.length>=2&&land.command(attackMsg(actual)))return true;
+ // Only stage when a presently real viable cohort exists, not because of
+ // hypothetical future recruit payments. A subsequent day reassesses odds.
+ const pending=new Set(Object.values(game.armies).filter(a=>a.nation===nation&&a.status==='marching'&&a.route?.length&&!a.pausedAt).map(a=>a.route.at(-1)));
+ const potential=aiPickHomeMuster([...attacks,...donors.filter(x=>!pending.has(x.stage))],required,legal);
+ if(!potential.length)return false;
+ const donor=potential.filter(x=>!x.front).sort((x,y)=>x.eta-y.eta||y.attack-x.attack||x.a.id.localeCompare(y.a.id))[0];
+ if(!donor||!land.command({action:'march',army:donor.a.id,destination:donor.stage,attack:false}))return false;
+ // Do not strip a promised cohort in the same daily pass. Next day and
+ // tactical emergencies may reconsider, and a completed group is rechecked.
+ for(const x of potential.filter(x=>x.front))land.orderedArmies.add(x.a.id);
+ return true;
+}
 // A maritime war opens only after real troops have loaded and the normal
 // sail order has committed an observed viable landing route. Timed loading
 // itself occurs at peace, and a plan is revalidated from saved state.
@@ -1545,6 +1631,7 @@ function aiTurn(day){
  // Emergency homeland defense: protect visible threats before reclaiming lost territory.
  if(atWar){
  aiCoordinateDefense(nation,landObservation,visible,land);
+ aiCoordinateHomeMuster(nation,aiHomeFoothold(nation,day,landObservation,visible,knownArmies,land,strategicPlan,doctrine),land);
  const occupied=WORLD.regions.filter(p=>p.owner===nation&&nationWars(nation,game.provinces[p.id]?.controller));
  const enemies=knownArmies().filter(e=>nationWars(nation,e.nation)&&!allied(nation,e.nation));
  const committed=land.destinations;
@@ -2636,6 +2723,30 @@ const server=http.createServer(async(req,res)=>{
    if(req.headers['if-none-match']===etag){res.writeHead(304,{'etag':etag,'cache-control':'no-cache'});res.end();return;}
    res.writeHead(200,headers);res.end(req.method==='HEAD'?undefined:data);
   }catch(e){respond(res,404,{error:'Portrait asset unavailable'})}return;
+ }
+ // Content-versioned original canopy tiles are fetched only by detailed atlas rendering.
+ if(['GET','HEAD'].includes(req.method)&&p.startsWith('/assets/map/woodland-canopy-')){
+  const canopy={"/assets/map/woodland-canopy-2-0-1780.webp":"afb71162ba032c3bac0a2e8ff532da4b0c104b40c54530da539d0fbe2f48311d","/assets/map/woodland-canopy-3-0-1780.webp":"802eb8bfadb91663a68275670ad98c6f1fa82607905c675e4a78928ae6092d59","/assets/map/woodland-canopy-4-0-1780.webp":"f40907bfc3cfcd71b11cd01d28225e6c82ec385b9fe8c817e8ab5c5aed379084","/assets/map/woodland-canopy-5-0-1780.webp":"e734c209cc2c20366da50200a40f9acaa988c131fd2d48e5e4914cc247bef872","/assets/map/woodland-canopy-1-1-1780.webp":"6a6c33a20581fcefe2d06691df31d1c2e5ca838f5d53b1a76b51a6d31b0aa63f","/assets/map/woodland-canopy-2-1-1780.webp":"76b8e6fe4432c69ea3227070cb3ba2ab1efd7b25c874eeb09f1d5fa95e3e3663","/assets/map/woodland-canopy-3-1-1780.webp":"ec4e43406cff61b2970a4b99b9e861a411cb42dfd0f3cc27b7f1970dc0be5a8d","/assets/map/woodland-canopy-4-1-1780.webp":"cddec8a647ddd63aee83e6d46c690d5cf06ac88afcfb91fee5f0e33a27a91aa9","/assets/map/woodland-canopy-5-1-1780.webp":"d9da1622d6fd7bb47b54b8b41961f245928f3b2a6ad5aeb92241bdf7aa090b8e","/assets/map/woodland-canopy-1-2-1780.webp":"fbf2b6b08fa107cded064d89a76463e419d7489c01f260b85ff530eb33e44ecf","/assets/map/woodland-canopy-2-2-1780.webp":"75562ab9b0eda9ca17993c2426de929aa42237628fe33a1cae9c4617360a2ed9","/assets/map/woodland-canopy-3-2-1780.webp":"0f57e98c13d9314fa478923b5ced965f6d7e5d42802add8ebccbbd50397676b7","/assets/map/woodland-canopy-4-2-1780.webp":"402161572501c8fc97a425bbd1e66e57aeb0f5d8ef4d0fee5ef95a8509f40322","/assets/map/woodland-canopy-5-2-1780.webp":"4d766e0aae8da1db12c805e908e452b001ebc1e163652e17e41916831f97f2a8","/assets/map/woodland-canopy-3-3-1780.webp":"60cb5aeb7a1b0c44a0e4d306c43c0fd8b22ac7ab44ee2406eb03ad773aa6f8f0","/assets/map/woodland-canopy-4-3-1780.webp":"3dc855f2c1ed2c45aa5ab4941f6443dd19fa1eb4666f9894100209bff5522ec2","/assets/map/woodland-canopy-5-3-1780.webp":"ea7e989d6828479e09b9386fbcf0bda3de60837a5bdb77b275715e5e8479f030","/assets/map/woodland-canopy-5-4-1780.webp":"3677adeb61fc9f87b09d8a3454280879e5014ba98dc3c572e8921aa4837bcff6"};
+  const digest=canopy[p];if(!digest){respond(res,404,{error:'Map canopy unavailable'});return;}
+  try{const data=fs.readFileSync(path.join(__dirname,'public',p.slice(1))),etag='"'+digest+'"',cache=url.searchParams.get('v')===digest?'public,max-age=31536000,immutable':'no-cache';if(req.headers['if-none-match']===etag){res.writeHead(304,{'etag':etag,'cache-control':cache});res.end();return;}
+   res.writeHead(200,{'content-type':'image/webp','content-length':data.length,'cache-control':cache,etag,'x-content-type-options':'nosniff'});res.end(req.method==='HEAD'?undefined:data);
+  }catch(e){respond(res,404,{error:'Map canopy unavailable'})}return;
+ }
+ // Content-versioned pictorial grove tiles are fetched only by detailed atlas rendering.
+ if(['GET','HEAD'].includes(req.method)&&p.startsWith('/assets/map/woodland-groves-')){
+  const canopy={"/assets/map/woodland-groves-2-0-1780.webp":"9abe02ab662ba5429d197277db2c5a6dde11ceb6e35e9b77b78d0c6087443a21","/assets/map/woodland-groves-3-0-1780.webp":"1d91a2b5862ad8c475b682fff20cc1108fd4e9c43dd33af3f82a5dba2b5ae4db","/assets/map/woodland-groves-4-0-1780.webp":"f509807c428885578c1cf97de964d81c90d4d73f2a75f01c9c4e6de7f9601cf2","/assets/map/woodland-groves-5-0-1780.webp":"53ea3d42609459a87965834d67cb01fb3fb88d5332aa8fd3b0fc01198c4db87c","/assets/map/woodland-groves-2-1-1780.webp":"4528baceaa858a5cc81fac750ed8630ddca0b7d4ad7cedd6278e662d3c71917d","/assets/map/woodland-groves-3-1-1780.webp":"05ff819bf4680159a2ab8df6ac921770b100a595f3a25e81decded40b07c6fba","/assets/map/woodland-groves-4-1-1780.webp":"2f4ce2da7a7b96c752a9c740f529b0c5864b71a1199bf1b584813bf2ae550ede","/assets/map/woodland-groves-5-1-1780.webp":"e6c332dc63ea0a07bba87ef0f7a5798892ac105e25da50633b4faf39a77214fc","/assets/map/woodland-groves-2-2-1780.webp":"168c677ca7c9ca488277fe1fe407ed1a33d12632bda20fd412f8d860ef6e89c8","/assets/map/woodland-groves-3-2-1780.webp":"bbba72ac2bf0db39d528a9c6387ddb2961e0d5d12035d119c4903f09b1987df1","/assets/map/woodland-groves-4-2-1780.webp":"7b58af3546cb4c27e098634cbc1d5dc43152d7b9bb2cfe7bf0202bfb7a738562","/assets/map/woodland-groves-5-2-1780.webp":"bcbd0d4fd6d54dc374980e7f62b160c4cbab7b69be08c2f429b32d3be0b3f78a","/assets/map/woodland-groves-3-3-1780.webp":"5b5bf5089c11926b24978b7526eafa13962fdfce3e102a414f0c7e9e251683ad","/assets/map/woodland-groves-4-3-1780.webp":"342b2c0690c9cdfc6d5e2b6d59b811bb3ed4a514b44c775b44ed4194eba15d54","/assets/map/woodland-groves-5-3-1780.webp":"834206bd3d838f4ffb9bbf64872f3591a64ca04599fbd3cc4e4341ecdf0541da","/assets/map/woodland-groves-5-4-1780.webp":"85dcce2c2be5edfe56ed24f4d5d2efb34a2320b8282362f8c936d3a8effbb610"};
+  const digest=canopy[p];if(!digest){respond(res,404,{error:'Map grove unavailable'});return;}
+  try{const data=fs.readFileSync(path.join(__dirname,'public',p.slice(1))),etag='"'+digest+'"',cache=url.searchParams.get('v')===digest?'public,max-age=31536000,immutable':'no-cache';if(req.headers['if-none-match']===etag){res.writeHead(304,{'etag':etag,'cache-control':cache});res.end();return;}
+   res.writeHead(200,{'content-type':'image/webp','content-length':data.length,'cache-control':cache,etag,'x-content-type-options':'nosniff'});res.end(req.method==='HEAD'?undefined:data);
+  }catch(e){respond(res,404,{error:'Map grove unavailable'})}return;
+ }
+ // Content-versioned baked period atlas pigments are fetched only by detailed atlas rendering.
+ if(['GET','HEAD'].includes(req.method)&&p.startsWith('/assets/map/period-baked-')){
+  const canopy={"/assets/map/period-baked-atlas-relief-1780.webp":"d23b96334f989a49ca237f25952070ee5296ebf5521773976a52545a886b155d","/assets/map/period-baked-north-scandinavia-context.webp":"ce5e0e57dc3ab0bb120df92e3984195c491b8944f9580cd0050e345736e7c109","/assets/map/period-baked-scotland-relief-pilot.webp":"7a0cec51e67cc54e6dcc41a7f8cfbcc6e5975e1b7fab0a0ca2abb09161178f22","/assets/map/period-baked-iceland-relief-1780.webp":"5a50638288d3090f1bbec34301f25025ad49f0937945772edf0120f69c51b0db","/assets/map/period-baked-faroe-relief-1780.webp":"f051c0542c317a3be71af6330a8264924b8902e36b17c2bbaa9b25856757189c","/assets/map/period-baked-iberian-continuous-west-1780.webp":"11c13ce5b91f0092709d18db1ed30f068daf2c377920a1b05de302bd28e5d032","/assets/map/period-baked-alpine-corridor-relief-1780.webp":"d43772d0cf2add5acd279f1f12e1fb11de6de81fc917c7d417b89aa9071ffbdd","/assets/map/period-baked-bohemian-moravian-highlands-1780.webp":"ca7eb2681fed392d952c64415eb0c26e24339bf1cbd5cd4e7b059f8c1441fd63","/assets/map/period-baked-carpathian-danube-relief-1780.webp":"5441e5b2cbdbf10116c5e6ab5749ef6e2aa6b432662ca5a15b8e9a0b76552185","/assets/map/period-baked-maghreb-atlas-relief-1780.webp":"e83a86723dff1a731a9f2b14de77b5bdefa54143e94c615f451ccffd6e76b4d0","/assets/map/period-baked-iberian-continuous-central-1780.webp":"7368a8abd2bbc25191bd50de9d6e7a697694e8cafd2def7eacc034e8c7031ba2","/assets/map/period-baked-nordic-baltic-relief-11-1780.webp":"3d0bcc4fc88860c6919a921b54572ab418fd8d6811a6bb243674daf279d01d0c","/assets/map/period-baked-nordic-baltic-relief-12-1780.webp":"16d1961aacd4d7c43d21c8465fd0f29f0c1f49582c384afa16d7a7c0fe7839ac","/assets/map/period-baked-nordic-baltic-relief-13-1780.webp":"7656aa2e982cae33e34ff6fe04d002eb01c1292a99b85f73f33704b6aa527ffa","/assets/map/period-baked-nordic-baltic-relief-21-1780.webp":"2bcdc313b16f352c962bab4e84e15a11adddde9e916f231462bef526cd9c6cc9","/assets/map/period-baked-nordic-baltic-relief-22-1780.webp":"4361f1b9f1d0bfff696c90aed723f66b4b559c8da2bb02a5e806f08e8795bee7","/assets/map/period-baked-nordic-baltic-relief-23-1780.webp":"95c33e34653af66b5068a3900aa186d3147be71522129f0bf40337bc6e084913","/assets/map/period-baked-western-europe-relief-11-1780.webp":"5f526ba542abf4a3a9e7625c7edf6b143ecdfeb5088bae5988ade0b7309ae116","/assets/map/period-baked-western-europe-relief-12-1780.webp":"76059f43afa2a1d5ed25400b2964d3c4183f8b1861c62701ec17a514c96cead1","/assets/map/period-baked-western-europe-relief-13-1780.webp":"0db4cad073d8cbe76c3799be16605d459f94ac45ebc268dc32f8af0d279bd5dc","/assets/map/period-baked-western-europe-relief-21-1780.webp":"97be02c84829264d268e61bad1c99be88432f7df96e4919ef671dabffe1f141d","/assets/map/period-baked-western-europe-relief-22-1780.webp":"ee4b702361aba296ad8b380b4fdcfed5e741e72b1f32c8da0d71ed286e794488","/assets/map/period-baked-western-europe-relief-23-1780.webp":"cb691cf6c4db8f4ae36b4189a55ce282000155b79c7850aadf2be1ccf2cf9bef","/assets/map/period-baked-central-eastern-relief-northwest-russia-1780.webp":"6c648dbfdb4ac1bcbc49d3c65b4bedac548002bd85ec138c7389a21576e047e8","/assets/map/period-baked-central-eastern-relief-northeast-russia-1780.webp":"298da81cb53eb106de2dcc6e231128c37ec7601fb1f4d0a64b6941d54f08e36d","/assets/map/period-baked-central-eastern-relief-upper-volga-1780.webp":"d1befb9df4a032cfaad4f1b129d7357edcd2b665ec73800133280ba658fd5546","/assets/map/period-baked-central-eastern-relief-east-russia-1780.webp":"9383f7d7393825b7beffae68f2c4ef0d7c6237bc6424bfb96e780a3416ce392f","/assets/map/period-baked-central-eastern-relief-north-germany-1780.webp":"fea4f3fa52e78b9f443a2e37e1857284f40cacc7d93b249f63c240d743cbfe9c","/assets/map/period-baked-central-eastern-relief-north-poland-1780.webp":"78a8925965270baa34546d64d2520da756a8653943637a93e46539febc02d9e2","/assets/map/period-baked-central-eastern-relief-central-germany-1780.webp":"9bdee5b46c4a7780a126c3eda909976b0eed6599d93e93982ea704c9df2ea9c8","/assets/map/period-baked-central-eastern-relief-southern-poland-1780.webp":"57a839965d8b4b92adba4b7e418424d4147d25209f948fe44ab487b60a652da1","/assets/map/period-baked-central-eastern-relief-western-ukraine-1780.webp":"23d242bd8e4b8182f12bf7b3c5ea4d2cdd38a69521ec1ddf650df613d98556fc","/assets/map/period-baked-central-eastern-relief-eastern-ukraine-1780.webp":"a9a494563f7c8756170a3b29a9a511313c4ffb1a025b86ee183226665ded36b7","/assets/map/period-baked-central-eastern-relief-italy-1780.webp":"bc7e59febe5c8b1d03e15f0ab3bf02f77b5c19abdb2fe4a3340ee952a6191876","/assets/map/period-baked-central-eastern-relief-upper-adriatic-1780.webp":"c4ddd3f8ad6870f99e7089d8a671042a0ad43f1fad066bb375341cba19600b0d","/assets/map/period-baked-central-eastern-relief-balkans-1780.webp":"28fe62a127daef01577fdd92add2f99f0239ff0222c0ff71867c5edea3bc1d0b","/assets/map/period-baked-central-eastern-relief-greece-1780.webp":"9377b10101139951bffb2dea9c45e8cf1313c85e456f670ab5a0262f044edaba","/assets/map/period-baked-central-eastern-relief-southern-adriatic-1780.webp":"2bd48af6a523ebc524810d6cba7e7a140b5d64c2e79c3bf58e12ea14a0e982b5","/assets/map/period-baked-central-eastern-relief-western-anatolia-1780.webp":"0bc161522c6b8ed8cfb3feced848cb30a7211b985a8d703ab9d057db712dde6f","/assets/map/period-baked-central-eastern-relief-eastern-anatolia-1780.webp":"2b0741d902e0a44dd63ec90fb7762ebcd4f53cdf8c131a7890269affb68faa6a","/assets/map/period-baked-central-eastern-relief-southwestern-europe-1780.webp":"e1528fff00ef8c20d9fd551580838c2e7b7fd67e8cc926034a816b6cf8776985","/assets/map/period-baked-donegal-relief-gap-1780.webp":"b0c2afdd4232518a460c4a0975405fd5302991ab9d2b9c6fae6a37506ab2d7d8","/assets/map/period-baked-eastern-britain-relief-gap-1780.webp":"3c79feb40bcf65069a6ea70c04642964f8f7fca928eccc9fcf19e5df21d47c82","/assets/map/period-baked-woodland-groves-2-0-1780.webp":"192212e4e93e0a19dcc3e49b60d8168bb2fc6f76d35e0c86c4726686fc8ad745","/assets/map/period-baked-woodland-groves-3-0-1780.webp":"56af01b8f1205c17274b31df23061b5914cc3a87a695845601ad5689d0547cdf","/assets/map/period-baked-woodland-groves-4-0-1780.webp":"5ea945dec32a6b8784742f060968ff83c363f2336f2d5fb4ce334f70b14f48c6","/assets/map/period-baked-woodland-groves-5-0-1780.webp":"06799892c313b0c80d02de467342cb8178e132517d5dd550ebd0431ee6f1ed3f","/assets/map/period-baked-woodland-groves-2-1-1780.webp":"0b8174482b1e8ab024d52403d5becba3b1e941afc66ae28ea7498f45cbab0fd8","/assets/map/period-baked-woodland-groves-3-1-1780.webp":"acffd355121bcb332415ee824cb8a47fcd4da46fc538f7b821e161951cd900a1","/assets/map/period-baked-woodland-groves-4-1-1780.webp":"55c51b3bdb58d7ee006b9e6ebb13fb0070e8cdb915ab3674595f98f93e4308a5","/assets/map/period-baked-woodland-groves-5-1-1780.webp":"395f83d1019929bf2718f4907a87de2ee9f1040ed866a8a2e1b44ded3cc4fd0c","/assets/map/period-baked-woodland-groves-2-2-1780.webp":"5bc5ca468dc66f141bbbcf47effb26e015b8f506272afdf30545857666022657","/assets/map/period-baked-woodland-groves-3-2-1780.webp":"80ddcb891931ed7063e643bd95c719c51047c182086f2cf4763dad28100d22bd","/assets/map/period-baked-woodland-groves-4-2-1780.webp":"748ada69d03a652b3fa3b2a27f0171f8356840dc31496ac64eec2d82fd76fefe","/assets/map/period-baked-woodland-groves-5-2-1780.webp":"5a6d13c91a0d72d28c9b9983d30ed804c451a982067b68f27e97348237d5978e","/assets/map/period-baked-woodland-groves-3-3-1780.webp":"16b73e6c9fe391bbfb8d380239f99a9c0a8b36079bda3f1f2b2d60f7a2401bba","/assets/map/period-baked-woodland-groves-4-3-1780.webp":"ed68a53de6f19207ee0010ba9cf36d2bcda81937b7961eb758422bb7cb04b5ea","/assets/map/period-baked-woodland-groves-5-3-1780.webp":"eb314dbdef633816551ffe5b6fe4c7dc67c743f88e3ee8c8b2c0d1515ecf7fec","/assets/map/period-baked-woodland-groves-5-4-1780.webp":"ba7853ea4b43fa03d5c1a7ff17c46ab484cd0f7a31724e57028e7f9d7062c6bf"};
+  const digest=canopy[p];if(!digest){respond(res,404,{error:'Map period art unavailable'});return;}
+  try{const data=fs.readFileSync(path.join(__dirname,'public',p.slice(1))),etag='"'+digest+'"',cache=url.searchParams.get('v')===digest.slice(0,16)?'public,max-age=31536000,immutable':'no-cache';if(req.headers['if-none-match']===etag){res.writeHead(304,{'etag':etag,'cache-control':cache});res.end();return;}
+   res.writeHead(200,{'content-type':'image/webp','content-length':data.length,'cache-control':cache,etag,'x-content-type-options':'nosniff'});res.end(req.method==='HEAD'?undefined:data);
+  }catch(e){respond(res,404,{error:'Map period art unavailable'})}return;
  }
  if(['GET','HEAD'].includes(req.method)&&['/assets/map/atlas-relief-1780.webp','/assets/map/scotland-relief-pilot.webp','/assets/map/douro-upland-relief-1780.webp','/assets/map/alpine-corridor-relief-1780.webp','/assets/map/bohemian-moravian-highlands-1780.webp','/assets/map/carpathian-danube-relief-1780.webp','/assets/map/maghreb-atlas-relief-1780.webp','/assets/map/iberian-central-uplands-1780.webp','/assets/map/iberian-continuous-west-1780.webp','/assets/map/iberian-continuous-central-1780.webp','/assets/map/donegal-relief-gap-1780.webp','/assets/map/eastern-britain-relief-gap-1780.webp','/assets/map/nordic-baltic-relief-11-1780.webp','/assets/map/nordic-baltic-relief-12-1780.webp','/assets/map/nordic-baltic-relief-13-1780.webp','/assets/map/nordic-baltic-relief-21-1780.webp','/assets/map/nordic-baltic-relief-22-1780.webp','/assets/map/nordic-baltic-relief-23-1780.webp','/assets/map/western-europe-relief-11-1780.webp','/assets/map/western-europe-relief-12-1780.webp','/assets/map/western-europe-relief-13-1780.webp','/assets/map/western-europe-relief-21-1780.webp','/assets/map/western-europe-relief-22-1780.webp','/assets/map/western-europe-relief-23-1780.webp','/assets/map/central-eastern-relief-northwest-russia-1780.webp','/assets/map/central-eastern-relief-northeast-russia-1780.webp','/assets/map/central-eastern-relief-upper-volga-1780.webp','/assets/map/central-eastern-relief-east-russia-1780.webp','/assets/map/central-eastern-relief-north-germany-1780.webp','/assets/map/central-eastern-relief-north-poland-1780.webp','/assets/map/central-eastern-relief-central-germany-1780.webp','/assets/map/central-eastern-relief-southern-poland-1780.webp','/assets/map/central-eastern-relief-western-ukraine-1780.webp','/assets/map/central-eastern-relief-eastern-ukraine-1780.webp','/assets/map/central-eastern-relief-italy-1780.webp','/assets/map/central-eastern-relief-upper-adriatic-1780.webp','/assets/map/central-eastern-relief-balkans-1780.webp','/assets/map/central-eastern-relief-greece-1780.webp','/assets/map/central-eastern-relief-southern-adriatic-1780.webp','/assets/map/central-eastern-relief-western-anatolia-1780.webp','/assets/map/central-eastern-relief-eastern-anatolia-1780.webp','/assets/map/central-eastern-relief-southwestern-europe-1780.webp','/assets/map/north-scandinavia-context.webp','/assets/map/iceland-relief-1780.webp','/assets/map/faroe-relief-1780.webp'].includes(p)){
   try{const data=fs.readFileSync(path.join(__dirname,'public',p.slice(1)));const etag='\"'+crypto.createHash('sha256').update(data).digest('hex')+'\"';if(req.headers['if-none-match']===etag){res.writeHead(304,{'etag':etag,'cache-control':'public,max-age=3600'});res.end();return;}res.writeHead(200,{'content-type':'image/webp','content-length':data.length,'cache-control':'public,max-age=3600','etag':etag,'x-content-type-options':'nosniff'});res.end(req.method==='HEAD'?undefined:data);}catch(e){respond(res,404,{error:'Map relief unavailable'})}return;

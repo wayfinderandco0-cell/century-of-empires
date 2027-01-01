@@ -73,3 +73,18 @@ test('all multi-province AI countries use the same capital release policy; islan
  console.log('Capital response coverage:',checked.join(','),'No same-nation land neighbor:',islands.join(','));
  assert.ok(checked.length>=12);assert.equal(checked.length+islands.length,nations.length);
  `));
+
+test('all 18 nations can engage visible hostile at capital without raiding neutral country',()=>fixture(`
+ const checked=[];
+ for(const nation of nations){
+  game=fresh();ensureStartingCommanders();saveDirty=false;lastSaved=Number.MAX_SAFE_INTEGER;
+  const capital=CAPITALS[nation],enemy=nations.find(x=>x!==nation);
+  game.players={test:{nation:enemy,name:'Test'}};game.wars=[[nation,enemy]];game.alliances=[];game.treaties=[];game.treasury[nation]=500;game.resources[nation]={food:300,iron:150,timber:150};
+  game.armies={cap:unit('cap',nation,capital,32),enemy:unit('enemy',enemy,capital,8)};
+  const visible=formationVisibility(nation),own=Object.keys(game.provinces).filter(id=>game.provinces[id].controller===nation),obs=aiLandObservation(nation,own,Object.values(game.armies),visible),land=aiLandCommandContext(nation,obs,visible);
+  aiCoordinateDefense(nation,obs,visible,land);
+  assert.ok(game.battles[capital]||game.armies.enemy?.status==='engaged','passive at capital '+nation);
+  assert.equal(game.wars.length,1,nation);checked.push(nation);
+ }
+ console.log('Actual capital contact defense:',checked.join(','));assert.equal(checked.length,nations.length);
+ `));

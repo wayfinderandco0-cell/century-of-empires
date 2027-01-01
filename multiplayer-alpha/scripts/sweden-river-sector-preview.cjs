@@ -1,7 +1,7 @@
 'use strict';
 const {chromium,webkit}=require('playwright'),{spawn}=require('node:child_process'),{once}=require('node:events'),fs=require('node:fs'),os=require('node:os'),path=require('node:path'),assert=require('node:assert/strict'),world=require('../data/world.json'),proof=require('../research/natural-river-preview/sweden-source.json');
 const engine=process.env.DON_ENGINE||'webkit',orientation=process.env.DON_ORIENTATION||'portrait',viewport=orientation==='portrait'?{width:390,height:844}:{width:844,height:390};
-const from='uppsala',target='stockholm',beforeId=proof.beforeId,afterId=proof.afterId,probe=proof.probe,root=path.join(__dirname,'..'),dir=fs.mkdtempSync(path.join(os.tmpdir(),'coe-Sweden-sector-preview-')),save=path.join(dir,'campaign.json'),worldFile=path.join(root,'data/world.json'),original=fs.readFileSync(worldFile),out=process.env.DON_SECTOR_QA_OUT||path.join(dir,'screens'),base='http://127.0.0.1:18964',tokens={},sleep=ms=>new Promise(r=>setTimeout(r,ms));fs.mkdirSync(out,{recursive:true});let server,browser,ctx,page,errors=[];
+const from='uppsala',target='stockholm',beforeId=proof.beforeId,afterId=proof.afterId,probe=proof.probe,root=path.join(__dirname,'..'),dir=fs.mkdtempSync(path.join(os.tmpdir(),'coe-Sweden-sector-preview-')),save=path.join(dir,'campaign.json'),worldFile=path.join(root,'data/world.json'),atlasFile=path.join(root,'data/route-atlas-1780.json'),originalAtlas=fs.readFileSync(atlasFile),original=fs.readFileSync(worldFile),out=process.env.DON_SECTOR_QA_OUT||path.join(dir,'screens'),base='http://127.0.0.1:18964',tokens={},sleep=ms=>new Promise(r=>setTimeout(r,ms));fs.mkdirSync(out,{recursive:true});let server,browser,ctx,page,errors=[];
 function candidatePaths(){const paths={};for(const id of proof.regions){const p=world.regions.find(r=>r.id===id).path;const [a,b]=proof.edge.map(v=>v.map(n=>n.toFixed(6)).join(','));const asc=p.includes(a+' L'+b),desc=p.includes(b+' L'+a);assert.ok(asc!==desc);const A=asc?a:b,B=asc?b:a,arr=proof.arc.slice(),near=(s,q)=>Math.hypot(...s.split(',').map((v,i)=>+v-q[i]));if(near(A,arr[0])>near(A,arr.at(-1)))arr.reverse();paths[id]=p.replace(A+' L'+B,A+arr.map(v=>' L'+v.map(n=>n.toFixed(10)).join(',')).join('')+' L'+B);}return paths;}
 const oldPaths=Object.fromEntries(proof.regions.map(id=>[id,world.regions.find(r=>r.id===id).path])),newPaths=candidatePaths();
 async function until(fn,label,timeout=85000){const at=Date.now();while(Date.now()-at<timeout){const x=await fn();if(x)return x;await sleep(150);}throw Error('Timed out: '+label);}
@@ -20,16 +20,16 @@ async function run(){
  const fixture=await seed();fs.writeFileSync(save,JSON.stringify(fixture));await boot();
  const oldWorld=await req('/api/world');assert.equal(oldWorld.worldVersion,proof.worldVersion);
  const versionURL='/api/world?version='+oldWorld.worldVersion;let oldFetch=await fetch(base+versionURL);assert.match(oldFetch.headers.get('cache-control'),/immutable/);await oldFetch.json();
- await open();await verifyMapPair(oldPaths);const camera=await mapView();await page.screenshot({path:path.join(out,'before-'+engine+'.png')});
+ await open();await verifyMapPair(oldPaths);const camera=await mapView();await page.locator('#briefingDismiss').tap();await page.screenshot({path:path.join(out,'before-'+engine+'.png')});
  await tapProbe(beforeId,probe);await page.screenshot({path:path.join(out,'before-touch.png')});
  const prior=await state('GB'),baselineYield=prior.provinces[target].dailyYield;assert.equal(prior.provinces.falun.controller,'GB');assert.equal(prior.provinces.stockholm.owner,'SW');
  await req('/api/order',{action:'march',army:'GB_geo',destination:target,attack:true},'GB');
  await req('/api/order',{action:'pause_movement',army:'GB_geo'},'GB');
  const movement=(await state('GB')).armies.GB_geo;assert.deepEqual(movement.route,[target]);assert.ok(movement.pausedAt);const duration=movement.arriveAt-movement.departAt;assert.ok(duration>0);
  await stop();
- const candidate=JSON.parse(original);for(const r of candidate.regions)if(newPaths[r.id])r.path=newPaths[r.id];fs.writeFileSync(worldFile,JSON.stringify(candidate,null,2)+'\n');await boot();
+ const candidate=JSON.parse(original);for(const r of candidate.regions)if(newPaths[r.id])r.path=newPaths[r.id];fs.writeFileSync(worldFile,JSON.stringify(candidate,null,2)+'\n');const atlas=JSON.parse(originalAtlas);assert.ok(!atlas.hydrography.detailRivers[proof.name]);atlas.hydrography.detailRivers[proof.name]=[proof.riverInk];fs.writeFileSync(atlasFile,JSON.stringify(atlas,null,2)+'\n');await boot();
  const newWorld=await req('/api/world'),newVersion=newWorld.worldVersion;assert.notEqual(newVersion,oldWorld.worldVersion);assert.equal(newWorld.mapRevision,oldWorld.mapRevision);
- const restored=structuredClone(newWorld);restored.worldVersion=oldWorld.worldVersion;for(const r of restored.regions)if(oldPaths[r.id])r.path=oldPaths[r.id];assert.deepEqual(restored,oldWorld);
+ const restored=structuredClone(newWorld);restored.worldVersion=oldWorld.worldVersion;for(const r of restored.regions)if(oldPaths[r.id])r.path=oldPaths[r.id];assert.deepEqual(restored.routeAtlas.hydrography.detailRivers[proof.name],[proof.riverInk]);delete restored.routeAtlas.hydrography.detailRivers[proof.name];assert.deepEqual(restored,oldWorld);
  const stale=await fetch(base+versionURL,{headers:{'if-none-match':'"'+oldWorld.worldVersion+'"'}});assert.equal(stale.status,200);assert.equal(stale.headers.get('cache-control'),'no-store');assert.equal((await stale.json()).worldVersion,newVersion);
  const exact=await fetch(base+'/api/world?version='+newVersion);assert.match(exact.headers.get('cache-control'),/immutable/);
  const restoredMove=(await state('GB')).armies.GB_geo;
@@ -39,13 +39,13 @@ async function run(){
  const fetched=[];page.on('request',r=>{if(r.url().includes('/api/world?version='))fetched.push(r.url());});
  await page.reload({waitUntil:'domcontentloaded'});await page.locator('#lobby').waitFor({state:'hidden'});await page.locator('#territories [data-province="falun"]').waitFor({state:'attached'});
  await verifyMapPair(newPaths);assert.ok(fetched.some(u=>u.endsWith(newVersion)),JSON.stringify(fetched));
- assert.deepEqual(await mapView(),camera);await page.screenshot({path:path.join(out,'after-'+engine+'.png')});
+ assert.deepEqual(await mapView(),camera);await page.locator('#briefingDismiss').tap();const ink=page.locator('[data-detail-river=+proof.name+]');await ink.waitFor({state:'visible'});assert.equal(await ink.getAttribute('pointer-events'),'none');assert.equal(await ink.getAttribute('d'),proof.riverInk.map((p,i)=>(i?'L':'M')+p.join(',')).join(' '));await page.screenshot({path:path.join(out,'after-'+engine+'.png')});
  await tapProbe(afterId,probe);await page.screenshot({path:path.join(out,'after-touch.png')});
  const own=await page.locator('#territories [data-province="falun"]').evaluate(el=>el.style.fill),enemy=await page.locator('#territories [data-province="stockholm"]').evaluate(el=>el.style.fill);assert.notEqual(own,enemy);
  await req('/api/order',{action:'resume_movement',army:'GB_geo'},'GB');
  const resumed=(await state('GB')).armies.GB_geo;assert.deepEqual(resumed.route,[target]);assert.equal(resumed.arriveAt-resumed.departAt,duration);
  const captured=await until(async()=>{const s=await state('GB');return s.armies.GB_geo?.location===target&&s.provinces[target].controller==='GB'?s:false;},'resumed original legal march arrives');
  assert.equal(captured.provinces[target].owner,'SW');assert.equal(errors.length,0,errors.join('\n'));
- fs.writeFileSync(path.join(out,'results.json'),JSON.stringify({engine,orientation,beforeId,afterId,camera,probe,oldWorldVersion:oldWorld.worldVersion,newWorldVersion:newVersion,routeGraphExact:true,activeSavePausedRouteExact:true,originalRouteResumedAndCaptured:true,duration,allTerritories:122,landEdges:207,seaLanes:124,cacheVersionRefresh:true},null,2));
+ fs.writeFileSync(path.join(out,'results.json'),JSON.stringify({engine,orientation,beforeId,afterId,camera,probe,oldWorldVersion:oldWorld.worldVersion,newWorldVersion:newVersion,routeGraphExact:true,activeSavePausedRouteExact:true,originalRouteResumedAndCaptured:true,duration,allTerritories:122,landEdges:207,seaLanes:124,cacheVersionRefresh:true,sourceRiverInk:true},null,2));
 }
-run().catch(async e=>{console.error(e);if(page)try{await page.screenshot({path:path.join(out,'failure.png'),timeout:5000})}catch{}process.exitCode=1;}).finally(async()=>{if(browser)await browser.close();await stop();fs.writeFileSync(worldFile,original);});
+run().catch(async e=>{console.error(e);if(page)try{await page.screenshot({path:path.join(out,'failure.png'),timeout:5000})}catch{}process.exitCode=1;}).finally(async()=>{if(browser)await browser.close();await stop();fs.writeFileSync(worldFile,original);fs.writeFileSync(atlasFile,originalAtlas);});

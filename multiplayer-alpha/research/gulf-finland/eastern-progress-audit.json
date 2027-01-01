@@ -1,0 +1,38 @@
+{
+  "status": "not released; active journeys require migration or a verified no-affected-journey gate",
+  "metrics": {
+    "helsinki:st_petersburg": {
+      "arcLengthProgress": false,
+      "maximumShift": 21.07103735950373,
+      "midpointShift": 0.0,
+      "reverse75Shift": 0.0,
+      "fractionShiftedOver1": 0.3196803196803197,
+      "oldDryOverlap": 0.0,
+      "newDryOverlap": 0.0
+    },
+    "st_petersburg:stockholm": {
+      "arcLengthProgress": true,
+      "maximumShift": 21.07103735950373,
+      "midpointShift": 10.55028072674265,
+      "reverse75Shift": 15.825421111493462,
+      "fractionShiftedOver1": 0.952047952047952,
+      "oldDryOverlap": 0.0,
+      "newDryOverlap": 0.0
+    },
+    "koenigsberg:st_petersburg": {
+      "arcLengthProgress": false,
+      "maximumShift": 21.07103735950373,
+      "midpointShift": 0.0,
+      "reverse75Shift": 0.0,
+      "fractionShiftedOver1": 0.11188811188811189,
+      "oldDryOverlap": 0.0,
+      "newDryOverlap": 0.0
+    },
+    "road": {
+      "maxShift": 2.9488902482929213,
+      "fractionShiftedOver1": 0.3926073926073926,
+      "oldWetOverlap": 4.84004152221358,
+      "newWetOverlap": 0.0
+    }
+  }
+}

@@ -1,0 +1,8 @@
+helsinki:st_petersburg arc False shift max 21.071 p50 0.0 p90 16.757 fraction shifted over 1 0.32 old/new on dry 0.0 0.0
+st_petersburg:stockholm arc True shift max 21.071 p50 10.55 p90 2.11 fraction shifted over 1 0.952 old/new on dry 0.0 0.0
+koenigsberg:st_petersburg arc False shift max 21.071 p50 0.0 p90 3.481 fraction shifted over 1 0.112 old/new on dry 0.0 0.0
+road max shift 2.9488902482929213 fraction over1 0.3926073926073926 old wet 4.84004152221358 new wet 0.0
+ALL road conflicts [('helsinki:st_petersburg', 4.84004152221358)]
+ALL sea dry overlap count 0
+north edge lat 60.775833333333345 source boundary 61.0
+cut area 300.3625792051917

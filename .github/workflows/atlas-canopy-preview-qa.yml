@@ -1,7 +1,7 @@
-name: Atlas painted canopy visual preview
+name: Supplemental exact canopy gesture request timeline
 on:
   push:
-    branches: [dot/atlas-canopy-jan1]
+    branches: [dot/atlas-canopy-gesture-proof-jan1]
   workflow_dispatch:
 permissions:
   contents: read

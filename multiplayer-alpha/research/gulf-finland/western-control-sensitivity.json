@@ -1,0 +1,336 @@
+{
+  "status": "research only",
+  "historical_identity": "1776 item 68 Russian church and cemetery; 1792 item 119 Smolensk Church and cemetery. Stone church constructed on site of older wooden church 1786\u201390, per Saint Petersburg Encyclopaedia. Approximate marker precinct, NOT exact building point.",
+  "source_identity": "https://www.encspb.ru/object/2804009142?dv=2856785120&lc=en",
+  "coordinate_source": "https://commons.wikimedia.org/wiki/Category:Church_of_the_Theotokos_of_Smolensk_(Saint_Petersburg,_Smolensk_cemetery)",
+  "coordinate": [
+    30.25086111111111,
+    59.94611111111111
+  ],
+  "results": {
+    "1776": {
+      "prior_marker_prediction_px": [
+        618.9321325869063,
+        637.0419540592414
+      ],
+      "min_heldout_marker_error_m": 93.76253625899173,
+      "max_heldout_marker_error_m": 242.4891943312998,
+      "max_west_shore_shift_m": 141.90527351022726,
+      "variants": [
+        {
+          "marker_pixel": [
+            615,
+            649
+          ],
+          "weight": 0.35,
+          "held_out_marker_residual_m": 93.76253625899173,
+          "max_west_shore_shift_m": 11.378550497720777,
+          "rms_existing_controls_m": 50.35801856701566
+        },
+        {
+          "marker_pixel": [
+            615,
+            649
+          ],
+          "weight": 0.5,
+          "held_out_marker_residual_m": 93.76253625899173,
+          "max_west_shore_shift_m": 21.087474691371316,
+          "rms_existing_controls_m": 50.7374400566703
+        },
+        {
+          "marker_pixel": [
+            615,
+            649
+          ],
+          "weight": 1.0,
+          "held_out_marker_residual_m": 93.76253625899173,
+          "max_west_shore_shift_m": 54.75176434246878,
+          "rms_existing_controls_m": 53.71191955621076
+        },
+        {
+          "marker_pixel": [
+            631,
+            649
+          ],
+          "weight": 0.35,
+          "held_out_marker_residual_m": 127.05112952069652,
+          "max_west_shore_shift_m": 15.111774844482325,
+          "rms_existing_controls_m": 50.47935023664064
+        },
+        {
+          "marker_pixel": [
+            631,
+            649
+          ],
+          "weight": 0.5,
+          "held_out_marker_residual_m": 127.05112952069652,
+          "max_west_shore_shift_m": 28.099600350932313,
+          "rms_existing_controls_m": 51.15615339317414
+        },
+        {
+          "marker_pixel": [
+            631,
+            649
+          ],
+          "weight": 1.0,
+          "held_out_marker_residual_m": 127.05112952069652,
+          "max_west_shore_shift_m": 73.81230174849857,
+          "rms_existing_controls_m": 56.46194008609515
+        },
+        {
+          "marker_pixel": [
+            615,
+            667
+          ],
+          "weight": 0.35,
+          "held_out_marker_residual_m": 225.8710507612439,
+          "max_west_shore_shift_m": 26.981103573606966,
+          "rms_existing_controls_m": 51.058631550850116
+        },
+        {
+          "marker_pixel": [
+            615,
+            667
+          ],
+          "weight": 0.5,
+          "held_out_marker_residual_m": 225.8710507612439,
+          "max_west_shore_shift_m": 50.26302416631599,
+          "rms_existing_controls_m": 53.11719085633562
+        },
+        {
+          "marker_pixel": [
+            615,
+            667
+          ],
+          "weight": 1.0,
+          "held_out_marker_residual_m": 225.8710507612439,
+          "max_west_shore_shift_m": 132.89840383734648,
+          "rms_existing_controls_m": 68.01695855288793
+        },
+        {
+          "marker_pixel": [
+            631,
+            667
+          ],
+          "weight": 0.35,
+          "held_out_marker_residual_m": 242.4891943312998,
+          "max_west_shore_shift_m": 28.373882402420218,
+          "rms_existing_controls_m": 51.15449430033885
+        },
+        {
+          "marker_pixel": [
+            631,
+            667
+          ],
+          "weight": 0.5,
+          "held_out_marker_residual_m": 242.4891943312998,
+          "max_west_shore_shift_m": 53.033969877539505,
+          "rms_existing_controls_m": 53.45728238987241
+        },
+        {
+          "marker_pixel": [
+            631,
+            667
+          ],
+          "weight": 1.0,
+          "held_out_marker_residual_m": 242.4891943312998,
+          "max_west_shore_shift_m": 141.90527351022726,
+          "rms_existing_controls_m": 70.26083692967515
+        },
+        {
+          "marker_pixel": [
+            623,
+            658
+          ],
+          "weight": 0.35,
+          "held_out_marker_residual_m": 160.220709061073,
+          "max_west_shore_shift_m": 19.099663848423393,
+          "rms_existing_controls_m": 50.63829744590316
+        },
+        {
+          "marker_pixel": [
+            623,
+            658
+          ],
+          "weight": 0.5,
+          "held_out_marker_residual_m": 160.220709061073,
+          "max_west_shore_shift_m": 35.55048361779375,
+          "rms_existing_controls_m": 51.69940753243215
+        },
+        {
+          "marker_pixel": [
+            623,
+            658
+          ],
+          "weight": 1.0,
+          "held_out_marker_residual_m": 160.220709061073,
+          "max_west_shore_shift_m": 93.71499152564634,
+          "rms_existing_controls_m": 59.841283948779946
+        }
+      ]
+    },
+    "1792": {
+      "prior_marker_prediction_px": [
+        804.261487662953,
+        570.7950406281055
+      ],
+      "min_heldout_marker_error_m": 81.07337934020714,
+      "max_heldout_marker_error_m": 238.87049856117477,
+      "max_west_shore_shift_m": 128.51790743298014,
+      "variants": [
+        {
+          "marker_pixel": [
+            799,
+            562
+          ],
+          "weight": 0.35,
+          "held_out_marker_residual_m": 85.98821002515483,
+          "max_west_shore_shift_m": 9.361597176466752,
+          "rms_existing_controls_m": 34.99662825756128
+        },
+        {
+          "marker_pixel": [
+            799,
+            562
+          ],
+          "weight": 0.5,
+          "held_out_marker_residual_m": 85.98821002515483,
+          "max_west_shore_shift_m": 17.484823567793075,
+          "rms_existing_controls_m": 35.36780632401106
+        },
+        {
+          "marker_pixel": [
+            799,
+            562
+          ],
+          "weight": 1.0,
+          "held_out_marker_residual_m": 85.98821002515483,
+          "max_west_shore_shift_m": 46.65946541479418,
+          "rms_existing_controls_m": 38.40577451922845
+        },
+        {
+          "marker_pixel": [
+            827,
+            562
+          ],
+          "weight": 0.35,
+          "held_out_marker_residual_m": 201.96108194150747,
+          "max_west_shore_shift_m": 21.12451283952478,
+          "rms_existing_controls_m": 35.618357747631094
+        },
+        {
+          "marker_pixel": [
+            827,
+            562
+          ],
+          "weight": 0.5,
+          "held_out_marker_residual_m": 201.96108194150747,
+          "max_west_shore_shift_m": 39.67853650640151,
+          "rms_existing_controls_m": 37.49924064611452
+        },
+        {
+          "marker_pixel": [
+            827,
+            562
+          ],
+          "weight": 1.0,
+          "held_out_marker_residual_m": 201.96108194150747,
+          "max_west_shore_shift_m": 108.08794326178011,
+          "rms_existing_controls_m": 51.366139781672224
+        },
+        {
+          "marker_pixel": [
+            799,
+            588
+          ],
+          "weight": 0.35,
+          "held_out_marker_residual_m": 149.79032820141248,
+          "max_west_shore_shift_m": 15.738058345553128,
+          "rms_existing_controls_m": 35.25662803119637
+        },
+        {
+          "marker_pixel": [
+            799,
+            588
+          ],
+          "weight": 0.5,
+          "held_out_marker_residual_m": 149.79032820141248,
+          "max_west_shore_shift_m": 29.66155237919402,
+          "rms_existing_controls_m": 36.282678288507064
+        },
+        {
+          "marker_pixel": [
+            799,
+            588
+          ],
+          "weight": 1.0,
+          "held_out_marker_residual_m": 149.79032820141248,
+          "max_west_shore_shift_m": 81.82631742830046,
+          "rms_existing_controls_m": 44.62920102666719
+        },
+        {
+          "marker_pixel": [
+            827,
+            588
+          ],
+          "weight": 0.35,
+          "held_out_marker_residual_m": 238.87049856117477,
+          "max_west_shore_shift_m": 24.055541809312277,
+          "rms_existing_controls_m": 35.81118562913773
+        },
+        {
+          "marker_pixel": [
+            827,
+            588
+          ],
+          "weight": 0.5,
+          "held_out_marker_residual_m": 238.87049856117477,
+          "max_west_shore_shift_m": 45.59516048274265,
+          "rms_existing_controls_m": 38.1992835214593
+        },
+        {
+          "marker_pixel": [
+            827,
+            588
+          ],
+          "weight": 1.0,
+          "held_out_marker_residual_m": 238.87049856117477,
+          "max_west_shore_shift_m": 128.51790743298014,
+          "rms_existing_controls_m": 56.214915706615436
+        },
+        {
+          "marker_pixel": [
+            813,
+            575
+          ],
+          "weight": 0.35,
+          "held_out_marker_residual_m": 81.07337934020714,
+          "max_west_shore_shift_m": 8.501160412578063,
+          "rms_existing_controls_m": 34.96916946846565
+        },
+        {
+          "marker_pixel": [
+            813,
+            575
+          ],
+          "weight": 0.5,
+          "held_out_marker_residual_m": 81.07337934020714,
+          "max_west_shore_shift_m": 15.998409325778017,
+          "rms_existing_controls_m": 35.279402158866574
+        },
+        {
+          "marker_pixel": [
+            813,
+            575
+          ],
+          "weight": 1.0,
+          "held_out_marker_residual_m": 81.07337934020714,
+          "max_west_shore_shift_m": 43.89056097133602,
+          "rms_existing_controls_m": 37.98462320369423
+        }
+      ]
+    }
+  },
+  "prior_trace_hausdorff_m": 264.94792987564495,
+  "warning": "Five approximate locations and three fractional least-squares weights per historical chart. Neither a formal confidence interval nor a precise historical shoreline anchor. Source coverage remains incomplete and coastline must not be manufactured."
+}

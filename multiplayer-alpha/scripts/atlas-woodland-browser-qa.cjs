@@ -19,8 +19,8 @@ async function run(label,token){
  if(engine==='chromium'){const cdp=await ctx.newCDPSession(p);await cdp.send('Emulation.setCPUThrottlingRate',{rate:2});}
  try{
   await p.goto(base,{waitUntil:'domcontentloaded'});await p.locator('#lobby').waitFor({state:'hidden',timeout:60000});await p.locator('#atlas [data-atlas-relief]').waitFor({state:'attached'});
-  for(let i=0;i<8;i++)await p.locator('#zoomOut').tap();await sleep(500);
-  const wide=await inspect(p,proof.seeds);assert.equal(wide.regions,122);assert.equal(wide.wood.display,'none');if(label==='candidate'){assert.equal(wide.wood.arity,0);assert.equal(wide.wood.images.length,canopy.assets.length);assert.ok(wide.wood.images.filter(n=>n.href).length<=4,'no whole-map prefetch');}else assert.equal(wide.wood.arity,2);
+  const initialCanopy=requests.filter(u=>u.includes('woodland-canopy')).length;for(let i=0;i<8;i++)await p.locator('#zoomOut').tap();await sleep(500);
+  const wide=await inspect(p,proof.seeds),wideCanopy=requests.filter(u=>u.includes('woodland-canopy')).length;await sleep(400);assert.equal(requests.filter(u=>u.includes('woodland-canopy')).length,wideCanopy,'no new canopy requests at idle overview');assert.equal(wide.regions,122);assert.equal(wide.wood.display,'none');if(label==='candidate'){assert.equal(wide.wood.arity,0);assert.equal(wide.wood.images.length,canopy.assets.length);assert.ok(wide.wood.images.filter(n=>n.href).length<=4,'no whole-map prefetch');}else assert.equal(wide.wood.arity,2);
   await p.locator('#zoomHome').tap();
   // Same actual wheel and coordinate conversion produces identical camera across both pages.
   await p.evaluate(()=>{const a=document.querySelector('#atlas');for(let i=0;i<18&&a.viewBox.baseVal.width>140;i++){const q=new DOMPoint(885,539).matrixTransform(a.getScreenCTM());a.dispatchEvent(new WheelEvent('wheel',{deltaY:-120,clientX:q.x,clientY:q.y,bubbles:true,cancelable:true}));}});
@@ -45,11 +45,11 @@ async function run(label,token){
   if(label==='candidate'){for(let i=0;i<8;i++)await p.locator('#zoomOut').tap();assert.equal((await inspect(p,proof.seeds)).wood.display,'none');}
   assert.deepEqual(errors,[]);assert.deepEqual(orders,[]);if(label==='baseline')assert.ok(requests.every(u=>!u.includes('woodland-canopy')));
   const digest=s=>crypto.createHash('sha256').update(s).digest('hex');
-  return{wide:{view:wide.view,wood:wide.wood},close:{view:close.view,wood:close.wood,regions:close.regions,labels:close.labels,buttons:close.buttons,hits:close.hits,requiredVisibleArt,ground:digest(close.ground),territory:digest(close.territory)},rows,median:{fps:median(rows,'fps'),p95:median(rows,'p95'),bbox:median(rows,'bbox'),ctm:median(rows,'ctm')},requests:[...new Set(requests.filter(u=>u.includes('/assets/map/')).map(u=>new URL(u).pathname))].sort()};
+  return{initialCanopy,wideCanopy,wide:{view:wide.view,wood:wide.wood},close:{view:close.view,wood:close.wood,regions:close.regions,labels:close.labels,buttons:close.buttons,hits:close.hits,requiredVisibleArt,ground:digest(close.ground),territory:digest(close.territory)},rows,median:{fps:median(rows,'fps'),p95:median(rows,'p95'),bbox:median(rows,'bbox'),ctm:median(rows,'ctm')},requests:[...new Set(requests.filter(u=>u.includes('/assets/map/')).map(u=>new URL(u).pathname))].sort()};
  }finally{await ctx.close()}
 }
 async function main(){
- await start();const world=await(await fetch(base+'/api/world')).json();assert.equal(world.worldVersion,'755f214134452fb43d9a1ec13b19aa5dae1333ab2fbdc93ebebf8254bae39361');
+ await start();const a=canopy.assets[0],asset=base+a.path+'?v='+a.sha256;const h=await fetch(asset,{method:'HEAD'});assert.equal(h.status,200);assert.equal(h.headers.get('cache-control'),'public,max-age=31536000,immutable');assert.equal(h.headers.get('etag'),'"'+a.sha256+'"');assert.equal(Number(h.headers.get('content-length')),a.bytes);assert.equal((await fetch(asset,{method:'HEAD',headers:{'if-none-match':h.headers.get('etag')}})).status,304);assert.equal((await fetch(base+a.path+'?v=outdated',{method:'HEAD'})).headers.get('cache-control'),'no-cache');assert.equal((await fetch(base+'/assets/map/woodland-canopy-unknown.webp',{method:'HEAD'})).status,404);const world=await(await fetch(base+'/api/world')).json();assert.equal(world.worldVersion,'755f214134452fb43d9a1ec13b19aa5dae1333ab2fbdc93ebebf8254bae39361');
  const j=await fetch(base+'/api/join',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({nation:'PL',name:'Isolated woodland QA'})});assert.ok(j.ok);const {token}=await j.json();
  const opt={headless:true};if(engine==='chromium'&&process.env.CHROMIUM_EXEC){opt.executablePath=process.env.CHROMIUM_EXEC;opt.args=['--no-sandbox'];}
  browser=await(engine==='chromium'?chromium:webkit).launch(opt);

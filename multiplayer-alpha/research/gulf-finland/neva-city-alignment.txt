@@ -1,0 +1,89 @@
+{
+  "status": "research only; no runtime geometry edit",
+  "original": "https://www.loc.gov/item/77695833/",
+  "source_sha256": "99e6cc84a43e6920c09b912d1418bdb1c176ef658f368ee5083fccd21919d735",
+  "coordinate_facts": "Wikidata CC0; individual Q identifiers listed",
+  "controls": [
+    {
+      "name": "Peter and Paul Cathedral (2)",
+      "source_pixel": [
+        1125,
+        627
+      ],
+      "lat": 59.95027777777778,
+      "lon": 30.316666666666666,
+      "wikidata": "https://www.wikidata.org/wiki/Q736587",
+      "fit_error_m": 57.094466239762966,
+      "leave_one_out_error_m": 126.40992769993963
+    },
+    {
+      "name": "Winter Palace (5)",
+      "source_pixel": [
+        1093,
+        760
+      ],
+      "lat": 59.94027777777777,
+      "lon": 30.31388888888889,
+      "wikidata": "https://www.wikidata.org/wiki/Q182147",
+      "fit_error_m": 65.00861892019559,
+      "leave_one_out_error_m": 84.00683354447911
+    },
+    {
+      "name": "Cadet Corps / Menshikov Palace (80)",
+      "source_pixel": [
+        943,
+        769
+      ],
+      "lat": 59.93888888888888,
+      "lon": 30.295833333333334,
+      "wikidata": "https://www.wikidata.org/wiki/Q975426",
+      "fit_error_m": 59.500843584977645,
+      "leave_one_out_error_m": 94.01309721355157
+    },
+    {
+      "name": "St Nicholas Cathedral (28)",
+      "source_pixel": [
+        952,
+        1025
+      ],
+      "lat": 59.922380555555556,
+      "lon": 30.300130555555555,
+      "wikidata": "https://www.wikidata.org/wiki/Q1637128",
+      "fit_error_m": 28.385271377371268,
+      "leave_one_out_error_m": 254.76325213266713
+    },
+    {
+      "name": "Smolny Cathedral (62)",
+      "source_pixel": [
+        1709,
+        692
+      ],
+      "lat": 59.948874999999994,
+      "lon": 30.395588888888888,
+      "wikidata": "https://www.wikidata.org/wiki/Q2281502",
+      "fit_error_m": 12.490196960844345,
+      "leave_one_out_error_m": 413.9689023078396
+    }
+  ],
+  "fit_rms_m": 48.965248182208406,
+  "loo_rms_m": 231.58136672285576,
+  "max_heldout_m": 413.9689023078396,
+  "affine_pixel_to_local_metres": [
+    [
+      7.397165169031634,
+      0.6651641889790337
+    ],
+    [
+      0.882818539105456,
+      -7.44330855152362
+    ],
+    [
+      -7935.7263180980535,
+      3893.4544223623216
+    ]
+  ],
+  "west_shore_outside_control_hull_pixels": 598.0133777767852,
+  "source_bounds": "map frame clips portions of western shore; extrapolation not a surveyed historical boundary",
+  "modern_source": "ESA WorldCover 2021 v200 CC BY4, dominant 1/1200 degree; see research source notes",
+  "warning": "Modern shore is for visual comparison only. No water cut is authorized by this alignment."
+}

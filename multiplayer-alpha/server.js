@@ -818,11 +818,78 @@ function aiMobilizeCapitalSurplus(nation,observation,visible,land){
  land.orderedArmies.add(pick.a.id);
  return land.command({action:'march',army:mobile.id,destination:pick.t.id,attack:pick.t.attack});
 }
+// A maritime war opens only after real troops have loaded and the normal
+// sail order has committed an observed viable landing route. Timed loading
+// itself occurs at peace, and a plan is revalidated from saved state.
+function aiMaritimeOpening(nation,day,own,visible,knownArmies,land,strategicPlan,strength,rivalPower,prepare){
+ const known=knownArmies(),now=Date.now(),ctx=navalContactContext(nation,now,visible);
+ const ships=Object.values(game.fleets||{}),friendly=ships.filter(f=>f.nation===nation);
+ const observed=ships.filter(f=>f.nation!==nation&&f.shipType!=='transport').map(f=>observedFleetContact(f,ctx)).filter(c=>c&&!c.moving);
+ const safe=(target,id)=>!observed.some(c=>c.fleet.nation===target&&c.endpoint===id);
+ const eligible=f=>!!f&&f.nation===nation&&f.shipType==='transport'&&(f.hp??SHIPS.transport.hp)>=SHIPS.transport.hp*.75&&!f.route.length&&!f.navalPursuit&&PORTS.has(f.location)&&game.provinces[f.location]?.controller===nation;
+ const destination=(f,target,id,power,nationalStrength)=>{
+  if(!target||target===nation||game.provinces[id]?.controller!==target||!PORTS.has(id)||!visible.has(id)||game.eliminated?.includes(target)||allied(nation,target)||protectedTreaty(nation,target)||aiPeaceCooling(nation,target,day)||relation(nation,target)>=20||(game.protectorates||[]).some(p=>p.overlord===nation&&p.subject===target))return null;
+  if(!safe(target,id)||!safe(target,f.location)||landTravelNeighbors(f.location).some(p=>game.provinces[p]?.controller===target))return null;
+  const opposition=rivalPower(target),ratio=relation(nation,target)<=-35?1.45:1.6;
+  if(nationalStrength<opposition*ratio+12)return null;
+  const route=initialNavalRoute(f.location,id);
+  if(!route?.length)return null;
+  const defenders=known.filter(a=>a.nation!==nation&&a.location===id&&a.troops>0&&visible.has(a.location));
+  if(defenders.some(a=>a.nation!==target))return null;
+  const resistance=defenders.reduce((n,a)=>n+aiLandDefensePower(a),0)*terrainDefense(id)*(1+(game.provinces[id]?.fort||0)*.25);
+  return power>=resistance*1.6+8?{route,resistance}:null;
+ };
+ const stored=game.aiMaritimePlans?.[nation],clear=()=>{if(game.aiMaritimePlans?.[nation]){delete game.aiMaritimePlans[nation];dirty();}};
+ if(stored){
+  const f=game.fleets?.[stored.fleet],a=game.armies[stored.army];
+  if(!eligible(f)||f.location!==stored.origin||game.wars.some(w=>w.includes(nation))||humanControlsNation(nation)||game.supplyShortages?.[nation]||strategicPlan.posture==='recovery'||!own.includes(CAPITALS[nation])||(game.protectorates||[]).some(p=>p.subject===nation)||day-stored.day>4){clear();return false;}
+  const local=Object.values(game.armies).filter(a=>a.nation===nation&&a.location===f.location&&a.status==='stationed');
+  const garrison=local.reduce((n,a)=>n+a.troops,0),floor=stored.floor;
+  // Still loading: retain the peace plan only while the original route and
+  // visible landing are viable and actual reserved troops leave the floor.
+  if(f.transfer?.action==='embark'&&f.transfer.army===stored.army&&f.transfer.amount===stored.amount&&a&&a.troops>=stored.amount&&garrison-stored.amount>=floor&&destination(f,stored.target,stored.id,aiLandAttackPower(a)*stored.amount/a.troops,strength))return true;
+  const cargo=cargoUnits(f),loaded=cargo.reduce((n,a)=>n+a.troops,0),power=cargo.reduce((n,a)=>n+aiLandAttackPower(a),0);
+  if(f.transfer||loaded!==stored.amount||loaded<12||garrison<floor||!destination(f,stored.target,stored.id,power,strength+loaded)){clear();return false;}
+  // At peace, sailing neutral waters is lawful; use it to commit the actual
+  // already-loaded route first, so a failed sail never declares a war.
+  const escort=friendly.find(e=>e.id!==f.id&&e.shipType!=='transport'&&(e.hp??SHIPS[e.shipType].hp)>=SHIPS[e.shipType].hp*.75&&e.location===f.location&&!e.cargo&&!e.route.length&&!e.transfer&&!e.navalPursuit);
+  const sailed=(escort&&land.command({action:'escort_sail',fleet:f.id,escort:escort.id,destination:stored.id}))||land.command({action:'sail',fleet:f.id,destination:stored.id});
+  clear();if(!sailed||!land.command({action:'declare_war',target:stored.target}))return false;
+  strategicPlan.posture='offensive';strategicPlan.objective=stored.id;strategicPlan.reviewDay=day;
+  return true;
+ }
+ if(!prepare)return false;
+ const plans=[];
+ for(const f of friendly.filter(f=>eligible(f)&&!f.cargo&&!f.transfer)){
+  const local=Object.values(game.armies).filter(a=>a.nation===nation&&a.location===f.location&&a.status==='stationed'&&!a.transferUntil&&!land.orderedArmies.has(a.id));
+  const garrison=local.reduce((n,a)=>n+a.troops,0),floor=f.location===CAPITALS[nation]?12:Math.max(10,Math.ceil(garrison*.25));
+  if(garrison-floor<12)continue;
+  for(const a of local.filter(a=>a.morale>=75&&!a.groupId)){
+   const amount=Math.min(a.troops,freeBerths(f),garrison-floor);
+   if(amount<12)continue;
+   const actualCount=Object.values(game.armies).filter(u=>u.nation===nation).length+(game.queues||[]).filter(q=>q.nation===nation&&q.type==='recruit').length+friendly.flatMap(cargoUnits).length;
+   if(amount<a.troops&&actualCount>=100)continue;
+   const power=aiLandAttackPower(a)*amount/a.troops;
+   for(const id of PORTS){
+    const target=game.provinces[id]?.controller,d=destination(f,target,id,power,strength);
+    if(!d)continue;
+    const eta=d.route.reduce((ms,p,i)=>ms+seaLegTime(i?d.route[i-1]:f.location,p,SHIPS.transport.speed),0);
+    plans.push({f,a,id,target,amount,floor,score:40-d.resistance*.5+(20-relation(nation,target))*.2-eta/(DAY_SEC*1000)*6});
+   }
+  }
+ }
+ const pick=plans.sort((a,b)=>b.score-a.score||a.id.localeCompare(b.id)||a.f.id.localeCompare(b.f.id)||a.a.id.localeCompare(b.a.id))[0];
+ if(!pick||!land.command({action:'embark',fleet:pick.f.id,army:pick.a.id,amount:pick.amount}))return false;
+ game.aiMaritimePlans??={};game.aiMaritimePlans[nation]={fleet:pick.f.id,army:pick.a.id,target:pick.target,id:pick.id,origin:pick.f.location,amount:pick.amount,floor:pick.floor,day};dirty();
+ return true;
+}
 // An autonomous declaration needs an actual opening campaign, not merely a
 // favorable national troop count. Use visible border positions and the normal
 // game orders; while unready, stage on owned territory instead of starting an
 // abstract war. A capital detachment retains its garrison and actual troops.
 function aiOffensiveInitiative(nation,day,own,visible,knownArmies,land,strategicPlan,strength,doctrine){
+ let rivalObservation=null;const rivalPower=t=>Math.max(24,Object.values(game.provinces).filter(p=>p.controller===t).length*8,(rivalObservation??=knownArmies()).filter(a=>a.nation===t&&visible.has(a.location)).reduce((n,a)=>n+aiLandDefensePower(a),0));
+ if(game.aiMaritimePlans?.[nation])return aiMaritimeOpening(nation,day,own,visible,knownArmies,land,strategicPlan,strength,rivalPower,false);
  if(humanControlsNation(nation)||strategicPlan.posture==='recovery'||day<10||day%10!==0||game.wars.some(w=>w.includes(nation))||strength<40||game.supplyShortages?.[nation]||!own.includes(CAPITALS[nation]))return false;
  if((game.protectorates||[]).some(p=>p.subject===nation))return false;
  const known=knownArmies(),owned=new Set(own),capital=CAPITALS[nation],now=Date.now();
@@ -834,7 +901,6 @@ function aiOffensiveInitiative(nation,day,own,visible,knownArmies,land,strategic
   if(!target||target===nation||game.eliminated?.includes(target)||allied(nation,target)||protectedTreaty(nation,target)||aiPeaceCooling(nation,target,day)||relation(nation,target)>=20||!visible.has(id)||(game.protectorates||[]).some(p=>p.overlord===nation&&p.subject===target))continue;
   const list=borders.get(target)||[];list.push({origin,id});borders.set(target,list);
  }
- const rivalPower=t=>Math.max(24,Object.values(game.provinces).filter(p=>p.controller===t).length*8,known.filter(a=>a.nation===t&&visible.has(a.location)).reduce((n,a)=>n+aiLandDefensePower(a),0));
  const plans=[];
  for(const [target,edges] of borders){
   const opposition=rivalPower(target);
@@ -876,7 +942,7 @@ function aiOffensiveInitiative(nation,day,own,visible,knownArmies,land,strategic
   }
  }
  plans.sort((a,b)=>b.score-a.score||a.target.localeCompare(b.target)||a.id.localeCompare(b.id)||a.a.id.localeCompare(b.a.id));
- const pick=plans[0];if(!pick)return false;
+ const pick=plans[0];if(!pick)return aiMaritimeOpening(nation,day,own,visible,knownArmies,land,strategicPlan,strength,rivalPower,true);
  // Stage inside our own country without a declaration until the army is
  // physically ready. Once the border army is ready, declare by the existing
  // diplomacy order and issue the actual attack in this same AI turn.
@@ -1130,6 +1196,7 @@ function aiPeaceCooling(a,b,day){return (game.aiPeaceCooldown?.[aiWarKey(a,b)]??
 function aiTurn(day){
  game.peaceOffers??=[];pruneCommercialParcels();
  if(process.env.AI_ENABLED==='0'||!Object.keys(game.players).length)return;
+ for(const [n,p] of Object.entries(game.aiMaritimePlans||{}))if(humanControlsNation(n)||day-p.day>4){delete game.aiMaritimePlans[n];dirty();}
  for(const [id,m] of Object.entries(game.aiRedeployments||{}))if(!game.armies[id]||day-m.day>3||humanControlsNation(game.armies[id].nation)){delete game.aiRedeployments[id];dirty();}
 
  reviewAiWarStalls(day);

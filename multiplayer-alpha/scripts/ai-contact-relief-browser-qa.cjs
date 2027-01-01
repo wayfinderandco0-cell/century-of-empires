@@ -1,0 +1,38 @@
+'use strict';
+// Disposable actual server/mobile UI, no production campaign or credentials.
+const {chromium,webkit}=require('playwright'),{spawn}=require('node:child_process'),{once}=require('node:events'),fs=require('node:fs'),os=require('node:os'),path=require('node:path'),assert=require('node:assert/strict');
+const root=path.resolve(__dirname,'..'),dir=fs.mkdtempSync(path.join(os.tmpdir(),'coe-contact-ui-')),save=path.join(dir,'campaign.json'),out=process.env.CONTACT_QA_OUT||path.join(dir,'results'),base='http://127.0.0.1:18997',sleep=ms=>new Promise(r=>setTimeout(r,ms));fs.mkdirSync(out,{recursive:true});
+let server,browser;const httpOnly=process.env.CONTACT_QA_HTTP_ONLY==='1';
+async function until(fn,timeout=30000,label='condition'){const t=Date.now();while(Date.now()-t<timeout){try{const v=await fn();if(v)return v;}catch{}await sleep(150);}throw Error('Timed out: '+label);}
+async function req(url,body,token){const r=await fetch(base+url,{method:body?'POST':'GET',headers:{...(body?{'content-type':'application/json'}:{}),...(token?{authorization:'Bearer '+token}:{})},...(body?{body:JSON.stringify(body)}:{})}),value=await r.json();assert.ok(r.ok,JSON.stringify({url,status:r.status,value}));return value;}
+const state=t=>req('/api/state',null,t),read=()=>JSON.parse(fs.readFileSync(save,'utf8'));
+async function start(ai){server=spawn(process.execPath,['server.js'],{cwd:root,env:{...process.env,PORT:'18997',DAY_SEC:'600',REALTIME_SCALE:'2',AI_ENABLED:ai?'1':'0',SAVE_FILE:save,UPSTASH_REDIS_REST_URL:'',UPSTASH_REDIS_REST_TOKEN:''},stdio:'inherit'});await until(async()=>(await fetch(base+'/health')).ok,20000,'server');}
+async function stop(){if(!server)return;const p=server;server=null;if(p.exitCode===null){const e=once(p,'exit');p.kill('SIGTERM');await e;}}
+const u=(id,nation,location,troops,status='stationed')=>({id,nation,location,unitType:'infantry',unitLevel:1,troops,morale:100,status,route:[],arriveAt:0,departAt:0,origin:null});
+function setup(g,units){g.elapsedDays=4.25;g.serverTime=Date.now();g.wars=[['PR','PL']];g.alliances=[];g.treaties=[];g.resources.PL={food:300,iron:150,timber:150};g.treasury.PL=500;g.battles={};g.roadEngagements={};g.armies=Object.fromEntries(units.map(a=>[a.id,a]));g.supplyShortages={};return g;}
+async function page(ctx){if(httpOnly)return null;const p=await ctx.newPage(),errors=[],orders=[];p.on('pageerror',e=>errors.push(e.message));p.on('request',r=>{if(r.url().endsWith('/api/order')&&r.method()==='POST')orders.push(r.postDataJSON());});await p.goto(base,{waitUntil:'domcontentloaded'});await p.locator('#lobby').waitFor({state:'hidden'});const dismiss=p.locator('#briefingDialog button').filter({hasText:/Continue|Dismiss|Begin/}).first();if(await dismiss.isVisible())await dismiss.tap();return {p,errors,orders};}
+async function center(p,id,width=190){const world=await req('/api/world'),c=world.regions.find(r=>r.id===id);await p.locator('#zoomHome').tap();await p.evaluate(({x,y,width})=>{const svg=document.querySelector('#atlas');for(let i=0;i<20&&svg.viewBox.baseVal.width>width;i++){const q=new DOMPoint(x,y).matrixTransform(svg.getScreenCTM());svg.dispatchEvent(new WheelEvent('wheel',{deltaY:-120,clientX:q.x,clientY:q.y,bubbles:true,cancelable:true}));}},{x:c.x,y:c.y,width});}
+async function run(){
+ const engineName=process.env.GROUP_ENGINE||'webkit',engine=engineName==='chromium'?chromium:webkit,viewport=engineName==='chromium'?{width:844,height:390}:{width:390,height:844};if(!httpOnly)browser=await engine.launch({headless:true,...(engineName==='chromium'&&process.env.LOCAL_CHROMIUM_PATH?{executablePath:process.env.LOCAL_CHROMIUM_PATH}:{})});
+ await start(false);const owner=(await req('/api/join',{nation:'PR',name:'Isolated AI contact QA'})).token;await stop();const original=read();
+ const ctx=httpOnly?null:await browser.newContext({viewport,isMobile:true,hasTouch:true,deviceScaleFactor:2});if(ctx)await ctx.addInitScript(t=>localStorage.setItem('coe_alpha_token',t),owner);
+ let g=setup(structuredClone(original),[u('PL_CONTACT','PL','lublin',18),u('PL_CAP','PL','warsaw',14),u('PR_SCOUT','PR','grodno',5)]);
+ fs.writeFileSync(save,JSON.stringify(g));await start(true);let q=await page(ctx);if(q)await center(q.p,'grodno',275);
+ const movement=await until(async()=>{const s=await state(owner);return s.armies.PL_CONTACT?.status==='marching'&&s.armies.PL_CONTACT.contact?.moving&&s;},12000,'AI visible local contact advance');
+ assert.deepEqual(movement.armies.PL_CONTACT.route,[]);assert.equal(movement.armies.PL_CONTACT.targetPursuit,undefined);assert.equal(movement.armies.PR_SCOUT.troops,5);assert.equal(movement.armies.PR_SCOUT.status,'stationed');
+ if(q){await q.p.locator('[data-army="PL_CONTACT"]').waitFor({state:'visible'});await q.p.screenshot({path:path.join(out,'visible-ai-local-contact.png')});}
+ const clash=await until(async()=>{const s=await state(owner);return s.battles.some(b=>b.province==='grodno'&&b.sides.some(x=>x.nation==='PL'&&x.troops===18)&&b.sides.some(x=>x.nation==='PR'&&x.troops===5))&&s;},70000,'actual visible local battle');
+ if(q){await q.p.locator('[data-battle="grodno"]').waitFor({state:'visible'});await q.p.screenshot({path:path.join(out,'actual-ai-contact-battle.png')});assert.deepEqual(q.errors,[]);assert.deepEqual(q.orders,[]);await q.p.close();}await stop();
+ // Fresh Warsaw battle / a five-troop column approaching Lublin. The nearby
+ // AI18 should allocate six to relief and retain twelve for home response.
+ g=setup(structuredClone(original),[u('PL_GUARD','PL','lublin',18),u('PL_WARSAW','PL','warsaw',14,'engaged'),u('PR_WARSAW','PR','warsaw',27,'engaged'),u('PR_SCOUT','PR','grodno',5,'marching')]);
+ const now=Date.now();Object.assign(g.armies.PR_SCOUT,{route:['lublin'],origin:'grodno',departAt:now-30000,arriveAt:now+120000});
+ g.battles.warsaw={province:'warsaw',attacker:'PR',defender:'PL',endsDay:7,nextRound:5,rounds:0};fs.writeFileSync(save,JSON.stringify(g));await start(true);q=await page(ctx);if(q)await center(q.p,'warsaw',310);
+ const relief=await until(async()=>{const s=await state(owner),mobile=Object.values(s.armies).find(a=>a.nation==='PL'&&a.status==='marching'&&a.troops===6);return mobile&&s.armies.PL_GUARD?.troops===12?{s,mobile}:null;},12000,'six-unit Warsaw reinforcement');
+ assert.deepEqual(relief.mobile.route,[]);assert.equal(relief.s.armies.PL_GUARD.status,'stationed');if(q){await q.p.locator('[data-battle="warsaw"]').waitFor({state:'visible'});await q.p.locator('[data-army="PL_GUARD"]').waitFor({state:'visible'});await q.p.screenshot({path:path.join(out,'nearby-guard-and-relief.png')});}
+ const reinforced=await until(async()=>{const s=await state(owner);return s.battles.some(b=>b.province==='warsaw'&&b.sides.some(x=>x.nation==='PL'&&x.troops===20))&&s;},70000,'six real troops reached battle');
+ assert.equal(reinforced.armies.PL_GUARD.troops,12);assert.deepEqual(reinforced.wars,[['PR','PL']]);if(q){assert.deepEqual(q.errors,[]);assert.deepEqual(q.orders,[]);await q.p.screenshot({path:path.join(out,'reinforced-warsaw-battle.png')});}
+ if(q)await q.p.close();if(ctx)await ctx.close();await stop();const after=read();assert.equal(after.armies.PL_GUARD.troops,12);assert.ok(!Object.hasOwn(after,'aiLocalContactClock'));
+ fs.writeFileSync(path.join(out,'results.json'),JSON.stringify({engineName:httpOnly?'http-only':engineName,actualBrowser:!httpOnly,localContactAdvance:true,visibleContactBattle:true,privateRouteHidden:true,realWarsawRelief:true,guard12:true,humanOrderCount:0,persisted:true},null,2));
+}
+run().catch(e=>{console.error(e);fs.writeFileSync(path.join(out,'failure.json'),JSON.stringify({error:e.message,stack:e.stack},null,2));process.exitCode=1;}).finally(async()=>{if(browser)await browser.close();await stop();});

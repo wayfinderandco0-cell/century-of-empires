@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Original procedural painted canopy; existing public-domain relief and forest terrain.
 No map geometry, elevation dataset, forest survey or gameplay changes.
-Requires Pillow, NumPy, SciPy; deterministic 2 samples/map unit, 250×185 tiles.
+Requires Pillow, NumPy, SciPy; deterministic 3 samples/map unit, 250×185 tiles.
 """
 import hashlib,json,re
 from pathlib import Path
@@ -11,7 +11,7 @@ from scipy.ndimage import distance_transform_edt, gaussian_filter
 root=Path(__file__).resolve().parents[1]
 read=lambda p:json.loads((root/p).read_text())
 world=read('data/world.json');atlas=read('data/route-atlas-1780.json');travel=read('data/land-travel-geography-1780.json')
-S=2;W,H=1500*S,925*S
+S=3;W,H=1500*S,925*S
 rng=np.random.default_rng(17800101)
 source=root/'public/assets/map/atlas-relief-1780.webp'
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
@@ -44,17 +44,41 @@ broad=noise(13);medium=noise(4.5);fine=noise(1.3)
 mass=.52*broad+.31*medium+.17*fine
 density=np.clip((mass-.43)/.25,0,1)**1.25
 opacity=(.90*density)*edge*np.sqrt(green)
-# Tonal canopy grain: uneven foliage mounds with directional shaded pigment,
-# not repeating tree glyphs, strokes or individual symbols.
-crown=noise(.65);micro=noise(.24);ridge=gaussian_filter(crown,.65)
-dy,dx=np.gradient(ridge)
-shade=np.clip(.54+1.9*(-dx-dy)+.25*(crown-.5)+.19*(micro-.5),0,1)
-# Ochre-green pigments: warm lit crowns; cool deep crevices, subtle noise.
-palette=np.array([[43,59,35],[80,98,54],[149,156,89]],dtype=np.float32)
-rgb=np.empty((H,W,3),dtype=np.uint8)
+# Fine irregular canopy crowns cast light and shade across each wooded mass.
+# This is a top-down painted terrain texture, not a collection of symbolic trees:
+# overlapping asymmetric crowns, no trunks or outlines. Jitter both position and
+# dimensions; use three/five lobes at variable angles and uneven leaf pigment.
+ys,xs=np.nonzero(opacity>.055)
+px=(xs+.5)/S;py=(ys+.5)/S
+spacing=1.75;gx=np.floor(px/spacing).astype(np.int32);gy=np.floor(py/spacing).astype(np.int32)
+best=np.zeros(len(px),np.float32);chosen=np.zeros(len(px),np.float32)
+tone=np.zeros(len(px),np.float32);lx=np.zeros(len(px),np.float32);ly=np.zeros(len(px),np.float32)
+def random_cell(gx,gy,salt):
+    v=(gx.astype(np.int64)*73856093)^(gy.astype(np.int64)*19349663)^salt
+    v=(v^(v>>13))*1274126177
+    return ((v^(v>>16))&0xffff).astype(np.float32)/65535
+for oy in (-1,0,1):
+    for ox in (-1,0,1):
+        ix=gx+ox;iy=gy+oy
+        u=random_cell(ix,iy,417217);v=random_cell(ix,iy,924637);w=random_cell(ix,iy,309781)
+        ph=random_cell(ix,iy,536882)*6.283
+        dx=(px-(ix+.5+(u-.5)*.79)*spacing)/(1.27+.47*w)
+        dy=(py-(iy+.5+(v-.5)*.79)*spacing)/(1.11+.42*u)
+        theta=np.arctan2(dy,dx)
+        r=np.hypot(dx,dy)*(1+.17*np.cos(3*theta+ph)+.09*np.cos(5*theta-2*ph))
+        height=np.maximum(0,1-r*r)**.53*(.85+.30*v)
+        win=height>best
+        best[win]=height[win];chosen[win]=w[win];lx[win]=dx[win];ly[win]=dy[win]
+# Sculpt crowns with cool southeast shadows, warm northwest light and a fine brush
+# grain. Closely overlapping mounds vary organically, preserving the mass shape.
+grain=noise(.36)[ys,xs];leaf=noise(.62)[ys,xs]
+shade=np.clip(.36+.32*best-.23*lx-.30*ly+.15*(leaf-.5)+.13*(grain-.5)+.13*(chosen-.5),0,1)
+shade*=np.clip(.53+1.0*best,0,1)
+palette=np.array([[32,52,28],[79,104,48],[174,176,99]],dtype=np.float32)
+rgb=np.zeros((H,W,3),dtype=np.uint8)
 for i in range(3):
     v=np.where(shade<.5,palette[0,i]+2*shade*(palette[1,i]-palette[0,i]),palette[1,i]+2*(shade-.5)*(palette[2,i]-palette[1,i]))
-    rgb[:,:,i]=np.clip(v+6*(medium-.5),0,255).astype(np.uint8)
+    rgb[ys,xs,i]=np.clip(v+6*(medium[ys,xs]-.5),0,255).astype(np.uint8)
 alpha=np.rint(np.clip(opacity,0,.9)*255).astype(np.uint8)
 alpha=((alpha.astype('uint16')+8)//16*16).clip(0,240).astype('uint8');alpha[alpha<16]=0
 # Avoid strong paint immediately below region seat, ports and named landmarks.
@@ -76,7 +100,7 @@ for y in range(0,925,185):
     # Transparent regions are zeroed to improve compression.
     a=a.copy();a[a[:,:,3]==0,:3]=0
     file=root/f'public/assets/map/woodland-canopy-{x//250}-{y//185}-1780.webp'
-    Image.fromarray(a,'RGBA').save(file,format='WEBP',quality=57,alpha_quality=25,method=6)
+    Image.fromarray(a,'RGBA').save(file,format='WEBP',quality=57,alpha_quality=20,method=6)
     assets.append({'path':'/assets/map/'+file.name,'x':x,'y':y,'width':250,'height':185,'sha256':sha(file),'bytes':file.stat().st_size,'alphaPixels':int(np.count_nonzero(a[:,:,3]))})
 manifest={'classification':'Schematic original painterly canopy, source-informed existing forest terrain only; not a surveyed 1780 forest extent or species.','sourceAssetSha256':sha(source),'sourceArchiveSha256':atlas['terrain']['sourceSha256'],'samplesPerMapUnit':S,'assets':assets,'totalBytes':sum(t['bytes'] for t in assets)}
 (root/'docs/atlas-woodland-canopy.json').write_text(json.dumps(manifest,indent=2)+'\n')

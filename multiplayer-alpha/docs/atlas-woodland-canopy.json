@@ -2,7 +2,7 @@
   "classification": "Schematic original painterly canopy, source-informed existing forest terrain only; not a surveyed 1780 forest extent or species.",
   "sourceAssetSha256": "7ff6fd2311a0d0eab847dbae20aa0fab5523fbe14acb0695d828d7117dca34d2",
   "sourceArchiveSha256": "0e9838cb3acb10ce4674b74a8f79bd5aae02e4b715185d54f018afaf4d9451f4",
-  "samplesPerMapUnit": 2,
+  "samplesPerMapUnit": 3,
   "assets": [
     {
       "path": "/assets/map/woodland-canopy-2-0-1780.webp",
@@ -10,9 +10,9 @@
       "y": 0,
       "width": 250,
       "height": 185,
-      "sha256": "44c8c080ea66d5fc01faa9649848fc7f4e2fe43496faffc2c9d7890e08b781de",
-      "bytes": 1780,
-      "alphaPixels": 1295
+      "sha256": "afb71162ba032c3bac0a2e8ff532da4b0c104b40c54530da539d0fbe2f48311d",
+      "bytes": 3350,
+      "alphaPixels": 2903
     },
     {
       "path": "/assets/map/woodland-canopy-3-0-1780.webp",
@@ -20,9 +20,9 @@
       "y": 0,
       "width": 250,
       "height": 185,
-      "sha256": "a8ebb409f5675f6670c7acb0d433ee411fd6c39bdcbf8affcea72ed625543d8b",
-      "bytes": 24612,
-      "alphaPixels": 45964
+      "sha256": "802eb8bfadb91663a68275670ad98c6f1fa82607905c675e4a78928ae6092d59",
+      "bytes": 51960,
+      "alphaPixels": 103174
     },
     {
       "path": "/assets/map/woodland-canopy-4-0-1780.webp",
@@ -30,9 +30,9 @@
       "y": 0,
       "width": 250,
       "height": 185,
-      "sha256": "2d85951f1b72bbf5ebf5cfc1a4978df0aba3389540ea76e05d2867dc92ba0ebc",
-      "bytes": 31834,
-      "alphaPixels": 62621
+      "sha256": "f40907bfc3cfcd71b11cd01d28225e6c82ec385b9fe8c817e8ab5c5aed379084",
+      "bytes": 70092,
+      "alphaPixels": 140834
     },
     {
       "path": "/assets/map/woodland-canopy-5-0-1780.webp",
@@ -40,9 +40,9 @@
       "y": 0,
       "width": 250,
       "height": 185,
-      "sha256": "3b46e475c78f44061c0ebc5fa9fc0215524346e35fe48d70b6ee3840e812669e",
-      "bytes": 10854,
-      "alphaPixels": 17843
+      "sha256": "e734c209cc2c20366da50200a40f9acaa988c131fd2d48e5e4914cc247bef872",
+      "bytes": 23362,
+      "alphaPixels": 40226
     },
     {
       "path": "/assets/map/woodland-canopy-1-1-1780.webp",
@@ -50,9 +50,9 @@
       "y": 185,
       "width": 250,
       "height": 185,
-      "sha256": "c636a83bf00928dc36f32f3b0b8b9501d9134e49d85e6d9397f8d3f2e63bd7aa",
-      "bytes": 1648,
-      "alphaPixels": 999
+      "sha256": "6a6c33a20581fcefe2d06691df31d1c2e5ca838f5d53b1a76b51a6d31b0aa63f",
+      "bytes": 2686,
+      "alphaPixels": 1850
     },
     {
       "path": "/assets/map/woodland-canopy-2-1-1780.webp",
@@ -60,9 +60,9 @@
       "y": 185,
       "width": 250,
       "height": 185,
-      "sha256": "8dfbb0657cacf010903b4d71c3af07c591fe1bcdc72681cca524fcff71460a68",
-      "bytes": 30366,
-      "alphaPixels": 52566
+      "sha256": "76b8e6fe4432c69ea3227070cb3ba2ab1efd7b25c874eeb09f1d5fa95e3e3663",
+      "bytes": 63606,
+      "alphaPixels": 117240
     },
     {
       "path": "/assets/map/woodland-canopy-3-1-1780.webp",
@@ -70,9 +70,9 @@
       "y": 185,
       "width": 250,
       "height": 185,
-      "sha256": "0755dc85bb55bf6e6da244cb8bd8a31f9794784659f8f5c9fdaf9db80a7309a0",
-      "bytes": 32790,
-      "alphaPixels": 58743
+      "sha256": "ec4e43406cff61b2970a4b99b9e861a411cb42dfd0f3cc27b7f1970dc0be5a8d",
+      "bytes": 67526,
+      "alphaPixels": 130625
     },
     {
       "path": "/assets/map/woodland-canopy-4-1-1780.webp",
@@ -80,9 +80,9 @@
       "y": 185,
       "width": 250,
       "height": 185,
-      "sha256": "371deb71e429f04f83b79a889c72aa034874949eed28547c6dffcdd5574e1c7a",
-      "bytes": 49268,
-      "alphaPixels": 87802
+      "sha256": "cddec8a647ddd63aee83e6d46c690d5cf06ac88afcfb91fee5f0e33a27a91aa9",
+      "bytes": 102078,
+      "alphaPixels": 197515
     },
     {
       "path": "/assets/map/woodland-canopy-5-1-1780.webp",
@@ -90,9 +90,9 @@
       "y": 185,
       "width": 250,
       "height": 185,
-      "sha256": "b9182686458f897b7fcf5cf42327f15b5367e4f38e7996013c0afcddea76a76c",
-      "bytes": 65644,
-      "alphaPixels": 117534
+      "sha256": "d9da1622d6fd7bb47b54b8b41961f245928f3b2a6ad5aeb92241bdf7aa090b8e",
+      "bytes": 136558,
+      "alphaPixels": 264224
     },
     {
       "path": "/assets/map/woodland-canopy-1-2-1780.webp",
@@ -100,9 +100,9 @@
       "y": 370,
       "width": 250,
       "height": 185,
-      "sha256": "27322dcfc9bf06e6a745f3c457ce19735ce020c0748dfcca14de9d6f7e9f686f",
-      "bytes": 512,
-      "alphaPixels": 8
+      "sha256": "fbf2b6b08fa107cded064d89a76463e419d7489c01f260b85ff530eb33e44ecf",
+      "bytes": 942,
+      "alphaPixels": 16
     },
     {
       "path": "/assets/map/woodland-canopy-2-2-1780.webp",
@@ -110,9 +110,9 @@
       "y": 370,
       "width": 250,
       "height": 185,
-      "sha256": "b82578002407a825928f238464ea11a54271f09752a813a83fcbee1971b91925",
-      "bytes": 7286,
-      "alphaPixels": 11837
+      "sha256": "75562ab9b0eda9ca17993c2426de929aa42237628fe33a1cae9c4617360a2ed9",
+      "bytes": 15076,
+      "alphaPixels": 25910
     },
     {
       "path": "/assets/map/woodland-canopy-3-2-1780.webp",
@@ -120,9 +120,9 @@
       "y": 370,
       "width": 250,
       "height": 185,
-      "sha256": "8b958ed9fb636e53503cafd13feeb4841d666d904061e956a385fb80228ccd35",
-      "bytes": 30246,
-      "alphaPixels": 55437
+      "sha256": "0f57e98c13d9314fa478923b5ced965f6d7e5d42802add8ebccbbd50397676b7",
+      "bytes": 61990,
+      "alphaPixels": 124553
     },
     {
       "path": "/assets/map/woodland-canopy-4-2-1780.webp",
@@ -130,9 +130,9 @@
       "y": 370,
       "width": 250,
       "height": 185,
-      "sha256": "09e285757f9014fdcedbaa0bd1ba1079542f60ab9740b4d24b5e2357366c23b8",
-      "bytes": 62580,
-      "alphaPixels": 111924
+      "sha256": "402161572501c8fc97a425bbd1e66e57aeb0f5d8ef4d0fee5ef95a8509f40322",
+      "bytes": 132652,
+      "alphaPixels": 251851
     },
     {
       "path": "/assets/map/woodland-canopy-5-2-1780.webp",
@@ -140,9 +140,9 @@
       "y": 370,
       "width": 250,
       "height": 185,
-      "sha256": "c85cfbcd6eb85f0f03daef962fd1daaa1297cac81552d45290727f8496188f0b",
-      "bytes": 47700,
-      "alphaPixels": 88330
+      "sha256": "4d766e0aae8da1db12c805e908e452b001ebc1e163652e17e41916831f97f2a8",
+      "bytes": 100794,
+      "alphaPixels": 199018
     },
     {
       "path": "/assets/map/woodland-canopy-3-3-1780.webp",
@@ -150,9 +150,9 @@
       "y": 555,
       "width": 250,
       "height": 185,
-      "sha256": "18137affb95697d4e208fd2e1a2460f83e7a45b83b55bcda8a9e333a1daab9cb",
-      "bytes": 13072,
-      "alphaPixels": 23630
+      "sha256": "60cb5aeb7a1b0c44a0e4d306c43c0fd8b22ac7ab44ee2406eb03ad773aa6f8f0",
+      "bytes": 28366,
+      "alphaPixels": 52887
     },
     {
       "path": "/assets/map/woodland-canopy-4-3-1780.webp",
@@ -160,9 +160,9 @@
       "y": 555,
       "width": 250,
       "height": 185,
-      "sha256": "53ee34a9aa790565839a5ea233ea0e0b03a7060d1d50e0f04657b038713ff95b",
-      "bytes": 7228,
-      "alphaPixels": 11752
+      "sha256": "3dc855f2c1ed2c45aa5ab4941f6443dd19fa1eb4666f9894100209bff5522ec2",
+      "bytes": 14566,
+      "alphaPixels": 26542
     },
     {
       "path": "/assets/map/woodland-canopy-5-3-1780.webp",
@@ -170,9 +170,9 @@
       "y": 555,
       "width": 250,
       "height": 185,
-      "sha256": "5fa61778066f4fcfd24a05b5dd6aab400a77d3efda38733b63b72136f5849f85",
-      "bytes": 3748,
-      "alphaPixels": 4466
+      "sha256": "ea7e989d6828479e09b9386fbcf0bda3de60837a5bdb77b275715e5e8479f030",
+      "bytes": 7372,
+      "alphaPixels": 10100
     },
     {
       "path": "/assets/map/woodland-canopy-5-4-1780.webp",
@@ -180,10 +180,10 @@
       "y": 740,
       "width": 250,
       "height": 185,
-      "sha256": "5426e9e891cf4d1cae7b1f23ffdc200988f104f718a45f9085137d203b435132",
-      "bytes": 1218,
-      "alphaPixels": 957
+      "sha256": "3677adeb61fc9f87b09d8a3454280879e5014ba98dc3c572e8921aa4837bcff6",
+      "bytes": 2314,
+      "alphaPixels": 2161
     }
   ],
-  "totalBytes": 422386
+  "totalBytes": 885290
 }

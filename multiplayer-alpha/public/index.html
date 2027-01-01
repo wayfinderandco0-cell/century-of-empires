@@ -111,7 +111,7 @@
 #actions[data-unit-dock-grid] [data-unit-quick=stop]{background:#7c4037;border-color:#b6816d}
 #actions[data-unit-dock-grid] [data-unit-quick=move]{background:#33594f;border-color:#8eaf9b}
 #actions[data-unit-dock-grid] [data-unit-quick=more]{background:#263844}
-#actions[data-unit-dock-grid] > [data-basic-route]{min-height:44px;border:1px solid #887753;border-radius:6px;background:#284352;color:#f4ead6;}
+#actions[data-unit-dock-grid] > [data-basic-route]{grid-column:auto!important;min-height:44px;padding:5px 3px!important;font-size:11px;border:1px solid #887753;border-radius:6px;background:#284352;color:#f4ead6;}
 #actions[data-unit-dock-grid] .mapCommandHint{grid-column:1/-1;font-size:11px;line-height:1.3;order:-4;margin:0}
 #actions[data-unit-dock-grid][data-map-target] [data-unit-quick]{grid-column:span 2}
 #actions[data-unit-dock-grid][data-map-target] > [data-map-target-primary]{grid-column:1/-1;min-height:48px;font-size:14px}
@@ -698,13 +698,13 @@ function applyMapCommand(){const host=$('actions'),u=mapCommandOwn(),deck=$('com
  if(targeted&&(e.matches('[data-route-plan],[data-formation-target],[data-naval-target],[data-directed-fire-target]')||(destination&&!formationTarget&&!navalTargetId&&!directedFireTarget&&e.matches('[data-docked-course],[data-moving-course]'))||
  e.tagName==='BUTTON'&&/^(➜ Move to |⚔ Attack at |⚔ Attack selected formation|Declare war & engage|Surprise attack|Engage selected fleet|Pursue selected fleet|Bombard ·|Support assault on )/.test(t)&&!e.disabled)){e.dataset.mapAction='1';if(e.tagName==='BUTTON'&&e.dataset.mapAction)e.dataset.mapTargetPrimary='1';}if(!targeted&&e.tagName==='BUTTON'&&!e.disabled&&/^(Load troops|Unload \d+ troops|Repair fleet|★ Commander:|★ View commander|Reinforce$)/.test(t)){e.dataset.mapAction='1';e.dataset.mapSelectionOnly='1';}}
  if(!field&&!targeted&&u.route?.length&&!u.transfer&&!u.targetPursuit&&!u.navalPursuit&&!u.fieldRetreat&&!u.routedWithdrawal&&!u.battleJoin&&!u.attackTarget){const b=document.createElement('button');b.type='button';b.textContent='Add Target';b.dataset.mapAction='1';b.dataset.addActiveTarget='1';b.dataset.basicRoute='1';b.title='Add another target to the current route';b.onclick=()=>{mapAppendMode=true;mapDockTargetArmed=true;mapCommandExpanded=false;destination=null;selection=null;mapCommandBlocked=null;render();};toolbar.before(b);}
- if(!field&&!u.shipType&&u.status==='stationed'){const b=document.createElement('button');b.type='button';b.textContent='Add Army';b.dataset.mapAction='1';b.dataset.addArmy='1';b.onclick=()=>beginMapMulti(u);toolbar.before(b);}
+ if(!field&&mapMultiSelection(u).length){const b=document.createElement('button');b.type='button';b.textContent='Add Army';b.dataset.mapAction='1';b.dataset.addArmy='1';if(u.route?.length)b.dataset.basicRoute='1';b.onclick=()=>beginMapMulti(u);toolbar.before(b);}
  if(!field&&!u.shipType&&u.status==='stationed'&&!targeted){const b=document.createElement('button');b.type='button';b.textContent='Add Target';b.title='Add target route';b.dataset.mapAction='1';b.dataset.basicRoute='1';b.onclick=()=>{mapDockTargetArmed=true;mapCommandExpanded=false;mapCommandBlocked=null;destination=null;selection=null;render();showNotice('Tap the first province on the route.');};toolbar.before(b);}
  if(!field&&!u.shipType&&u.status==='stationed'&&destination&&destination!==u.location&&!formationTarget&&!navalTargetId&&!directedFireTarget&&waypoints.length<8&&host.querySelector('[data-map-target-primary]:not([disabled])')){const b=document.createElement('button');b.type='button';b.textContent='Add Target';b.dataset.mapAction='1';b.dataset.addTarget='1';b.onclick=()=>{if(waypoints.length>=8)return;waypoints=[...waypoints,destination];destination=null;selection=null;mapDockTargetArmed=true;render();showNotice('Tap the next province to extend this planned march.');};toolbar.before(b);}
  if(!field&&u.shipType&&!u.route?.length&&!u.transfer&&destination&&!navalTargetId&&!directedFireTarget&&waypoints.length<8&&host.querySelector('[data-docked-course] button:not([disabled])')){const b=document.createElement('button');b.type='button';b.textContent='Add Target';b.dataset.mapAction='1';b.dataset.addTarget='1';b.onclick=()=>{if(waypoints.length>=8)return;waypoints=[...waypoints,destination];destination=null;selection=null;mapDockTargetArmed=true;mapCommandBlocked=null;render();showNotice('Tap the next marked port to extend this planned voyage.');};toolbar.before(b);}
  arrangeMapCommandDock(host,toolbar,u,targeted,field);showUnitManagement(host,u);
 }
-function showUnitManagement(host,u){let d=$('unitManagementDialog');if(!mapCommandExpanded){if(d){if(d.open)d.close();d.remove();}return;}if(!d){d=document.createElement('dialog');d.id='unitManagementDialog';d.style.cssText='background:#243945;color:#f0eadc;border:1px solid #d4b77d;border-radius:10px;padding:14px;width:min(92vw,400px);max-height:80dvh;overflow:auto;box-sizing:border-box';document.body.append(d);d.addEventListener('close',()=>{if(mapCommandExpanded){mapCommandExpanded=false;render();}d.remove();});}const oldScroll=d.scrollTop;d.replaceChildren();const title=document.createElement('h3');title.textContent='Unit details and management';const summary=document.createElement('p');summary.textContent=$('detail').textContent;const close=document.createElement('button');close.textContent='Back to map';close.onclick=()=>{mapCommandExpanded=false;d.close();render();};d.append(title,summary,close);if(!u.shipType&&u.status==='stationed'&&!ownRoadEngagement(u)){const addOnMap=document.createElement('button');addOnMap.textContent='Add Army on map';addOnMap.style.cssText='display:block;width:100%;min-height:44px;margin-top:8px';addOnMap.onclick=()=>beginMapMulti(u);d.append(addOnMap);}const body=document.createElement('div');body.className='orders';body.dataset.unitManagementBody='1';body.style.cssText='display:flex;flex-direction:column;gap:8px;margin-top:10px';body.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&/^(Formations|Group select|Merge selected|★ Commander|★ View commander)/.test(b.textContent)){mapCommandExpanded=false;d.close();}},true);d.append(body);for(const e of [...host.children])if(!e.hasAttribute('data-map-action')&&!e.matches('[data-docked-course],[data-moving-course]'))body.append(e);if(!body.children.length){const p=document.createElement('p');p.textContent='No additional management actions are available for this formation.';body.append(p);}if(!d.open)d.showModal();d.scrollTop=oldScroll;}
+function showUnitManagement(host,u){let d=$('unitManagementDialog');if(!mapCommandExpanded){if(d){if(d.open)d.close();d.remove();}return;}if(!d){d=document.createElement('dialog');d.id='unitManagementDialog';d.style.cssText='background:#243945;color:#f0eadc;border:1px solid #d4b77d;border-radius:10px;padding:14px;width:min(92vw,400px);max-height:80dvh;overflow:auto;box-sizing:border-box';document.body.append(d);d.addEventListener('close',()=>{if(mapCommandExpanded){mapCommandExpanded=false;render();}d.remove();});}const oldScroll=d.scrollTop;d.replaceChildren();const title=document.createElement('h3');title.textContent='Unit details and management';const summary=document.createElement('p');summary.textContent=$('detail').textContent;const close=document.createElement('button');close.textContent='Back to map';close.onclick=()=>{mapCommandExpanded=false;d.close();render();};d.append(title,summary,close);if(mapMultiSelection(u).length){const addOnMap=document.createElement('button');addOnMap.textContent='Add Army on map';addOnMap.style.cssText='display:block;width:100%;min-height:44px;margin-top:8px';addOnMap.onclick=()=>beginMapMulti(u);d.append(addOnMap);}const body=document.createElement('div');body.className='orders';body.dataset.unitManagementBody='1';body.style.cssText='display:flex;flex-direction:column;gap:8px;margin-top:10px';body.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&/^(Formations|Group select|Merge selected|★ Commander|★ View commander)/.test(b.textContent)){mapCommandExpanded=false;d.close();}},true);d.append(body);for(const e of [...host.children])if(!e.hasAttribute('data-map-action')&&!e.matches('[data-docked-course],[data-moving-course]'))body.append(e);if(!body.children.length){const p=document.createElement('p');p.textContent='No additional management actions are available for this formation.';body.append(p);}if(!d.open)d.showModal();d.scrollTop=oldScroll;}
 function refreshStableCommandDeck(){if(!state.player)return;if(mapMultiActive)return;const a=state.armies?.[armySelected],f=state.fleets?.[selectedFleet];
  if(commanderMapOrder||directedFireTarget||tacticalBattle||(!armySelected&&!selectedFleet&&selection)||f?.transfer){updateDetail();return;}
  // A docked fleet's route picker is unchanged on clock-only states. Refresh only when a damaged fleet's real repair cooldown becomes available.
@@ -1347,39 +1347,92 @@ function cycleMapStack(marker,select=true,forceCycle=true){
  if(select){armySelected=chosen;mapCommandUnit=chosen;selectedFleet=null;destination=null;selection=null;formationTarget=null;navalTargetId=null;directedFireTarget=null;waypoints=[];mapAppendMode=false;mapCommandBlocked=null;mapDockTargetArmed=false;}
  render();
 }
+function mapMultiEligible(u){return !!(u&&u.nation===state.player?.nation&&!u.shipType&&u.troops>0&&!u.fieldRetreat&&!u.routedWithdrawal&&!u.transfer&&!(u.transferUntil>state.serverTime)&&!ownRoadEngagement(u)&&(u.status==='stationed'||u.status==='marching'&&u.route?.length&&!u.targetPursuit&&!u.battleJoin&&!u.allyDefenseSupport));}
+function mapMultiSelection(u){if(!mapMultiEligible(u))return [];const all=u.status==='marching'?Object.values(state.armies).filter(a=>a.nation===u.nation&&a.status==='marching'&&(a.id===u.id||u.groupId&&a.groupId===u.groupId)):provinceArmyMembers(u);return all.every(mapMultiEligible)?all:[];}
 function beginMapMulti(u){
- if(!u||u.shipType||u.status!=='stationed'||u.nation!==state.player?.nation)return;
+ const selected=mapMultiSelection(u);if(!selected.length)return;
  mapCommandExpanded=false;const dialog=$('unitManagementDialog');if(dialog){if(dialog.open)dialog.close();dialog.remove();}
  mapMultiActive=true;mapMultiTarget=null;mapMultiLastSite=u.location;mapStackFocus.set(u.location,u.id);mapBatch=false;batchTargetOnly=false;batchMergeMode=false;mapMultiBusy=false;
- batchArmies=new Set(provinceArmyMembers(u).filter(a=>a.status==='stationed').map(a=>a.id));
+ batchArmies=new Set(selected.map(a=>a.id));
  destination=null;formationTarget=null;directedFireTarget=null;waypoints=[];mapAppendMode=false;mapDockTargetArmed=false;mapCommandBlocked=null;render();
 }
-function mapMultiMembers(){return [...batchArmies].map(id=>state.armies?.[id]).filter(a=>a&&a.nation===state.player?.nation&&a.status==='stationed'&&!a.shipType);}
+function mapMultiMembers(){return [...batchArmies].map(id=>state.armies?.[id]).filter(mapMultiEligible);}
 function finishMapMulti(keepLead=false){const lead=keepLead?mapMultiMembers()[0]:null;mapMultiActive=false;mapMultiTarget=null;mapMultiBusy=false;batchArmies.clear();destination=null;formationTarget=null;selection=null;armySelected=lead?.id||null;mapCommandUnit=lead?.id||null;$('commandDeck').removeAttribute('data-map-multi');render();if(!lead)$('commandDeck').classList.add('deckClosed');}
 function mapMultiTap(ar,fleet,prov){
  if(mapMultiBusy)return;
  const a=ar&&state.armies?.[ar.dataset.army],me=state.player?.nation;
- if(a?.nation===me){if(a.status!=='stationed'){showNotice('Choose a stationary army.');return;}mapMultiLastSite=a.location;
-  const members=ar.dataset.overviewStack?Object.values(state.armies).filter(b=>b.nation===me&&b.location===a.location&&b.status==='stationed'&&!b.detached):provinceArmyMembers(a);
+ if(a?.nation===me){if(!mapMultiEligible(a)){showNotice('Choose an available land formation.');return;}mapMultiLastSite=a.location;
+  const members=ar.dataset.overviewStack?Object.values(state.armies).filter(b=>b.nation===me&&b.location===a.location&&b.status==='stationed'&&!b.detached&&mapMultiEligible(b)):mapMultiSelection(a);
+  if(!members.length){showNotice('Formation members are not available together.');return;}
   const all=members.every(b=>batchArmies.has(b.id));for(const b of members){if(all)batchArmies.delete(b.id);else batchArmies.add(b.id);}
   const selected=mapMultiMembers();armySelected=selected[0]?.id||null;mapMultiTarget=null;destination=null;render();return;
  }
  if(fleet){showNotice('Select a land destination or visible land formation.');return;}
  const members=mapMultiMembers();if(!members.length){showNotice('Tap an army to select it first.');return;}
  if(a&&a.nation!==me){
+  if(members.some(x=>x.status==='marching')){showNotice('Choose a permitted land territory for the selected moving armies. Attack a formation after reaching a lawful province.');return;}
+  if(mapMultiTarget?.append){showNotice('Tap a territory to extend the shared route, not a formation.');return;}
   if(members.length===1){const lead=members[0];mapMultiActive=false;batchArmies.clear();mapMultiTarget=null;$('commandDeck').removeAttribute('data-map-multi');armySelected=lead.id;mapCommandUnit=lead.id;formationTarget=a.id;formationTargetArmy=lead.id;destination=null;render();return;}
   mapMultiTarget={province:a.location,army:a.id};destination=a.status==='marching'?null:a.location;render();return;
  }
- if(prov){mapMultiTarget={province:prov.dataset.province};destination=prov.dataset.province;render();return;}
+ if(prov){const next=prov.dataset.province,old=mapMultiTarget;
+  if(old?.append){if(next===old.province){showNotice('Choose a different next destination.');return;}mapMultiTarget={province:next,waypoints:[...(old.waypoints||[]),old.province]};}
+  else mapMultiTarget={province:next,...(old?.appendExisting?{appendExisting:true}:{})};
+  destination=next;render();return;}
+ if(mapMultiTarget?.append||mapMultiTarget?.appendExisting&&!mapMultiTarget.province){showNotice('Tap a land territory for the next target.');return;}
  finishMapMulti();
 }
+// A marching group is an existing physical formation. Selecting a marker selects all
+// its eligible marching members, not stationary troops elsewhere with a stale group ID.
+function mapMultiMarchingGroups(members){const groups=new Map();for(const a of members.filter(x=>x.status==='marching')){const key=a.groupId||a.id;if(!groups.has(key))groups.set(key,[]);groups.get(key).push(a);}return [...groups.values()];}
+function mapMultiMovingPlan(members,target,appendExisting=false){
+ const rows=[],stationary=members.filter(a=>a.status==='stationed'&&a.location!==target);let eta=0;
+ for(const set of mapMultiMarchingGroups(members)){
+  const lead=set[0],expected=mapMultiSelection(lead);if(!expected.length||expected.length!==set.length||expected.some(a=>!set.some(b=>b.id===a.id)))return {reason:'Formation changed. Select the moving army again.'};
+  if(appendExisting){
+   const plan=appendCoursePlan(state,world.regions,lead,target,navalPreview);const match=Object.values(state.armies).filter(a=>a.nation===lead.nation&&(a.id===lead.id||lead.groupId&&a.groupId===lead.groupId));
+   if(!plan||match.length!==set.length||set.some(a=>a.location!==lead.location||JSON.stringify(a.route)!==JSON.stringify(lead.route)||!!a.pausedAt!==!!lead.pausedAt||a.bombardTarget||a.supportTarget))return {reason:'Choose a different permitted next target; the current route must remain shared.'};
+   rows.push({members:set,lead,plan:{...plan,direction:'forward'},msg:{action:'append_course',army:lead.id,origin:lead.location,prefix:plan.prefix,tail:plan.tail,destination:target,attack:plan.attack}});
+   eta=Math.max(eta,...set.map(a=>Math.max(0,a.arriveAt-(a.pausedAt||state.serverTime))/1000+(landMarchEstimate(state,world.regions,{...a,location:plan.route[0]},plan.route.slice(1))||0)));
+  }else{
+   const options=['forward','reverse'].map(direction=>({direction,plans:set.map(a=>movingCoursePlan(a,target,direction))})).filter(x=>x.plans.every(Boolean)).map(x=>({...x,eta:Math.max(...x.plans.map(p=>p.eta))})).sort((a,b)=>a.eta-b.eta);
+   const choice=options[0];if(!choice)return {reason:'Choose a territory with valid passage for every moving army. No new neutral crossing is allowed during a redirect.'};
+   rows.push({members:set,lead,plan:choice.plans[0],msg:{action:'redirect',army:lead.id,destination:target,direction:choice.direction,group:set.length>1,startMovement:true}});
+   eta=Math.max(eta,choice.eta/1000);
+  }
+ }
+ const land=stationary.map(a=>({a,plan:selectedMarchPlan(a,target)}));const bad=land.find(x=>!x.plan.route);if(bad)return {reason:bad.plan.reason};
+ const sites=new Map();for(const item of land){const key=item.a.location;if(!sites.has(key))sites.set(key,[]);sites.get(key).push(item);}
+ const stationaryOrders=[];for(const items of sites.values()){const {a,plan}=items[0],attack=items.some(x=>x.plan.attack);
+  const group=items.map(x=>x.a);eta=Math.max(eta,landMarchEstimate(state,world.regions,a,plan.route,group)||0);
+  stationaryOrders.push(group.length>1?{action:'march_group',armies:group.map(x=>x.id),destination:target,attack}:{action:'march',army:a.id,destination:target,attack});
+ }
+ return {rows,stationary:stationaryOrders,eta};
+}
+async function executeMapMultiOrders(messages,prepare=false,expectedMoving=null){
+ if(mapMultiBusy||!messages.length||mapMultiMembers().length!==batchArmies.size)return;const intent=orderIntentKey(),seat=token;mapMultiBusy=true;renderMapMulti();
+ try{
+  const prepared=prepare?await prepareLandMarchOrders(messages):messages;
+  if(!prepared||token!==seat||orderIntentKey()!==intent)return;
+  if(expectedMoving){const current=mapMultiMovingPlan(mapMultiMembers(),mapMultiTarget.province,!!mapMultiTarget.appendExisting);if(current.reason||mapMultiMembers().length!==batchArmies.size||JSON.stringify([...current.rows.map(x=>x.msg),...current.stationary])!==expectedMoving){showNotice('Formation or route changed. Review the selected orders again.',true);return;}}
+  let accepted=0;const errors=[];for(const order of prepared){if(token!==seat)break;try{const response=await fetch('/api/order',{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+seat},body:JSON.stringify(order)});const result=await response.json();if(!response.ok)throw Error(result.error);accepted++;}catch(e){errors.push(e.message);}}
+  if(token!==seat)return;await refresh();if(mapMultiActive&&prepare)finishMapMulti();showNotice(accepted+' of '+prepared.length+' formation orders accepted.'+(errors.length?' '+errors.join('; '):''),!!errors.length);
+ }finally{mapMultiBusy=false;if(mapMultiActive)renderMapMulti();}
+}
+function mapMultiMovementCommands(members,paused){const seen=new Set(),out=[];for(const a of members){if(a.status!=='marching'||!!a.pausedAt!==paused)continue;const k=(a.groupId||a.id)+':'+a.location;if(seen.has(k))continue;seen.add(k);out.push({action:paused?'resume_movement':'pause_movement',army:a.id});}return out;}
 function drawMapMultiRoutes(parent){
  if(!mapMultiActive||!mapMultiTarget)return;
  const target=mapMultiTarget.army&&state.armies?.[mapMultiTarget.army],seen=new Set(),origins=new Set();
  if(mapMultiTarget.army&&(!target||target.status==='marching'))return;
- for(const a of mapMultiMembers()){
+ const members=mapMultiMembers(),moving=members.some(a=>a.status==='marching');
+ if(moving&&mapMultiTarget.province){
+  const planned=mapMultiMovingPlan(members,mapMultiTarget.province,!!mapMultiTarget.appendExisting);if(planned.reason)return;
+  for(const row of planned.rows){const a=row.lead,p=row.plan,from=find(a.location),next=find(a.route[0]);if(!from||!next)continue;const t=Math.max(0,Math.min(1,((a.pausedAt||state.serverTime)-a.departAt)/Math.max(1,a.arriveAt-a.departAt))),pos=landPosition(from,next,t),origin=p.direction==='reverse'?a.route[0]:a.location,ids=[origin,...p.route],legs=ids.slice(1).map((id,i)=>landPoints(find(ids[i]),find(id)));if(!legs.length)continue;legs[0]=remainingCourse(legs[0],pos);const pts=legs.flat();if(!pts.length)continue;el('polyline',{points:pts.map(p=>p.x+','+p.y).join(' '),fill:'none',stroke:'#8cddd3','stroke-width':2.4,'stroke-dasharray':'5 4','vector-effect':'non-scaling-stroke','pointer-events':'none','data-map-multi-preview':a.id},parent);}
+ }
+ for(const a of members){
+  if(a.status==='marching')continue;
   if(origins.has(a.location))continue;origins.add(a.location);
-  const plan=target?selectedFormationPlan(a,target,landPermission(state,a.nation,target.nation).war?'existing':'declare'):selectedMarchPlan(a,mapMultiTarget.province),route=plan?.route;
+  const plan=target?selectedFormationPlan(a,target,landPermission(state,a.nation,target.nation).war?'existing':'declare'):selectedMarchPlan(a,mapMultiTarget.province,mapMultiTarget.waypoints||[]),route=plan?.route;
   if(!route?.length)continue;const key=JSON.stringify([a.location,route]);if(seen.has(key))continue;seen.add(key);
   const pts=[a.location,...route].flatMap((id,i,list)=>i?landPoints(find(list[i-1]),find(id)):[]);
   if(!pts.length)continue;const layer=el('g',{'data-map-multi-preview':a.id,'pointer-events':'none'},parent);
@@ -1391,12 +1444,27 @@ function renderMapMulti(){
  const members=mapMultiMembers(),deck=$('commandDeck'),actions=$('actions');
  if(!members.length){mapMultiTarget=null;destination=null;}
  deck.classList.remove('deckClosed','deckCompact');deck.dataset.unitDock='1';deck.dataset.mapMulti='1';for(const attr of ['data-map-command','data-map-details','data-map-target','data-unit-dock-grid'])actions.removeAttribute(attr);deck.querySelectorAll('[data-unit-dock-summary],[data-unit-dock-composition]').forEach(n=>n.remove());actions.replaceChildren();
- const logical=new Set(members.map(a=>a.provinceArmyId||a.id)).size;$('selectionTitle').textContent=logical+' arm'+(logical===1?'y':'ies')+' selected';
+ const logical=new Set(members.map(a=>a.status==='marching'&&a.groupId?'march:'+a.groupId:a.provinceArmyId||a.id)).size;$('selectionTitle').textContent=logical+' arm'+(logical===1?'y':'ies')+' selected';
  $('selectionInfo').textContent=members.reduce((n,a)=>n+a.troops,0)+' troops';
  const target=mapMultiTarget?.province,detail=$('detail');
  detail.textContent=target?'Destination: '+(find(target)?.name||target)+(mapMultiTarget.army?' · visible enemy position':''):'Tap your armies to add or remove; tap the map to choose a target.';
  const add=(label,fn,disabled=false)=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.disabled=disabled||mapMultiBusy;b.onclick=fn;actions.append(b);return b;};
- if(mapMultiTarget?.army){
+ if(members.length!==batchArmies.size){detail.textContent='A selected formation became unavailable. Review your selection before ordering.';add('Review selection',()=>{batchArmies=new Set(mapMultiMembers().map(a=>a.id));mapMultiTarget=null;destination=null;render();});add('Cancel',()=>finishMapMulti(true));return;}
+ const moving=members.some(a=>a.status==='marching');
+ if(moving&&target&&!mapMultiTarget.army){
+  const append=!!mapMultiTarget.appendExisting,plan=mapMultiMovingPlan(members,target,append);
+  detail.textContent=(append?'Add after current course: ':'New destination: ')+(find(target)?.name||target)+(plan.reason?' · '+plan.reason:' · ETA ~'+Math.ceil(plan.eta)+'s')+(append?' · Stopped armies remain paused.':' · Execute resumes stopped armies in place.');
+  add(append?'Execute add target':'Execute march',()=>executeMapMultiOrders([...plan.rows.map(x=>x.msg),...plan.stationary],true,JSON.stringify([...plan.rows.map(x=>x.msg),...plan.stationary])),!!plan.reason);
+  add(append?'Change target':'Add Target',()=>{mapMultiTarget={appendExisting:true};destination=null;render();});
+  if(append)add('Use direct move',()=>{mapMultiTarget={province:target};destination=target;render();});
+  if(!append)add('Change target',()=>{mapMultiTarget=null;destination=null;render();});
+ }else if(moving){
+  const stop=mapMultiMovementCommands(members,false),resume=mapMultiMovementCommands(members,true);
+  detail.textContent=mapMultiTarget?.appendExisting?'Tap the next territory to extend current courses. Stationary armies will march there.':'Tap armies to add or remove; tap a permitted territory to redirect.';
+  if(stop.length)add('Stop selected',()=>executeMapMultiOrders(stop));
+  if(resume.length)add('Resume selected',()=>executeMapMultiOrders(resume));
+  add(mapMultiTarget?.appendExisting?'Cancel add target':'Add Target',()=>{mapMultiTarget=mapMultiTarget?.appendExisting?null:{appendExisting:true};destination=null;render();});
+ }else if(mapMultiTarget?.army){
   const enemy=state.armies?.[mapMultiTarget.army],mode=enemy&&landPermission(state,state.player.nation,enemy.nation).war?'existing':'declare';
   const choices=members.map(a=>({a,plan:selectedFormationPlan(a,enemy,mode)})),bad=choices.find(x=>!x.plan.route);
   detail.textContent=enemy?'Target: '+polityLabel(enemy.nation)+' formation · '+(enemy.status==='marching'?'visible moving contact':find(enemy.location)?.name||enemy.location):'Contact lost.';
@@ -1412,19 +1480,22 @@ function renderMapMulti(){
   },!enemy||!!bad);
   add('Change target',()=>{mapMultiTarget=null;destination=null;render();});
  }else if(target){
+  const stops=mapMultiTarget.waypoints||[],append=!!mapMultiTarget.append;
+  if(stops.length)detail.textContent+=' · Via: '+stops.map(id=>find(id)?.name||id).join(' → ');
+  if(append)detail.textContent+=' · Tap next territory on map';
   const together=members.length>1&&members.every(a=>a.location===members[0].location);
-  const plans=members.map(a=>({a,plan:selectedMarchPlan(a,target)})),bad=plans.find(({plan})=>!plan.route),attack=plans.some(({plan})=>plan.attack);
-  const action=together?'march_group':'march',active=plans.filter(({a})=>a.location!==target);
-  const valid=!bad&&active.length>0;
-  if(valid){const eta=together?landMarchEstimate(state,world.regions,members[0],plans[0].plan.route,members):Math.max(...active.map(({a,plan})=>landMarchEstimate(state,world.regions,a,plan.route)||0));if(Number.isFinite(eta))detail.textContent+=' · ETA ~'+Math.ceil(eta)+'s';}
+  const active=members.filter(a=>a.location!==target||stops.some(id=>id!==a.location)).map(a=>({a,plan:selectedMarchPlan(a,target,stops)})),bad=active.find(({plan})=>!plan.route),attack=active.some(({plan})=>plan.attack);
+  const action=together?'march_group':'march';
+  const valid=!append&&!bad&&active.length>0,via=stops.length?{waypoints:[...stops]}:{};
+  if(valid){const eta=together?landMarchEstimate(state,world.regions,members[0],active[0].plan.route,members):Math.max(...active.map(({a,plan})=>landMarchEstimate(state,world.regions,a,plan.route)||0));if(Number.isFinite(eta))detail.textContent+=' · ETA ~'+Math.ceil(eta)+'s';}
   if(mapMultiTarget.army&&!landPermission(state,state.player.nation,state.armies?.[mapMultiTarget.army]?.nation).war)detail.textContent+=' · neutral contact: explicit war confirmation required where applicable.';
   const run=async()=>{
    if(mapMultiBusy||!valid)return;const intent=orderIntentKey(),seat=token;mapMultiBusy=true;renderMapMulti();
    try{
-    if(together){if(await issue({action,armies:members.map(a=>a.id),destination:target,attack})&&mapMultiActive&&token===seat)finishMapMulti();}
-    else if(active.length===1){if(await issue({action:'march',army:active[0].a.id,destination:target,attack:active[0].plan.attack})&&mapMultiActive&&token===seat)finishMapMulti();}
+    if(together){if(await issue({action,armies:members.map(a=>a.id),destination:target,attack,...via})&&mapMultiActive&&token===seat)finishMapMulti();}
+    else if(active.length===1){if(await issue({action:'march',army:active[0].a.id,destination:target,attack:active[0].plan.attack,...via})&&mapMultiActive&&token===seat)finishMapMulti();}
     else{
-     const prepared=await prepareLandMarchOrders(active.map(({a,plan})=>({action:'march',army:a.id,destination:target,attack:plan.attack})));
+     const prepared=await prepareLandMarchOrders(active.map(({a,plan})=>({action:'march',army:a.id,destination:target,attack:plan.attack,...via})));
      if(!prepared||token!==seat||orderIntentKey()!==intent)return;let accepted=0;const errors=[];
      for(const order of prepared){if(token!==seat)break;try{const response=await fetch('/api/order',{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+seat},body:JSON.stringify(order)});const result=await response.json();if(!response.ok)throw Error(result.error);accepted++;}catch(e){errors.push(e.message);}}
      if(token!==seat)return;await refresh();if(mapMultiActive)finishMapMulti();showNotice(accepted+' of '+active.length+' formations ordered.'+(errors.length?' '+errors.join('; '):''));
@@ -1433,10 +1504,12 @@ function renderMapMulti(){
   };
   const label=attack?'Attack destination':'Execute march';
   add(label,run,!valid);
+  add(append?'Cancel add target':'Add Target',()=>{mapMultiTarget={...mapMultiTarget,append:!append};render();},!append&&stops.length>=8);
+  if(stops.length&&!append)add('Remove last target',()=>{const list=[...stops],previous=list.pop();mapMultiTarget={province:previous,waypoints:list};destination=previous;render();});
   const access=landPermission(state,state.player.nation,group(target)?.controller);
-  if(members.length>1&&!together&&access.war&&members.every(a=>(find(a.location)?.landNeighbors||find(a.location)?.neighbors||[]).includes(target)))add('Synchronize attack',async()=>{if(mapMultiBusy)return;mapMultiBusy=true;try{if(await issue({action:'march_sync',armies:members.map(a=>a.id),destination:target})&&mapMultiActive)finishMapMulti();}finally{mapMultiBusy=false;if(mapMultiActive)renderMapMulti();}});
+  if(!stops.length&&!append&&members.length>1&&!together&&access.war&&members.every(a=>(find(a.location)?.landNeighbors||find(a.location)?.neighbors||[]).includes(target)))add('Synchronize attack',async()=>{if(mapMultiBusy)return;mapMultiBusy=true;try{if(await issue({action:'march_sync',armies:members.map(a=>a.id),destination:target})&&mapMultiActive)finishMapMulti();}finally{mapMultiBusy=false;if(mapMultiActive)renderMapMulti();}});
   if(bad)detail.textContent+=' · '+bad.plan.reason;
-  add('Change target',()=>{mapMultiTarget=null;destination=null;render();});
+  if(!stops.length&&!append)add('Change target',()=>{mapMultiTarget=null;destination=null;render();});
  }else if(members.length>1&&members.every(a=>a.location===members[0].location)){
   add('Merge',async()=>{if(mapMultiBusy)return;mapMultiBusy=true;try{if(await issue({action:'merge_selected_army',armies:members.map(a=>a.id)})&&mapMultiActive)finishMapMulti();}finally{mapMultiBusy=false;if(mapMultiActive)renderMapMulti();}},group(members[0].location)?.controller!==state.player.nation);
  }
@@ -1750,7 +1823,7 @@ function movingCourseControl(u,host){
  note.textContent=plan?(naval?'Sail to ':'March to ')+(find(chosen)?.name||chosen)+' · '+(plan.direction==='reverse'?'Turn back now':'Continue via '+(find(plan.junction)?.name||plan.junction))+' · ETA ~'+Math.ceil(plan.eta/1000)+'s. Proposed route only; Execute '+(u.pausedAt?'starts':'changes')+' the course.':'Choose a reachable '+(naval?'port. Sailing does not grant landing permission.':'province with valid passage. New hostile orders require confirmation after reaching a lawful province.');
  actionButton.disabled=!plan;actionButton.onclick=async()=>{if(!plan||actionButton.disabled)return;actionButton.disabled=true;try{const ok=await issue({action:naval?'naval_redirect':'redirect',[naval?'fleet':'army']:u.id,destination:chosen,direction:plan.direction,startMovement:!!u.pausedAt,...(!naval?{group:!!groupChoice?.checked}:{})});if(ok)movingDestinations.delete(u.id);}finally{actionButton.disabled=false;}};panel.append(actionButton);host.prepend(panel);
 }
-function movementPauseControl(){const u=state?.fleets?.[selectedFleet]||state?.armies?.[armySelected];if(!u||u.routedWithdrawal||u.nation!==state.player?.nation||!u.route?.length||ownRoadEngagement(u))return;const host=$('actions');if(!host)return;movingCourseControl(u,host);if(host.querySelector('[data-movement-pause]'))return;const b=document.createElement('button');b.dataset.movementPause='1';b.textContent=u.pausedAt?(u.shipType?'Resume sailing':'Resume march'):(u.shipType?'Stop sailing':'Stop here');b.onclick=()=>issue({action:u.pausedAt?'resume_movement':'pause_movement',[u.shipType?'fleet':'army']:u.id});const recall=document.createElement('button'),visited=u.courseOrigin||u.location;recall.dataset.movementRecall='1';recall.textContent=(u.shipType?'Recall sailing':'Recall army')+' · '+(find(visited)?.name||visited);recall.style.minHeight='44px';recall.onclick=()=>{if(confirm('Recall to '+(find(visited)?.name||visited)+' now? This cancels the previous destination and returns along the current route.'))issue({action:u.shipType?'naval_recall':'recall',[u.shipType?'fleet':'army']:u.id});};b.dataset.mapAction='1';recall.dataset.mapAction='1';host.prepend(b,recall);const stop=landStopJunction(u);if(stop){const halt=document.createElement('button'),name=find(stop.to)?.name||stop.to;halt.dataset.stopLandForOrders='1';halt.dataset.mapAction='1';halt.style.minHeight='44px';halt.textContent=stop.here?'Finish halt · '+name:stop.reverse?'Return to '+name:'Go to '+name;halt.onclick=()=>issue({action:'stop_land_for_orders',army:u.id,from:stop.from,next:stop.next,destination:stop.to});host.prepend(halt);}if(!u.pausedAt||(!u.shipType&&u.unitType!=='artillery'))return;const from=find(u.location),to=find(u.route[0]);if(!from||!to)return;let pos;if(u.shipType){const pts=seaPath(u.location,u.route[0]),speed=u.convoySpeed||state.navalTiming?.speeds[u.shipType]||1,duration=Math.max(1000,state.navalTiming.baseMs*Math.max(30,Math.hypot(from.x-to.x,from.y-to.y))/120/speed),t=Math.max(0,Math.min(1,1-(u.arriveAt-u.pausedAt)/duration));if(pts.length<2)return;pos=seaRenderPoint(u.location,u.route[0],t,pts);}else pos=landPosition(from,to,Math.max(0,Math.min(1,(u.pausedAt-u.departAt)/Math.max(1,u.arriveAt-u.departAt))));const range=u.shipType?({transport:45,frigate:68,line:90}[u.shipType]):[60,90,120][(u.unitLevel||1)-1];const targets=(u.shipType?(state.ports||[]):world.regions.map(p=>p.id)) .filter(id=>{if(id!==destination)return false;const p=u.shipType?find(id):landAccessPoint(find(id)),owner=group(id)?.controller;return p&&Math.hypot(p.x-pos.x,p.y-pos.y)<=range&&state.wars.some(w=>w.includes(u.nation)&&w.includes(owner));});if(!targets.length)return;const panel=document.createElement('div');panel.dataset.mapAction='1';panel.style.cssText='display:flex;flex-direction:column;gap:6px';const label=document.createElement('strong');label.textContent='Stopped · Bombardment';panel.append(label);for(const id of targets.sort((a,b)=>find(a).name.localeCompare(find(b).name))){const fire=document.createElement('button');fire.textContent='Bombard '+find(id).name;fire.disabled=(u.shipType?u.lastCoastalBombardDay:u.lastBombardDay)>=Math.floor(state.elapsedDays)||(!u.shipType&&(u.morale<50||u.troops<3));fire.onclick=()=>issue({action:u.shipType?'naval_bombard':'bombard',[u.shipType?'fleet':'army']:u.id,province:id});if(!fire.disabled)panel.append(fire);}if(panel.children.length>1)host.prepend(panel);}
+function movementPauseControl(){if(mapMultiActive)return;const u=state?.fleets?.[selectedFleet]||state?.armies?.[armySelected];if(!u||u.routedWithdrawal||u.nation!==state.player?.nation||!u.route?.length||ownRoadEngagement(u))return;const host=$('actions');if(!host)return;movingCourseControl(u,host);if(host.querySelector('[data-movement-pause]'))return;const b=document.createElement('button');b.dataset.movementPause='1';b.textContent=u.pausedAt?(u.shipType?'Resume sailing':'Resume march'):(u.shipType?'Stop sailing':'Stop here');b.onclick=()=>issue({action:u.pausedAt?'resume_movement':'pause_movement',[u.shipType?'fleet':'army']:u.id});const recall=document.createElement('button'),visited=u.courseOrigin||u.location;recall.dataset.movementRecall='1';recall.textContent=(u.shipType?'Recall sailing':'Recall army')+' · '+(find(visited)?.name||visited);recall.style.minHeight='44px';recall.onclick=()=>{if(confirm('Recall to '+(find(visited)?.name||visited)+' now? This cancels the previous destination and returns along the current route.'))issue({action:u.shipType?'naval_recall':'recall',[u.shipType?'fleet':'army']:u.id});};b.dataset.mapAction='1';recall.dataset.mapAction='1';host.prepend(b,recall);const stop=landStopJunction(u);if(stop){const halt=document.createElement('button'),name=find(stop.to)?.name||stop.to;halt.dataset.stopLandForOrders='1';halt.dataset.mapAction='1';halt.style.minHeight='44px';halt.textContent=stop.here?'Finish halt · '+name:stop.reverse?'Return to '+name:'Go to '+name;halt.onclick=()=>issue({action:'stop_land_for_orders',army:u.id,from:stop.from,next:stop.next,destination:stop.to});host.prepend(halt);}if(!u.pausedAt||(!u.shipType&&u.unitType!=='artillery'))return;const from=find(u.location),to=find(u.route[0]);if(!from||!to)return;let pos;if(u.shipType){const pts=seaPath(u.location,u.route[0]),speed=u.convoySpeed||state.navalTiming?.speeds[u.shipType]||1,duration=Math.max(1000,state.navalTiming.baseMs*Math.max(30,Math.hypot(from.x-to.x,from.y-to.y))/120/speed),t=Math.max(0,Math.min(1,1-(u.arriveAt-u.pausedAt)/duration));if(pts.length<2)return;pos=seaRenderPoint(u.location,u.route[0],t,pts);}else pos=landPosition(from,to,Math.max(0,Math.min(1,(u.pausedAt-u.departAt)/Math.max(1,u.arriveAt-u.departAt))));const range=u.shipType?({transport:45,frigate:68,line:90}[u.shipType]):[60,90,120][(u.unitLevel||1)-1];const targets=(u.shipType?(state.ports||[]):world.regions.map(p=>p.id)) .filter(id=>{if(id!==destination)return false;const p=u.shipType?find(id):landAccessPoint(find(id)),owner=group(id)?.controller;return p&&Math.hypot(p.x-pos.x,p.y-pos.y)<=range&&state.wars.some(w=>w.includes(u.nation)&&w.includes(owner));});if(!targets.length)return;const panel=document.createElement('div');panel.dataset.mapAction='1';panel.style.cssText='display:flex;flex-direction:column;gap:6px';const label=document.createElement('strong');label.textContent='Stopped · Bombardment';panel.append(label);for(const id of targets.sort((a,b)=>find(a).name.localeCompare(find(b).name))){const fire=document.createElement('button');fire.textContent='Bombard '+find(id).name;fire.disabled=(u.shipType?u.lastCoastalBombardDay:u.lastBombardDay)>=Math.floor(state.elapsedDays)||(!u.shipType&&(u.morale<50||u.troops<3));fire.onclick=()=>issue({action:u.shipType?'naval_bombard':'bombard',[u.shipType?'fleet':'army']:u.id,province:id});if(!fire.disabled)panel.append(fire);}if(panel.children.length>1)host.prepend(panel);}
 // Firing range is geographic, not a scaled formation sprite or its decorative offset.
 function fireRangePosition(u){
  if(!u||u.status==='routed'||u.routedWithdrawal||u.route?.length&&!u.pausedAt||u.contact?.moving&&!u.route?.length)return null;

@@ -105,4 +105,23 @@ function pickSynchronized(forces,required,canGroup){
  }
  return [];
 }
-module.exports={observedThreats,donorAllowed,defensiveNeeds,pickDefense,chooseEmptyMuster,pickSynchronized};
+// Campaign review policy. Inputs are the game's observed or public data only.
+function pickCampaignObjective(targets,previous,posture){
+ const viable=targets.filter(t=>posture!=='recovery'||t.home);
+ if(!viable.length||posture==='development')return null;
+ const prior=viable.find(t=>t.id===previous);
+ // Never abandon an existing committed campaign movement during a review.
+ if(prior?.committed)return prior.id;
+ const ranked=viable.map(t=>{
+  const power=Math.max(0,t.ready||0),required=Math.max(8,t.required||8);
+  const readiness=t.visible?Math.min(36,24*power/required):Math.min(12,8*power/required);
+  const resistance=t.visible&&power<required?Math.min(22,14*(1-power/required)):0;
+  const score=t.value+readiness-resistance+(t.home?8:0);
+  return {...t,score};
+ }).sort((a,b)=>b.score-a.score||byId(a,b));
+ const established=ranked.find(t=>t.id===previous);
+ // Keep comparable objectives stable; switch only for a substantial improvement.
+ if(established&&ranked[0].score-established.score<15)return previous;
+ return ranked[0].id;
+}
+module.exports={observedThreats,donorAllowed,defensiveNeeds,pickDefense,chooseEmptyMuster,pickSynchronized,pickCampaignObjective};

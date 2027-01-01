@@ -30,6 +30,11 @@ function projectJournalView(raw){
  assert.deepEqual(v.characterMemorials,[],'this historical CPU fixture has no deceased characters');
  assert.deepEqual(v.gazette,[],'this historical CPU fixture has no major public dispatches');
  delete v.characterMemorials;delete v.gazette;
+ for(const a of Object.values(v.armies||{})){
+  if(Object.hasOwn(a,'marchComponentSpeed')){assert.equal(a.nation,v.player?.nation);assert.ok(Number.isFinite(a.marchComponentSpeed)&&a.marchComponentSpeed>0);delete a.marchComponentSpeed;}
+  if(Object.hasOwn(a,'visibleFormationId')){assert.notEqual(a.nation,v.player?.nation);assert.equal(v.armies[a.visibleFormationId]?.nation,a.nation);delete a.visibleFormationId;}
+ }
+
  return JSON.stringify(v);
 }
 function compareCPUArchive(before,after){

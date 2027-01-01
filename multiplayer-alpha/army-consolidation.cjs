@@ -3,7 +3,7 @@
 function provinceArmyAssignments(armies, includeDetached=false) {
   const buckets = new Map(), assignments = new Map(), explicit = new Map();
   for (const a of Object.values(armies)) {
-    if (!a || a.shipType || a.status!=='stationed' || a.troops<=0 || a.route?.length || !a.groupId || (!includeDetached&&a.detached)) continue;
+    if (!a || a.shipType || a.status!=='stationed' || a.troops<=0 || a.route?.length || !a.groupId || a.combinedArmy!==true || (!includeDetached&&a.detached)) continue;
     const key=JSON.stringify([a.nation,a.location,a.groupId]);if(!explicit.has(key))explicit.set(key,[]);explicit.get(key).push(a);
   }
   for(const [key,units] of explicit)if(units.length>1)for(const a of units)assignments.set(a.id,'group:'+key);

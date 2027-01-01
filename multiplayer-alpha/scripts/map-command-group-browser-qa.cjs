@@ -15,7 +15,7 @@ async function assertOne(p){await p.locator(marker).waitFor({state:'attached'});
 async function run(){
  await start();const owner=(await req('/api/join',{nation:'PR',name:'Isolated map owner'})).token,rival=(await req('/api/join',{nation:'AT',name:'Isolated map rival'})).token;await stop();
  const g=JSON.parse(fs.readFileSync(save,'utf8'));g.wars=[];g.alliances=[];g.treaties=[];for(const [id,a] of Object.entries(g.armies))if(['PR','AT'].includes(a.nation))delete g.armies[id];
- const u=(id,nation,location,unitType,troops,groupId)=>({id,nation,location,unitType,unitLevel:1,troops,morale:100,status:'stationed',route:[],arriveAt:0,departAt:0,origin:null,...(groupId?{groupId}:{})});
+ const u=(id,nation,location,unitType,troops,groupId)=>({id,nation,location,unitType,unitLevel:1,troops,morale:100,status:'stationed',route:[],arriveAt:0,departAt:0,origin:null,...(groupId?{groupId,combinedArmy:true}:{})});
  for(const a of [u('PR_QA_INF','PR','breslau','infantry',16,'fixture_group'),u('PR_QA_GUN','PR','breslau','artillery',6,'fixture_group'),u('PR_QA_EXTRA','PR','frankfurt_oder','cavalry',8),u('AT_QA_TARGET','AT','prague','infantry',12)])g.armies[a.id]=a;
  fs.writeFileSync(save,JSON.stringify(g));await start();
  const engineName=process.env.GROUP_ENGINE||'webkit',engine=engineName==='chromium'?chromium:webkit,viewport=engineName==='chromium'?{width:844,height:390}:{width:390,height:844};browser=await engine.launch({headless:true});

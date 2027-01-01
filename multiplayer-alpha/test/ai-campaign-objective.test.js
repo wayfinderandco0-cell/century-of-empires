@@ -19,7 +19,7 @@ test('recovery focuses on home territory, unknown contact is not presumed defens
 });
 test('new campaign review reverses to the exact original server bytes',()=>{
  const {hash,preCampaignObjective,before,after}=require('./ai-campaign-objective-compat.cjs'),s=fs.readFileSync(path.join(__dirname,'../server.js'));
- assert.equal(hash(s),after);assert.equal(hash(preCampaignObjective(s)),before);
+ assert.equal(hash(require('./map-command-direct-compat.cjs').preCommandMap(s,'server.js')),after);assert.equal(hash(preCampaignObjective(s)),before);
 });
 function engine(){
  const root=path.resolve(__dirname,'..'),file=path.join(root,'server.js'),source=fs.readFileSync(file,'utf8'),end=source.indexOf("process.on('SIGTERM',shutdown)");

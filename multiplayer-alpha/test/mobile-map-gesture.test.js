@@ -1,7 +1,7 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),{preMapGesture,before,after,hash}=require('./map-gesture-compat.cjs');
 const html=fs.readFileSync(path.join(__dirname,'../public/index.html'),'utf8');
-test('gesture optimization exact inverse preserves every prior verified renderer byte',()=>{assert.equal(hash(html),after);assert.equal(hash(preMapGesture(html)),before);assert.ok(html.includes('#atlas.mapGestureActive #coastalShelf'));assert.ok(!html.includes('#atlas.mapGestureActive #ground{display:none'));});
+test('gesture optimization exact inverse preserves every prior verified renderer byte',()=>{assert.equal(hash(require('./map-command-direct-compat.cjs').preCommandMap(html)),after);assert.equal(hash(preMapGesture(html)),before);assert.ok(html.includes('#atlas.mapGestureActive #coastalShelf'));assert.ok(!html.includes('#atlas.mapGestureActive #ground{display:none'));});
 test('gesture batches repeated camera updates, cancels queued frame on release and restores display',()=>{
  const attrs=new Map([['viewBox','0 0 100 200']]),classes=new Set(),frames=new Map();let counter=0,writes=0,labels=0,scales=0,renders=0,relief=0;
  const ctx={svg:{classList:{add:x=>classes.add(x),remove:x=>classes.delete(x)},getAttribute:k=>attrs.get(k),setAttribute(k,v){attrs.set(k,v);writes++}},cam:{x:0,y:0,w:100,h:200},dragLabelDelay:0,clearTimeout(){},requestAnimationFrame:f=>{frames.set(++counter,f);return counter},cancelAnimationFrame:id=>frames.delete(id),scheduleProvinceLabelLayout:()=>labels++,updateMapScale:()=>scales++,render:()=>renders++,queueVisibleOptionalRelief:()=>relief++,world:{},state:{}};

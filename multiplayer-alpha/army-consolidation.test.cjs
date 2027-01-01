@@ -20,3 +20,8 @@ test('different nations and provinces never combine',()=>{
  const g=provinceArmyAssignments([unit('a'),unit('b',{nation:'britain'}),unit('c',{location:'lyon'})]);
  assert.equal(new Set(g.values()).size,3);
 });
+test('explicit grouped mixed formations appear together, without swallowing unrelated detached troops or other commanders',()=>{
+ const a=unit('a',{groupId:'combined',commander:'one'}),b=unit('b',{groupId:'combined',unitType:'artillery',detached:true,commander:'two'}),c=unit('c',{detached:true}),d=unit('d',{commander:'three'});
+ const g=provinceArmyAssignments([a,b,c,d],true);
+ assert.ok(g.get('a'));assert.equal(g.get('a'),g.get('b'));assert.notEqual(g.get('a'),g.get('c'));assert.notEqual(g.get('a'),g.get('d'));
+});

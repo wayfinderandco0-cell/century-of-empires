@@ -640,6 +640,61 @@ function aiCoordinateDefense(nation,observation,visible,land){
   }if(!sent)break;
  }
 }
+// A single consolidated capital army must not be permanently pinned by the
+// whole-formation garrison rule. Detach a real reserve only when a visible,
+// reachable homeland objective warrants it; never create extra troops.
+function aiMobilizeCapitalSurplus(nation,observation,visible,land){
+ const capital=CAPITALS[nation];
+ if(!capital||game.provinces[capital]?.controller!==nation||game.supplyShortages?.[nation]||humanControlsNation(nation))return false;
+ const defenders=Object.values(game.armies).filter(a=>a.nation===nation&&a.status==='stationed'&&a.location===capital);
+ const total=defenders.reduce((n,a)=>n+a.troops,0),cap=observation.provinces.find(p=>p.id===capital),pressure=observation.threats.find(t=>t.id===capital);
+ if(!cap||game.battles?.[capital]||total<22||defenders.some(a=>land.orderedArmies.has(a.id)))return false;
+ // Retain sufficient actual defensive power against observed pressure as
+ // well as the ordinary 12-troop garrison; never detach from a routed army.
+ const defense=defenders.reduce((n,a)=>n+aiLandDefensePower(a),0),required=(pressure?.power||0)*1.15/cap.defenseFactor;
+ const objectives=WORLD.regions.filter(p=>game.provinces[p.id]?.owner===nation&&nationWars(nation,game.provinces[p.id]?.controller)&&visible.has(p.id)&&!land.destinations.has(p.id)&&!protectedTreaty(nation,game.provinces[p.id]?.controller)&&!allied(nation,game.provinces[p.id]?.controller)).map(p=>{
+  const route=aiScopedLandRoute(nation,capital,p.id,true);
+  // No multi-province offensive detour into unknown or occupied territory.
+  if(!route||route.slice(0,-1).some(id=>game.provinces[id]?.controller!==nation))return null;
+  const enemy=Object.values(game.armies).filter(a=>a.nation!==nation&&a.location===p.id&&visible.has(a.location)&&nationWars(nation,a.nation));
+  const resist=enemy.reduce((n,a)=>n+aiLandDefensePower(a),0)*terrainDefense(p.id)*(1+(game.provinces[p.id]?.fort||0)*.25);
+  return {id:p.id,route,resist,attack:true};
+ }).filter(Boolean);
+ // Cover a visible incoming attack at a nearby friendly province even
+ // before any territory is lost; the same garrison floor still applies.
+ for(const need of aiLandNeeds(nation,observation).filter(t=>t.direct&&t.id!==capital&&!land.destinations.has(t.id))){
+  const route=aiScopedLandRoute(nation,capital,need.id,false);
+  if(!route||route.some(id=>game.provinces[id]?.controller!==nation))continue;
+  const battle=game.battles?.[need.id],remaining=battle?Math.max(0,(battle.endsDay-game.elapsedDays)*DAY_SEC*1000):Infinity;
+  objectives.push({id:need.id,route,attack:false,gap:need.gap,deadline:Math.min(need.deadlineMs,remaining),factor:observation.provinces.find(p=>p.id===need.id)?.defenseFactor||1});
+ }
+ const options=[];
+ for(const a of defenders.filter(a=>a.morale>=70&&a.troops>=11&&!a.groupId&&!(a.transferUntil>Date.now()))){
+  const perDefense=aiLandDefensePower(a)/a.troops,perAttack=aiLandAttackPower(a)/a.troops;
+  if(perDefense<=0||perAttack<=0)continue;
+  const available=Math.min(a.troops-1,total-12,Math.floor((defense-required)/perDefense));
+  if(available<10)continue;
+  for(const t of objectives){
+   if(t.attack&&available*perAttack<t.resist*1.35+8)continue;
+   // Prefer a nearby recapture without throwing a smaller detachment at a
+   // defending stack. The normal march order still validates all access.
+   const eta=aiLandEta(nation,a,t.route,visible);
+   if(!t.attack&&(eta>t.deadline||available*perDefense*t.factor<t.gap*.7))continue;
+   options.push({a,t,amount:available,score:(t.attack?40-t.resist:50+Math.min(30,t.gap))-eta/(DAY_SEC*1000)*8});
+  }
+ }
+ options.sort((x,y)=>y.score-x.score||x.t.id.localeCompare(y.t.id)||x.a.id.localeCompare(y.a.id));
+ const pick=options[0];if(!pick)return false;
+ // Existing split order enforces unit limits, preserves commander and
+ // experience, and conserves troops. Identify the newly created unit only.
+ const prior=new Set(Object.keys(game.armies));
+ if(!land.command({action:'split_army',army:pick.a.id,amount:pick.amount}))return false;
+ const mobile=Object.values(game.armies).find(a=>!prior.has(a.id)&&a.nation===nation&&a.location===capital);
+ if(!mobile)return false;
+ // Keep the remaining garrison out of further same-turn orders.
+ land.orderedArmies.add(pick.a.id);
+ return land.command({action:'march',army:mobile.id,destination:pick.t.id,attack:pick.t.attack});
+}
 function aiNavalTurn(nation,day,own,visible,knownArmies,command,orderedArmies,strategicPlan,cashReserve){
  // Only use public land visibility for prospective landings and public stationary maritime contacts for naval threats.
  const now=Date.now(),ctx=navalContactContext(nation,now,visible),fleets=Object.values(game.fleets||{}).filter(f=>f.nation===nation);
@@ -1006,6 +1061,7 @@ function aiTurn(day){
  if(options.length&&command({action:'march',army:a.id,destination:options[0].id,attack:true})){committed.add(options[0].id);continue;}
  }
  }
+ if(atWar)aiMobilizeCapitalSurplus(nation,landObservation,visible,land);
  if(day%2!==0&&!atWar)continue;
  const assigned=land.destinations;
  // Retain a mobile homeland reserve when the nation has sufficient formations.
@@ -1050,7 +1106,7 @@ function aiTurn(day){
  }else if(!local.length&&!incoming.length&&!assigned.has(objective)){
  const stagingOptions=objectiveStaging.map(id=>({id,localCount:ready.filter(a=>a.location===id).length,incoming:armies.some(a=>a.status==='marching'&&a.route?.at(-1)===id),committed:assigned.has(id)}));
  const forces=ready.map(a=>({id:a.id,attack:aiLandAttackPower(a),routes:Object.fromEntries(stagingOptions.filter(p=>p.id!==a.location&&!p.localCount&&!p.incoming&&!p.committed).map(p=>{const route=aiScopedLandRoute(nation,a.location,p.id,false);return route&&land.canDispatch({action:'march',army:a.id,destination:p.id,attack:false})?[p.id,aiLandEta(nation,a,route,visible)]:null;}).filter(Boolean))}));
- const seed=aiChooseEmptyMuster(stagingOptions,forces,defense*doctrine.ratio+8);if(seed&&command({action:'march',army:seed.id,destination:seed.destination,attack:false}))assigned.add(seed.destination);
+ const seed=aiChooseEmptyMuster(stagingOptions,forces,defense*doctrine.ratio+8,(id,group)=>land.canDispatch({action:'march_group',armies:group.map(x=>x.id),destination:id,attack:false}));if(seed&&command({action:'march',army:seed.id,destination:seed.destination,attack:false}))assigned.add(seed.destination);
   }else if(local.length&&local.length<4&&(types.size<2||power<defense*doctrine.ratio+8)){
  const support=ready.filter(a=>a.location!==staging&&!landTravelNeighbors(a.location).some(id=>nationWars(nation,game.provinces[id]?.controller))).map(a=>({a,route:shortestRoute(a.location,staging,id=>game.provinces[id]?.controller===nation)})).filter(x=>x.route?.length&&x.route.every(id=>game.provinces[id]?.controller===nation)).sort((x,y)=>Number(types.has(x.a.unitType))-Number(types.has(y.a.unitType))||x.route.length-y.route.length)[0];
  if(support&&command({action:'march',army:support.a.id,destination:staging,attack:false})){assigned.add(staging);for(const a of local)orderedArmies.add(a.id);}

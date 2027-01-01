@@ -17,7 +17,7 @@ async function run(){
  await start();const owner=(await req('/api/join',{nation:'PR',name:'Isolated moving group owner'})).token;await stop();
  const g=JSON.parse(fs.readFileSync(save,'utf8'));g.wars=[];g.alliances=[];g.treaties=[];for(const [id,a] of Object.entries(g.armies))if(['PR','AT'].includes(a.nation))delete g.armies[id];
  const u=(id,location,unitType,troops)=>({id,nation:'PR',location,unitType,unitLevel:1,troops,morale:100,status:'stationed',route:[],arriveAt:0,departAt:0,origin:null});
- const now=Date.now(),moving=(a,to,groupId)=>({...a,status:'marching',route:[to],origin:a.location,departAt:now-12000,arriveAt:now+48000,pausedAt:now,...(groupId?{groupId,combinedArmy:true}:{})});
+ const now=Date.now(),moving=(a,to,groupId)=>({...a,status:'marching',route:[to],origin:a.location,departAt:now-36000,arriveAt:now+24000,pausedAt:now,...(groupId?{groupId,combinedArmy:true}:{})});
  for(const a of [moving(u('PR_MG_FIVE','berlin','infantry',5),'stettin'),u('PR_MG_27','frankfurt_oder','infantry',27),moving(u('PR_MG_PAIR_A','halle','infantry',9),'potsdam','fixture_pair'),moving(u('PR_MG_PAIR_B','halle','artillery',6),'potsdam','fixture_pair')])g.armies[a.id]=a;
  fs.writeFileSync(save,JSON.stringify(g));await start();const engineName=process.env.GROUP_ENGINE||'webkit',engine=engineName==='chromium'?chromium:webkit,viewport=engineName==='chromium'?{width:844,height:390}:{width:390,height:844};browser=await engine.launch({headless:true});
  const ctx=await browser.newContext({viewport,isMobile:true,hasTouch:true,deviceScaleFactor:2});await ctx.addInitScript(t=>localStorage.setItem('coe_alpha_token',t),owner);

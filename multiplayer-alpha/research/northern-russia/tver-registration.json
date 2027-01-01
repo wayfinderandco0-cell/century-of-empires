@@ -1,0 +1,91 @@
+{
+  "source": "fed66f6a7a92cdce8e87641c9a52f3d1c1b928d42fbb43f3e3988147663e4359",
+  "method": "affine lon/lat (approx local conversion to km), leave one out; coarse hand examples, no release geometry",
+  "coeff": [
+    [
+      35.111014645035915,
+      57.39170471839506
+    ],
+    [
+      2.853283317624586,
+      -0.06707546718463853
+    ],
+    [
+      0.2215965982115211,
+      -1.56633117460119
+    ]
+  ],
+  "controls": [
+    {
+      "name": "Tver",
+      "fitKm": 2.5723375984122954,
+      "leaveOneOutKm": 3.3272593579647385
+    },
+    {
+      "name": "Torzhok",
+      "fitKm": 5.53734889341038,
+      "leaveOneOutKm": 6.801118392974517
+    },
+    {
+      "name": "Rzhev",
+      "fitKm": 5.8872380619903515,
+      "leaveOneOutKm": 11.60781991951724
+    },
+    {
+      "name": "Staritsa",
+      "fitKm": 4.1970777040607485,
+      "leaveOneOutKm": 6.173812460007358
+    },
+    {
+      "name": "Bezhetsk",
+      "fitKm": 1.981828995634356,
+      "leaveOneOutKm": 3.4467750010021385
+    },
+    {
+      "name": "Kashin",
+      "fitKm": 3.6226073919913433,
+      "leaveOneOutKm": 9.421094647600162
+    },
+    {
+      "name": "Vyshny Volochyok",
+      "fitKm": 1.986428569629569,
+      "leaveOneOutKm": 7.4619338417452665
+    }
+  ],
+  "fitRmsKm": 3.9740410467130025,
+  "looRmsKm": 7.4306416636102215,
+  "looMaxKm": 11.60781991951724,
+  "checks": [
+    {
+      "name": "Ostashkov",
+      "prediction": [
+        33.10030700311909,
+        57.29222732061801
+      ],
+      "km": 15.804310889756724
+    }
+  ],
+  "boundaryScreen": {
+    "sourcePointCount": 45,
+    "outsideControlHullCount": 45,
+    "approxSourceLonLatEndpoints": [
+      [
+        35.12180158110314,
+        55.90838538522686
+      ],
+      [
+        37.60012165145131,
+        56.561996178510086
+      ]
+    ],
+    "oldLengthMap": 349.4291676303508,
+    "sourceLengthMap": 84.09738608579815,
+    "minDistanceMap": 0.0,
+    "intersectionsWkt": "POINT (1249.91430829932 423.355420057869)",
+    "chartSamplePointDistanceToOldMapMinMax": [
+      0.5321774643217934,
+      31.91248199651353
+    ],
+    "geometryStatus": "REJECT standalone seam replacement: unlike actual game divider; weak fit, significant extrapolation, only source crossing is not two join points. Never edit gameplay from this screen."
+  }
+}

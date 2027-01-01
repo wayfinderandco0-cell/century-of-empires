@@ -1,0 +1,308 @@
+{
+  "source": "https://archive.org/download/01008733896/01008733896.pdf",
+  "sha256": "fed66f6a7a92cdce8e87641c9a52f3d1c1b928d42fbb43f3e3988147663e4359",
+  "imageWidth": 1600,
+  "imageHeight": 1342,
+  "method": "Manually read town-symbol centers on 1600px raster. GeoNames town points are approximate contemporary reference points; not precise historical building locations. GeoNames CC BY 4.0 attribution https://www.geonames.org/about.html. Ostashkov Getty TGN approximate independent check only; town symbol overlaps the illustrated lakeshore. No fictional tracing.",
+  "controls": [
+    {
+      "name": "Tver",
+      "pixel": [
+        929,
+        821
+      ],
+      "lonLat": [
+        35.90057,
+        56.85836
+      ],
+      "source": "https://www.geonames.org/480060"
+    },
+    {
+      "name": "Torzhok",
+      "pixel": [
+        781,
+        758
+      ],
+      "lonLat": [
+        34.96221,
+        57.0436
+      ],
+      "source": "https://www.geonames.org/481985"
+    },
+    {
+      "name": "Rzhev",
+      "pixel": [
+        619,
+        1012
+      ],
+      "lonLat": [
+        34.3289,
+        56.26289
+      ],
+      "source": "https://www.geonames.org/499717"
+    },
+    {
+      "name": "Staritsa",
+      "pixel": [
+        756,
+        942
+      ],
+      "lonLat": [
+        34.93396,
+        56.50542
+      ],
+      "source": "https://www.geonames.org/488946"
+    },
+    {
+      "name": "Bezhetsk",
+      "pixel": [
+        1088,
+        518
+      ],
+      "lonLat": [
+        36.70082,
+        57.78422
+      ],
+      "source": "https://www.geonames.org/576566"
+    },
+    {
+      "name": "Kashin",
+      "pixel": [
+        1232,
+        634
+      ],
+      "lonLat": [
+        37.60806,
+        57.35918
+      ],
+      "source": "https://www.geonames.org/551986"
+    },
+    {
+      "name": "Vyshny Volochyok",
+      "pixel": [
+        704,
+        590
+      ],
+      "lonLat": [
+        34.56854,
+        57.5888
+      ],
+      "source": "https://www.geonames.org/470252"
+    }
+  ],
+  "checks": [
+    {
+      "name": "Ostashkov",
+      "pixel": [
+        444,
+        697
+      ],
+      "lonLat": [
+        33.1,
+        57.15
+      ],
+      "source": "https://www.getty.edu/vow/TGNFullDisplay?english=Y&find=&nation=&place=&subjectid=1058066"
+    }
+  ],
+  "sourceBoundaryScreen": {
+    "label": "Historical outward D\u2013E Moscow adjacency only, coarse hand samples of colored outer boundary; not deployable geometry",
+    "pixels": [
+      [
+        765,
+        1125
+      ],
+      [
+        778,
+        1110
+      ],
+      [
+        802,
+        1101
+      ],
+      [
+        806,
+        1088
+      ],
+      [
+        798,
+        1078
+      ],
+      [
+        790,
+        1073
+      ],
+      [
+        797,
+        1055
+      ],
+      [
+        805,
+        1034
+      ],
+      [
+        826,
+        1028
+      ],
+      [
+        850,
+        1036
+      ],
+      [
+        856,
+        1027
+      ],
+      [
+        867,
+        1009
+      ],
+      [
+        889,
+        995
+      ],
+      [
+        887,
+        976
+      ],
+      [
+        889,
+        963
+      ],
+      [
+        895,
+        956
+      ],
+      [
+        905,
+        978
+      ],
+      [
+        910,
+        993
+      ],
+      [
+        916,
+        975
+      ],
+      [
+        930,
+        957
+      ],
+      [
+        951,
+        948
+      ],
+      [
+        960,
+        940
+      ],
+      [
+        962,
+        931
+      ],
+      [
+        986,
+        920
+      ],
+      [
+        1001,
+        918
+      ],
+      [
+        1020,
+        904
+      ],
+      [
+        1034,
+        903
+      ],
+      [
+        1056,
+        894
+      ],
+      [
+        1067,
+        884
+      ],
+      [
+        1061,
+        899
+      ],
+      [
+        1076,
+        900
+      ],
+      [
+        1074,
+        911
+      ],
+      [
+        1084,
+        912
+      ],
+      [
+        1100,
+        911
+      ],
+      [
+        1108,
+        919
+      ],
+      [
+        1122,
+        916
+      ],
+      [
+        1138,
+        913
+      ],
+      [
+        1148,
+        898
+      ],
+      [
+        1156,
+        879
+      ],
+      [
+        1170,
+        860
+      ],
+      [
+        1183,
+        851
+      ],
+      [
+        1193,
+        859
+      ],
+      [
+        1206,
+        872
+      ],
+      [
+        1212,
+        889
+      ],
+      [
+        1217,
+        897
+      ]
+    ],
+    "oldSeamMap": [
+      [
+        1237.18,
+        442.84
+      ],
+      [
+        1428.345897,
+        150.339841
+      ]
+    ],
+    "projection": {
+      "xScale": 24.79352226720648,
+      "xOffset": 334.7152226720648,
+      "yScale": -793.4130605061828,
+      "yOffset": 1376.8951281067657
+    }
+  }
+}

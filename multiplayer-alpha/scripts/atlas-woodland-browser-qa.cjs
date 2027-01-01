@@ -22,7 +22,12 @@ async function run(label,token){
   await p.locator('#zoomHome').tap();
   // Same actual wheel and coordinate conversion produces identical camera across both pages.
   await p.evaluate(()=>{const a=document.querySelector('#atlas');for(let i=0;i<18&&a.viewBox.baseVal.width>140;i++){const q=new DOMPoint(885,539).matrixTransform(a.getScreenCTM());a.dispatchEvent(new WheelEvent('wheel',{deltaY:-120,clientX:q.x,clientY:q.y,bubbles:true,cancelable:true}));}});
-  await sleep(1400);const close=await inspect(p,proof.seeds);
+  // Wait for the same strictly visible atlas tiles to attain actual loaded state
+  // before taking either screenshot. Intermediate zoom/pan prefetch may differ
+  // across engine scheduling, but it must never add a non-catalog art URL.
+  await p.waitForFunction(()=>{const a=document.querySelector('#atlas'),v=a.viewBox.baseVal;return [...document.querySelectorAll('[data-regional-relief]')].filter(n=>{const x=+n.getAttribute('x'),y=+n.getAttribute('y'),w=+n.getAttribute('width'),h=+n.getAttribute('height');return x<v.x+v.width&&x+w>v.x&&y<v.y+v.height&&y+h>v.y;}).every(n=>!!n.getAttribute('href')&&(!n.hasAttribute('data-optional-relief')||n.hasAttribute('data-relief-loaded')));},null,{timeout:15000});
+  const requiredVisibleArt=await p.evaluate(()=>{const v=document.querySelector('#atlas').viewBox.baseVal;return [...document.querySelectorAll('[data-regional-relief]')].filter(n=>{const x=+n.getAttribute('x'),y=+n.getAttribute('y'),w=+n.getAttribute('width'),h=+n.getAttribute('height');return x<v.x+v.width&&x+w>v.x&&y<v.y+v.height&&y+h>v.y;}).map(n=>n.getAttribute('href')).sort();});assert.ok(requiredVisibleArt.length>=1);
+  await sleep(350);const close=await inspect(p,proof.seeds);
   assert.equal(close.regions,122);assert.ok(close.labels>0);assert.ok(close.buttons.every(b=>b[0]>=44&&b[1]>=44));
   assert.ok(close.hits.some(h=>h.visible&&h.expected===h.hit),'woodland point must be a selectable existing province');
   if(label==='candidate'){assert.notEqual(close.wood.display,'none');assert.equal(close.wood.events,'none');assert.equal(close.wood.count,194);assert.equal(close.wood.arity,2);assert.equal(close.wood.insideGeo,true);assert.equal(close.wood.clip,'url(#landClip)');assert.equal(close.wood.aria,'true');assert.ok(close.wood.bounds>100);}
@@ -37,7 +42,7 @@ async function run(label,token){
   if(label==='candidate'){for(let i=0;i<8;i++)await p.locator('#zoomOut').tap();assert.equal((await inspect(p,proof.seeds)).wood.display,'none');}
   assert.deepEqual(errors,[]);assert.deepEqual(orders,[]);assert.ok(requests.every(u=>!u.includes('woodland')));
   const digest=s=>crypto.createHash('sha256').update(s).digest('hex');
-  return{wide:{view:wide.view,wood:wide.wood},close:{view:close.view,wood:close.wood,regions:close.regions,labels:close.labels,buttons:close.buttons,hits:close.hits,ground:digest(close.ground),territory:digest(close.territory)},rows,median:{fps:median(rows,'fps'),p95:median(rows,'p95'),bbox:median(rows,'bbox'),ctm:median(rows,'ctm')},requests:[...new Set(requests.filter(u=>u.includes('/assets/map/')).map(u=>new URL(u).pathname))].sort()};
+  return{wide:{view:wide.view,wood:wide.wood},close:{view:close.view,wood:close.wood,regions:close.regions,labels:close.labels,buttons:close.buttons,hits:close.hits,requiredVisibleArt,ground:digest(close.ground),territory:digest(close.territory)},rows,median:{fps:median(rows,'fps'),p95:median(rows,'p95'),bbox:median(rows,'bbox'),ctm:median(rows,'ctm')},requests:[...new Set(requests.filter(u=>u.includes('/assets/map/')).map(u=>new URL(u).pathname))].sort()};
  }finally{await ctx.close()}
 }
 async function main(){
@@ -46,9 +51,10 @@ async function main(){
  const opt={headless:true};if(engine==='chromium'&&process.env.CHROMIUM_EXEC){opt.executablePath=process.env.CHROMIUM_EXEC;opt.args=['--no-sandbox'];}
  browser=await(engine==='chromium'?chromium:webkit).launch(opt);
  const rows={baseline:await run('baseline',token),candidate:await run('candidate',token)};
- for(const field of ['view','ground','territory','regions','labels','buttons','hits'])assert.deepEqual(rows.baseline.close[field],rows.candidate.close[field],field);
- assert.deepEqual(rows.baseline.requests,rows.candidate.requests,'no change to requested map artwork');
+ for(const field of ['view','ground','territory','regions','labels','buttons','hits','requiredVisibleArt'])assert.deepEqual(rows.baseline.close[field],rows.candidate.close[field],field);
+ const knownArt=new Set([world.routeAtlas.terrain.path,world.routeAtlas.northernContext.relief.path,...world.routeAtlas.regionalRelief.map(t=>t.path)]);
+ for(const r of Object.values(rows)){assert.ok(r.requests.every(url=>knownArt.has(url)),'only pre-existing pinned map asset URLs');assert.ok(r.close.requiredVisibleArt.every(url=>r.requests.includes(url)),'all required visible regional artwork requested');}
  const result={engine,viewport,worldVersion:world.worldVersion,rows};
- fs.writeFileSync(path.join(out,engine+'-woodland-results.json'),JSON.stringify(result,null,2));console.log(JSON.stringify({engine,baseline:rows.baseline.median,candidate:rows.candidate.median,visibleHits:rows.candidate.close.hits.filter(h=>h.visible&&h.hit===h.expected).length,requests:rows.candidate.requests.length,overviewHidden:true,gestureHidden:true,artRestored:true,geometryUnchanged:true,noOrders:true}));
+ fs.writeFileSync(path.join(out,engine+'-woodland-results.json'),JSON.stringify(result,null,2));console.log(JSON.stringify({engine,baseline:rows.baseline.median,candidate:rows.candidate.median,visibleHits:rows.candidate.close.hits.filter(h=>h.visible&&h.hit===h.expected).length,existingMapRequests:{baseline:rows.baseline.requests.length,candidate:rows.candidate.requests.length,requiredVisible:rows.candidate.close.requiredVisibleArt},overviewHidden:true,gestureHidden:true,artRestored:true,geometryUnchanged:true,noOrders:true}));
 }
 main().catch(e=>{console.error(e);process.exitCode=1}).finally(async()=>{if(browser)await browser.close();if(server&&server.exitCode===null){const e=once(server,'exit');server.kill('SIGTERM');await e;}fs.rmSync(tmp,{recursive:true,force:true})});

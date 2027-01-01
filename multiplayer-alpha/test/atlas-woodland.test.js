@@ -1,5 +1,5 @@
 'use strict';
-const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),zlib=require('node:zlib');
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),zlib=require('node:zlib'),vm=require('node:vm');
 const {preWoodlandArt,before,after}=require('./atlas-woodland-compat.cjs'),{makeWaterMask}=require('../scripts/generate-atlantic-access-1780.cjs'),{applyLandTravelGeography,landAccessPoint}=require('../land-travel-geography.cjs');
 const root=path.join(__dirname,'..'),read=f=>fs.readFileSync(path.join(root,f)),sha=b=>crypto.createHash('sha256').update(b).digest('hex'),html=read('public/index.html'),proof=require('../docs/atlas-woodland-engraving.json');
 const world=require('../data/world.json'),atlas=require('../data/route-atlas-1780.json'),terrain=require('../data/terrain-land-routes-1780.json');
@@ -35,6 +35,9 @@ test('all 194 original symbols have safe clearances to land, each own forest sec
 });
 test('static engravings use only two non-interactive aggregated paths and remain absent at overview and during gestures',()=>{
  const s=html.toString(),fn=s.slice(s.indexOf('function renderAtlasWoodland('),s.indexOf('// Existing overview-critical island relief'));
+ const shapes=vm.runInNewContext(fn.slice(fn.indexOf('const shapes='),fn.indexOf(' for(const [cx,cy,variant]'))+';({shapes,layouts})'),scale=Number(fn.match(/const scale=([\d.]+)/)[1]);
+ const maxFootprint=Math.max(...shapes.layouts.flatMap(l=>l.flatMap(([dx,dy,k,kind])=>shapes.shapes[kind].map(([x,y])=>Math.hypot((dx+k*x)*scale,(dy+k*y)*scale)))))+.10;
+ assert.ok(maxFootprint<=4.2,'actual scaled tree outlines fit tested dry 4.2-unit circle');
  assert.equal((fn.match(/el\('path'/g)||[]).length,2);assert.doesNotMatch(fn,/fetch\(|new Image\(|el\('image'|href/);assert.match(fn,/pointer-events':'none/);assert.match(fn,/aria-hidden':'true/);
  assert.match(s,/cam\.w<=320&&cam\.h<=520&&!mapOnlyOverview\(\)/);assert.match(s,/#atlas\.mapOnlyOverview #atlasWoodland,#atlas\.mapGestureActive #atlasWoodland\{display:none!important\}/);
  assert.match(s,/function updateMapScaleFrame\(placeLabels=true\)\{syncAtlasWoodland\(\)/);assert.match(s,/Woodland symbols · schematic forest terrain/);

@@ -487,12 +487,12 @@ function renderAtlasWoodland(geo){
   [[-2.13,.40,.66,1],[1.83,-.07,.64,1],[.09,.84,1,0]]
  ];
  for(const [cx,cy,variant] of atlasWoodlandSeeds)for(const [dx,dy,k,kind] of layouts[variant]){
-  const x=cx+dx,y=cy+dy,pts=shapes[kind].map(([u,v])=>point(x,y,k,u,v));ink.push('M'+pts.join('L')+'Z');
-  const q=(a,b)=>point(x,y,k,a,b);
+  const scale=1.18,x=cx+dx*scale,y=cy+dy*scale,pts=shapes[kind].map(([u,v])=>point(x,y,k*scale,u,v));ink.push('M'+pts.join('L')+'Z');
+  const q=(a,b)=>point(x,y,k*scale,a,b);
   hatch.push('M'+q(-.1,-2)+'L'+q(-.28,-1.18)+'L'+q(-.62,-.43),'M'+q(-.05,-1.03)+'L'+q(.42,-.38),'M'+q(-.52,.22)+'L'+q(.49,.22));
  }
- el('path',{d:ink.join(''),fill:'#677b4d',stroke:'#354f39','stroke-width':.14,'stroke-opacity':.88,'fill-opacity':.74,'stroke-linejoin':'round','pointer-events':'none','data-woodland-ink':'true'},g);
- el('path',{d:hatch.join(''),fill:'none',stroke:'#d5d49c','stroke-width':.12,'stroke-linecap':'round','stroke-opacity':.80,'pointer-events':'none','data-woodland-hatch':'true'},g);
+ el('path',{d:ink.join(''),fill:'#506a38',stroke:'#304b30','stroke-width':.17,'stroke-opacity':.92,'fill-opacity':.88,'stroke-linejoin':'round','pointer-events':'none','data-woodland-ink':'true'},g);
+ el('path',{d:hatch.join(''),fill:'none',stroke:'#dfdcb1','stroke-width':.14,'stroke-linecap':'round','stroke-opacity':.80,'pointer-events':'none','data-woodland-hatch':'true'},g);
 }
 // Existing overview-critical island relief remains eager. New regional detail is optional.
 const IMMEDIATE_REGIONAL_RELIEF=new Set(['/assets/map/scotland-relief-pilot.webp','/assets/map/iceland-relief-1780.webp','/assets/map/faroe-relief-1780.webp']);

@@ -1,0 +1,40 @@
+name: Sweden natural river sector preview (no production changes)
+on:
+  push:
+    branches: [dot/sweden-river-preview-jan1]
+permissions:
+  contents: read
+jobs:
+  mobile:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - engine: webkit
+            orientation: portrait
+          - engine: chromium
+            orientation: landscape
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install isolated test browser
+        run: |
+          timeout 120 npm install --no-save --package-lock=false playwright || timeout 120 npm install --no-save --package-lock=false playwright
+          timeout 210 npx playwright install --with-deps ${{ matrix.engine }} || timeout 210 npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Real map baseline and candidate; touch, route save and world cache
+        env:
+          DON_ENGINE: ${{ matrix.engine }}
+          DON_ORIENTATION: ${{ matrix.orientation }}
+          DON_SECTOR_QA_OUT: ${{ runner.temp }}/sweden
+        run: node scripts/sweden-river-sector-preview.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sweden-river-preview-${{ matrix.engine }}
+          path: ${{ runner.temp }}/sweden

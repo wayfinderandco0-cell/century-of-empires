@@ -1,0 +1,15 @@
+{
+  "status": "quantitative conservative source discrepancy envelope only; no geometry approved or edited",
+  "minimum_nominal_trace_margin_m": 350,
+  "pixel_margin": 42.2743929546902,
+  "base_area": 300.3625792051917,
+  "screen_extra_area_map2": 0.1620494511469475,
+  "connected_extra_area_map2": 0.16204945114695277,
+  "connected_extra_km2": 1.4671819428283828,
+  "outside_existing_dry_and_region_map2": 0.0,
+  "route_conflicts_extra_only": {
+    "roads": [],
+    "sea": []
+  },
+  "warning": "Extent is a manually selected confidence window and must not be used as a coastline. 1776 chart is clipped north of sampled west shore; 1792 control extrapolation local errors unknown. Do not interpret this screen as exact reclamation acreage or guaranteed 1780 water."
+}

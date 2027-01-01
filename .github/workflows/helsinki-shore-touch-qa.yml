@@ -1,0 +1,41 @@
+name: Actual Helsinki shoreline and active sail restart
+on:
+  push:
+    branches: [dot/helsinki-shore-pilot-265]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  mobile:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Verify actual complete route graph and unchanged ownership
+        run: node --test test/helsinki-coast-pilot.test.js test/marmara-gulf-pilot.test.js
+      - name: Install actual mobile browser
+        run: |
+          timeout 120 npm install --no-save --package-lock=false playwright
+          timeout 600 npx playwright install-deps ${{ matrix.engine }}
+          timeout 240 npx playwright install ${{ matrix.engine }}
+      - name: Verify Helsinki islands, docked anchor, active sail restart and return
+        env:
+          LOD_ENGINE: ${{ matrix.engine }}
+        run: |
+          export LOD_ORIENTATION=landscape; if [ "$LOD_ENGINE" = webkit ]; then export LOD_ORIENTATION=portrait; fi
+          export HELSINKI_QA_OUT="$RUNNER_TEMP/helsinki-shore"
+          timeout 360 node scripts/helsinki-shore-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: helsinki-shore-${{ matrix.engine }}
+          path: ${{ runner.temp }}/helsinki-shore

@@ -1,0 +1,47 @@
+name: Special unit actions actual mobile audit
+on:
+  push:
+    branches: [dot/initial-naval-target-262, dot/map-label-readability-263, dot/marmara-gulf-pilot-264, dot/helsinki-shore-pilot-265]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  mobile:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    timeout-minutes: 32
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Install real mobile browser
+        run: |
+          timeout 120 npm install --no-save --package-lock=false playwright
+          timeout 600 npx playwright install-deps ${{ matrix.engine }}
+          timeout 240 npx playwright install ${{ matrix.engine }}
+      - name: Exercise convoy, officer and artillery controls; voluntary road withdrawal
+        env:
+          LOD_ENGINE: ${{ matrix.engine }}
+        run: |
+          set -uo pipefail
+          export LOD_ORIENTATION=landscape; if [ "$LOD_ENGINE" = webkit ]; then export LOD_ORIENTATION=portrait; fi
+          mkdir -p "$RUNNER_TEMP/special"
+          failed=0
+          for scenario in escort commander artillery; do
+            export UNIT_SERVICE_CASE="$scenario" SERVICE_QA_OUT="$RUNNER_TEMP/special/$scenario"
+            if timeout 360 node scripts/unit-service-browser-qa.cjs > "$RUNNER_TEMP/special/$scenario.log" 2>&1; then echo "PASS $scenario"; else echo "FAIL $scenario"; tail -40 "$RUNNER_TEMP/special/$scenario.log"; failed=1; fi
+          done
+          export TARGET_ENGINE="$LOD_ENGINE" TARGET_ORIENTATION="$LOD_ORIENTATION" TARGET_QA_OUT="$RUNNER_TEMP/special/road-withdrawal"
+          if timeout 420 node scripts/direct-formation-target-browser-qa.cjs > "$RUNNER_TEMP/special/road.log" 2>&1; then echo "PASS road withdrawal and formation targets"; else echo "FAIL road withdrawal or formation target"; tail -40 "$RUNNER_TEMP/special/road.log"; failed=1; fi
+          exit "$failed"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: special-unit-${{ matrix.engine }}
+          path: ${{ runner.temp }}/special

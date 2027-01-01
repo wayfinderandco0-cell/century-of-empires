@@ -1,0 +1,540 @@
+{
+  "base": "#242 commit 8770ecd6890c53a62d8a040494c874116907ed6f",
+  "baseServerSha256": "59b1fc3a2a40c30be76dd676bbf9f57b9456fd34134feee1668674b993662561",
+  "candidateServerSha256": "b435ea940790df433b16565e16ca8298fdcd5edd35ba510123d78e0a895c7de9",
+  "simulatedDays": 180,
+  "humanSpectatorNation": "GB",
+  "secondsPerDay": 45,
+  "tickMilliseconds": 1000,
+  "assumptions": "Same deterministic seed per pair; extra ordinary orders can alter later seeded decisions. This is a bounded behavioral pilot, not guaranteed economic advantage or predetermined history. No historical event boundary reached.",
+  "seeds": [
+    {
+      "seed": 1780,
+      "baseline": {
+        "actualDays": 180,
+        "offers": 34,
+        "completed": 23,
+        "pilotOffers": 0,
+        "pilotCompleted": 0,
+        "pilotRejected": 0,
+        "warsDeclared": 13,
+        "playerOrders": 0,
+        "finalWars": [
+          "AT:PL",
+          "IT:SA",
+          "OT:PL",
+          "PR:FR",
+          "RU:PL"
+        ],
+        "historicalEvents": [],
+        "countryMA": {
+          "lowTreasuryDays": 0,
+          "supplyDays": 0,
+          "negativeIncomeDays": 4,
+          "minTreasury": 25,
+          "minStock": {
+            "food": 34,
+            "iron": 6,
+            "timber": 4
+          },
+          "minNetIncome": -1,
+          "final": {
+            "treasury": 50,
+            "resources": {
+              "food": 46,
+              "iron": 6,
+              "timber": 4
+            },
+            "netIncome": 0,
+            "controlled": 2
+          }
+        },
+        "countryDK": {
+          "lowTreasuryDays": 0,
+          "supplyDays": 0,
+          "negativeIncomeDays": 0,
+          "minTreasury": 22,
+          "minStock": {
+            "food": 20,
+            "iron": 6,
+            "timber": 7
+          },
+          "minNetIncome": 0,
+          "final": {
+            "treasury": 101,
+            "resources": {
+              "food": 25,
+              "iron": 6,
+              "timber": 85
+            },
+            "netIncome": 21,
+            "controlled": 8
+          }
+        },
+        "npcLowTreasuryDays": 131,
+        "npcSupplyShortageDays": 0,
+        "npcNegativeFinalNetIncomeCount": 0,
+        "minAllCountriesTreasury": 0,
+        "minAllCountriesStocks": {
+          "food": 0,
+          "iron": 0,
+          "timber": 0
+        },
+        "pilotInitiatorWarDeclarations": 0,
+        "pilotBySender": {
+          "MA": {
+            "offers": 0,
+            "completed": 0,
+            "rejected": 0
+          },
+          "DK": {
+            "offers": 0,
+            "completed": 0,
+            "rejected": 0
+          }
+        },
+        "verifiedPaymentProof": true,
+        "humanOrderProof": true
+      },
+      "pilot": {
+        "actualDays": 180,
+        "offers": 54,
+        "completed": 38,
+        "pilotOffers": 20,
+        "pilotCompleted": 15,
+        "pilotRejected": 4,
+        "warsDeclared": 13,
+        "playerOrders": 0,
+        "finalWars": [
+          "AT:PL",
+          "IT:SA",
+          "OT:PL",
+          "PR:FR",
+          "RU:PL"
+        ],
+        "historicalEvents": [],
+        "countryMA": {
+          "lowTreasuryDays": 0,
+          "supplyDays": 0,
+          "negativeIncomeDays": 4,
+          "minTreasury": 25,
+          "minStock": {
+            "food": 31,
+            "iron": 6,
+            "timber": 4
+          },
+          "minNetIncome": -1,
+          "final": {
+            "treasury": 40,
+            "resources": {
+              "food": 58,
+              "iron": 6,
+              "timber": 4
+            },
+            "netIncome": 0,
+            "controlled": 2
+          }
+        },
+        "countryDK": {
+          "lowTreasuryDays": 0,
+          "supplyDays": 0,
+          "negativeIncomeDays": 0,
+          "minTreasury": 22,
+          "minStock": {
+            "food": 20,
+            "iron": 6,
+            "timber": 7
+          },
+          "minNetIncome": 0,
+          "final": {
+            "treasury": 101,
+            "resources": {
+              "food": 25,
+              "iron": 6,
+              "timber": 85
+            },
+            "netIncome": 21,
+            "controlled": 8
+          }
+        },
+        "npcLowTreasuryDays": 134,
+        "npcSupplyShortageDays": 0,
+        "npcNegativeFinalNetIncomeCount": 0,
+        "minAllCountriesTreasury": 0,
+        "minAllCountriesStocks": {
+          "food": 0,
+          "iron": 0,
+          "timber": 0
+        },
+        "pilotInitiatorWarDeclarations": 0,
+        "pilotBySender": {
+          "MA": {
+            "offers": 18,
+            "completed": 15,
+            "rejected": 2
+          },
+          "DK": {
+            "offers": 2,
+            "completed": 0,
+            "rejected": 2
+          }
+        },
+        "verifiedPaymentProof": true,
+        "humanOrderProof": true
+      }
+    },
+    {
+      "seed": 1781,
+      "baseline": {
+        "actualDays": 180,
+        "offers": 34,
+        "completed": 23,
+        "pilotOffers": 0,
+        "pilotCompleted": 0,
+        "pilotRejected": 0,
+        "warsDeclared": 13,
+        "playerOrders": 0,
+        "finalWars": [
+          "AT:PL",
+          "FR:SA",
+          "IT:CH",
+          "OT:PL",
+          "PR:FR",
+          "RU:PL"
+        ],
+        "historicalEvents": [],
+        "countryMA": {
+          "lowTreasuryDays": 0,
+          "supplyDays": 0,
+          "negativeIncomeDays": 4,
+          "minTreasury": 25,
+          "minStock": {
+            "food": 34,
+            "iron": 6,
+            "timber": 4
+          },
+          "minNetIncome": -1,
+          "final": {
+            "treasury": 50,
+            "resources": {
+              "food": 46,
+              "iron": 6,
+              "timber": 4
+            },
+            "netIncome": 0,
+            "controlled": 2
+          }
+        },
+        "countryDK": {
+          "lowTreasuryDays": 0,
+          "supplyDays": 0,
+          "negativeIncomeDays": 0,
+          "minTreasury": 22,
+          "minStock": {
+            "food": 20,
+            "iron": 6,
+            "timber": 7
+          },
+          "minNetIncome": 0,
+          "final": {
+            "treasury": 101,
+            "resources": {
+              "food": 25,
+              "iron": 6,
+              "timber": 85
+            },
+            "netIncome": 21,
+            "controlled": 8
+          }
+        },
+        "npcLowTreasuryDays": 131,
+        "npcSupplyShortageDays": 0,
+        "npcNegativeFinalNetIncomeCount": 0,
+        "minAllCountriesTreasury": 0,
+        "minAllCountriesStocks": {
+          "food": 0,
+          "iron": 0,
+          "timber": 0
+        },
+        "pilotInitiatorWarDeclarations": 0,
+        "pilotBySender": {
+          "MA": {
+            "offers": 0,
+            "completed": 0,
+            "rejected": 0
+          },
+          "DK": {
+            "offers": 0,
+            "completed": 0,
+            "rejected": 0
+          }
+        },
+        "verifiedPaymentProof": true,
+        "humanOrderProof": true
+      },
+      "pilot": {
+        "actualDays": 180,
+        "offers": 54,
+        "completed": 38,
+        "pilotOffers": 20,
+        "pilotCompleted": 15,
+        "pilotRejected": 4,
+        "warsDeclared": 15,
+        "playerOrders": 0,
+        "finalWars": [
+          "AT:PL",
+          "FR:SA",
+          "IT:CH",
+          "OT:PL",
+          "PR:FR",
+          "RU:PL"
+        ],
+        "historicalEvents": [],
+        "countryMA": {
+          "lowTreasuryDays": 0,
+          "supplyDays": 0,
+          "negativeIncomeDays": 4,
+          "minTreasury": 25,
+          "minStock": {
+            "food": 31,
+            "iron": 6,
+            "timber": 4
+          },
+          "minNetIncome": -1,
+          "final": {
+            "treasury": 40,
+            "resources": {
+              "food": 58,
+              "iron": 6,
+              "timber": 4
+            },
+            "netIncome": 0,
+            "controlled": 2
+          }
+        },
+        "countryDK": {
+          "lowTreasuryDays": 0,
+          "supplyDays": 0,
+          "negativeIncomeDays": 0,
+          "minTreasury": 22,
+          "minStock": {
+            "food": 20,
+            "iron": 6,
+            "timber": 7
+          },
+          "minNetIncome": 0,
+          "final": {
+            "treasury": 101,
+            "resources": {
+              "food": 25,
+              "iron": 6,
+              "timber": 85
+            },
+            "netIncome": 21,
+            "controlled": 8
+          }
+        },
+        "npcLowTreasuryDays": 147,
+        "npcSupplyShortageDays": 0,
+        "npcNegativeFinalNetIncomeCount": 0,
+        "minAllCountriesTreasury": 0,
+        "minAllCountriesStocks": {
+          "food": 0,
+          "iron": 0,
+          "timber": 0
+        },
+        "pilotInitiatorWarDeclarations": 0,
+        "pilotBySender": {
+          "MA": {
+            "offers": 18,
+            "completed": 15,
+            "rejected": 2
+          },
+          "DK": {
+            "offers": 2,
+            "completed": 0,
+            "rejected": 2
+          }
+        },
+        "verifiedPaymentProof": true,
+        "humanOrderProof": true
+      }
+    },
+    {
+      "seed": 1782,
+      "baseline": {
+        "actualDays": 180,
+        "offers": 34,
+        "completed": 23,
+        "pilotOffers": 0,
+        "pilotCompleted": 0,
+        "pilotRejected": 0,
+        "warsDeclared": 13,
+        "playerOrders": 0,
+        "finalWars": [
+          "AT:PL",
+          "FR:SA",
+          "IT:CH",
+          "OT:PL",
+          "PR:FR",
+          "RU:PL"
+        ],
+        "historicalEvents": [],
+        "countryMA": {
+          "lowTreasuryDays": 0,
+          "supplyDays": 0,
+          "negativeIncomeDays": 4,
+          "minTreasury": 25,
+          "minStock": {
+            "food": 34,
+            "iron": 6,
+            "timber": 4
+          },
+          "minNetIncome": -1,
+          "final": {
+            "treasury": 50,
+            "resources": {
+              "food": 46,
+              "iron": 6,
+              "timber": 4
+            },
+            "netIncome": 0,
+            "controlled": 2
+          }
+        },
+        "countryDK": {
+          "lowTreasuryDays": 0,
+          "supplyDays": 0,
+          "negativeIncomeDays": 0,
+          "minTreasury": 22,
+          "minStock": {
+            "food": 20,
+            "iron": 6,
+            "timber": 7
+          },
+          "minNetIncome": 0,
+          "final": {
+            "treasury": 101,
+            "resources": {
+              "food": 25,
+              "iron": 6,
+              "timber": 85
+            },
+            "netIncome": 21,
+            "controlled": 8
+          }
+        },
+        "npcLowTreasuryDays": 131,
+        "npcSupplyShortageDays": 0,
+        "npcNegativeFinalNetIncomeCount": 0,
+        "minAllCountriesTreasury": 0,
+        "minAllCountriesStocks": {
+          "food": 0,
+          "iron": 0,
+          "timber": 0
+        },
+        "pilotInitiatorWarDeclarations": 0,
+        "pilotBySender": {
+          "MA": {
+            "offers": 0,
+            "completed": 0,
+            "rejected": 0
+          },
+          "DK": {
+            "offers": 0,
+            "completed": 0,
+            "rejected": 0
+          }
+        },
+        "verifiedPaymentProof": true,
+        "humanOrderProof": true
+      },
+      "pilot": {
+        "actualDays": 180,
+        "offers": 54,
+        "completed": 38,
+        "pilotOffers": 20,
+        "pilotCompleted": 15,
+        "pilotRejected": 4,
+        "warsDeclared": 13,
+        "playerOrders": 0,
+        "finalWars": [
+          "AT:PL",
+          "IT:SA",
+          "OT:PL",
+          "PR:FR",
+          "RU:PL"
+        ],
+        "historicalEvents": [],
+        "countryMA": {
+          "lowTreasuryDays": 0,
+          "supplyDays": 0,
+          "negativeIncomeDays": 4,
+          "minTreasury": 25,
+          "minStock": {
+            "food": 31,
+            "iron": 6,
+            "timber": 4
+          },
+          "minNetIncome": -1,
+          "final": {
+            "treasury": 40,
+            "resources": {
+              "food": 58,
+              "iron": 6,
+              "timber": 4
+            },
+            "netIncome": 0,
+            "controlled": 2
+          }
+        },
+        "countryDK": {
+          "lowTreasuryDays": 0,
+          "supplyDays": 0,
+          "negativeIncomeDays": 0,
+          "minTreasury": 22,
+          "minStock": {
+            "food": 20,
+            "iron": 6,
+            "timber": 7
+          },
+          "minNetIncome": 0,
+          "final": {
+            "treasury": 101,
+            "resources": {
+              "food": 25,
+              "iron": 6,
+              "timber": 85
+            },
+            "netIncome": 21,
+            "controlled": 8
+          }
+        },
+        "npcLowTreasuryDays": 131,
+        "npcSupplyShortageDays": 0,
+        "npcNegativeFinalNetIncomeCount": 0,
+        "minAllCountriesTreasury": 0,
+        "minAllCountriesStocks": {
+          "food": 0,
+          "iron": 0,
+          "timber": 0
+        },
+        "pilotInitiatorWarDeclarations": 0,
+        "pilotBySender": {
+          "MA": {
+            "offers": 18,
+            "completed": 15,
+            "rejected": 2
+          },
+          "DK": {
+            "offers": 2,
+            "completed": 0,
+            "rejected": 2
+          }
+        },
+        "verifiedPaymentProof": true,
+        "humanOrderProof": true
+      }
+    }
+  ]
+}

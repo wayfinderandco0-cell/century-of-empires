@@ -1,0 +1,460 @@
+{
+  "seed": 1781,
+  "days": 21,
+  "pauseDays": 1,
+  "before": {
+    "serverBlob": "fa51437c85bfc1d8faa5a7749f2346e13a26f43a",
+    "human": [
+      {
+        "day": 0,
+        "action": "march",
+        "army": "PR_1",
+        "destination": "breslau",
+        "attack": false,
+        "ok": true
+      },
+      {
+        "day": 1,
+        "action": "declare_war",
+        "target": "PL",
+        "ok": true
+      },
+      {
+        "day": 1,
+        "action": "march",
+        "army": "PR_1",
+        "destination": "kielce",
+        "attack": true,
+        "ok": true
+      },
+      {
+        "day": 2,
+        "action": "march",
+        "army": "PR_1",
+        "destination": "krakow",
+        "attack": true,
+        "ok": true
+      },
+      {
+        "day": 3,
+        "action": "march",
+        "army": "PR_1",
+        "destination": "lublin",
+        "attack": true,
+        "ok": true
+      },
+      {
+        "day": 4,
+        "action": "march",
+        "army": "PR_1",
+        "destination": "grodno",
+        "attack": true,
+        "ok": true
+      },
+      {
+        "day": 5,
+        "action": "march",
+        "army": "PR_1",
+        "destination": "vilnius",
+        "attack": true,
+        "ok": true
+      }
+    ],
+    "polishLandOrders": 5,
+    "polishSplitOrders": 0,
+    "observedBattles": [
+      {
+        "province": "vilnius",
+        "attacker": "PR",
+        "defender": "PL"
+      }
+    ],
+    "held": [
+      [
+        0,
+        6
+      ],
+      [
+        1,
+        6
+      ],
+      [
+        2,
+        5
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        3
+      ],
+      [
+        5,
+        2
+      ],
+      [
+        6,
+        3
+      ],
+      [
+        7,
+        3
+      ],
+      [
+        8,
+        3
+      ],
+      [
+        9,
+        2
+      ],
+      [
+        10,
+        2
+      ],
+      [
+        11,
+        2
+      ],
+      [
+        12,
+        1
+      ],
+      [
+        13,
+        2
+      ],
+      [
+        14,
+        2
+      ],
+      [
+        15,
+        2
+      ],
+      [
+        16,
+        2
+      ],
+      [
+        17,
+        2
+      ],
+      [
+        18,
+        2
+      ],
+      [
+        19,
+        2
+      ],
+      [
+        20,
+        2
+      ],
+      [
+        21,
+        2
+      ]
+    ],
+    "last": {
+      "day": 21,
+      "provinces": {
+        "warsaw": {
+          "owner": "PL",
+          "controller": "PL"
+        },
+        "krakow": {
+          "owner": "PL",
+          "controller": "PR"
+        },
+        "vilnius": {
+          "owner": "PL",
+          "controller": "PR"
+        },
+        "lublin": {
+          "owner": "PL",
+          "controller": "OT"
+        },
+        "grodno": {
+          "owner": "PL",
+          "controller": "PL"
+        },
+        "kielce": {
+          "owner": "PL",
+          "controller": "PR"
+        }
+      },
+      "armies": [
+        {
+          "id": "PR_1",
+          "nation": "PR",
+          "location": "vilnius",
+          "status": "stationed",
+          "troops": 27,
+          "route": []
+        },
+        {
+          "id": "PL_1",
+          "nation": "PL",
+          "location": "grodno",
+          "status": "stationed",
+          "troops": 32,
+          "route": []
+        },
+        {
+          "id": "PL_985c4b",
+          "nation": "PL",
+          "location": "warsaw",
+          "status": "stationed",
+          "troops": 7,
+          "route": []
+        },
+        {
+          "id": "PL_054e87",
+          "nation": "PL",
+          "location": "warsaw",
+          "status": "stationed",
+          "troops": 5,
+          "route": []
+        }
+      ],
+      "battles": [],
+      "war": true
+    }
+  },
+  "after": {
+    "serverBlob": "df9b3195b7a42b63e56ec4585a14cf7af3cedc97",
+    "human": [
+      {
+        "day": 0,
+        "action": "march",
+        "army": "PR_1",
+        "destination": "breslau",
+        "attack": false,
+        "ok": true
+      },
+      {
+        "day": 1,
+        "action": "declare_war",
+        "target": "PL",
+        "ok": true
+      },
+      {
+        "day": 1,
+        "action": "march",
+        "army": "PR_1",
+        "destination": "kielce",
+        "attack": true,
+        "ok": true
+      },
+      {
+        "day": 2,
+        "action": "march",
+        "army": "PR_1",
+        "destination": "krakow",
+        "attack": true,
+        "ok": true
+      },
+      {
+        "day": 3,
+        "action": "march",
+        "army": "PR_1",
+        "destination": "lublin",
+        "attack": true,
+        "ok": true
+      },
+      {
+        "day": 4,
+        "action": "march",
+        "army": "PR_1",
+        "destination": "grodno",
+        "attack": true,
+        "ok": true
+      },
+      {
+        "day": 5,
+        "action": "march",
+        "army": "PR_1",
+        "destination": "vilnius",
+        "attack": true,
+        "ok": true
+      }
+    ],
+    "polishLandOrders": 11,
+    "polishSplitOrders": 1,
+    "observedBattles": [
+      {
+        "province": "vilnius",
+        "attacker": "PR",
+        "defender": "PL"
+      },
+      {
+        "province": "grodno",
+        "attacker": "PL",
+        "defender": "PR"
+      }
+    ],
+    "held": [
+      [
+        0,
+        6
+      ],
+      [
+        1,
+        6
+      ],
+      [
+        2,
+        5
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        5,
+        3
+      ],
+      [
+        6,
+        5
+      ],
+      [
+        7,
+        5
+      ],
+      [
+        8,
+        5
+      ],
+      [
+        9,
+        5
+      ],
+      [
+        10,
+        5
+      ],
+      [
+        11,
+        5
+      ],
+      [
+        12,
+        5
+      ],
+      [
+        13,
+        6
+      ],
+      [
+        14,
+        6
+      ],
+      [
+        15,
+        6
+      ],
+      [
+        16,
+        6
+      ],
+      [
+        17,
+        6
+      ],
+      [
+        18,
+        6
+      ],
+      [
+        19,
+        6
+      ],
+      [
+        20,
+        6
+      ],
+      [
+        21,
+        6
+      ]
+    ],
+    "last": {
+      "day": 21,
+      "provinces": {
+        "warsaw": {
+          "owner": "PL",
+          "controller": "PL"
+        },
+        "krakow": {
+          "owner": "PL",
+          "controller": "PL"
+        },
+        "vilnius": {
+          "owner": "PL",
+          "controller": "PL"
+        },
+        "lublin": {
+          "owner": "PL",
+          "controller": "PL"
+        },
+        "grodno": {
+          "owner": "PL",
+          "controller": "PL"
+        },
+        "kielce": {
+          "owner": "PL",
+          "controller": "PL"
+        }
+      },
+      "armies": [
+        {
+          "id": "PL_1",
+          "nation": "PL",
+          "location": "warsaw",
+          "status": "stationed",
+          "troops": 12,
+          "route": []
+        },
+        {
+          "id": "PL_985c4b054e87e5e1",
+          "nation": "PL",
+          "location": "breslau",
+          "status": "marching",
+          "troops": 15,
+          "route": [
+            "frankfurt_oder"
+          ]
+        },
+        {
+          "id": "PL_636712",
+          "nation": "PL",
+          "location": "breslau",
+          "status": "marching",
+          "troops": 15,
+          "route": [
+            "stettin"
+          ]
+        },
+        {
+          "id": "PL_a8a179",
+          "nation": "PL",
+          "location": "breslau",
+          "status": "stationed",
+          "troops": 13,
+          "route": []
+        }
+      ],
+      "battles": [],
+      "war": true
+    }
+  }
+}

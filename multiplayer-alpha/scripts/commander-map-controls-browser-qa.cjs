@@ -2,7 +2,7 @@
 /* Real disposable owner mobile map commander test. No production state or network writes. */
 const {chromium,webkit}=require('playwright'),{spawn}=require('node:child_process'),{once}=require('node:events'),fs=require('node:fs'),os=require('node:os'),path=require('node:path'),assert=require('node:assert/strict');
 const root=path.resolve(__dirname,'..'),world=require('../data/world.json'),dir=fs.mkdtempSync(path.join(os.tmpdir(),'coe-commander-map-qa-')),save=path.join(dir,'campaign.json'),out=process.env.COMMANDER_MAP_QA_OUT||path.join(dir,'results'),port=process.env.COMMANDER_MAP_QA_PORT||'19023',base='http://127.0.0.1:'+port,sleep=ms=>new Promise(r=>setTimeout(r,ms));fs.mkdirSync(out,{recursive:true});
-let server,browser,page;const orders=[],errors=[],art=[];
+let server,browser,page;const orders=[],errors=[],art=[],touchTargets=[];
 async function until(fn,timeout=35000){const t=Date.now();while(Date.now()-t<timeout){try{const v=await fn();if(v)return v;}catch{}await sleep(150);}throw Error('Timed out waiting for actual campaign state');}
 async function req(url,body,token){const r=await fetch(base+url,{method:body?'POST':'GET',headers:{...(body?{'content-type':'application/json'}:{}),...(token?{authorization:'Bearer '+token}:{})},...(body?{body:JSON.stringify(body)}:{})}),value=await r.json();assert.ok(r.ok,JSON.stringify({url,status:r.status,value}));return value;}
 const state=t=>req('/api/state',null,t),point=id=>world.regions.find(r=>r.id===id),leader=s=>s.commanders.find(l=>l.id==='rodney');
@@ -12,8 +12,31 @@ async function open(){await page.goto(base,{waitUntil:'domcontentloaded'});await
 async function center(id,width=230){const c=point(id);await page.locator('#zoomHome').tap();await page.evaluate(({x,y,width})=>{const svg=document.querySelector('#atlas');for(let i=0;i<20&&svg.viewBox.baseVal.width>width;i++){const p=new DOMPoint(x,y).matrixTransform(svg.getScreenCTM());svg.dispatchEvent(new WheelEvent('wheel',{deltaY:-120,clientX:p.x,clientY:p.y,bubbles:true,cancelable:true}));}},{x:c.x,y:c.y,width});if(await page.locator('.mapLegend[open]').count())await page.locator('.mapLegend summary').tap();}
 async function tapProvince(id){const p=await page.waitForFunction(id=>{const n=document.querySelector('#territories [data-province="'+id+'"]'),svg=document.querySelector('#atlas');if(!n||!svg)return false;const r=svg.getBoundingClientRect(),v=svg.viewBox.baseVal,m=svg.getScreenCTM(),key=[id,r.x,r.y,r.width,r.height,v.x,v.y,v.width,v.height,m?.a,m?.d,m?.e,m?.f].join(':');if(window.__qaCommanderTap?.key!==key){window.__qaCommanderTap={key,at:performance.now()};return false;}if(performance.now()-window.__qaCommanderTap.at<75)return false;const b=n.getBBox();for(let i=1;i<20;i++)for(let j=1;j<20;j++){const p=new DOMPoint(b.x+b.width*i/20,b.y+b.height*j/20);if(!n.isPointInFill(p))continue;const q=p.matrixTransform(m),x=Math.round(q.x),y=Math.round(q.y);if([[0,0],[-2,0],[2,0],[0,-2],[0,2]].every(([dx,dy])=>document.elementFromPoint(x+dx,y+dy)?.closest('[data-province="'+id+'"]')===n))return{x,y};}return false;},id,{timeout:15000}).then(h=>h.jsonValue());await page.touchscreen.tap(p.x,p.y);}
 async function screenshot(name){await page.screenshot({path:path.join(out,name+'.png')});}
-async function chooseHere(id){await center(id);await tapProvince(id);const b=page.locator('[data-province-commanders="'+id+'"] [data-local-commander="rodney"]');await b.waitFor({state:'visible'});assert.ok((await b.boundingBox()).height>=44,'local commander touch target');return b;}
-async function chooseDestination(id){await center(id);await tapProvince(id);const b=page.locator('#actions[data-commander-dock="rodney"] [data-commander-destination="'+id+'"]');await b.waitFor({state:'visible'});assert.ok((await b.boundingBox()).height>=44,'destination touch target');assert.ok(!await b.isDisabled());assert.equal(await page.locator('#actions[data-commander-dock] select').count(),0);return b;}
+// The state stream may rebuild the dock between separate locator.waitFor() and boundingBox()
+// calls. Measure the CURRENT node and pointer hit atomically, wait for its rendered geometry
+// to remain stable, then drive the actual touchscreen. No DOM clicks or forced hidden targets.
+async function stableCommanderTouch(selector,label){
+ const p=await page.waitForFunction(selector=>{
+  const n=document.querySelector(selector);
+  if(!n||!n.isConnected||n.disabled)return false;
+  const r=n.getBoundingClientRect(),style=getComputedStyle(n);
+  if(r.height<44||r.width<=0||style.display==='none'||style.visibility==='hidden')return false;
+  const x=Math.round((r.left+r.right)/2),y=Math.round((r.top+r.bottom)/2);
+  if(x<0||x>=innerWidth||y<0||y>=innerHeight||document.elementFromPoint(x,y)?.closest('button')!==n){n.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});return false;}
+  const key=[selector,x,y,Math.round(r.width),Math.round(r.height),n.textContent].join(':');
+  if(window.__qaCommanderButton?.key!==key){window.__qaCommanderButton={key,at:performance.now()};return false;}
+  if(performance.now()-window.__qaCommanderButton.at<75)return false;
+  return {x,y,width:r.width,height:r.height,text:n.textContent};
+ },selector,{timeout:15000}).then(h=>h.jsonValue());
+ assert.ok(p.height>=44,label+' touch target must be at least 44 CSS px');
+ return p;
+}
+async function commanderButton(selector,label){
+ const measured=await stableCommanderTouch(selector,label);
+ return {textContent:async()=>measured.text,tap:async()=>{const p=await stableCommanderTouch(selector,label);touchTargets.push({label,width:p.width,height:p.height,text:p.text});await page.touchscreen.tap(p.x,p.y);}};
+}
+async function chooseHere(id){await center(id);await tapProvince(id);return commanderButton('[data-province-commanders="'+id+'"] [data-local-commander="rodney"]','local commander '+id);}
+async function chooseDestination(id){await center(id);await tapProvince(id);const b=await commanderButton('#actions[data-commander-dock="rodney"] [data-commander-destination="'+id+'"]','destination '+id);assert.equal(await page.locator('#actions[data-commander-dock] select').count(),0);return b;}
 async function run(){
  await start();const token=(await req('/api/join',{nation:'GB',name:'Isolated commander map test'})).token;await stop();
  const g=JSON.parse(fs.readFileSync(save,'utf8')),unit=(id,location,troops,extra={})=>({id,nation:'GB',location,troops,morale:100,unitType:'infantry',unitLevel:1,status:'stationed',route:[],arriveAt:0,departAt:0,origin:null,...extra});
@@ -27,7 +50,7 @@ async function run(){
   // The former dropdown in the actual Leaders menu is gone; an explicit map command detaches only upon execution.
   await page.locator('#navLeaders').tap();const manager=page.locator('#commanderManager'),card=manager.locator('section').filter({has:page.getByRole('heading',{name:'George Brydges Rodney',exact:true})});assert.equal(await manager.locator('select').count(),0);await card.getByRole('button',{name:'Choose destination on map',exact:true}).tap();await manager.waitFor({state:'hidden'});const oxford=await chooseDestination('oxford');assert.equal(orders.filter(x=>x.action==='commander_move').length,0);assert.equal(leader(await state(token)).army,'GB_1','map target preview does not detach');await screenshot('commander-move-preview');await oxford.tap();const empty=await until(async()=>{const s=await state(token),l=leader(s);return l.location==='oxford'&&!l.travel&&!l.army&&s;});assert.equal(empty.armies.GB_1.location,'london');assert.equal(empty.armies.GB_1.troops,24);assert.ok(!empty.armies.GB_1.commander);assert.ok(!empty.wars.length);assert.equal(orders.filter(x=>x.action==='commander_move').length,1);
   await page.locator('#actions[data-commander-dock] button').filter({hasText:/^Dismiss$/}).tap();const local=await chooseHere('oxford');assert.match(await local.textContent(),/Select independent/);await local.tap();assert.equal(orders.filter(x=>x.action==='commander_attach_local').length,1,'no troops is a selection, not a bogus assign');const bristol=await chooseDestination('bristol');await bristol.tap();const final=await until(async()=>{const s=await state(token),l=leader(s);return l.location==='bristol'&&l.army==='GB_bristol'&&!l.travel&&s;});assert.equal(final.armies.GB_bristol.commander,'rodney');assert.equal(final.armies.GB_claimed.commander,'reserve_GB_1');assert.equal(final.armies.GB_bristol.troops,16);assert.ok(!final.wars.length);assert.equal(orders.filter(x=>x.action==='commander_move').length,2);await page.locator('#commandDeck[data-unit-dock]').waitFor({state:'visible'});await screenshot('commander-joins-on-arrival');
-  await stop();await start();const restored=await state(token);assert.equal(leader(restored).army,'GB_bristol');assert.equal(restored.armies.GB_bristol.commander,'rodney');assert.deepEqual(errors,[]);fs.writeFileSync(path.join(out,'results.json'),JSON.stringify({engineName,orientation,orders,errors,initialPortraitRequests:0,saveReplay:true},null,2));
+  await stop();await start();const restored=await state(token);assert.equal(leader(restored).army,'GB_bristol');assert.equal(restored.armies.GB_bristol.commander,'rodney');assert.deepEqual(errors,[]);fs.writeFileSync(path.join(out,'results.json'),JSON.stringify({engineName,orientation,orders,errors,touchTargets,initialPortraitRequests:0,saveReplay:true},null,2));
  }finally{await ctx.close();}
 }
-run().catch(async e=>{console.error(e);fs.writeFileSync(path.join(out,'failure.json'),JSON.stringify({error:e.message,stack:e.stack,orders,errors},null,2));if(page)try{await page.screenshot({path:path.join(out,'failure.png'),timeout:5000})}catch{}process.exitCode=1;}).finally(async()=>{if(browser)await browser.close();await stop()});
+run().catch(async e=>{console.error(e);fs.writeFileSync(path.join(out,'failure.json'),JSON.stringify({error:e.message,stack:e.stack,orders,errors,touchTargets},null,2));if(page)try{await page.screenshot({path:path.join(out,'failure.png'),timeout:5000})}catch{}process.exitCode=1;}).finally(async()=>{if(browser)await browser.close();await stop()});

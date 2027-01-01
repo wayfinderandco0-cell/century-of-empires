@@ -45,6 +45,11 @@ test('Previously permitted destination becoming hostile halts rather than invadi
  game.provinces.oxford.controller='FR';game.wars=[];game.alliances=[['GB','FR']];assert.throws(()=>go('commander_move',{destination:'oxford'}),/reachable safe province/);
  game.treaties=[{from:'GB',to:'FR',type:'passage'}];go('commander_move',{destination:'oxford',attachOnArrival:true});advance();assert.equal(l.location,'oxford');assert.equal(l.status,'available');assert.ok(!l.army);
 `));
+test('Starting commander migration preserves a saved detached or travelling opening leader, but a new campaign still assigns its starting army',()=>fixture(`
+ const a=unit('host','london',40);ensureStartingCommanders();assert.equal(l.status,'available');assert.equal(l.army,null);assert.ok(!a.commander,'boot must not silently assign saved leader');
+ go('commander_move',{destination:'oxford',attachOnArrival:true});const expected=JSON.stringify(l.travel);ensureStartingCommanders();assert.equal(JSON.stringify(l.travel),expected);assert.equal(l.status,'available');assert.equal(l.army,null);assert.ok(!a.commander);
+ game=fresh();ensureStartingCommanders();assert.equal(game.commanders.rodney.status,'assigned');assert.equal(game.commanders.rodney.army,'GB_1');assert.equal(game.armies.GB_1.commander,'rodney');
+`));
 test('Commander map deck uses direct territory selection, explicit destination confirmation and no destination selectors in roster',()=>{
  const html=fs.readFileSync(path.join(root,'public/index.html'),'utf8'),manager=html.slice(html.indexOf('function openCommanderManager('),html.indexOf("$('navMilitary').onclick=openArmyManager;"));
  assert.ok(!manager.includes("document.createElement('select')"));assert.ok(manager.includes('Choose destination on map')&&manager.includes('Retreat commander only on map'));assert.ok(html.includes('renderProvinceCommanders(p,g,actions)'));assert.ok(html.includes('data-commander-destination'));assert.ok(html.includes('function commanderMapPlan('));

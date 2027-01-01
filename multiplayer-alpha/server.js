@@ -106,13 +106,16 @@ function ensureStartingCommanders(){
   const capital=CAPITALS[nation];
   const location=game.provinces[capital]?.controller===nation?capital:Object.keys(game.provinces).find(p=>game.provinces[p].controller===nation);
   if(!location)continue;
-  if(!game.commanders[id]&&activeCommanders(nation).length<MAX_ACTIVE_COMMANDERS){
+  const newlyCreated=!game.commanders[id]&&activeCommanders(nation).length<MAX_ACTIVE_COMMANDERS;
+  if(newlyCreated){
    game.commanders[id]={id,name,nation,specialty,bonus,location,army:null,status:'available'};
    event(name+' is available to command '+NAMES[nation]+' at no recruitment cost.');
   }
   const leader=game.commanders[id];
-  if(leader?.status==='available'&&!leader.army){
-   const formation=Object.values(game.armies).find(a=>a.nation===nation&&a.location===leader.location&&!a.route?.length&&!a.commander);
+  // Only a freshly created opening commander assumes command automatically.
+  // A saved independent or travelling commander is a deliberate player state.
+  if(newlyCreated&&leader?.status==='available'&&!leader.army){
+   const formation=localCommanderArmy(leader);
    if(formation){leader.army=formation.id;leader.status='assigned';formation.commander=id;leader.recordedCommands=(leader.recordedCommands||0)+1;event(name+' assumes command of '+NAMES[nation]+' troops.');}
   }
  }

@@ -42,9 +42,9 @@ jobs:
           COMMAND_LAYOUT_ENGINE: ${{ matrix.engine }}
           BANDWIDTH_ENGINE: ${{ matrix.engine }}
         run: |
-          if [ "$MAP_ENGINE" = webkit ]; then export MAP_ORIENTATION=portrait COMMAND_LAYOUT_ORIENTATION=portrait; else export MAP_ORIENTATION=landscape COMMAND_LAYOUT_ORIENTATION=landscape; fi
-          export MAP_QA_OUT="$RUNNER_TEMP/map" COMMAND_LAYOUT_QA_OUT="$RUNNER_TEMP/layout" DOCK_QA_OUT="$RUNNER_TEMP/dock"
-          node scripts/map-usability-browser-qa.cjs
+          if [ "$MAP_ENGINE" = webkit ]; then export LOD_ORIENTATION=portrait; else export LOD_ORIENTATION=landscape; fi
+          export LOD_ENGINE="$MAP_ENGINE" VISUAL_QA_OUT="$RUNNER_TEMP/map" DOCK_QA_OUT="$RUNNER_TEMP/dock"
+          node scripts/map-visual-readability-browser-qa.cjs
           node scripts/contextual-command-dock-browser-qa.cjs
       - uses: actions/upload-artifact@v4
         if: always()

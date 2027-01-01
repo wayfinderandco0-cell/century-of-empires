@@ -1,0 +1,115 @@
+{
+  "source": "ESA WorldCover 2021 v200, CC BY 4.0, 10m native modern land-cover grid; class80 permanent water; not historical position or survey accuracy. Window 401x401 pixels; distances approximate local meters to cell center.",
+  "records": [
+    {
+      "region": "ragusa",
+      "tile": "N42E018",
+      "tileSha256": "29dc9f517b44e00c705d210bd9e3d50dc90edffa69dacf19285af717576bfa0c",
+      "pixelWidthDegrees": 8.333333333333333e-05,
+      "pixelHeightDegrees": -8.333333333333333e-05,
+      "points": [
+        {
+          "label": "town geographic coordinate",
+          "lon": 18.108,
+          "lat": 42.641,
+          "sampleClass": 50,
+          "nearestDryCellCenterM": 5.751815751985834,
+          "nearestPermanentWaterCellCenterM": 132.40540698123925,
+          "classes": {
+            "10": 30153,
+            "20": 27545,
+            "30": 4894,
+            "50": 22257,
+            "60": 283,
+            "80": 75666,
+            "90": 3
+          }
+        },
+        {
+          "label": "rendered town anchor",
+          "lon": 18.108148269105158,
+          "lat": 42.64079523603299,
+          "sampleClass": 50,
+          "nearestDryCellCenterM": 1.9463261946582715,
+          "nearestPermanentWaterCellCenterM": 128.82233310293617,
+          "classes": {
+            "10": 29889,
+            "20": 27328,
+            "30": 4897,
+            "50": 22098,
+            "60": 283,
+            "80": 76303,
+            "90": 3
+          }
+        },
+        {
+          "label": "existing offshore approach",
+          "lon": 18.060555192684518,
+          "lat": 42.3954213206268,
+          "sampleClass": 80,
+          "nearestDryCellCenterM": null,
+          "nearestPermanentWaterCellCenterM": 4.26095251208471,
+          "classes": {
+            "80": 160801
+          }
+        }
+      ]
+    },
+    {
+      "region": "larnaca",
+      "tile": "N33E033",
+      "tileSha256": "61c0d2597683862ceb9ecd472c37d74d02a5563e37a696a3f32156d86efd6ecd",
+      "pixelWidthDegrees": 8.333333333333333e-05,
+      "pixelHeightDegrees": -8.333333333333333e-05,
+      "points": [
+        {
+          "label": "town geographic coordinate",
+          "lon": 33.632,
+          "lat": 34.918,
+          "sampleClass": 50,
+          "nearestDryCellCenterM": 5.99221583835435,
+          "nearestPermanentWaterCellCenterM": 528.5119274206703,
+          "classes": {
+            "10": 5300,
+            "20": 1,
+            "30": 8224,
+            "40": 2415,
+            "50": 94786,
+            "60": 3872,
+            "80": 46060,
+            "90": 143
+          }
+        },
+        {
+          "label": "rendered town anchor",
+          "lon": 33.631961136512075,
+          "lat": 34.91809274243503,
+          "sampleClass": 50,
+          "nearestDryCellCenterM": 3.593967658597797,
+          "nearestPermanentWaterCellCenterM": 534.4070238720329,
+          "classes": {
+            "10": 5281,
+            "20": 1,
+            "30": 8171,
+            "40": 2463,
+            "50": 95149,
+            "60": 3869,
+            "80": 45730,
+            "90": 137
+          }
+        },
+        {
+          "label": "existing offshore approach",
+          "lon": 33.79047028086218,
+          "lat": 34.7883124521381,
+          "sampleClass": 80,
+          "nearestDryCellCenterM": null,
+          "nearestPermanentWaterCellCenterM": 2.5551638003534407,
+          "classes": {
+            "80": 160801
+          }
+        }
+      ]
+    }
+  ]
+}

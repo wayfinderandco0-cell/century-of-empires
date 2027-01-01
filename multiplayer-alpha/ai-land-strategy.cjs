@@ -43,14 +43,66 @@ function pickDefense(need,candidates,dayMs){
 }
 function chooseEmptyMuster(staging,forces,required){
  const options=[];
- for(const p of staging){if(p.localCount||p.incoming||p.committed)continue;for(const a of forces.filter(a=>a.routes[p.id]!=null)){const potential=a.attack+Math.max(0,...forces.filter(b=>b.id!==a.id&&b.routes[p.id]!=null).map(b=>b.attack));if(a.attack<required&&potential<required)continue;const eta=a.routes[p.id];options.push({id:a.id,destination:p.id,eta,attack:a.attack,score:Math.min(required,a.attack)-eta/1000*.25});}}
+ for(const p of staging){
+  if(p.localCount||p.incoming||p.committed)continue;
+  const reachable=forces.filter(a=>Number.isFinite(a.routes[p.id])&&a.routes[p.id]>=0).sort((a,b)=>b.attack-a.attack||byId(a,b));
+  for(const a of reachable){
+   // A task force can contain up to four formations; consider the reachable
+   // support at this exact staging province rather than only one partner.
+   const potential=a.attack+reachable.filter(b=>b.id!==a.id).slice(0,3).reduce((n,b)=>n+b.attack,0);
+   if(potential<required)continue;
+   const eta=a.routes[p.id];
+   options.push({id:a.id,destination:p.id,eta,attack:a.attack,score:Math.min(required,a.attack)-eta/1000*.25});
+  }
+ }
  return options.sort((a,b)=>b.score-a.score||a.eta-b.eta||a.destination.localeCompare(b.destination)||byId(a,b))[0]||null;
 }
 function pickSynchronized(forces,required,canGroup){
- // At most four already-stationary formations. The engine synchronizes their
- // real legal adjacent arrivals; no bonus or teleportation is introduced.
- const ready=[...forces].sort((a,b)=>b.attack-a.attack||byId(a,b)),chosen=[];
- for(const a of ready){if(chosen.length>=4)break;if(canGroup([...chosen,a]))chosen.push(a);if(chosen.length>=2&&new Set(chosen.map(x=>x.location)).size>=2&&chosen.reduce((n,x)=>n+x.attack,0)>=required&&chosen.every(x=>x.attack<required))return chosen;}
+ // At most four already-stationary formations. The engine is the only
+ // authority for legal routes, home reserves and synchronized travel.
+ const ready=[...forces].filter(a=>Number.isFinite(a.attack)&&a.attack>0).sort((a,b)=>b.attack-a.attack||byId(a,b));
+ if(!Number.isFinite(required)||required<=0)return [];
+ const legal=[],chosen=[];
+ for(const a of ready){
+  if(chosen.length>=4)break;
+  if(canGroup([...chosen,a]))chosen.push(a);
+  if(chosen.length>=2&&new Set(chosen.map(x=>x.location)).size>=2&&chosen.reduce((n,x)=>n+x.attack,0)>=required&&chosen.every(x=>x.attack<required))return chosen;
+ }
+ // The strongest-first pass can occupy a shared origin's reserve allowance
+ // with an incompatible donor and miss a smaller legal combination. Retain
+ // that fast path and search only a bounded deterministic shortlist when it
+ // fails; no extra engine orders or hidden information are used.
+ for(const a of ready){
+  if(a.attack>=required){if(canGroup([a]))return [];continue;}
+  if(canGroup([a]))legal.push(a);
+ }
+ const shortlist=legal.slice(0,12);
+ // Preserve at least a representative of another reachable origin even
+ // when the twelve strongest happen to be concentrated in one province.
+ if(shortlist.length===12&&new Set(shortlist.map(a=>a.location)).size===1){
+  const other=legal.find(a=>a.location!==shortlist[0].location);
+  if(other)shortlist[11]=other;
+ }
+ let checks=0;const maxChecks=96;
+ for(let size=2;size<=4;size++){
+  const search=(from,group,power)=>{
+   if(checks>=maxChecks)return null;
+   if(group.length===size){
+    if(power<required||new Set(group.map(a=>a.location)).size<2)return null;
+    checks++;return canGroup(group)?group:null;
+   }
+   const needed=size-group.length;
+   if(shortlist.length-from<needed||power+shortlist.slice(from,from+needed).reduce((n,a)=>n+a.attack,0)<required)return null;
+   for(let i=from;i<=shortlist.length-needed;i++){
+    const found=search(i+1,[...group,shortlist[i]],power+shortlist[i].attack);
+    if(found)return found;
+    if(checks>=maxChecks)break;
+   }
+   return null;
+  };
+  const found=search(0,[],0);if(found)return found;
+  if(checks>=maxChecks)break;
+ }
  return [];
 }
 module.exports={observedThreats,donorAllowed,defensiveNeeds,pickDefense,chooseEmptyMuster,pickSynchronized};

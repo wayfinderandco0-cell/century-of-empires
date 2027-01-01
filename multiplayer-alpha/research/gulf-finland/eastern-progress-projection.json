@@ -1,0 +1,138 @@
+{
+  "status": "read-only theoretical migration screen; no save or routes changed",
+  "warning": "Nearest-point projection cannot ensure exact physics, timing, synchronized groups, pursuit, active battles, or safe terrain and may be nonmonotone on curved routes. Docked ships remain a separate geometry issue. Use a maintenance gate unless actual tested migration meets tolerances and user agrees timing. These are diagnostics, not implementation authority.",
+  "routes": {
+    "helsinki:st_petersburg": {
+      "forward": {
+        "arcLengthProgress": false,
+        "equal_progress_max_shift": 21.07103735950373,
+        "nearest_max_shift": 0.5708200806764935,
+        "nearest_shift_p95": 0.4856312364184279,
+        "nearest_fraction_shift_over_0_1_mapunits": 0.2757242757242757,
+        "max_abs_progress_rebase": 0.143969239297414,
+        "min_arrival_delta_fraction_of_leg": -6.106226635438361e-16,
+        "max_arrival_delta_fraction_of_leg": 0.143969239297414,
+        "nearest_progress_monotonic": true,
+        "max_backward_progress_step": 0.0,
+        "projected_start_progress": 0.0,
+        "projected_finish_progress": 0.856030760702586,
+        "nominal_engine_leg_ms_speed1": 33448.96532405751,
+        "max_abs_eta_change_ms_at_speed1": 4815.622092990139
+      },
+      "reverse": {
+        "arcLengthProgress": false,
+        "equal_progress_max_shift": 21.07103735950373,
+        "nearest_max_shift": 0.5708200806764935,
+        "nearest_shift_p95": 0.4856312364184279,
+        "nearest_fraction_shift_over_0_1_mapunits": 0.2757242757242757,
+        "max_abs_progress_rebase": 0.1439692392974139,
+        "min_arrival_delta_fraction_of_leg": -0.1439692392974139,
+        "max_arrival_delta_fraction_of_leg": 6.106226635438361e-16,
+        "nearest_progress_monotonic": true,
+        "max_backward_progress_step": 0.0,
+        "projected_start_progress": 0.1439692392974139,
+        "projected_finish_progress": 1.0,
+        "nominal_engine_leg_ms_speed1": 33448.96532405751,
+        "max_abs_eta_change_ms_at_speed1": 4815.622092990136
+      }
+    },
+    "st_petersburg:stockholm": {
+      "forward": {
+        "arcLengthProgress": true,
+        "equal_progress_max_shift": 21.07103735950373,
+        "nearest_max_shift": 0.13536465946261475,
+        "nearest_shift_p95": 0.07945241894817716,
+        "nearest_fraction_shift_over_0_1_mapunits": 0.03196803196803197,
+        "max_abs_progress_rebase": 0.07415810019882764,
+        "min_arrival_delta_fraction_of_leg": -0.07415810019882764,
+        "max_arrival_delta_fraction_of_leg": 0.0,
+        "nearest_progress_monotonic": true,
+        "max_backward_progress_step": 0.0,
+        "projected_start_progress": 0.07415810019882764,
+        "projected_finish_progress": 1.0,
+        "nominal_engine_leg_ms_speed1": 76100.9307186844,
+        "max_abs_eta_change_ms_at_speed1": 5643.500445460238
+      },
+      "reverse": {
+        "arcLengthProgress": true,
+        "equal_progress_max_shift": 21.07103735950373,
+        "nearest_max_shift": 0.13536465946261475,
+        "nearest_shift_p95": 0.07945241894817716,
+        "nearest_fraction_shift_over_0_1_mapunits": 0.03196803196803197,
+        "max_abs_progress_rebase": 0.07415810019882763,
+        "min_arrival_delta_fraction_of_leg": 0.0,
+        "max_arrival_delta_fraction_of_leg": 0.07415810019882763,
+        "nearest_progress_monotonic": true,
+        "max_backward_progress_step": 0.0,
+        "projected_start_progress": 0.0,
+        "projected_finish_progress": 0.9258418998011724,
+        "nominal_engine_leg_ms_speed1": 76100.9307186844,
+        "max_abs_eta_change_ms_at_speed1": 5643.500445460237
+      }
+    },
+    "koenigsberg:st_petersburg": {
+      "forward": {
+        "arcLengthProgress": false,
+        "equal_progress_max_shift": 21.07103735950373,
+        "nearest_max_shift": 0.1432825668783684,
+        "nearest_shift_p95": 0.08223662250686352,
+        "nearest_fraction_shift_over_0_1_mapunits": 0.03596403596403597,
+        "max_abs_progress_rebase": 0.05042367538008019,
+        "min_arrival_delta_fraction_of_leg": -2.220446049250313e-16,
+        "max_arrival_delta_fraction_of_leg": 0.05042367538008019,
+        "nearest_progress_monotonic": true,
+        "max_backward_progress_step": 0.0,
+        "projected_start_progress": 0.0,
+        "projected_finish_progress": 0.9495763246199198,
+        "nominal_engine_leg_ms_speed1": 69494.23559727815,
+        "max_abs_eta_change_ms_at_speed1": 3504.154776543967
+      },
+      "reverse": {
+        "arcLengthProgress": false,
+        "equal_progress_max_shift": 21.07103735950373,
+        "nearest_max_shift": 0.1432825668783684,
+        "nearest_shift_p95": 0.08223662250686352,
+        "nearest_fraction_shift_over_0_1_mapunits": 0.03596403596403597,
+        "max_abs_progress_rebase": 0.0504236753800802,
+        "min_arrival_delta_fraction_of_leg": -0.0504236753800802,
+        "max_arrival_delta_fraction_of_leg": 3.3306690738754696e-16,
+        "nearest_progress_monotonic": true,
+        "max_backward_progress_step": 0.0,
+        "projected_start_progress": 0.0504236753800802,
+        "projected_finish_progress": 1.0,
+        "nominal_engine_leg_ms_speed1": 69494.23559727815,
+        "max_abs_eta_change_ms_at_speed1": 3504.1547765439673
+      }
+    },
+    "helsinki:st_petersburg road": {
+      "forward": {
+        "arcLengthProgress": true,
+        "equal_progress_max_shift": 2.9488902482929213,
+        "nearest_max_shift": 1.9861951422030568,
+        "nearest_shift_p95": 1.4369842629162783,
+        "nearest_fraction_shift_over_0_1_mapunits": 0.4595404595404595,
+        "max_abs_progress_rebase": 0.01757349368694916,
+        "min_arrival_delta_fraction_of_leg": -0.01757349368694916,
+        "max_arrival_delta_fraction_of_leg": 0.015548186670677144,
+        "nearest_progress_monotonic": true,
+        "max_backward_progress_step": 0.0,
+        "projected_start_progress": 0.0,
+        "projected_finish_progress": 1.0
+      },
+      "reverse": {
+        "arcLengthProgress": true,
+        "equal_progress_max_shift": 2.9488902482929213,
+        "nearest_max_shift": 1.9861951422030568,
+        "nearest_shift_p95": 1.4369842629162783,
+        "nearest_fraction_shift_over_0_1_mapunits": 0.4595404595404595,
+        "max_abs_progress_rebase": 0.017573493686949326,
+        "min_arrival_delta_fraction_of_leg": -0.015548186670677089,
+        "max_arrival_delta_fraction_of_leg": 0.017573493686949326,
+        "nearest_progress_monotonic": true,
+        "max_backward_progress_step": 0.0,
+        "projected_start_progress": 0.0,
+        "projected_finish_progress": 1.0
+      }
+    }
+  }
+}

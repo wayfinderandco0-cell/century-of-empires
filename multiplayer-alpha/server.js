@@ -9,7 +9,7 @@ const {gzipSync}=require('node:zlib');
 const {encodeStateFrame}=require('./stream-patch.cjs');
 const {provinceArmyAssignments}=require('./army-consolidation.cjs');
 const {planDevelopment:planAiDevelopment,fundingPlan:aiFundingPlan,materialFloor:aiMaterialFloor}=require('./ai-development.cjs');
-const {observedThreats:aiObservedThreats,donorAllowed:aiDonorAllowed,defensiveNeeds:aiDefensiveNeeds,pickDefense:aiPickDefense,chooseEmptyMuster:aiChooseEmptyMuster,pickSynchronized:aiPickSynchronized}=require('./ai-land-strategy.cjs');
+const {observedThreats:aiObservedThreats,donorAllowed:aiDonorAllowed,defensiveNeeds:aiDefensiveNeeds,pickDefense:aiPickDefense,chooseEmptyMuster:aiChooseEmptyMuster,pickSynchronized:aiPickSynchronized,pickCampaignObjective:aiPickCampaignObjective}=require('./ai-land-strategy.cjs');
 const {combinedModifier,attributeModifier,normalizeAttributes}=require('./character-attributes.cjs');
 const {currentOfficeModifier,appointOffice,eligibleForOffice,OFFICES}=require('./character-offices.cjs');
 const characterProfiles=require('./portrait-transfer/character-profiles.json');
@@ -862,7 +862,19 @@ function aiTurn(day){
  const strength=armies.reduce((n,a)=>n+a.troops,0);
  // Persistent strategic posture, reconsidered periodically or after major territorial losses.
  game.aiPlans??={};const previous=game.aiPlans[nation];const original=WORLD.regions.filter(p=>game.provinces[p.id]?.owner===nation);const lost=original.filter(p=>game.provinces[p.id]?.controller!==nation);const atWar=game.wars.some(w=>w.includes(nation));const capitalLost=!own.includes(CAPITALS[nation]);const deteriorating=previous&&day>previous.reviewDay&&(strength<previous.strength*.7||own.length<previous.landCount);const posture=capitalLost||lost.length>=Math.max(2,original.length*.3)||atWar&&(deteriorating||game.supplyShortages?.[nation]||strength<16||previous?.posture==='recovery'&&day-previous.reviewDay<7)?'recovery':atWar?'offensive':'development';
- if(!previous||previous.posture!==posture||day-previous.reviewDay>=7){const targets=WORLD.regions.filter(p=>nationWars(nation,game.provinces[p.id]?.controller)&&own.some(id=>landTravelEdge(id,p.id))).map(p=>({id:p.id,score:(p.owner===nation?40:0)+(p.id===CAPITALS[nation]?100:0)+(PORTS.has(p.id)?10:0)+(game.provinces[p.id]?.industry||0)*5+(p.resource==='food'?8:0)})).sort((a,b)=>b.score-a.score);game.aiPlans[nation]={posture,objective:targets[0]?.id??null,reviewDay:day,strength,landCount:own.length,reserveIds:previous?.reserveIds||[]};}
+ const objectiveLegal=id=>!!id&&nationWars(nation,game.provinces[id]?.controller)&&!allied(nation,game.provinces[id]?.controller)&&!protectedTreaty(nation,game.provinces[id]?.controller)&&own.some(p=>landTravelEdge(p,id))&&(posture!=='recovery'||game.provinces[id]?.owner===nation);
+ if(!previous||previous.posture!==posture||day-previous.reviewDay>=7||previous.objective&&!objectiveLegal(previous.objective)){
+  const known=knownArmies(),reserved=new Set(previous?.reserveIds||[]);
+  const ready=armies.filter(a=>a.status==='stationed'&&a.morale>=75&&a.troops>=8&&a.location!==CAPITALS[nation]&&!reserved.has(a.id)&&!orderedArmies.has(a.id)&&game.provinces[a.location]?.controller===nation);
+  const targets=WORLD.regions.filter(p=>objectiveLegal(p.id)).map(p=>{
+   const id=p.id,seen=visible.has(id),home=game.provinces[id]?.owner===nation,defense=seen?known.filter(e=>e.location===id&&nationWars(nation,e.nation)&&['stationed','engaged'].includes(e.status)).reduce((v,e)=>v+aiLandDefensePower(e),0)*terrainDefense(id)*(1+(game.provinces[id]?.fort||0)*.25):0;
+   const near=ready.filter(a=>landTravelEdge(a.location,id)&&land.canDispatch({action:'march',army:a.id,destination:id,attack:true})).sort((a,b)=>aiLandAttackPower(b)-aiLandAttackPower(a)).slice(0,4);
+   const committed=armies.some(a=>a.status==='marching'&&!a.pausedAt&&a.route?.at(-1)===id||a.status==='engaged'&&a.location===id);
+   return {id,home,visible:seen,value:(home?40:0)+(id===CAPITALS[nation]?100:0)+(PORTS.has(id)?10:0)+(seen?(game.provinces[id]?.industry||0)*5:0)+(p.resource==='food'?8:0),ready:near.reduce((v,a)=>v+aiLandAttackPower(a),0),required:8+defense*1.6,committed};
+  });
+  const objective=aiPickCampaignObjective(targets,previous?.posture===posture?previous.objective:null,posture);
+  game.aiPlans[nation]={posture,objective,reviewDay:day,strength,landCount:own.length,reserveIds:previous?.reserveIds||[]};
+ }
  const strategicPlan=game.aiPlans[nation];
  // Proactive diplomacy with human nations, limited to one successful initiative per nation per ten days.
  game.aiDiplomacyDay??={};
@@ -891,10 +903,8 @@ function aiTurn(day){
  }
  }
 
- // Keep a viable campaign objective across periodic posture reviews.
- const viableObjective=id=>!!id&&nationWars(nation,game.provinces[id]?.controller)&&own.some(p=>landTravelEdge(p,id))&&(strategicPlan.posture!=='recovery'||game.provinces[id]?.owner===nation);
- if(previous?.posture===strategicPlan.posture&&viableObjective(previous.objective))strategicPlan.objective=previous.objective;
- if(!viableObjective(strategicPlan.objective))strategicPlan.objective=null;
+ // An objective may become illegal during diplomacy; never proceed on stale consent.
+ if(!objectiveLegal(strategicPlan.objective))strategicPlan.objective=null;
  const objective=strategicPlan.objective;
  const objectiveStaging=objective?landTravelNeighbors(objective).filter(id=>game.provinces[id]?.controller===nation):[];
  const objectivePriority=id=>id===objective?30:0;

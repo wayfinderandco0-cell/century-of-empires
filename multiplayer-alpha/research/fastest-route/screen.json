@@ -1,0 +1,441 @@
+{
+  "worldVersion": "755f214134452fb43d9a1ec13b19aa5dae1333ab2fbdc93ebebf8254bae39361",
+  "notes": "Nominal public terrain leg times only; no hidden roads and no movement/AI changes. All-permitted graph is hypothetical, not legal in gameplay. Same-nation initial owner screen models peaceful domestic routes.",
+  "edges": 207,
+  "results": [
+    {
+      "scope": "same-nation",
+      "valid": 674,
+      "notfound": 310,
+      "changes": 79,
+      "improvedPercent": "11.72",
+      "meanSavedAmongImproved": "2.189",
+      "examples": [
+        {
+          "from": "Warsaw",
+          "to": "Krakow",
+          "owner": "PL",
+          "old": [
+            "Lublin",
+            "Krakow"
+          ],
+          "weighted": [
+            "Kielce",
+            "Krakow"
+          ],
+          "before": 22.76,
+          "after": 16.58,
+          "percent": 27.15
+        },
+        {
+          "from": "Krakow",
+          "to": "Warsaw",
+          "owner": "PL",
+          "old": [
+            "Lublin",
+            "Warsaw"
+          ],
+          "weighted": [
+            "Kielce",
+            "Warsaw"
+          ],
+          "before": 22.76,
+          "after": 16.58,
+          "percent": 27.15
+        },
+        {
+          "from": "Rouen",
+          "to": "Marseille",
+          "owner": "FR",
+          "old": [
+            "Bordeaux",
+            "Toulouse",
+            "Marseille"
+          ],
+          "weighted": [
+            "Orléans",
+            "Lyon",
+            "Marseille"
+          ],
+          "before": 37.57,
+          "after": 29.22,
+          "percent": 22.23
+        },
+        {
+          "from": "Seville",
+          "to": "Madrid",
+          "owner": "ES",
+          "old": [
+            "Granada",
+            "Madrid"
+          ],
+          "weighted": [
+            "Toledo",
+            "Madrid"
+          ],
+          "before": 21.88,
+          "after": 17.56,
+          "percent": 19.74
+        },
+        {
+          "from": "Valencia",
+          "to": "Bilbao",
+          "owner": "ES",
+          "old": [
+            "Madrid",
+            "Bilbao"
+          ],
+          "weighted": [
+            "Zaragoza",
+            "Bilbao"
+          ],
+          "before": 22.02,
+          "after": 18.06,
+          "percent": 17.98
+        },
+        {
+          "from": "Bilbao",
+          "to": "Valencia",
+          "owner": "ES",
+          "old": [
+            "Madrid",
+            "Valencia"
+          ],
+          "weighted": [
+            "Zaragoza",
+            "Valencia"
+          ],
+          "before": 22.02,
+          "after": 18.06,
+          "percent": 17.98
+        },
+        {
+          "from": "Sofia",
+          "to": "Sarajevo",
+          "owner": "OT",
+          "old": [
+            "Salonika",
+            "Sarajevo"
+          ],
+          "weighted": [
+            "Belgrade",
+            "Sarajevo"
+          ],
+          "before": 28.36,
+          "after": 23.63,
+          "percent": 16.68
+        },
+        {
+          "from": "Toulouse",
+          "to": "Lille",
+          "owner": "FR",
+          "old": [
+            "Lyon",
+            "Dijon",
+            "Lille"
+          ],
+          "weighted": [
+            "Orléans",
+            "Paris",
+            "Lille"
+          ],
+          "before": 33.14,
+          "after": 27.8,
+          "percent": 16.11
+        },
+        {
+          "from": "Toulouse",
+          "to": "Rouen",
+          "owner": "FR",
+          "old": [
+            "Bordeaux",
+            "Rouen"
+          ],
+          "weighted": [
+            "Orléans",
+            "Rouen"
+          ],
+          "before": 23.81,
+          "after": 20.42,
+          "percent": 14.24
+        },
+        {
+          "from": "Rouen",
+          "to": "Toulouse",
+          "owner": "FR",
+          "old": [
+            "Bordeaux",
+            "Toulouse"
+          ],
+          "weighted": [
+            "Orléans",
+            "Toulouse"
+          ],
+          "before": 23.81,
+          "after": 20.42,
+          "percent": 14.24
+        },
+        {
+          "from": "Seville",
+          "to": "Bilbao",
+          "owner": "ES",
+          "old": [
+            "Granada",
+            "Madrid",
+            "Bilbao"
+          ],
+          "weighted": [
+            "Toledo",
+            "Madrid",
+            "Bilbao"
+          ],
+          "before": 31.49,
+          "after": 27.17,
+          "percent": 13.72
+        },
+        {
+          "from": "Seville",
+          "to": "Zaragoza",
+          "owner": "ES",
+          "old": [
+            "Granada",
+            "Madrid",
+            "Zaragoza"
+          ],
+          "weighted": [
+            "Toledo",
+            "Madrid",
+            "Zaragoza"
+          ],
+          "before": 33.2,
+          "after": 28.88,
+          "percent": 13.01
+        }
+      ]
+    },
+    {
+      "scope": "all-permitted",
+      "valid": 7438,
+      "notfound": 7324,
+      "changes": 4172,
+      "improvedPercent": "56.09",
+      "meanSavedAmongImproved": "5.626",
+      "examples": [
+        {
+          "from": "Krakow",
+          "to": "Warsaw",
+          "owner": "PL",
+          "old": [
+            "Breslau",
+            "Warsaw"
+          ],
+          "weighted": [
+            "Kielce",
+            "Warsaw"
+          ],
+          "before": 28.1,
+          "after": 16.58,
+          "percent": 41
+        },
+        {
+          "from": "Warsaw",
+          "to": "Krakow",
+          "owner": "PL",
+          "old": [
+            "Breslau",
+            "Krakow"
+          ],
+          "weighted": [
+            "Kielce",
+            "Krakow"
+          ],
+          "before": 27.66,
+          "after": 16.58,
+          "percent": 40.06
+        },
+        {
+          "from": "Kielce",
+          "to": "Koenigsberg",
+          "owner": "PL",
+          "old": [
+            "Breslau",
+            "Koenigsberg"
+          ],
+          "weighted": [
+            "Warsaw",
+            "Koenigsberg"
+          ],
+          "before": 28.86,
+          "after": 18.29,
+          "percent": 36.63
+        },
+        {
+          "from": "Koenigsberg",
+          "to": "Kielce",
+          "owner": "PR",
+          "old": [
+            "Breslau",
+            "Kielce"
+          ],
+          "weighted": [
+            "Warsaw",
+            "Kielce"
+          ],
+          "before": 31.06,
+          "after": 19.98,
+          "percent": 35.67
+        },
+        {
+          "from": "Halle",
+          "to": "Prague",
+          "owner": "PR",
+          "old": [
+            "Salzburg",
+            "Prague"
+          ],
+          "weighted": [
+            "Pilsen",
+            "Prague"
+          ],
+          "before": 24.93,
+          "after": 16.15,
+          "percent": 35.22
+        },
+        {
+          "from": "Lublin",
+          "to": "Novgorod",
+          "owner": "PL",
+          "old": [
+            "Bucharest",
+            "Smolensk",
+            "Novgorod"
+          ],
+          "weighted": [
+            "Vilnius",
+            "Pskov",
+            "Novgorod"
+          ],
+          "before": 71.63,
+          "after": 47.73,
+          "percent": 33.37
+        },
+        {
+          "from": "Warsaw",
+          "to": "Novgorod",
+          "owner": "PL",
+          "old": [
+            "Lublin",
+            "Bucharest",
+            "Smolensk",
+            "Novgorod"
+          ],
+          "weighted": [
+            "Grodno",
+            "Vilnius",
+            "Pskov",
+            "Novgorod"
+          ],
+          "before": 81.51,
+          "after": 54.38,
+          "percent": 33.28
+        },
+        {
+          "from": "Novgorod",
+          "to": "Warsaw",
+          "owner": "RU",
+          "old": [
+            "Smolensk",
+            "Bucharest",
+            "Lublin",
+            "Warsaw"
+          ],
+          "weighted": [
+            "Pskov",
+            "Vilnius",
+            "Grodno",
+            "Warsaw"
+          ],
+          "before": 79.92,
+          "after": 54.38,
+          "percent": 31.96
+        },
+        {
+          "from": "Novgorod",
+          "to": "Lublin",
+          "owner": "RU",
+          "old": [
+            "Smolensk",
+            "Bucharest",
+            "Lublin"
+          ],
+          "weighted": [
+            "Pskov",
+            "Vilnius",
+            "Lublin"
+          ],
+          "before": 70.04,
+          "after": 47.73,
+          "percent": 31.85
+        },
+        {
+          "from": "Budapest",
+          "to": "Vilnius",
+          "owner": "AT",
+          "old": [
+            "Belgrade",
+            "Bucharest",
+            "Vilnius"
+          ],
+          "weighted": [
+            "Krakow",
+            "Lublin",
+            "Vilnius"
+          ],
+          "before": 58.98,
+          "after": 41.23,
+          "percent": 30.09
+        },
+        {
+          "from": "Munster",
+          "to": "Prague",
+          "owner": "PR",
+          "old": [
+            "Strasbourg",
+            "Halle",
+            "Salzburg",
+            "Prague"
+          ],
+          "weighted": [
+            "Magdeburg",
+            "Halle",
+            "Pilsen",
+            "Prague"
+          ],
+          "before": 52.45,
+          "after": 37.08,
+          "percent": 29.3
+        },
+        {
+          "from": "Kielce",
+          "to": "Novgorod",
+          "owner": "PL",
+          "old": [
+            "Lublin",
+            "Bucharest",
+            "Smolensk",
+            "Novgorod"
+          ],
+          "weighted": [
+            "Lublin",
+            "Vilnius",
+            "Pskov",
+            "Novgorod"
+          ],
+          "before": 82.02,
+          "after": 58.12,
+          "percent": 29.14
+        }
+      ]
+    }
+  ]
+}

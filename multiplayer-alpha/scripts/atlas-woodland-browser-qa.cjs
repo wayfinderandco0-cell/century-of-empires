@@ -1,10 +1,11 @@
 'use strict';
-// Actual baseline and candidate against the same isolated #283 engine/map.
+// Actual route-only baseline and composed candidate against the same isolated engine/map.
 // No production access, no campaign orders. Paired mobile engines prove the art
 // is non-interactive, hidden during gestures and overview, and restores cleanly.
 const {chromium,webkit}=require('playwright'),{spawn}=require('node:child_process'),{once}=require('node:events'),fs=require('node:fs'),os=require('node:os'),path=require('node:path'),assert=require('node:assert/strict'),crypto=require('node:crypto'),{preWoodlandArt}=require('../test/atlas-woodland-compat.cjs');
 const root=path.join(__dirname,'..'),tmp=fs.mkdtempSync(path.join(os.tmpdir(),'coe-woodland-')),out=process.env.WOODLAND_QA_OUT||path.join(tmp,'proof'),port=18963,base='http://127.0.0.1:'+port,engine=process.env.WOODLAND_QA_ENGINE||'chromium',viewport={width:390,height:844},proof=require('../docs/atlas-woodland-engraving.json'),sleep=ms=>new Promise(r=>setTimeout(r,ms));
 fs.mkdirSync(out,{recursive:true});const baseline=preWoodlandArt(fs.readFileSync(path.join(root,'public/index.html'))).toString();
+const {fastestDomesticRoute}=require('../fastest-domestic-route.cjs'),sharedFastest=fastestDomesticRoute.toString();
 let server,browser;
 async function start(){server=spawn(process.execPath,['server.js'],{cwd:root,env:{...process.env,PORT:String(port),DAY_SEC:'86400',REALTIME_SCALE:'1',AI_ENABLED:'0',SAVE_FILE:path.join(tmp,'campaign.json'),UPSTASH_REDIS_REST_URL:'',UPSTASH_REDIS_REST_TOKEN:''},stdio:'inherit'});for(let i=0;i<200;i++){try{if((await fetch(base+'/health')).ok)return;}catch{}await sleep(100);}throw Error('server failed')}
 const install=()=>{let current=null,last=0;const tick=t=>{if(current&&last)current.frames.push(t-last);last=t;requestAnimationFrame(tick)};requestAnimationFrame(tick);window.__beginWoodlandGesture=()=>{current={frames:[],bbox:0,ctm:0,started:performance.now()};last=0};window.__endWoodlandGesture=()=>{const r=current;current=null;r.elapsed=performance.now()-r.started;return r};for(const k of ['getBBox','getScreenCTM']){const original=SVGGraphicsElement.prototype[k];SVGGraphicsElement.prototype[k]=function(...args){if(current)current[k==='getBBox'?'bbox':'ctm']++;return original.apply(this,args)}}};
@@ -13,7 +14,7 @@ async function inspect(p,seeds){return p.evaluate(seeds=>{const a=document.query
 async function run(label,token){
  const ctx=await browser.newContext({viewport,isMobile:true,hasTouch:true,deviceScaleFactor:2});await ctx.addInitScript(token=>localStorage.setItem('coe_alpha_token',token),token);await ctx.addInitScript(install);
  const p=await ctx.newPage(),errors=[],orders=[],requests=[];p.on('pageerror',e=>errors.push(e.message));p.on('request',r=>{requests.push(r.url());if(r.method()==='POST'&&r.url().endsWith('/api/order'))orders.push(r.url())});
- if(label==='baseline')await p.route(base+'/',async route=>{const r=await route.fetch(),html=await r.text(),boot=html.match(/<script type="application\/json" id="publicLobbyBootstrap">[\s\S]*?<\/script>/)?.[0];assert.ok(boot);await route.fulfill({status:200,contentType:'text/html',body:baseline.replace('<script type="application/json" id="publicLobbyBootstrap">{}</script>',boot)})});
+ if(label==='baseline')await p.route(base+'/',async route=>{const r=await route.fetch(),html=await r.text(),boot=html.match(/<script type="application\/json" id="publicLobbyBootstrap">[\s\S]*?<\/script>/)?.[0];assert.ok(boot);await route.fulfill({status:200,contentType:'text/html',body:baseline.replace('/* DOMESTIC_FASTEST_ROUTE_V1 */',()=>sharedFastest+'\nconst domesticFastestScale=1;').replace('<script type="application/json" id="publicLobbyBootstrap">{}</script>',boot)})});
  if(engine==='chromium'){const cdp=await ctx.newCDPSession(p);await cdp.send('Emulation.setCPUThrottlingRate',{rate:2});}
  try{
   await p.goto(base,{waitUntil:'domcontentloaded'});await p.locator('#lobby').waitFor({state:'hidden',timeout:60000});await p.locator('#atlas [data-atlas-relief]').waitFor({state:'attached'});

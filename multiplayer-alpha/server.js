@@ -8,6 +8,7 @@ const crypto=require('node:crypto');
 const {gzipSync}=require('node:zlib');
 const {encodeStateFrame}=require('./stream-patch.cjs');
 const {provinceArmyAssignments}=require('./army-consolidation.cjs');
+const {fastestDomesticRoute}=require('./fastest-domestic-route.cjs');
 const {planDevelopment:planAiDevelopment,fundingPlan:aiFundingPlan,materialFloor:aiMaterialFloor}=require('./ai-development.cjs');
 const {observedThreats:aiObservedThreats,donorAllowed:aiDonorAllowed,defensiveNeeds:aiDefensiveNeeds,pickDefense:aiPickDefense,chooseEmptyMuster:aiChooseEmptyMuster,pickSynchronized:aiPickSynchronized,pickCampaignObjective:aiPickCampaignObjective}=require('./ai-land-strategy.cjs');
 const {combinedModifier,attributeModifier,normalizeAttributes}=require('./character-attributes.cjs');
@@ -57,7 +58,7 @@ const WORLD_VERSION=crypto.createHash('sha256').update(JSON.stringify(WORLD)).di
 const WORLD_DOCUMENT=JSON.stringify({...WORLD,worldVersion:WORLD_VERSION});
 const WORLD_GZIP=gzipSync(WORLD_DOCUMENT);
 function acceptsGzip(req){const parts=String(req.headers['accept-encoding']||'').toLowerCase().split(',').map(s=>s.trim().split(';'));const entry=parts.find(p=>p[0]==='gzip')||parts.find(p=>p[0]==='*');return !!entry&&!entry.slice(1).some(p=>/^\s*q\s*=\s*0(?:\.0*)?\s*$/.test(p));}
-const GAME_HTML_TEMPLATE=fs.readFileSync(path.join(__dirname,'public','index.html'),'utf8');
+const GAME_HTML_TEMPLATE=fs.readFileSync(path.join(__dirname,'public','index.html'),'utf8').replace('/* DOMESTIC_FASTEST_ROUTE_V1 */',()=>fastestDomesticRoute.toString()+'\nconst domesticFastestScale='+JSON.stringify(REALTIME_SCALE)+';');
 // Historical campaign roster: provisional gameplay eligibility years, not appointment dates.
 const HISTORICAL_COMMANDERS={
 DK:[['dk_wilhelm_von_huth','Heinrich Wilhelm von Huth',1780,'artillery',.10]],
@@ -362,6 +363,24 @@ function shortestRoute(origin,destination,allowed=()=>true){
 }
 function landRouteFailure(from,to){return shortestRoute(from,to)?'No permitted land route. Request passage or choose another destination.':'No continuous overland route. Naval transport is required.';}
 function humanLandMarchPlan(nation,from,to,attack=false,via){const owner=id=>game.provinces[id]?.controller,friendly=id=>owner(id)===nation||passage(nation,owner(id)),neutral=id=>!!owner(id)&&!friendly(id)&&!nationWars(nation,owner(id))&&!allied(nation,owner(id))&&!protectedTreaty(nation,owner(id)),war=id=>!!owner(id)&&nationWars(nation,owner(id))&&!allied(nation,owner(id))&&!protectedTreaty(nation,owner(id));if(!BYID.has(from)||!BYID.has(to)||!owner(to))return {route:null,neutralLegs:[],reason:'Select a valid destination province.'};if(via!==undefined&&(!Array.isArray(via)||via.length>8||via.some(id=>typeof id!=='string'||!BYID.has(id))))return {route:null,neutralLegs:[],reason:'Choose no more than eight valid waypoints.'};const stops=[...(via||[]),to],targets=new Set(stops.filter(neutral).map(owner)),preferred=id=>friendly(id)||war(id)||neutral(id)&&targets.has(owner(id)),any=id=>friendly(id)||war(id)||neutral(id);let at=from,route=[];for(const dest of stops){if(dest===at)continue;const fallback=attack&&(via!==undefined||!friendly(dest));const segment=shortestRoute(at,dest,friendly)||(fallback?shortestRoute(at,dest,preferred)||shortestRoute(at,dest,any):null);if(!segment?.length)return {route:null,neutralLegs:[],reason:landRouteFailure(at,dest)};route.push(...segment);at=dest;}if(route.length>24)return {route:null,neutralLegs:[],reason:'Route exceeds 24 provinces.'};return {route,neutralLegs:route.filter(neutral).map(province=>({province,owner:owner(province)}))};}
+// A new dedicated order cannot fall through to legacy BFS on an older server.
+// Validate the exact preview against independently observed current geography/roads.
+function validatedFastestDomesticMarch(nation,army,to,msg){
+ const stale=()=>{throw Error('Fastest domestic route changed or is unavailable. Review the map route again.');};
+ if(!army||army.nation!==nation||army.status!=='stationed'||army.route?.length||army.pausedAt||army.shipType||army.troops<=0||army.fieldRetreat||army.routedWithdrawal||army.targetPursuit||army.battleJoin||army.allyDefenseSupport||army.bombardTarget||army.supportTarget||army.forcedPace||army.transferUntil>Date.now()||msg.attack||msg.waypoints!==undefined||msg.warConsent!==undefined||msg.mergeOnArrival||msg.armies!==undefined)stale();
+ const assignment=provinceArmyAssignments(game.armies,true),key=assignment.get(army.id);
+ if(key&&[...assignment].some(([id,k])=>id!==army.id&&k===key&&game.armies[id]?.nation===nation))stale();
+ const own=id=>game.provinces[id]?.controller===nation,visible=formationVisibility(nation);
+ if(!own(army.location)||!own(to))stale();
+ // A foreign passage corridor, even if legal, retains the legacy route. The optimization
+ // never changes a diplomatic tier or plans an attack using unseen tactical information.
+ const legacy=humanLandMarchPlan(nation,army.location,to,false);
+ if(!legacy.route?.length||legacy.route.some(id=>!own(id)))stale();
+ if(Object.values(game.armies).some(a=>a.nation!==nation&&nationWars(nation,a.nation)&&visible.has(physicallyVisitedJunction(a))&&observedArmy(a,nation,Date.now()).location===to))stale();
+ const planned=fastestDomesticRoute(WORLD.regions,game.provinces,visible,nation,army.location,to,REALTIME_SCALE,24,legacy.route),submitted=msg.domesticPlan;
+ if(!planned||planned.costMs>=planned.legacyCostMs||!submitted||submitted.version!==1||submitted.worldVersion!==WORLD_VERSION||submitted.origin!==army.location||!Array.isArray(submitted.route)||submitted.route.length>24||!sameMarchRoute(submitted.route,planned.route)||submitted.costMs!==planned.costMs)stale();
+ return {route:planned.route,neutralLegs:[]};
+}
 function legTime(from,to){const area=BYID.get(to);const dx=area.x-BYID.get(from).x,dy=area.y-BYID.get(from).y;
  return Math.max(.15,Math.round(([from,to].sort().join(':')==='helsinki:stockholm'?60:Math.max(7,Math.min(30,Math.hypot(dx,dy)*.10+4)))*(area.terrain==='hills'?1.22:area.terrain==='forest'?1.17:1)*REALTIME_SCALE*100)/100);}
 function travelTime(from,route){let t=0,p=from;for(const dest of route){t+=legTime(p,dest);p=dest;}return t;}
@@ -2514,7 +2533,7 @@ function order(user,msg){if(!user)throw Error('Choose a nation before issuing or
   const plan=human?humanLandMarchPlan(nation,a.location,b.province,true):{route:aiScopedLandRoute(nation,a.location,b.province,role==='attacker'),neutralLegs:[]};if(!plan.route?.length||plan.neutralLegs.length)throw Error('No lawful route to this allied battle without a new war.');
   order(user,{action:'march',army:a.id,destination:b.province,attack:human||role==='attacker'});b.joinId??=crypto.randomBytes(8).toString('hex');a.battleJoin={province:b.province,id:b.joinId,role};dirty();return;
  }
- if(msg.action==='march'||msg.action==='recall'||msg.action==='halt'){
+ if(msg.action==='march'||msg.action==='march_fastest_domestic'||msg.action==='recall'||msg.action==='halt'){
   const army=game.armies[msg.army],to=msg.destination;
   if(!army||army.nation!==nation)throw Error('That army is not yours.');
   if(msg.action==='halt'){delete army.battleJoin;delete army.allyDefenseSupport;if(army.status!=='marching'||!army.route?.length)throw Error('Army is not marching.');if(army.targetPursuit)army.targetPursuit.interrupted=true;if(sameMarchRoute(army.consentedRoute,army.route)){army.consentedRoute=army.route.slice(0,1);army.neutralWarLegs=(army.neutralWarLegs||[]).filter(l=>l.province===army.route[0]);}else clearNeutralMarchConsent(army);army.route=army.route.slice(0,1);army.mergeOnArrival=false;event(NAMES[nation]+' ordered an army to halt at '+BYID.get(army.route[0]).name+'.',{courseNation:nation});dirty();return;}
@@ -2523,7 +2542,8 @@ function order(user,msg){if(!user)throw Error('Choose a nation before issuing or
   if(typeof to!=='string'||!BYID.has(to)||!game.provinces[to])throw Error('Select a valid destination province.');
   if(army.shipType)throw Error('Use naval movement orders for ships.');
   const friendly=id=>game.provinces[id]?.controller===nation||passage(nation,game.provinces[id]?.controller);let route,neutralLegs=[];
-  if(human){const plan=humanLandMarchPlan(nation,army.location,to,msg.attack===true,msg.waypoints);route=plan.route;neutralLegs=plan.neutralLegs;if(!route?.length)throw Error(plan.reason||'No permitted land route.');const consent=msg.warConsent;if(neutralLegs.length||consent!==undefined){if(!consent||!sameMarchRoute(consent.route,route)||!Array.isArray(consent.legs)||consent.legs.length>route.length||consent.legs.some(l=>!l||!route.includes(l.province)||game.provinces[l.province]?.controller!==l.owner)||!neutralLegs.every(l=>consent.legs.some(c=>c.province===l.province&&c.owner===l.owner)))throw Error(neutralLegs.length?'Explicit war confirmation required for '+[...new Set(neutralLegs.map(l=>NAMES[l.owner]||l.owner))].join(', ')+'. Review the route again.':'Route changed. Review your order again.');}}
+  if(msg.action==='march_fastest_domestic'&&!human)throw Error('Fastest domestic movement requires a human campaign nation.');
+  if(human){const plan=msg.action==='march_fastest_domestic'?validatedFastestDomesticMarch(nation,army,to,msg):humanLandMarchPlan(nation,army.location,to,msg.attack===true,msg.waypoints);route=plan.route;neutralLegs=plan.neutralLegs;if(!route?.length)throw Error(plan.reason||'No permitted land route.');const consent=msg.warConsent;if(neutralLegs.length||consent!==undefined){if(!consent||!sameMarchRoute(consent.route,route)||!Array.isArray(consent.legs)||consent.legs.length>route.length||consent.legs.some(l=>!l||!route.includes(l.province)||game.provinces[l.province]?.controller!==l.owner)||!neutralLegs.every(l=>consent.legs.some(c=>c.province===l.province&&c.owner===l.owner)))throw Error(neutralLegs.length?'Explicit war confirmation required for '+[...new Set(neutralLegs.map(l=>NAMES[l.owner]||l.owner))].join(', ')+'. Review the route again.':'Route changed. Review your order again.');}}
   else if(user.aiPlanner===true){route=aiScopedLandRoute(nation,army.location,to,msg.attack===true,msg.waypoints);}
   else{const ownDestination=friendly(to);route=shortestRoute(army.location,to,friendly)||(!ownDestination&&msg.attack?shortestRoute(army.location,to,id=>friendly(id)||(!allied(nation,game.provinces[id]?.controller)&&!protectedTreaty(nation,game.provinces[id]?.controller))):null);if(msg.waypoints!==undefined){if(!Array.isArray(msg.waypoints)||msg.waypoints.length>8||msg.waypoints.some(id=>typeof id!=='string'||!BYID.has(id))||!BYID.has(to))throw Error('Invalid waypoints.');route=[];let from=army.location;const allowed=id=>friendly(id)||(msg.attack===true&&!allied(nation,game.provinces[id]?.controller)&&!protectedTreaty(nation,game.provinces[id]?.controller));for(const dest of [...msg.waypoints,to]){if(dest===from)continue;const segment=shortestRoute(from,dest,friendly)||(msg.attack===true?shortestRoute(from,dest,allowed):null);if(!segment?.length)throw Error('No permitted route through waypoint.');route.push(...segment);from=dest;}}
   }if(!route||!route.length)throw Error(!shortestRoute(army.location,to)?landRouteFailure(army.location,to):'No permitted land route to destination. Friendly marches must remain in your territory; attacks cannot cross allied territory.');

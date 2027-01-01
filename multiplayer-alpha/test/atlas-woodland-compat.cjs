@@ -4,8 +4,9 @@ const before='f4196cd876c509064c6734aef320e503079fc88f9c460f4746986b409a75525e',
 const hash=s=>crypto.createHash('sha256').update(s).digest('hex');
 function preWoodlandArt(input,name='public/index.html'){
  const raw=input.toString();if(name!=='public/index.html'||!raw.includes('const atlasWoodlandSeeds='))return input;
- assert.equal(hash(raw),after,'exact woodland visual candidate');
+ const cumulative='b4af6a6fba58f2893e7b58660eb87844d78504d80fbdd5f8964f5442e21f17d4',routeOnly='b9a78007a048f819c44d6f024b1c9b5bc0a82363be76658a996e77ff0ed69d2b',combined=hash(raw)===cumulative;
+ assert.equal(hash(raw),combined?cumulative:after,'exact woodland visual candidate');
  let s=raw;for(const [next,old] of patches){assert.equal(s.split(next).length,2);s=s.replace(next,old);}
- assert.equal(hash(s),before,'exact previous #283 HTML');return Buffer.isBuffer(input)?Buffer.from(s):s;
+ assert.equal(hash(s),combined?routeOnly:before,'exact independent predecessor HTML');return Buffer.isBuffer(input)?Buffer.from(s):s;
 }
 module.exports={preWoodlandArt,before,after,patches};

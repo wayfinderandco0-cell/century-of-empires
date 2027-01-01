@@ -1,13 +1,13 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),zlib=require('node:zlib'),vm=require('node:vm');
 const {preWoodlandArt,before,after}=require('./atlas-woodland-compat.cjs'),{makeWaterMask}=require('../scripts/generate-atlantic-access-1780.cjs'),{applyLandTravelGeography,landAccessPoint}=require('../land-travel-geography.cjs');
-const root=path.join(__dirname,'..'),read=f=>fs.readFileSync(path.join(root,f)),sha=b=>crypto.createHash('sha256').update(b).digest('hex'),html=read('public/index.html'),proof=require('../docs/atlas-woodland-engraving.json');
+const root=path.join(__dirname,'..'),read=f=>fs.readFileSync(path.join(root,f)),sha=b=>crypto.createHash('sha256').update(b).digest('hex'),html=require('./domestic-fastest-compat.cjs').preDomesticFastest(read('public/index.html'),'public/index.html'),proof=require('../docs/atlas-woodland-engraving.json');
 const world=require('../data/world.json'),atlas=require('../data/route-atlas-1780.json'),terrain=require('../data/terrain-land-routes-1780.json');
 const seeds=JSON.parse(html.toString().match(/const atlasWoodlandSeeds=(\[\[.*?\]\]);/)[1]);
 test('woodland illustration changes only renderer, preserves exact #283 map, engine, Gazette, route and relief sources',()=>{
  const base=preWoodlandArt(html);assert.equal(sha(base),before);assert.equal(sha(html),after);
  const unchanged={'data/world.json':'875f2abe7ba0d6f06b25fb72c9c8342a59494fd5d25b08a705cefca8bc835e97','data/route-atlas-1780.json':'c7b24d10c1d223c980f6aa556a05bfcb75246cfc55da71123d21198fcd39adfb','data/terrain-land-routes-1780.json':'cf898bce997af2d4e1444111c9eaaf94443c7f5193a5cd662702f0042c44e849','data/land-travel-geography-1780.json':'b58f1a15fd6b4f3d38ddd5c7d628ab30f392966c0bd7611b48c1e52598d54235','server.js':'e9057612a474a1e38e54d8b57f5499851e0b6d5fdadc1ec2878e932640814295','gazette.cjs':'cbd27cc429f1a1602972964a947d2e2f0578ae837ecba677c09cc295145ac294','public/assets/map/atlas-relief-1780.webp':'7ff6fd2311a0d0eab847dbae20aa0fab5523fbe14acb0695d828d7117dca34d2'};
- for(const [file,h] of Object.entries(unchanged))assert.equal(sha(read(file)),h,file);
+ for(const [file,h] of Object.entries(unchanged))assert.equal(sha(require('./domestic-fastest-compat.cjs').preDomesticFastest(read(file),file)),h,file);
  assert.ok(html.length-base.length<6500);assert.ok(zlib.gzipSync(html).length-zlib.gzipSync(base).length<3000);
  assert.equal(proof.sourceAssetSha256,atlas.terrain.assetSha256);assert.equal(proof.sourceArchiveSha256,atlas.terrain.sourceSha256);
  assert.deepEqual(seeds,proof.seeds.map(s=>s.seed));assert.equal(seeds.length,194);

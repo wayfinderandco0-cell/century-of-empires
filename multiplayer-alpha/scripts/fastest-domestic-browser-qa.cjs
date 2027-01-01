@@ -1,0 +1,59 @@
+/* Real touch test for shared map waypoints in all three group order dispatch paths. */
+const {chromium,webkit}=require('playwright'),{spawn}=require('node:child_process'),{once}=require('node:events'),fs=require('node:fs'),os=require('node:os'),path=require('node:path'),assert=require('node:assert/strict');
+const root=path.resolve(__dirname,'..'),world=require('../data/world.json'),dir=fs.mkdtempSync(path.join(os.tmpdir(),'coe-map-group-qa-')),save=path.join(dir,'campaign.json'),out=process.env.FASTEST_QA_OUT||path.join(dir,'results'),base='http://127.0.0.1:18996',sleep=ms=>new Promise(r=>setTimeout(r,ms));fs.mkdirSync(out,{recursive:true});
+let server,browser;
+async function until(fn,timeout=30000){const t=Date.now();while(Date.now()-t<timeout){try{const v=await fn();if(v)return v;}catch{}await sleep(150);}throw Error('Timed out');}
+async function req(url,body,token){const r=await fetch(base+url,{method:body?'POST':'GET',headers:{...(body?{'content-type':'application/json'}:{}),...(token?{authorization:'Bearer '+token}:{})},...(body?{body:JSON.stringify(body)}:{})}),value=await r.json();assert.ok(r.ok,JSON.stringify({url,status:r.status,value}));return value;}
+const state=t=>req('/api/state',null,t),point=id=>world.regions.find(r=>r.id===id);
+async function start(){server=spawn(process.execPath,['server.js'],{cwd:root,env:{...process.env,PORT:'18996',DAY_SEC:'86400',REALTIME_SCALE:'1',AI_ENABLED:'0',SAVE_FILE:save,UPSTASH_REDIS_REST_URL:'',UPSTASH_REDIS_REST_TOKEN:''},stdio:'inherit'});await until(async()=>(await fetch(base+'/health')).ok,20000);}
+async function stop(){if(!server)return;const p=server;server=null;if(p.exitCode===null){const e=once(p,'exit');p.kill('SIGTERM');await e;}}
+async function open(p){await p.goto(base,{waitUntil:'domcontentloaded'});await p.locator('#lobby').waitFor({state:'hidden'});const dismiss=p.locator('#briefingDialog button').filter({hasText:/Continue|Dismiss|Begin/}).first();if(await dismiss.isVisible())await dismiss.tap();}
+async function center(p,id,width=145){const c=point(id);await p.locator('#zoomHome').tap();await p.evaluate(({x,y,width})=>{const svg=document.querySelector('#atlas');for(let i=0;i<20&&svg.viewBox.baseVal.width>width;i++){const q=new DOMPoint(x,y).matrixTransform(svg.getScreenCTM());svg.dispatchEvent(new WheelEvent('wheel',{deltaY:-120,clientX:q.x,clientY:q.y,bubbles:true,cancelable:true}));}},{x:c.x,y:c.y,width});}
+async function tap(p,sel){const pt=await p.waitForFunction(sel=>{const g=document.querySelector(sel),n=g?.querySelector('rect[fill="transparent"]');if(!n)return false;const r=n.getBoundingClientRect();for(const y of [.5,.4,.6,.3,.7])for(const x of [.5,.3,.7,.2,.8]){const px=r.left+r.width*x,py=r.top+r.height*y,h=document.elementFromPoint(px,py);if(h?.closest(sel)===g&&!h.closest('[data-commander-hit]'))return{x:px,y:py};}return false;},sel,{timeout:20000}).then(h=>h.jsonValue());await p.touchscreen.tap(pt.x,pt.y);}
+async function tapProvince(page,id){const point=await page.waitForFunction(id=>{const n=document.querySelector('#territories [data-province="'+id+'"]'),svg=document.querySelector('#atlas');if(!n||!svg)return false;const r=svg.getBoundingClientRect(),v=svg.viewBox.baseVal,m=svg.getScreenCTM(),key=[id,r.x,r.y,r.width,r.height,v.x,v.y,v.width,v.height,m?.a,m?.d,m?.e,m?.f].join(':');if(window.__qaStableProvinceTap?.key!==key){window.__qaStableProvinceTap={key,at:performance.now()};return false;}if(performance.now()-window.__qaStableProvinceTap.at<70)return false;const b=n.getBBox();for(let i=1;i<15;i++)for(let j=1;j<15;j++){const p=new DOMPoint(b.x+b.width*i/15,b.y+b.height*j/15);if(!n.isPointInFill(p))continue;const q=p.matrixTransform(m),x=Math.round(q.x),y=Math.round(q.y);if([[0,0],[-2,0],[2,0],[0,-2],[0,2]].every(([dx,dy])=>document.elementFromPoint(x+dx,y+dy)?.closest('[data-province="'+id+'"]')===n))return{x,y};}return false;},id,{timeout:15000}).then(h=>h.jsonValue());await page.touchscreen.tap(point.x,point.y);}
+
+
+const {fastestDomesticRoute}=require('../fastest-domestic-route.cjs');
+async function run(){
+ await start();const token=(await req('/api/join',{nation:'PL',name:'Fastest domestic QA'})).token;await stop();
+ const g=JSON.parse(fs.readFileSync(save,'utf8'));g.wars=[];g.alliances=[];g.treaties=[];for(const [id,a] of Object.entries(g.armies))if(a.nation==='PL')delete g.armies[id];for(const p of Object.values(g.provinces))if(p.controller==='PL')p.roads=0;
+ const u=(id,location,troops)=>({id,nation:'PL',location,unitType:'infantry',unitLevel:1,troops,morale:100,status:'stationed',route:[],arriveAt:0,departAt:0,origin:null});
+ g.armies.PL_FAST=u('PL_FAST','warsaw',30);g.armies.PL_EXTRA=u('PL_EXTRA','grodno',8);fs.writeFileSync(save,JSON.stringify(g));await start();
+ const response=await fetch(base+'/'),html=await response.text(),shared=fastestDomesticRoute.toString();assert.match(response.headers.get('cache-control'),/no-store/);assert.equal(html.split(shared).length,2,'served exact shared function once');assert.doesNotMatch(html,/DOMESTIC_FASTEST_ROUTE_V1/);assert.match(html,/const domesticFastestScale=1;/);assert.match(html,/<script type="application\/json" id="publicLobbyBootstrap">\{.+\}<\/script>/);
+ const engineName=process.env.GROUP_ENGINE||'webkit',engine=engineName==='chromium'?chromium:webkit,viewport=engineName==='chromium'?{width:844,height:390}:{width:390,height:844};browser=await engine.launch({headless:true});
+ const ctx=await browser.newContext({viewport,isMobile:true,hasTouch:true,deviceScaleFactor:2});await ctx.addInitScript(t=>localStorage.setItem('coe_alpha_token',t),token);
+ const p=await ctx.newPage(),errors=[],orders=[],requests=[];p.on('pageerror',e=>errors.push(e.message));p.on('request',r=>{requests.push(r.url());if(r.url().endsWith('/api/order')&&r.method()==='POST')orders.push(r.postDataJSON());});
+ const btn=name=>p.locator('#commandDeck').getByRole('button',{name,exact:true}),report=p.locator('[data-route-plan="allowed"]'),line=p.locator('[data-route-preview="move"]'),fast='[data-army="PL_FAST"]',extra='[data-army="PL_EXTRA"]';
+ const select=async(site,marker)=>{await center(p,site,160);await tap(p,marker);};
+ const choose=async id=>{await center(p,id,160);await tapProvince(p,id);};
+ const clickMove=async(name)=>{const b=p.locator('#commandDeck').getByRole('button',{name:'➜ Move to '+name,exact:true});await b.waitFor();const bounds=await b.boundingBox();assert.ok(bounds&&bounds.height>=44&&bounds.width>=44);await b.tap();};
+ try{
+ await open(p);assert.ok(!requests.some(x=>/fastest-domestic-route|domestic-fastest/.test(x)),'no new startup asset request');
+ await select('warsaw',fast);
+ // Explicit user waypoint intentionally stays on the established route, even when slower.
+ await choose('lublin');assert.equal(await report.getAttribute('data-fastest-domestic'),null);await btn('Add Target').tap();await choose('krakow');assert.equal(await report.getAttribute('data-fastest-domestic'),null);assert.equal(await line.getAttribute('data-route-legs'),'lublin,krakow');await btn('Cancel target').tap();assert.equal(orders.length,0);
+ // Actual map multi-selection keeps existing group preview and command behavior.
+ await btn('Add Army').tap();await select('grodno',extra);await p.getByText('2 armies selected',{exact:true}).waitFor();await choose('krakow');await btn('Execute march').waitFor();assert.equal(await p.locator('[data-fastest-domestic]').count(),0);assert.ok(await p.locator('[data-map-multi-preview]').count()>=1);await btn('Cancel').tap();assert.equal(orders.length,0);
+ // Normal stationary domestic selection is opt-in only for a strictly quicker path.
+ await select('warsaw',fast);await choose('krakow');await report.waitFor();assert.equal(await report.getAttribute('data-fastest-domestic'),'1');assert.match(await report.innerText(),/Fastest domestic route/);assert.match(await report.innerText(),/Warsaw.*Kielce.*Krakow/s);assert.match(await report.innerText(),/Known roads and terrain at planning time; conditions may change/);assert.equal(await line.getAttribute('data-route-legs'),'kielce,krakow');
+ const before=await state(token),a=before.armies.PL_FAST,expected=16580/a.marchComponentSpeed/(before.nationalTraits.march||1)*(before.supplyShortages?.PL?1.35:1);assert.match(await report.innerText(),new RegExp('Estimated travel ~'+Math.max(1,Math.round(expected/1000))+'s'));
+ await p.screenshot({path:path.join(out,'warsaw-kielce-krakow-fastest.png')});
+ // Deliberately perturb the first submitted preview cost at the network boundary:
+ // the actual server must reject and the actual client must refresh without marching.
+ let intended;await p.route('**/api/order',async r=>{const msg=r.request().postDataJSON();assert.equal(msg.action,'march_fastest_domestic');intended=msg;await r.continue({postData:JSON.stringify({...msg,domesticPlan:{...msg.domesticPlan,costMs:msg.domesticPlan.costMs+1}})});},{times:1});
+ const rejected=p.waitForResponse(r=>r.url().endsWith('/api/order')&&r.status()===400);await clickMove('Krakow');await rejected;assert.deepEqual(intended.domesticPlan,{version:1,origin:'warsaw',worldVersion:before.worldVersion,route:['kielce','krakow'],costMs:16580});
+ await p.getByText(/Fastest domestic route changed or is unavailable/).waitFor();const still=(await state(token)).armies.PL_FAST;assert.equal(still.status,'stationed');assert.deepEqual(still.route,[]);assert.equal(still.location,'warsaw');
+ await report.waitFor();assert.equal(await report.getAttribute('data-fastest-domestic'),'1');assert.equal(await line.getAttribute('data-route-legs'),'kielce,krakow');
+ const accepted=p.waitForResponse(r=>r.url().endsWith('/api/order')&&r.status()===200);await clickMove('Krakow');await accepted;
+ const moved=await until(async()=>{const s=await state(token);return s.armies.PL_FAST.status==='marching'&&s.armies.PL_FAST;});
+ assert.deepEqual(moved.route,['kielce','krakow']);assert.ok(Math.abs(moved.finalArrivalAt-moved.departAt-expected)<1);assert.equal(moved.attackAuthorized,false);
+ const valid=orders.filter(o=>o.action==='march_fastest_domestic').at(-1);assert.deepEqual(valid.domesticPlan,intended.domesticPlan);
+ await stop();await start();const replay=(await state(token)).armies.PL_FAST;assert.deepEqual(replay.route,moved.route);assert.equal(replay.departAt,moved.departAt);assert.equal(replay.arriveAt,moved.arriveAt);
+ // Adjacent already-optimal path deliberately keeps the existing action and does not advertise speed.
+ await open(p);await select('grodno',extra);await choose('warsaw');assert.equal(await report.getAttribute('data-fastest-domestic'),null);assert.equal(await line.getAttribute('data-route-legs'),'warsaw');const normal=p.waitForResponse(r=>r.url().endsWith('/api/order')&&r.status()===200);await clickMove('Warsaw');await normal;
+ assert.equal(orders.at(-1).action,'march_province_army');assert.equal(orders.at(-1).domesticPlan,undefined);const adjacent=await until(async()=>{const s=await state(token);return s.armies.PL_EXTRA.route?.length&&s.armies.PL_EXTRA;});assert.deepEqual(adjacent.route,['warsaw']);
+ assert.ok(!requests.some(x=>/fastest-domestic-route|domestic-fastest/.test(x)),'no added module HTTP requests');assert.deepEqual(errors,[]);
+ fs.writeFileSync(path.join(out,'results.json'),JSON.stringify({engineName,scope:'ordinary stationary single domestic formation with strictly faster path',beforeNominalMs:22760,weightedNominalMs:16580,actualEtaMs:moved.finalArrivalAt-moved.departAt,exactPreview:'warsaw,kielce,krakow',exactPayload:valid,staleRejectedWithoutMovement:true,oldAdjacentProtocol:true,waypointsPreserved:true,mapGroupPreserved:true,saveReplay:true,noAdditionalStartupAsset:true},null,2));
+ }finally{await ctx.close();}
+}
+run().catch(e=>{console.error(e);fs.writeFileSync(path.join(out,'failure.json'),JSON.stringify({error:e.message,stack:e.stack},null,2));process.exitCode=1;}).finally(async()=>{if(browser)await browser.close();await stop();});

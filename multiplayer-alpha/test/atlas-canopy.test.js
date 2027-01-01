@@ -1,6 +1,6 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),zlib=require('node:zlib'),{preCanopy,before,after,server:serverProof}=require('./atlas-canopy-compat.cjs');
-const root=path.join(__dirname,'..'),read=f=>fs.readFileSync(path.join(root,f)),sha=b=>crypto.createHash('sha256').update(b).digest('hex'),m=require('../docs/atlas-woodland-canopy.json'),atlas=require('../data/route-atlas-1780.json'),html=read('public/index.html'),server=read('server.js');
+const root=path.join(__dirname,'..'),read=f=>fs.readFileSync(path.join(root,f)),sha=b=>crypto.createHash('sha256').update(b).digest('hex'),m=require('../docs/atlas-woodland-canopy.json'),atlas=require('../data/route-atlas-1780.json'),html=require('./atlas-painted-groves-compat.cjs').preGroves(read('public/index.html')),server=require('./atlas-painted-groves-compat.cjs').preGroves(read('server.js'),'server.js');
 test('painted canopy changes only the exact #286 visual renderer and a read-only versioned tile handler',()=>{
  assert.equal(sha(html),after);assert.equal(sha(preCanopy(html)),before);
  assert.equal(sha(server),serverProof.after);assert.equal(sha(preCanopy(server,'server.js')),serverProof.before);

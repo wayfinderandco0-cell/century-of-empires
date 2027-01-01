@@ -41,16 +41,30 @@ function defensiveNeeds(provinces,threats,defenders,incoming,dayMs){
 function pickDefense(need,candidates,dayMs){
  return candidates.filter(a=>a.eta<=need.deadlineMs&&a.defense>0).map(a=>({...a,score:Math.min(need.gap,a.defense)*1.5+(a.eta<=need.deadline?10:0)-a.eta/Math.max(1,dayMs)*8-(a.donorRisk||0)})).filter(a=>a.score>0).sort((a,b)=>b.score-a.score||a.eta-b.eta||byId(a,b))[0]||null;
 }
-function chooseEmptyMuster(staging,forces,required){
+function chooseEmptyMuster(staging,forces,required,canGroupAt=()=>true){
  const options=[];
  for(const p of staging){
   if(p.localCount||p.incoming||p.committed)continue;
   const reachable=forces.filter(a=>Number.isFinite(a.routes[p.id])&&a.routes[p.id]>=0).sort((a,b)=>b.attack-a.attack||byId(a,b));
-  for(const a of reachable){
-   // A task force can contain up to four formations; consider the reachable
-   // support at this exact staging province rather than only one partner.
-   const potential=a.attack+reachable.filter(b=>b.id!==a.id).slice(0,3).reduce((n,b)=>n+b.attack,0);
-   if(potential<required)continue;
+  // Individual legal departures can overlap a threatened origin's reserve;
+  // require a whole viable cohort before committing a staging move.
+  const shortlist=reachable.slice(0,12), checks={count:0};
+  for(const a of shortlist){
+   if(checks.count>=96)break;
+   const others=shortlist.filter(b=>b.id!==a.id);
+   const findCohort=(group,from,power)=>{
+    if(++checks.count>96||!canGroupAt(p.id,group))return false;
+    if(power>=required)return true;
+    if(group.length===4)return false;
+    const remainder=others.slice(from,from+4-group.length).reduce((n,b)=>n+b.attack,0);
+    if(power+remainder<required)return false;
+    for(let i=from;i<others.length;i++){
+     if(findCohort([...group,others[i]],i+1,power+others[i].attack))return true;
+     if(checks.count>=96)break;
+    }
+    return false;
+   };
+   if(!findCohort([a],0,a.attack))continue;
    const eta=a.routes[p.id];
    options.push({id:a.id,destination:p.id,eta,attack:a.attack,score:Math.min(required,a.attack)-eta/1000*.25});
   }

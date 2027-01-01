@@ -1,0 +1,50 @@
+name: Military AI overhaul and mobile continuity audit
+on:
+  push:
+    branches: [dot/ai-military-overhaul-jan1]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  mobile:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Preserve qualified terrain and complete player interface
+        run: |
+          git diff --exit-code 32ea1330388626c120605b4df48d65871b96ed3c HEAD -- data public
+          node --test test/ai-land-strategy.test.js test/ai-campaign-objective.test.js test/ai-muster.test.js test/ai-capital-response.test.js test/ai-coastal-defense.test.js test/ai-offensive-initiative.test.js test/ai-allied-defense.test.js test/ai-redeploy-guard.test.js test/group-march-pace.test.js test/marker-stack-selection.test.js test/contextual-command-dock.test.js
+      - name: Install actual mobile browser
+        run: |
+          npm install --no-save --package-lock=false playwright
+          timeout 720 npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Real mobile map selection, merge, consent, rival visibility and save replay
+        env:
+          GROUP_ENGINE: ${{ matrix.engine }}
+          LOD_ENGINE: ${{ matrix.engine }}
+        run: |
+          if [ "$LOD_ENGINE" = webkit ]; then export LOD_ORIENTATION=portrait; else export LOD_ORIENTATION=landscape; fi
+          GROUP_QA_OUT="$RUNNER_TEMP/group" node scripts/map-command-group-browser-qa.cjs
+          DOCK_QA_OUT="$RUNNER_TEMP/dock" node scripts/contextual-command-dock-browser-qa.cjs
+      - name: Actual AI-enabled server and persistent campaign continuity
+        if: matrix.engine == 'chromium'
+        run: AI_HTTP_QA_OUT="$RUNNER_TEMP/ai-http.json" node scripts/ai-development-http-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ai-military-overhaul-${{ matrix.engine }}
+          path: |
+            ${{ runner.temp }}/group
+            ${{ runner.temp }}/dock
+            ${{ runner.temp }}/ai-http.json

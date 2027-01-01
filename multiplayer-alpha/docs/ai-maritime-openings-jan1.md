@@ -1,0 +1,11 @@
+# Autonomous maritime campaign openings
+A separate candidate on the fully tested guarded military overhaul #272. No production changes.
+
+Land offensive initiative remains preferred; a maritime-only opportunity may be considered when the real transport, retained garrison, national strength, observed landing and sea route are viable. Actual timed embark is prepared while at peace. On a later AI turn an existing private plan is revalidated: actual loaded amount and combat power, currently eligible transport/route, defender/observed blockading ships, treaty, peace cooldown, allied relations and retained garrison. The normal sail or escort order must be successful before the normal declaration order. If the target or permission changes, no declaration and normal transport return/unload. Existing naval access and landing rules are retained.
+
+7 focused actual-engine tests: Danish Copenhagen to Gothenburg, 42 cargo and 12 retained, actual timed loading and JSON continuity, war only after a valid loaded fleet sails, actual disembark and combat/occupation, no scarce/damaged/busy transport or stronger observed defense, alliances/treaties/cooldown/human controls, no blind GB offensive, and cancellation after loading. Full daily AI turn preparation and next-day launch; taking over nation clears the private plan without AI movement.
+
+Matched natural 90-day tests:
+- Seed 1780/GB: Denmark autonomously embarks day70, sails and declares war on Sweden day71, disembarks day72. Guard baseline 385 accepted land orders, 63 campaign objective, 8 declarations; maritime 394, 65, 9. No neutral legs, duplicate orders, empty capital or below-12 reserve. Guard baseline's other ongoing maritime movements continue.
+- Seed 1781/PR: same parsed state snapshots as guard, DK began real embark at day90; no declaration before preparation was complete. Same 260 land orders, 55 objective orders, 10 declarations, zero invariant violations.
+- 31 prior compatibility / allied/strategy tests passed. 43 combined targeted tests passed before two extra full-day/human takeover tests, seven maritime-specific tests pass in full. Exact full source and paired mobile qualification required; no production deployment.

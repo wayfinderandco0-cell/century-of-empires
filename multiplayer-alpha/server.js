@@ -617,8 +617,23 @@ function aiLandNeeds(nation,observation){
  const incoming=own.filter(a=>a.status==='marching'&&a.route?.length&&!a.pausedAt).map(a=>({destination:a.route.at(-1),eta:Math.max(0,marchEta(a)-now),power:aiLandDefensePower(a)}));
  return aiDefensiveNeeds(observation.provinces,observation.threats,defenders,incoming,DAY_SEC*1000);
 }
-function aiLandCommandContext(nation,observation,visible){
- const orderedArmies=new Set(),destinations=new Set(Object.values(game.armies).filter(a=>a.nation===nation&&a.status==='marching'&&a.route?.length).map(a=>a.route.at(-1))),byThreat=new Map(observation.threats.map(t=>[t.id,t]));
+// Tactical scans share accepted daily orders with the strategic turn. The
+// ledger is process-local, bounded to the current game/day and never exported.
+let aiLocalContactClock={game:null,day:-1,sweep:-1,orders:new Map(),reliefs:new Map()};
+function aiLocalContactLedger(nation){
+ const day=Math.floor(game.elapsedDays);
+ if(aiLocalContactClock.game!==game){aiLocalContactClock={game,day,sweep:-1,orders:new Map(),reliefs:new Map()};}
+ if(aiLocalContactClock.day!==day){aiLocalContactClock.day=day;aiLocalContactClock.orders.clear();aiLocalContactClock.reliefs.clear();}
+ if(!aiLocalContactClock.orders.has(nation))aiLocalContactClock.orders.set(nation,new Set());
+ return aiLocalContactClock.orders.get(nation);
+}
+function aiLocalContactReliefs(nation){
+ aiLocalContactLedger(nation);
+ if(!aiLocalContactClock.reliefs.has(nation))aiLocalContactClock.reliefs.set(nation,new Set());
+ return aiLocalContactClock.reliefs.get(nation);
+}
+function aiLandCommandContext(nation,observation,visible,shareLocalOrders=false){
+ const orderedArmies=shareLocalOrders?aiLocalContactLedger(nation):new Set(),reliefBattles=shareLocalOrders?aiLocalContactReliefs(nation):new Set(),destinations=new Set(Object.values(game.armies).filter(a=>a.nation===nation&&a.status==='marching'&&a.route?.length).map(a=>a.route.at(-1))),byThreat=new Map(observation.threats.map(t=>[t.id,t]));
  // Remember only recent internal AI redeployments, not private enemy plans.
  // A reserve should not reinforce and immediately abandon the same quiet
  // border over and over. Re-evaluate genuine attacks and emergencies normally.
@@ -643,6 +658,13 @@ function aiLandCommandContext(nation,observation,visible){
  const isMarch=msg=>['march','march_group','march_sync'].includes(msg.action);
  const canDispatch=msg=>{
   const ids=idsFor(msg);if(ids.some(id=>orderedArmies.has(id)))return false;
+  if(msg.action==='attack_formation'){
+   if(!aiOnly||msg.mode!=='existing')return false;
+   const a=game.armies[msg.army],obs=observeFormation(nation,msg.target);
+   if(!a||a.nation!==nation||a.status!=='stationed'||!obs||!visible.has(obs.location)||!visible.has(obs.endpoint)||!nationWars(nation,obs.target.nation)||allied(nation,obs.target.nation)||protectedTreaty(nation,obs.target.nation))return false;
+   const route=pursuitRoute(a,obs);
+   return !!route&&route.length<=1&&(route.length===0?formationAtProvince(obs.target,a.location):canDispatch({action:'march',army:a.id,destination:route[0],attack:true}));
+  }
   if(msg.action==='engage_army'){const a=game.armies[msg.army],e=game.armies[msg.target];return !!a&&a.nation===nation&&a.status==='stationed'&&game.provinces[a.location]?.controller===nation&&!!e&&e.location===a.location&&visible.has(e.location)&&nationWars(nation,e.nation)&&!allied(nation,e.nation)&&!protectedTreaty(nation,e.nation)&&e.troops>0;}
   if(msg.action==='join_allied_battle'){
    const a=game.armies[msg.army],b=game.battles?.[msg.province];if(!a||a.nation!==nation||a.status!=='stationed'||!b||!visible.has(b.province))return false;
@@ -661,18 +683,18 @@ function aiLandCommandContext(nation,observation,visible){
    if(!aiDonorAllowed({origin,destination:to,capital:CAPITALS[nation],controlled,departing:leaving.reduce((n,a)=>n+a.troops,0),stationed:current.reduce((n,a)=>n+a.troops,0),threat,attack,targetThreat,retreat}))return false;
   }return true;
  };
- const command=msg=>{const tracked=['march','march_group','march_sync','bombard','embark','engage_army','retreat_battle','join_allied_battle'].includes(msg.action),ids=idsFor(msg);if(tracked&&!canDispatch(msg))return false;try{
+ const command=msg=>{const tracked=['march','march_group','march_sync','bombard','embark','engage_army','attack_formation','retreat_battle','join_allied_battle'].includes(msg.action),ids=idsFor(msg);if(tracked&&!canDispatch(msg))return false;try{
   const origins=isMarch(msg)?new Map(ids.map(id=>[id,game.armies[id]?.location])):null;
   order({nation,aiPlanner:true},msg);
   if(tracked)for(const id of ids)orderedArmies.add(id);
-  if(isMarch(msg)||msg.action==='join_allied_battle')for(const id of ids){
+  if(isMarch(msg)||msg.action==='join_allied_battle'||msg.action==='attack_formation')for(const id of ids){
    const a=game.armies[id],from=origins?.get(id),dest=a?.route?.at(-1);if(dest)destinations.add(dest);
    if(!aiOnly||!isMarch(msg))continue;
    if(a&&dest&&msg.attack!==true&&msg.action!=='march_sync'&&game.provinces[from]?.controller===nation&&game.provinces[dest]?.controller===nation&&a.route.every(p=>game.provinces[p]?.controller===nation)){
     game.aiRedeployments??={};game.aiRedeployments[id]={from,to:dest,day,wars:warKey(),mapRevision:game.mapRevision,troops:a.troops,experience:experienceOf(a)};dirty();
    }else if(game.aiRedeployments?.[id]){delete game.aiRedeployments[id];dirty();}
   }return true}catch(e){return false}};
- return {orderedArmies,destinations,canDispatch,command};
+ return {orderedArmies,reliefBattles,destinations,canDispatch,command};
 }
 function aiCoordinateDefense(nation,observation,visible,land){
  const attempted=new Set();for(let turn=0;turn<2;turn++){
@@ -691,6 +713,192 @@ function aiCoordinateDefense(nation,observation,visible,land){
    const choice=aiPickDefense(need,candidates,DAY_SEC*1000);if(choice&&land.command({action:'march',army:choice.id,destination:t.id,attack:false})){sent=true;break;}
   }if(!sent)break;
  }
+}
+// Immediate visible contact response is distinct from province conquest and
+// scheduled battle reinforcement. Use the same one-leg pursuit order as a
+// player, never a private enemy route or a new declaration of war.
+function aiVisibleLocalContacts(nation,visible,units){
+ // Reuse one fog projection per scan. The engine checks the exact live
+ // target again at dispatch; only the observed first leg can be considered.
+ const out=[];
+ for(const e of units){
+  if(!nationWars(nation,e.nation)||allied(nation,e.nation)||protectedTreaty(nation,e.nation)||e.troops<=0)continue;
+  const location=physicallyVisitedJunction(e);if(!visible.has(location))continue;
+  const moving=!!(e.status==='marching'&&e.route?.length),endpoint=moving?e.route[0]:e.location;
+  if(!visible.has(endpoint))continue;
+  if(e.status==='engaged'){const b=game.battles?.[e.location];if(!b||!canTargetBattleFormation(b,nation,e.nation))continue;}
+  out.push({target:e,location,endpoint,moving});
+ }
+ return out;
+}
+function aiLocalContactResponse(nation,visible,land,now=Date.now(),contactsHint){
+ if(humanControlsNation(nation)||game.supplyShortages?.[nation]||!game.wars.some(w=>w.includes(nation)))return false;
+ const units=Object.values(game.armies),enemyOk=n=>nationWars(nation,n)&&!allied(nation,n)&&!protectedTreaty(nation,n);
+ const contacts=contactsHint||aiVisibleLocalContacts(nation,visible,units);
+ // Power is estimated from visible troop, morale and unit levels only; never
+ // read a hostile commander's private attributes or a hidden route.
+ const observedPower=(e,defense)=>e.troops*unitStats(e)[defense?'defense':'attack']*e.morale/100;
+ const ready=units.filter(a=>a.nation===nation&&a.status==='stationed'&&!a.route?.length&&a.morale>=65&&a.troops>=8&&!a.shipType&&!a.fieldRetreat&&!a.routedWithdrawal&&!a.targetPursuit&&!a.battleJoin&&!a.allyDefenseSupport&&!a.bombardTarget&&!a.supportTarget&&!(a.transferUntil>now)&&!a.transfer&&!land.orderedArmies.has(a.id)&&game.provinces[a.location]?.controller===nation&&!game.battles?.[a.location]&&(!a.groupId||!units.some(u=>u.id!==a.id&&u.nation===nation&&u.groupId===a.groupId)));
+ if(!contacts.length||!ready.length)return false;
+ const battleDonor=a=>Object.values(game.battles||{}).some(b=>{
+  if(!visible.has(b.province)||!landTravelEdge(a.location,b.province)||land.destinations.has(b.province))return false;
+  const party=battlePartyInfo(b),role=party.attackers.includes(nation)?'attacker':party.defenders.includes(nation)?'defender':null;if(!party.compatible||!role)return false;
+  const friends=role==='attacker'?party.attackers:party.defenders,enemies=role==='attacker'?party.defenders:party.attackers;
+  if(!enemies.length||!enemies.every(enemyOk))return false;
+  const remaining=(b.endsDay-game.elapsedDays)*DAY_SEC*1000,attack=role==='attacker';
+  if(remaining<=0||!land.canDispatch({action:'march',army:a.id,destination:b.province,attack:true})||aiLandEta(nation,a,[b.province],visible)>=remaining)return false;
+  const ground=units.filter(u=>u.status==='engaged'&&u.location===b.province);
+  const factor=terrainDefense(b.province)*(1+.15*effectiveBuilding(game.provinces[b.province],'fort'));
+  const ours=ground.filter(u=>friends.includes(u.nation)).reduce((sum,u)=>sum+observedPower(u,!attack),0)*(attack?1:factor);
+  const theirs=ground.filter(u=>enemies.includes(u.nation)).reduce((sum,u)=>sum+observedPower(u,attack),0)*(attack?factor:1);
+  return theirs>0&&ours<theirs*1.15;
+ });
+ const candidates=[];
+ for(const a of ready)for(const obs of contacts){
+  const e=obs.target,to=obs.endpoint,from=a.location;
+  if(!['stationed','routed','marching'].includes(e.status)||e.fieldRetreat||e.routedWithdrawal||game.battles?.[to]||land.destinations.has(to))continue;
+  if(from!==to&&!landTravelEdge(from,to)||from!==obs.location&&!landTravelEdge(from,obs.location))continue;
+  // An incoming contact at the defended junction already meets normal
+  // automatic combat. If there is a moving contact on the road, it must
+  // actually be in physical contact range for a same-junction order.
+  if(from===to&&!formationAtProvince(e,from,now))continue;
+  const host=game.provinces[to]?.controller;if(host!==nation&&!enemyOk(host))continue;
+  const route=pursuitRoute(a,obs);if(!route||route.length>1||from!==to&&route[0]!==to)continue;
+  if(route.length&&battleDonor(a))continue;
+  const resist=contacts.filter(o=>o.location===to||o.endpoint===to||o.target.id===e.id).reduce((sum,o)=>sum+Math.max(observedPower(o.target,true),observedPower(o.target,false)),0)*terrainDefense(to)*(1+.25*effectiveBuilding(game.provinces[to],'fort'));
+  const power=aiLandAttackPower(a);if(power<Math.max(8,resist*1.35+3))continue;
+  // Moving contact must be recent and accessible from our physical junction.
+  // The engine's existing exact observation validation rechecks at dispatch.
+  const observed=obs.moving?{nation:e.nation,moving:true,...armyPosition(e,now)}:{nation:e.nation,location:obs.location,endpoint:to,moving:false};
+  const msg={action:'attack_formation',army:a.id,target:e.id,mode:'existing',route:obs.moving?[]:route,observed};
+  if(!land.canDispatch(msg))continue;
+  const eta=route.length?aiLandEta(nation,a,route,visible):0;
+  if(!Number.isFinite(eta)||eta>DAY_SEC*1000)continue;
+  candidates.push({msg,to,score:(game.provinces[to]?.owner===nation?30:0)+(host===nation?20:0)+(route.length?0:25)+Math.min(24,power-resist)-eta/(DAY_SEC*1000)*10});
+ }
+ candidates.sort((a,b)=>b.score-a.score||a.msg.army.localeCompare(b.msg.army)||a.msg.target.localeCompare(b.msg.target));
+ for(const c of candidates)if(land.command(c.msg))return true;
+ return false;
+}
+function aiReactiveLocalContacts(now){
+ if(process.env.AI_ENABLED==='0'||game.winner||!Object.keys(game.players).length||!game.wars.length)return;
+ // At most six scans per campaign day, never a scan per render/network tick.
+ const bucket=Math.floor(game.elapsedDays*6);
+ if(aiLocalContactClock.game!==game)aiLocalContactLedger(nations[0]);
+ if(bucket<=aiLocalContactClock.sweep)return;aiLocalContactClock.sweep=bucket;
+ const units=Object.values(game.armies),battles=Object.values(game.battles||{});
+ for(const nation of nations){
+  if(humanControlsNation(nation)||game.eliminated?.includes(nation)||!game.wars.some(w=>w.includes(nation)))continue;
+  const ledger=aiLocalContactLedger(nation),ready=units.filter(a=>a.nation===nation&&a.status==='stationed'&&a.morale>=65&&a.troops>=6&&!ledger.has(a.id)&&!a.route?.length&&!(a.transferUntil>now));if(!ready.length)continue;
+  const own=Object.keys(game.provinces).filter(id=>game.provinces[id].controller===nation);if(!own.length)continue;
+  const partners=sharedSightPartners(nation),visible=formationVisibility(nation,partners),contacts=aiVisibleLocalContacts(nation,visible,units);
+  const nearby=contacts.some(o=>ready.some(a=>a.troops>=8&&(a.location===o.endpoint||landTravelEdge(a.location,o.endpoint))&&(a.location===o.location||landTravelEdge(a.location,o.location))));
+  const freshBattle=battles.some(b=>visible.has(b.province)&&!aiLocalContactReliefs(nation).has(b)&&units.some(a=>a.nation===nation&&a.status==='engaged'&&a.location===b.province));
+  if(!nearby&&!freshBattle)continue;
+  const knownArmies=()=>Object.values(game.armies).filter(a=>partners.has(a.nation)||visible.has(a.location)).map(a=>partners.has(a.nation)?a:{...a,route:[]});
+  const obs=aiLandObservation(nation,own,knownArmies(),visible),land=aiLandCommandContext(nation,obs,visible,true);
+  // Fresh visible battles also merit timely support between strategic turns.
+  // A battle object can receive at most one new relief dispatch per nation/day.
+  if(freshBattle)aiCoordinateBattleRelief(nation,obs,visible,knownArmies,land);
+  if(nearby)aiLocalContactResponse(nation,visible,land,now,contacts);
+ }
+}
+// Existing-battle relief is distinct from local pursuit. Use observed sides,
+// timely known arrivals, legal route checks and the same donor garrisons as
+// ordinary AI commands. A consolidated reserve may release only its surplus.
+function aiCoordinateBattleRelief(nation,observation,visible,knownArmies,land){
+ if(humanControlsNation(nation))return false;
+ const now=Date.now(),dayMs=DAY_SEC*1000,known=knownArmies();
+ const friendly=id=>game.provinces[id]?.controller===nation||passage(nation,game.provinces[id]?.controller);
+ const opportunities=[];
+ for(const b of Object.values(game.battles||{})){
+  if(!visible.has(b.province)||land.reliefBattles?.has(b))continue;
+  const units=known.filter(a=>a.location===b.province&&a.status==='engaged'&&a.troops>0);
+  const info=battlePartyInfo(b,units);
+  if(!info.compatible)continue;
+  const role=info.attackers.includes(nation)?'attacker':info.defenders.includes(nation)?'defender':'';
+  if(!role||!battleHostPermits(b,nation))continue;
+  const friends=role==='attacker'?info.attackers:info.defenders,enemies=role==='attacker'?info.defenders:info.attackers;
+  if(!enemies.length||!enemies.every(e=>nationWars(nation,e)&&!allied(nation,e)&&!protectedTreaty(nation,e)))continue;
+  const ownEngaged=units.filter(a=>a.nation===nation);
+  const power=role==='attacker'?aiLandAttackPower:aiLandDefensePower,enemyPower=role==='attacker'?aiLandDefensePower:aiLandAttackPower;
+  const terrain=terrainDefense(b.province)*(1+.15*effectiveBuilding(game.provinces[b.province],'fort'));
+  const ownFactor=role==='defender'?terrain:1,enemyFactor=role==='attacker'?terrain:1;
+  const remaining=(b.endsDay-game.elapsedDays)*dayMs;
+  if(remaining<=0)continue;
+  const ours=units.filter(a=>friends.includes(a.nation)).reduce((v,a)=>v+power(a),0)*ownFactor;
+  const theirs=units.filter(a=>enemies.includes(a.nation)).reduce((v,a)=>v+enemyPower(a),0)*enemyFactor;
+  // Friendly courses are available only for our nation or shared ally intel.
+  // Do not mistake a paused or too-late order for timely relief.
+  const incoming=known.filter(a=>friends.includes(a.nation)&&(a.nation===nation||sharesCourse(nation,a.nation))&&a.status==='marching'&&!a.pausedAt&&a.route?.at(-1)===b.province&&Math.max(0,a.arriveAt-now)+aiLandEta(a.nation,{...a,location:a.route[0]},a.route.slice(1),visible)<remaining).reduce((v,a)=>v+power(a),0)*ownFactor;
+  if(!ours||!theirs||ours+incoming>=theirs*1.15)continue;
+  const attack=role==='attacker'&&!friendly(b.province);
+  if(role==='defender'&&!friendly(b.province))continue;
+  const allOwn=Object.values(game.armies).filter(a=>a.nation===nation&&a.status==='stationed');
+  for(const a of allOwn){
+   if(a.troops<6||a.morale<65||a.transferUntil>now||a.fieldRetreat||a.routedWithdrawal||a.groupId||a.supportTarget||a.bombardTarget||land.orderedArmies.has(a.id)||game.battles?.[a.location]&&a.location!==b.province)continue;
+   if(a.location===b.province){
+    const target=units.find(e=>enemies.includes(e.nation)),msg={action:'engage_army',army:a.id,target:target?.id},contribution=power(a)*ownFactor;
+    if(target&&land.canDispatch(msg)&&contribution>=Math.min(6,theirs*.15)&&ours+incoming+contribution>=theirs*.7)opportunities.push({a,b,msg,amount:a.troops,eta:0,local:[],hold:0,need:0,score:70+Math.min(theirs*1.15-ours-incoming,contribution)});
+    continue;
+   }
+   const route=aiScopedLandRoute(nation,a.location,b.province,attack);
+   if(!route||route.slice(0,-1).some(id=>!friendly(id)))continue;
+   const eta=aiLandEta(nation,a,route,visible);
+   // Require arrival while the fight is still live, rather than a
+   // theoretical ETA coinciding with the expiry/resolution tick.
+   if(eta+1000>=remaining)continue;
+   const msg={action:'march',army:a.id,destination:b.province,attack};
+   const local=allOwn.filter(g=>g.location===a.location),controlled=game.provinces[a.location]?.controller===nation;
+   const t=observation.threats.find(t=>t.id===a.location),sector=observation.provinces.find(p=>p.id===a.location);
+   const stationed=local.reduce((v,g)=>v+g.troops,0),defense=local.reduce((v,g)=>v+aiLandDefensePower(g),0);
+   const perDefense=aiLandDefensePower(a)/a.troops,perPower=power(a)*ownFactor/a.troops;
+   if(perPower<=0||perDefense<=0)continue;
+   const hold=controlled?Math.max(a.location===CAPITALS[nation]?12:0,t?.power>0?(t.direct?12:8):0):0;
+   const need=controlled?(t?.power||0)*1.15/(sector?.defenseFactor||1):0;
+   const surplus=Math.max(0,Math.min(a.troops,stationed-hold,Math.floor((defense-need)/perDefense+1e-6)));
+   // Retaining a visible-threat defense is an extra check, not permission
+   // to relax the established donor floor.
+   let amount=a.troops;
+   if(surplus<a.troops||!land.canDispatch(msg)){
+    if(!controlled||surplus<6||a.troops<7||game.supplyShortages?.[nation])continue;
+    amount=Math.min(a.troops-1,surplus);
+    if(!aiDonorAllowed({origin:a.location,destination:b.province,capital:CAPITALS[nation],controlled,departing:amount,stationed,threat:t,attack,targetThreat:observation.threats.find(t=>t.id===b.province),retreat:false}))continue;
+   }
+   const contribution=amount*perPower;
+   if(contribution<Math.min(6,theirs*.15)||ours+incoming+contribution<theirs*.7)continue;
+   opportunities.push({a,b,msg,amount,eta,local,hold,need,score:(role==='defender'?20:0)+(b.province===CAPITALS[nation]?25:0)+Math.min(theirs*1.15-ours-incoming,contribution)-eta/dayMs*8});
+  }
+  if(ours+incoming<theirs*.45&&ownEngaged.every(a=>a.morale<55)&&landTravelNeighbors(b.province).some(id=>game.provinces[id]?.controller===nation)&&!opportunities.some(x=>x.b===b))land.command({action:'retreat_battle',province:b.province});
+ }
+ opportunities.sort((a,b)=>b.score-a.score||a.eta-b.eta||a.b.province.localeCompare(b.b.province)||a.a.id.localeCompare(b.a.id));
+ // Meaningful relief first; remaining forces can answer other local threats.
+ for(const pick of opportunities){
+  const {a,msg,amount}=pick;
+  if(land.orderedArmies.has(a.id)||land.reliefBattles?.has(pick.b))continue;
+  let mobile=a;
+  if(amount<a.troops){
+   const oldIds=new Set(Object.keys(game.armies));
+   if(!land.command({action:'split_army',army:a.id,amount}))continue;
+   mobile=Object.values(game.armies).find(u=>!oldIds.has(u.id)&&u.nation===nation&&u.location===a.location);
+   if(!mobile)continue;
+  }
+  if(!land.command({...msg,army:mobile.id})){
+   if(mobile!==a){land.command({action:'merge_armies',army:a.id,target:mobile.id});land.orderedArmies.add(a.id);}
+   continue;
+  }
+  // Reserve the guards only this turn, so a later branch cannot remove the
+  // defenders just retained to permit the reinforcement.
+  let troops=pick.hold,defense=pick.need;
+  for(const g of pick.local.filter(g=>g.id!==mobile.id).sort((x,y)=>y.troops-x.troops||x.id.localeCompare(y.id))){
+   if(troops<=0&&defense<=0)break;
+   land.orderedArmies.add(g.id);troops-=g.troops;defense-=aiLandDefensePower(g);
+  }
+  if(mobile!==a)land.orderedArmies.add(a.id);
+  land.reliefBattles?.add(pick.b);
+  return true;
+ }
+ return false;
 }
 // Make bilateral alliances materially useful without assuming passage, new
 // wars, hidden enemy routes, or ownership of the ally's troops.
@@ -1223,16 +1431,8 @@ function aiTurn(day){
  const intelPartners=sharedSightPartners(nation),visible=formationVisibility(nation,intelPartners);
  const knownArmies=()=>Object.values(game.armies).filter(a=>intelPartners.has(a.nation)||visible.has(a.location)).map(a=>intelPartners.has(a.nation)?a:{...a,route:[]});
  const knownFleets=()=>Object.values(game.fleets||{}).filter(f=>intelPartners.has(f.nation)||visible.has(f.location)).map(f=>f.nation===nation?f:{...f,route:[],cargo:undefined});
- const landObservation=aiLandObservation(nation,own,knownArmies(),visible),land=aiLandCommandContext(nation,landObservation,visible),{command,orderedArmies}=land;
- // Actual battle reinforcement must arrive before the battle expires; do not strip a
- // necessary homeland reserve or send another formation that cannot change the odds.
- for(const b of Object.values(game.battles||{})){if(![b.attacker,b.defender].includes(nation))continue;const enemy=nation===b.attacker?b.defender:b.attacker;if(!nationWars(nation,enemy))continue;
- const units=knownArmies().filter(a=>a.location===b.province&&a.status==='engaged'),friendly=units.filter(a=>a.nation===nation),hostile=units.filter(a=>a.nation===enemy);if(!friendly.length||!hostile.length)continue;
- const ours=friendly.reduce((n,a)=>n+(nation===b.attacker?aiLandAttackPower(a):aiLandDefensePower(a)),0),theirs=hostile.reduce((n,a)=>n+(nation===b.attacker?aiLandDefensePower(a):aiLandAttackPower(a)),0),remaining=Math.max(0,(b.endsDay-game.elapsedDays)*DAY_SEC*1000);
- const reserves=Object.values(game.armies).filter(a=>a.nation===nation&&a.status==='stationed'&&a.troops>=8&&a.morale>=65&&a.location!==b.province&&!orderedArmies.has(a.id)).map(a=>{const route=aiScopedLandRoute(nation,a.location,b.province,true);if(!route||!land.canDispatch({action:'march',army:a.id,destination:b.province,attack:true}))return null;return {a,eta:aiLandEta(nation,a,route,visible),power:nation===b.attacker?aiLandAttackPower(a):aiLandDefensePower(a)};}).filter(x=>x&&x.eta<remaining&&ours+x.power>=theirs*.7).sort((a,b)=>a.eta-b.eta||b.power-a.power||a.a.id.localeCompare(b.a.id));
- if(ours<theirs*1.15&&remaining>DAY_SEC*1000&&reserves.length&&!land.destinations.has(b.province)&&command({action:'march',army:reserves[0].a.id,destination:b.province,attack:true}))continue;
- if(ours<theirs*.45&&friendly.every(a=>a.morale<55)&&landTravelNeighbors(b.province).some(id=>game.provinces[id]?.controller===nation))command({action:'retreat_battle',province:b.province});
- }
+ const landObservation=aiLandObservation(nation,own,knownArmies(),visible),land=aiLandCommandContext(nation,landObservation,visible,true),{command,orderedArmies}=land;
+ aiCoordinateBattleRelief(nation,landObservation,visible,knownArmies,land);
 
  const armies=knownArmies().filter(a=>a.nation===nation);
  const year=1780+Math.floor(game.elapsedDays/365.2425);
@@ -1701,6 +1901,7 @@ function step(now){
  updateNavalPursuits(now);autoGroupFleets();coastalDefense(now);navalCombat(now);
  checkVictory();
  if(newDay>oldDay&&!game.winner){for(const a of Object.values(game.armies)){if(!a.bombardTarget)continue;const p=game.provinces[a.bombardTarget];if(a.status!=='stationed'||!p||p.controller===a.nation||!nationWars(a.nation,p.controller)||allied(a.nation,p.controller)||!BYID.get(a.location)?.neighbors.includes(a.bombardTarget)){delete a.bombardTarget;continue;}try{order({nation:a.nation},{action:'bombard',army:a.id,province:a.bombardTarget});}catch(e){/* pause until supplies or readiness recover */}}aiTurn(newDay);}
+ aiReactiveLocalContacts(now);
  if(saveDirty&&now-lastSaved>4000)save();
 }
 function rankings(blocked=new Set(blockadedPorts()),reportFor=nation=>economyReport(nation,blocked)){return nations.map(nation=>{const provinceEntries=Object.entries(game.provinces).filter(([,p])=>p.controller===nation),provinces=provinceEntries.map(([,p])=>p);const report=reportFor(nation);const troops=Object.values(game.armies).filter(a=>a.nation===nation).reduce((n,a)=>n+a.troops,0)+Object.values(game.fleets||{}).filter(f=>f.nation===nation).reduce((n,f)=>n+(f.cargo?.troops||0),0);const original=Object.values(game.provinces).filter(p=>p.owner===nation).length;return {nation,aiOnly:isMinorNation(nation),provinces:provinces.length,troops,production:Object.values(report.production).reduce((a,b)=>a+b,0),territorialGain:provinces.length-original,score:Math.round(weightedTerritoryCount(provinceEntries,BYID)*10+provinces.reduce((sum,p)=>sum+p.industry*2,0))};}).sort((a,b)=>b.score-a.score||a.nation.localeCompare(b.nation));}
@@ -2227,7 +2428,17 @@ function order(user,msg){if(!user)throw Error('Choose a nation before issuing or
   delete game.roadEngagements[msg.engagement];event(NAMES[nation]+' voluntarily withdrew from a road battle.',{report:'battle',nations:[...(e.nations||[nation])]});dirty();return;
  }
  if(msg.action==='retreat_battle'){const b=game.battles?.[msg.province];if(!b)throw Error('No active battle.');const units=Object.values(game.armies).filter(a=>a.nation===nation&&a.location===b.province&&a.status==='engaged');if(!units.length)throw Error('No engaged formations under your command.');const before=battlePartyInfo(b);for(const a of units){a.morale=Math.max(0,a.morale-10);retreat(a,b.province);}const remaining=battleEngagedUnits(b),after=battlePartyInfo(b,remaining);if(before.compatible&&battleCanContinue(b,remaining,after))chooseBattlePrimary(b,after);else b.endsDay=game.elapsedDays;dirty();return;}
- if(msg.action==='attack_formation'){if(!human)throw Error('Choose a human campaign nation.');return beginFormationAttack(user,msg);}
+ if(msg.action==='attack_formation'){
+  if(human)return beginFormationAttack(user,msg);
+  // Only an internal AI-planner identity can use the same ordinary at-war
+  // pursuit validation. Browser orders cannot supply this server identity.
+  if(user.aiPlanner!==true||humanControlsNation(nation)||msg.mode!=='existing')throw Error('Choose a human campaign nation.');
+  const plan=validateFormationAttack(user,msg);
+  if(plan.route.length>1)throw Error('AI tactical contact pursuit is limited to one adjacent junction.');
+  beginFormationAttack(user,msg);
+  if(plan.a.targetPursuit){plan.a.targetPursuit.remaining=1;plan.a.aiPlannerRoute=true;dirty();}
+  return;
+ }
  if(msg.action==='attack_formation_group'){if(!human)throw Error('Choose a human campaign nation.');return beginFormationGroupAttack(user,msg);}
  if(msg.action==='engage_army'){const a=game.armies[msg.army],b=game.armies[msg.target];if(!a||a.nation!==nation||a.status!=='stationed'||!b||!nationWars(nation,b.nation)||!formationAtProvince(b,a.location))throw Error('Select a hostile army in the same province.');const host=game.provinces[a.location]?.controller;if(human&&host&&host!==nation&&!passage(nation,host)&&!nationWars(nation,host))throw Error('This province is neutral. Request passage or declare war deliberately before engaging here.');occupation(a,a.location);dirty();return;}
  if(msg.action==='march_sync'){const ids=Array.isArray(msg.armies)?[...new Set(msg.armies)]:[],units=ids.map(id=>game.armies[id]),to=msg.destination,owner=game.provinces[to]?.controller;if(ids.length<2||ids.length>100||!owner||!nationWars(nation,owner)||protectedTreaty(nation,owner)||allied(nation,owner)||units.some(a=>!a||a.nation!==nation||a.status!=='stationed'||!landTravelEdge(a.location,to)))throw Error('Select stationary friendly armies adjacent to an enemy province at war.');const now=Date.now();for(const a of units){delete a.groupId;delete a.bombardTarget;delete a.supportTarget;a.route=[to];clearNeutralMarchConsent(a);a.attackAuthorized=true;if(!human&&user.aiPlanner===true)a.aiPlannerRoute=true;else delete a.aiPlannerRoute;a.mergeOnArrival=false;startLeg(a,now);}const arrival=Math.max(...units.map(a=>a.arriveAt));for(const a of units){const duration=a.arriveAt-a.departAt;a.departAt=arrival-duration;a.arriveAt=arrival;}dirty();return;}

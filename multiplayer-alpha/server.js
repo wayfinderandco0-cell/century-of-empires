@@ -1560,6 +1560,17 @@ function order(user,msg){if(!user)throw Error('Choose a nation before issuing or
  }
 
  if(msg.action==='group_armies'||msg.action==='ungroup_armies'){const ids=Array.isArray(msg.armies)?[...new Set(msg.armies)]:[];if(!ids.length||ids.length>100)throw Error('Select formations.');const units=ids.map(id=>game.armies[id]);if(units.some(a=>!a||a.nation!==nation||a.status!=='stationed'))throw Error('Select stationary friendly formations.');if(msg.action==='group_armies'&&(units.length<2||units.some(a=>a.location!==units[0].location)))throw Error('Group at least two formations at the same province.');const groupId=crypto.randomUUID();for(const a of units){if(msg.action==='group_armies'){a.groupId=groupId;a.combinedArmy=true;}else{delete a.groupId;delete a.combinedArmy;}}dirty();return;}
+ if(msg.action==='merge_selected_army'){
+  const ids=Array.isArray(msg.armies)?[...new Set(msg.armies)]:[],units=ids.map(id=>game.armies[id]),lead=units[0];
+  if(ids.length<2||ids.length>100||!lead||units.some(a=>!a||a.nation!==nation||a.status!=='stationed'||a.location!==lead.location||a.transferUntil>Date.now())||game.provinces[lead.location]?.controller!==nation)throw Error('Select at least two stationary friendly formations in the same controlled province.');
+  const compatible=units.some((a,i)=>units.slice(i+1).some(b=>(a.unitType||'infantry')===(b.unitType||'infantry')&&(a.unitLevel||1)===(b.unitLevel||1)&&a.troops+b.troops<=100&&(!a.commander||!b.commander)));
+  // Use the existing paid/experience-safe physical merge logic where legal.
+  // Mixed types and separate commanders remain components of ONE explicit army.
+  if(compatible)order(user,{action:'merge_many',armies:ids});
+  const survivors=ids.map(id=>game.armies[id]).filter(Boolean),groupId=crypto.randomUUID();
+  for(const a of survivors){a.groupId=groupId;a.combinedArmy=true;delete a.detached;}
+  event(NAMES[nation]+' combined selected formations into one army.');dirty();return;
+ }
  if(msg.action==='merge_many'){const ids=Array.isArray(msg.armies)?[...new Set(msg.armies)]:[];if(ids.length<2||ids.length>100)throw Error('Select at least two formations.');const units=ids.map(id=>game.armies[id]),a=units[0];if(!a||units.some(b=>!b||b.nation!==nation||b.location!==a.location||b.status!=='stationed')||game.provinces[a.location]?.controller!==nation)throw Error('All formations must be stationary at the same controlled province.');const groups=new Map();for(const b of units){const type=(b.unitType||'infantry')+':'+(b.unitLevel||1);if(!groups.has(type))groups.set(type,[]);groups.get(type).push(b);}let merged=0;for(const group of groups.values()){for(const b of group){if(!game.armies[b.id])continue;const lead=group.find(c=>c!==b&&game.armies[c.id]&&c.troops+b.troops<=100&&(!c.commander||!b.commander));if(!lead)continue;lead.morale=Math.round((lead.morale*lead.troops+b.morale*b.troops)/(lead.troops+b.troops));blendExperience(lead,b);lead.troops+=b.troops;for(const key of ['lastReinforceDay','lastBombardDay'])lead[key]=Math.max(lead[key]??-1,b[key]??-1);transferMergedCommander(b,lead);delete game.armies[b.id];merged++;}}if(!merged)throw Error('No compatible formations can merge; different troop types remain separate for now.');event(NAMES[nation]+' consolidated '+merged+' formations.');dirty();return;}
  if(msg.action==='split_province_army'){
  const lead=game.armies[msg.army];

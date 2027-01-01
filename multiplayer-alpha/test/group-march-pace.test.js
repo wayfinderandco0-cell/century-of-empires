@@ -44,3 +44,18 @@ test('group formation target validates all units before declaring, preserves one
  step(first.arriveAt+1);assert.ok(game.battles.prague||game.provinces.prague.controller==='PR');assert.equal(game.wars.length,1);
  `,ctx,{filename:file});
 });
+test('one merge order consolidates compatible units, keeps mixed types, and leaves unselected armies separate',()=>{
+ const root=path.resolve(__dirname,'..'),file=path.join(root,'server.js'),source=fs.readFileSync(file,'utf8'),end=source.indexOf("process.on('SIGTERM',shutdown)");
+ const ctx={require:createRequire(file),__dirname:root,process:{env:{DAY_SEC:'45',REALTIME_SCALE:'1',SAVE_FILE:path.join(root,'data','nonexistent-one-merge-test.json')}},console,URL,setTimeout,clearTimeout,setInterval,clearInterval,assert};
+ vm.createContext(ctx);
+ vm.runInContext(source.slice(0,end)+`
+ game=fresh();ensureStartingCommanders();saveDirty=false;lastSaved=Number.MAX_SAFE_INTEGER;game.players.owner={nation:'PR',name:'Owner'};game.players.rival={nation:'AT',name:'Rival'};
+ for(const [id,a] of Object.entries(game.armies))if(a.nation==='PR')delete game.armies[id];
+ const u=(id,location,unitType,troops)=>({id,nation:'PR',location,troops,morale:100,unitType,unitLevel:1,status:'stationed',route:[],arriveAt:0,departAt:0,origin:null,detached:true});
+ for(const a of [u('inf1','breslau','infantry',16),u('inf2','breslau','infantry',10),u('gun','breslau','artillery',6),u('notSelected','breslau','cavalry',8),u('elsewhere','berlin','infantry',20)])game.armies[a.id]=a;
+ const user=game.players.owner;assert.throws(()=>order(user,{action:'merge_selected_army',armies:['inf1','elsewhere']}));assert.equal(game.armies.inf1.troops,16);
+ order(user,{action:'merge_selected_army',armies:['inf1','inf2','gun']});
+ const survivors=['inf1','inf2','gun'].map(id=>game.armies[id]).filter(Boolean);assert.equal(survivors.length,2);assert.equal(survivors.reduce((n,a)=>n+a.troops,0),32);assert.ok(survivors.every(a=>a.groupId===survivors[0].groupId&&a.combinedArmy===true));assert.equal(game.armies.notSelected.troops,8);
+ const owner=stateView('owner'),rival=stateView('rival');assert.equal(owner.armies[survivors[0].id].provinceArmyId,owner.armies[survivors[1].id].provinceArmyId);assert.notEqual(owner.armies.notSelected.provinceArmyId,owner.armies[survivors[0].id].provinceArmyId);assert.equal(rival.armies[survivors[0].id].visibleFormationId,rival.armies[survivors[1].id].visibleFormationId);assert.notEqual(rival.armies.notSelected.visibleFormationId,rival.armies[survivors[0].id].visibleFormationId);
+ `,ctx,{filename:file});
+});

@@ -1,0 +1,55 @@
+name: Stacked map selection and simple merge audit
+on:
+  push:
+    branches: [dot/stack-cycle-jan1]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  mobile:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Preserve qualified terrain, routes, AI and prior renderer
+        run: |
+          git diff --exit-code 1ea71d5f38a517ff2e4fa4adcc0291943d11360d HEAD -- data public/assets ai-land-strategy.cjs
+          node --test army-consolidation.test.cjs test/group-march-pace.test.js test/land-route-permissions.test.js test/marker-stack-selection.test.js test/london-army.test.js test/contextual-command-dock.test.js test/mobile-map-gesture.test.js test/ai-campaign-objective.test.js
+      - name: Install actual mobile browser
+        run: |
+          npm install --no-save --package-lock=false playwright
+          timeout 720 npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Real stack cycles and one-button merge, map taps, neutral consent, visible rival and save replay
+        env:
+          GROUP_ENGINE: ${{ matrix.engine }}
+          LOD_ENGINE: ${{ matrix.engine }}
+        run: |
+          set -o pipefail
+          if [ "$LOD_ENGINE" = webkit ]; then export LOD_ORIENTATION=portrait; else export LOD_ORIENTATION=landscape; fi
+          GROUP_QA_OUT="$RUNNER_TEMP/group" node scripts/map-command-group-browser-qa.cjs
+          DOCK_QA_OUT="$RUNNER_TEMP/dock" node scripts/contextual-command-dock-browser-qa.cjs
+      - name: Recheck mobile gestures and movement
+        env:
+          PERF_ENGINE: ${{ matrix.engine }}
+          BASELINE_HTML: ${{ runner.temp }}/gesture-baseline.html
+        run: |
+          git show d20d8db00eb5c7317e9edb3cd6985d2ec02201fd:multiplayer-alpha/public/index.html > "$BASELINE_HTML"
+          node scripts/mobile-map-gesture-perf-qa.cjs | tee "$RUNNER_TEMP/gesture.jsonl"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stack-cycle-${{ matrix.engine }}
+          path: |
+            ${{ runner.temp }}/group
+            ${{ runner.temp }}/dock
+            ${{ runner.temp }}/gesture.jsonl

@@ -1061,6 +1061,92 @@ function aiMobilizeCapitalSurplus(nation,observation,visible,land){
  land.orderedArmies.add(pick.a.id);
  return land.command({action:'march',army:mobile.id,destination:pick.t.id,attack:pick.t.attack});
 }
+// A sustained visible occupied homeland objective is a campaign, not a
+// reflex attack. Gather a credible reserve-aware force with ordinary orders.
+function aiHomeFoothold(nation,day,observation,visible,knownArmies,land,strategicPlan,doctrine){
+ if(humanControlsNation(nation)||game.supplyShortages?.[nation]||game.provinces[CAPITALS[nation]]?.controller!==nation)return null;
+ const id=strategicPlan?.objective,p=game.provinces[id],enemy=p?.controller;
+ if(!id||!p||p.owner!==nation||enemy===nation||!visible.has(id)||game.battles?.[id]||land.destinations.has(id)||!nationWars(nation,enemy)||allied(nation,enemy)||protectedTreaty(nation,enemy))return null;
+ const review=game.aiWarReviews?.[aiWarKey(nation,enemy)];
+ if(!review||day-review.lastActivityDay<3)return null;
+ // Do not divert resources or troops from a direct or unrelated emergency.
+ if(aiLandNeeds(nation,observation).some(t=>t.direct||t.sources.some(s=>s!==id)))return null;
+ const known=knownArmies(),defenders=known.filter(a=>a.location===id&&a.troops>0&&nationWars(nation,a.nation));
+ if(!defenders.length||defenders.some(a=>!['stationed','routed'].includes(a.status)||allied(nation,a.nation)||protectedTreaty(nation,a.nation)))return null;
+ const fronts=landTravelNeighbors(id).filter(x=>game.provinces[x]?.controller===nation&&game.provinces[x]?.owner===nation&&x!==CAPITALS[nation]&&!game.battles?.[x]&&!observation.threats.some(t=>t.id===x&&(t.direct||t.sources.some(s=>s!==id))));
+ if(!fronts.length)return null;
+ const resistance=defenders.reduce((v,a)=>v+aiLandDefensePower(a),0)*terrainDefense(id)*(1+(p.fort||0)*.25);
+ const required=resistance*Math.max(1.5,doctrine.ratio)+8;
+ const units=Object.values(game.armies).filter(a=>a.nation===nation),home=units.filter(a=>a.status==='stationed'&&game.provinces[a.location]?.controller===nation);
+ const total=home.reduce((v,a)=>v+a.troops,0),reserve=Math.max(12,Math.ceil(units.reduce((v,a)=>v+a.troops,0)*doctrine.reserve));
+ const ready=home.filter(a=>a.troops>=8&&a.morale>=75&&!a.route?.length&&!a.fieldRetreat&&!a.routedWithdrawal&&!a.battleJoin&&!a.allyDefenseSupport&&!a.targetPursuit&&!a.transfer&&!(a.transferUntil>Date.now())&&!a.bombardTarget&&!a.supportTarget&&!land.orderedArmies.has(a.id)&&!game.battles?.[a.location]);
+ const attacks=ready.filter(a=>fronts.includes(a.location)&&land.canDispatch({action:'march',army:a.id,destination:id,attack:true})).map(a=>({a,attack:aiLandAttackPower(a),stage:a.location,front:true}));
+ // Only existing legal own roads and surplus donors free of other front
+ // threats can prepare at our staging area. No distant enemy private plans.
+ const donors=[];
+ for(const a of ready.filter(a=>!fronts.includes(a.location)&&!observation.threats.some(t=>t.id===a.location)&&(a.location===CAPITALS[nation]||!landTravelNeighbors(a.location).some(x=>nationWars(nation,game.provinces[x]?.controller)&&x!==id)))){
+  // Rear, including a genuine whole surplus at the capital. Leave all
+  // normal reserve checks in force; a partial split is unnecessary here.
+  const options=fronts.map(stage=>{const route=aiScopedLandRoute(nation,a.location,stage,false);return route&&route.every(x=>game.provinces[x]?.controller===nation)&&land.canDispatch({action:'march',army:a.id,destination:stage,attack:false})?{stage,eta:aiLandEta(nation,a,route,visible)}:null;}).filter(Boolean).sort((a,b)=>a.eta-b.eta||a.stage.localeCompare(b.stage));
+  if(options.length)donors.push({a,attack:aiLandAttackPower(a),...options[0],front:false});
+ }
+ const potential=[...attacks,...donors];
+ // Compute optimistic upper bound only for deciding whether to rebuild
+ // sustainable capacity, never for authorizing a march.
+ let budget=Math.max(0,total-reserve),upper=0;for(const x of potential.slice().sort((a,b)=>b.attack/b.a.troops-a.attack/a.a.troops||a.a.id.localeCompare(b.a.id))){const n=Math.min(budget,x.a.troops);upper+=x.attack*n/x.a.troops;budget-=n;if(budget<=0)break;}
+ return {id,fronts,required,attacks,donors,total,reserve,shortfall:Math.max(0,required-upper)};
+}
+function aiPickHomeMuster(options,required,legal){
+ const sorted=options.slice().sort((x,y)=>y.attack-x.attack||Number(y.front)-Number(x.front)||x.a.id.localeCompare(y.a.id)).slice(0,12);
+ // Restrict the home campaign to a small group. Search a bounded shortlist,
+ // not every army in the world. A candidate must satisfy combined reserves.
+ let checks=0;const maxChecks=256;
+ for(let size=2;size<=6&&checks<maxChecks;size++){
+  const search=(at,group,power)=>{
+   if(checks>=maxChecks)return null;
+   if(group.length===size){if(power<required)return null;checks++;return legal(group)?group:null;}
+   const n=size-group.length;if(sorted.length-at<n||power+sorted.slice(at,at+n).reduce((v,x)=>v+x.attack,0)<required)return null;
+   for(let i=at;i<=sorted.length-n&&checks<maxChecks;i++){const r=search(i+1,[...group,sorted[i]],power+sorted[i].attack);if(r)return r;}
+   return null;
+  };
+  const found=search(0,[],0);if(found)return found;
+ }
+ return [];
+}
+function aiCoordinateHomeMuster(nation,muster,land){
+ if(!muster)return false;
+ const {id,attacks,donors,required,total,reserve}=muster;
+ // Existing one-army assaults remain responsible for clearly sufficient
+ // solitary formations; this function is specifically group preparation.
+ if(attacks.some(x=>x.attack>=required&&total-x.a.troops>=reserve))return false;
+ const attackMsg=group=>({action:new Set(group.map(x=>x.a.location)).size===1?'march_group':'march_sync',armies:group.map(x=>x.a.id),destination:id,attack:true});
+ const legal=group=>{
+  if(total-group.reduce((v,x)=>v+x.a.troops,0)<reserve)return false;
+  const fronts=group.filter(x=>x.front);
+  if(fronts.length&&!land.canDispatch(attackMsg(fronts)))return false;
+  for(const origin of new Set(group.filter(x=>!x.front).map(x=>x.a.location))){
+   const leaving=group.filter(x=>!x.front&&x.a.location===origin);
+   // A cohort from one rear origin must depart legally together; cannot
+   // accumulate individually permissible deployments beyond the reserve.
+   if(new Set(leaving.map(x=>x.stage)).size!==1)return false;
+   if(!land.canDispatch({action:'march_group',armies:leaving.map(x=>x.a.id),destination:leaving[0].stage,attack:false}))return false;
+  }
+  return true;
+ };
+ const actual=aiPickHomeMuster(attacks,required,legal);
+ if(actual.length>=2&&land.command(attackMsg(actual)))return true;
+ // Only stage when a presently real viable cohort exists, not because of
+ // hypothetical future recruit payments. A subsequent day reassesses odds.
+ const pending=new Set(Object.values(game.armies).filter(a=>a.nation===nation&&a.status==='marching'&&a.route?.length&&!a.pausedAt).map(a=>a.route.at(-1)));
+ const potential=aiPickHomeMuster([...attacks,...donors.filter(x=>!pending.has(x.stage))],required,legal);
+ if(!potential.length)return false;
+ const donor=potential.filter(x=>!x.front).sort((x,y)=>x.eta-y.eta||y.attack-x.attack||x.a.id.localeCompare(y.a.id))[0];
+ if(!donor||!land.command({action:'march',army:donor.a.id,destination:donor.stage,attack:false}))return false;
+ // Do not strip a promised cohort in the same daily pass. Next day and
+ // tactical emergencies may reconsider, and a completed group is rechecked.
+ for(const x of potential.filter(x=>x.front))land.orderedArmies.add(x.a.id);
+ return true;
+}
 // A maritime war opens only after real troops have loaded and the normal
 // sail order has committed an observed viable landing route. Timed loading
 // itself occurs at peace, and a plan is revalidated from saved state.
@@ -1545,6 +1631,7 @@ function aiTurn(day){
  // Emergency homeland defense: protect visible threats before reclaiming lost territory.
  if(atWar){
  aiCoordinateDefense(nation,landObservation,visible,land);
+ aiCoordinateHomeMuster(nation,aiHomeFoothold(nation,day,landObservation,visible,knownArmies,land,strategicPlan,doctrine),land);
  const occupied=WORLD.regions.filter(p=>p.owner===nation&&nationWars(nation,game.provinces[p.id]?.controller));
  const enemies=knownArmies().filter(e=>nationWars(nation,e.nation)&&!allied(nation,e.nation));
  const committed=land.destinations;
@@ -2636,6 +2723,14 @@ const server=http.createServer(async(req,res)=>{
    if(req.headers['if-none-match']===etag){res.writeHead(304,{'etag':etag,'cache-control':'no-cache'});res.end();return;}
    res.writeHead(200,headers);res.end(req.method==='HEAD'?undefined:data);
   }catch(e){respond(res,404,{error:'Portrait asset unavailable'})}return;
+ }
+ // Content-versioned original canopy tiles are fetched only by detailed atlas rendering.
+ if(['GET','HEAD'].includes(req.method)&&p.startsWith('/assets/map/woodland-canopy-')){
+  const canopy={"/assets/map/woodland-canopy-2-0-1780.webp":"afb71162ba032c3bac0a2e8ff532da4b0c104b40c54530da539d0fbe2f48311d","/assets/map/woodland-canopy-3-0-1780.webp":"802eb8bfadb91663a68275670ad98c6f1fa82607905c675e4a78928ae6092d59","/assets/map/woodland-canopy-4-0-1780.webp":"f40907bfc3cfcd71b11cd01d28225e6c82ec385b9fe8c817e8ab5c5aed379084","/assets/map/woodland-canopy-5-0-1780.webp":"e734c209cc2c20366da50200a40f9acaa988c131fd2d48e5e4914cc247bef872","/assets/map/woodland-canopy-1-1-1780.webp":"6a6c33a20581fcefe2d06691df31d1c2e5ca838f5d53b1a76b51a6d31b0aa63f","/assets/map/woodland-canopy-2-1-1780.webp":"76b8e6fe4432c69ea3227070cb3ba2ab1efd7b25c874eeb09f1d5fa95e3e3663","/assets/map/woodland-canopy-3-1-1780.webp":"ec4e43406cff61b2970a4b99b9e861a411cb42dfd0f3cc27b7f1970dc0be5a8d","/assets/map/woodland-canopy-4-1-1780.webp":"cddec8a647ddd63aee83e6d46c690d5cf06ac88afcfb91fee5f0e33a27a91aa9","/assets/map/woodland-canopy-5-1-1780.webp":"d9da1622d6fd7bb47b54b8b41961f245928f3b2a6ad5aeb92241bdf7aa090b8e","/assets/map/woodland-canopy-1-2-1780.webp":"fbf2b6b08fa107cded064d89a76463e419d7489c01f260b85ff530eb33e44ecf","/assets/map/woodland-canopy-2-2-1780.webp":"75562ab9b0eda9ca17993c2426de929aa42237628fe33a1cae9c4617360a2ed9","/assets/map/woodland-canopy-3-2-1780.webp":"0f57e98c13d9314fa478923b5ced965f6d7e5d42802add8ebccbbd50397676b7","/assets/map/woodland-canopy-4-2-1780.webp":"402161572501c8fc97a425bbd1e66e57aeb0f5d8ef4d0fee5ef95a8509f40322","/assets/map/woodland-canopy-5-2-1780.webp":"4d766e0aae8da1db12c805e908e452b001ebc1e163652e17e41916831f97f2a8","/assets/map/woodland-canopy-3-3-1780.webp":"60cb5aeb7a1b0c44a0e4d306c43c0fd8b22ac7ab44ee2406eb03ad773aa6f8f0","/assets/map/woodland-canopy-4-3-1780.webp":"3dc855f2c1ed2c45aa5ab4941f6443dd19fa1eb4666f9894100209bff5522ec2","/assets/map/woodland-canopy-5-3-1780.webp":"ea7e989d6828479e09b9386fbcf0bda3de60837a5bdb77b275715e5e8479f030","/assets/map/woodland-canopy-5-4-1780.webp":"3677adeb61fc9f87b09d8a3454280879e5014ba98dc3c572e8921aa4837bcff6"};
+  const digest=canopy[p];if(!digest){respond(res,404,{error:'Map canopy unavailable'});return;}
+  try{const data=fs.readFileSync(path.join(__dirname,'public',p.slice(1))),etag='"'+digest+'"',cache=url.searchParams.get('v')===digest?'public,max-age=31536000,immutable':'no-cache';if(req.headers['if-none-match']===etag){res.writeHead(304,{'etag':etag,'cache-control':cache});res.end();return;}
+   res.writeHead(200,{'content-type':'image/webp','content-length':data.length,'cache-control':cache,etag,'x-content-type-options':'nosniff'});res.end(req.method==='HEAD'?undefined:data);
+  }catch(e){respond(res,404,{error:'Map canopy unavailable'})}return;
  }
  if(['GET','HEAD'].includes(req.method)&&['/assets/map/atlas-relief-1780.webp','/assets/map/scotland-relief-pilot.webp','/assets/map/douro-upland-relief-1780.webp','/assets/map/alpine-corridor-relief-1780.webp','/assets/map/bohemian-moravian-highlands-1780.webp','/assets/map/carpathian-danube-relief-1780.webp','/assets/map/maghreb-atlas-relief-1780.webp','/assets/map/iberian-central-uplands-1780.webp','/assets/map/iberian-continuous-west-1780.webp','/assets/map/iberian-continuous-central-1780.webp','/assets/map/donegal-relief-gap-1780.webp','/assets/map/eastern-britain-relief-gap-1780.webp','/assets/map/nordic-baltic-relief-11-1780.webp','/assets/map/nordic-baltic-relief-12-1780.webp','/assets/map/nordic-baltic-relief-13-1780.webp','/assets/map/nordic-baltic-relief-21-1780.webp','/assets/map/nordic-baltic-relief-22-1780.webp','/assets/map/nordic-baltic-relief-23-1780.webp','/assets/map/western-europe-relief-11-1780.webp','/assets/map/western-europe-relief-12-1780.webp','/assets/map/western-europe-relief-13-1780.webp','/assets/map/western-europe-relief-21-1780.webp','/assets/map/western-europe-relief-22-1780.webp','/assets/map/western-europe-relief-23-1780.webp','/assets/map/central-eastern-relief-northwest-russia-1780.webp','/assets/map/central-eastern-relief-northeast-russia-1780.webp','/assets/map/central-eastern-relief-upper-volga-1780.webp','/assets/map/central-eastern-relief-east-russia-1780.webp','/assets/map/central-eastern-relief-north-germany-1780.webp','/assets/map/central-eastern-relief-north-poland-1780.webp','/assets/map/central-eastern-relief-central-germany-1780.webp','/assets/map/central-eastern-relief-southern-poland-1780.webp','/assets/map/central-eastern-relief-western-ukraine-1780.webp','/assets/map/central-eastern-relief-eastern-ukraine-1780.webp','/assets/map/central-eastern-relief-italy-1780.webp','/assets/map/central-eastern-relief-upper-adriatic-1780.webp','/assets/map/central-eastern-relief-balkans-1780.webp','/assets/map/central-eastern-relief-greece-1780.webp','/assets/map/central-eastern-relief-southern-adriatic-1780.webp','/assets/map/central-eastern-relief-western-anatolia-1780.webp','/assets/map/central-eastern-relief-eastern-anatolia-1780.webp','/assets/map/central-eastern-relief-southwestern-europe-1780.webp','/assets/map/north-scandinavia-context.webp','/assets/map/iceland-relief-1780.webp','/assets/map/faroe-relief-1780.webp'].includes(p)){
   try{const data=fs.readFileSync(path.join(__dirname,'public',p.slice(1)));const etag='\"'+crypto.createHash('sha256').update(data).digest('hex')+'\"';if(req.headers['if-none-match']===etag){res.writeHead(304,{'etag':etag,'cache-control':'public,max-age=3600'});res.end();return;}res.writeHead(200,{'content-type':'image/webp','content-length':data.length,'cache-control':'public,max-age=3600','etag':etag,'x-content-type-options':'nosniff'});res.end(req.method==='HEAD'?undefined:data);}catch(e){respond(res,404,{error:'Map relief unavailable'})}return;

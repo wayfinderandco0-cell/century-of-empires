@@ -1,0 +1,10 @@
+# Period-style atlas pigment visual pilot
+
+Integrates the original V4 painted groves with a warmer, richer hand-colored landscape. This is an isolated style trial, not new geography, historical borders, terrain classes, sea depths or routes.
+
+- Fixed sRGB color transform on the existing source-pinned physical relief rasters. Retains each original image, its alpha and geometry; no new raster download/terrain catalog or startup artwork. The transform enriches amber parchment/ochre and green relief/contrast without adding fabricated terrain. It does not filter sprites, markers, labels, routes or UI.
+- Original fine current engraving in a subtly deeper blue-green sea gradient, paper grain and warm coast tint using existing noninteractive pattern/shelf layers. Hides patterns on the already-established gesture optimization; no additional interactive vector shapes or geography.
+- More restrained visible ownership ink while preserving the existing fog tint, selection, gun-range/battle markers and national-border paths. Static legal roads use fine warm ink and schematic corridors thinner dashed ink, but their exact paths and active movement presentation are untouched.
+- All gameplay, server, worldVersion, routes, boundaries, political ownership, region IDs/anchors, towns, saves, AI and other functions are unchanged. Exact renderer inverse projects to V4 and earlier qualified versions.
+- Paired actual before/after mobile screenshots: Poland wooded landscape with a real disposable save fixture of own and hostile formations, Scandinavia wooded coastline, and separate 844×390 landscape Dutch seat for western European map reference region. Fog, ownership color values, road geometry, same-camera and army marker comparisons remain part of the visual test. These are local isolated screenshot fixtures, not changes to a real user's campaign.
+- Do not interpret the style as a detailed survey of 1780 forests. The underlying relief sources and V4 art placement/provenance remain documented separately. No claim of historical line changes or new terrain data.

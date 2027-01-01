@@ -12,3 +12,49 @@ test('two actually visible fronts remain independent and capital priority is exp
 test('interception picks a reachable timely donor over far, overexposed or too-late donor',()=>{const need={gap:30,deadline:10000,deadlineMs:50000};const x=pickDefense(need,[{id:'fast',eta:6000,defense:30,donorRisk:0},{id:'late',eta:70000,defense:100},{id:'exposed',eta:5000,defense:40,donorRisk:90}],45000);assert.equal(x.id,'fast')});
 test('empty muster selects only a reachable potentially sufficient force',()=>{const stage=[{id:'east',localCount:0,incoming:false,committed:false},{id:'west',localCount:0,incoming:true,committed:true}];const a=[{id:'a',attack:18,routes:{east:3000,west:1000}},{id:'b',attack:18,routes:{east:9000}}];const x=chooseEmptyMuster(stage,a,30);assert.equal(x.id,'a');assert.equal(x.destination,'east');assert.equal(chooseEmptyMuster(stage,[a[0]],30),null)});
 test('synchronized attack uses distinct origins and actual combined power, not a solitary overwhelming force',()=>{const f=[{id:'a',location:'a',attack:20},{id:'b',location:'b',attack:22},{id:'c',location:'a',attack:10}];assert.deepEqual(pickSynchronized(f,35,()=>true).map(v=>v.id),['b','a']);assert.deepEqual(pickSynchronized(f,100,()=>true),[]);assert.deepEqual(pickSynchronized(f,35,v=>v.every(x=>x.location==='a')),[])});
+test('three or four reachable formations can justify a muster that no pair can sustain',()=>{
+ const forces=[{id:'a',attack:14,routes:{a:1000}},{id:'b',attack:13,routes:{a:1500}},{id:'c',attack:12,routes:{a:2000}},{id:'d',attack:11,routes:{a:2500}}];
+ const staging=[{id:'a',localCount:0,incoming:false,committed:false}];
+ assert.equal(chooseEmptyMuster(staging,forces,47)?.id,'a');
+ assert.equal(chooseEmptyMuster(staging,forces,51),null);
+ assert.equal(chooseEmptyMuster(staging,forces.slice(0,2),30),null);
+ assert.equal(chooseEmptyMuster(staging,forces.map((a,i)=>i===3?{...a,routes:{a:Infinity}}:a),47),null);
+});
+test('fallback finds a legal synchronized combination that greedy selection misses',()=>{
+ const forces=[{id:'big',location:'west',attack:28},{id:'a',location:'east',attack:24},{id:'b',location:'north',attack:23}];
+ const allowed=g=>!(g.some(a=>a.id==='big')&&g.length>1);
+ assert.deepEqual(pickSynchronized(forces,45,allowed).map(a=>a.id),['a','b']);
+ assert.deepEqual(pickSynchronized([...forces].reverse(),45,allowed).map(a=>a.id),['a','b']);
+ assert.deepEqual(pickSynchronized(forces,48,allowed),[]);
+});
+test('fallback keeps reserve checks authoritative and bounds expensive group validation',()=>{
+ const forces=Array.from({length:30},(_,i)=>({id:String(i).padStart(2,'0'),location:'p'+(i%3),attack:10}));
+ let checks=0;
+ const result=pickSynchronized(forces,18,g=>{checks++;return g.length===1;});
+ assert.deepEqual(result,[]);assert.ok(checks<=96+2*forces.length);
+});
+test('actual engine synchronizes two legal origins when four stronger formations share one origin',()=>{
+ const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),{createRequire}=require('node:module');
+ const root=path.resolve(__dirname,'..'),file=path.join(root,'server.js'),source=fs.readFileSync(file,'utf8');
+ const end=source.indexOf("process.on('SIGTERM',shutdown)");assert.ok(end>0);
+ const ctx={require:createRequire(file),__dirname:root,process:{env:{AI_ENABLED:'1',DAY_SEC:'45',REALTIME_SCALE:'1',SAVE_FILE:path.join(root,'data','nonexistent-coordination-test-save.json')}},console,URL,setTimeout,clearTimeout,setInterval,clearInterval,assert};
+ vm.createContext(ctx);vm.runInContext(source.slice(0,end)+`
+ game=fresh();ensureStartingCommanders();saveDirty=false;lastSaved=Number.MAX_SAFE_INTEGER;
+ game.players.test={nation:'GB',name:'Test'};
+ game.wars=[['PR','AT']];game.treasury.PR=500;game.resources.PR={food:300,iron:150,timber:150};
+ for(const [id,a] of Object.entries(game.armies))if(['PR','AT'].includes(a.nation))delete game.armies[id];
+ const unit=(id,nation,location,troops)=>({id,nation,location,troops,morale:100,unitType:'infantry',unitLevel:1,status:'stationed',route:[],arriveAt:0,departAt:0,origin:null});
+ for(const a of [unit('cap','PR','berlin',20),unit('a','PR','frankfurt_oder',20),unit('b','PR','frankfurt_oder',19),unit('c','PR','frankfurt_oder',18),unit('d','PR','frankfurt_oder',17),unit('e','PR','breslau',16),unit('enemy','AT','prague',22)])game.armies[a.id]=a;
+ const n='PR',visible=formationVisibility(n),own=Object.keys(game.provinces).filter(id=>game.provinces[id].controller===n),known=Object.values(game.armies).filter(a=>a.nation===n||visible.has(a.location)).map(a=>a.nation===n?a:{...a,route:[]});
+ const obs=aiLandObservation(n,own,known,visible),land=aiLandCommandContext(n,obs,visible);
+ const forces=['a','b','c','d','e'].map(id=>({id,location:game.armies[id].location,attack:aiLandAttackPower(game.armies[id])}));
+ const required=forces[0].attack+forces[4].attack;
+ const selection=aiPickSynchronized(forces,required,g=>land.canDispatch({action:'march_sync',armies:g.map(a=>a.id),destination:'prague',attack:true}));
+ assert.equal(selection.length,2);
+ assert.equal(new Set(selection.map(a=>a.location)).size,2);
+ assert.ok(land.command({action:'march_sync',armies:selection.map(a=>a.id),destination:'prague',attack:true}));
+ const [first,second]=selection.map(a=>game.armies[a.id]);assert.equal(first.arriveAt,second.arriveAt);assert.equal(first.route[0],'prague');assert.equal(second.route[0],'prague');assert.equal(game.armies.cap.troops,20);assert.equal(game.armies.cap.status,'stationed');
+ assert.ok(!land.command({action:'march_sync',armies:selection.map(a=>a.id),destination:'prague',attack:true}));assert.equal(game.wars.length,1);
+ step(first.arriveAt+1);assert.ok(game.battles.prague||game.provinces.prague.controller==='PR');
+ `,ctx,{filename:file});
+});

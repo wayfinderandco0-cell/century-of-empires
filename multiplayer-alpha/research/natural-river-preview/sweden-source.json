@@ -16,7 +16,7 @@
   ],
   "fid": 889,
   "neid": 1159120081,
-  "name": "\u00c5ngerman\u00e4lven",
+  "name": "Ångermanälven",
   "part": 0,
   "i": 54,
   "j": 100,
@@ -224,8 +224,8 @@
     "license": "https://www.naturalearthdata.com/about/terms-of-use/"
   },
   "worldVersion": "755f214134452fb43d9a1ec13b19aa5dae1333ab2fbdc93ebebf8254bae39361",
-  "pairUnionDifference": 0.0,
-  "newOverlap": 0.0,
+  "pairUnionDifference": 0,
+  "newOverlap": 0,
   "stripArea": 84.03931462399169,
   "otherRegions": [],
   "landEdges": 207,
@@ -775,10 +775,17 @@
     "offLandLength": 0,
     "roadCrossings": [],
     "nearestRenderedRiver": {
-      "name": "Indals\u00e4lven",
+      "name": "Indalsälven",
       "distance": 13.489265261303132
     },
     "interpretation": "Generalized physical natural river alignment within an established valley; not exact 1780 surveyed channel or modern reservoir outlines, navigability or crossing restrictions. No connector, lake centerline or canal is added.",
-    "periodContext": "https://resource.sgu.se/produkter/sgurapp/s1613-rapport.pdf"
+    "periodContext": "https://resource.sgu.se/produkter/sgurapp/s1613-rapport.pdf",
+    "seaCrossings": [],
+    "periodMap": {
+      "title": "Geographisk charta öfwer West. Norrlands lähn, 1771, Joh. Törnsten, C. Bergqvist and Fr. Akrel",
+      "source": "https://alvin-portal.org/alvin/imageViewer.jsf?dsId=ATTACHMENT-0001&pid=alvin-record:97060",
+      "publicDomainImage": "https://commons.wikimedia.org/wiki/File:Map_of_%C3%85ngermanland,_Medelpad_and_J%C3%A4mtland,_1771.jpg",
+      "observation": "Visually inspected: Ångerman Elv is labeled and drawn winding through Junsele toward Sollefteå; historical physical river corridor corroborated, not exact digitized historical channel or political boundary."
+    }
   }
 }

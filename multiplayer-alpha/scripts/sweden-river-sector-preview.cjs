@@ -39,7 +39,7 @@ async function run(){
  const fetched=[];page.on('request',r=>{if(r.url().includes('/api/world?version='))fetched.push(r.url());});
  await page.reload({waitUntil:'domcontentloaded'});await page.locator('#lobby').waitFor({state:'hidden'});await page.locator('#territories [data-province="falun"]').waitFor({state:'attached'});
  await verifyMapPair(newPaths);assert.ok(fetched.some(u=>u.endsWith(newVersion)),JSON.stringify(fetched));
- assert.deepEqual(await mapView(),camera);await page.locator('#briefingDismiss').tap();const ink=page.locator('[data-detail-river=+proof.name+]');await ink.waitFor({state:'visible'});assert.equal(await ink.getAttribute('pointer-events'),'none');assert.equal(await ink.getAttribute('d'),proof.riverInk.map((p,i)=>(i?'L':'M')+p.join(',')).join(' '));await page.screenshot({path:path.join(out,'after-'+engine+'.png')});
+ assert.deepEqual(await mapView(),camera);await page.locator('#briefingDismiss').tap();const ink=page.locator(`[data-detail-river="${proof.name}"]`);await ink.waitFor({state:'visible'});assert.equal(await ink.getAttribute('pointer-events'),'none');assert.equal(await ink.getAttribute('d'),proof.riverInk.map((p,i)=>(i?'L':'M')+p.join(',')).join(' '));await page.screenshot({path:path.join(out,'after-'+engine+'.png')});
  await tapProbe(afterId,probe);await page.screenshot({path:path.join(out,'after-touch.png')});
  const own=await page.locator('#territories [data-province="falun"]').evaluate(el=>el.style.fill),enemy=await page.locator('#territories [data-province="stockholm"]').evaluate(el=>el.style.fill);assert.notEqual(own,enemy);
  await req('/api/order',{action:'resume_movement',army:'GB_geo'},'GB');

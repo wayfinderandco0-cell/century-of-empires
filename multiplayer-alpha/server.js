@@ -603,6 +603,26 @@ function aiLandNeeds(nation,observation){
 }
 function aiLandCommandContext(nation,observation,visible){
  const orderedArmies=new Set(),destinations=new Set(Object.values(game.armies).filter(a=>a.nation===nation&&a.status==='marching'&&a.route?.length).map(a=>a.route.at(-1))),byThreat=new Map(observation.threats.map(t=>[t.id,t]));
+ // Remember only recent internal AI redeployments, not private enemy plans.
+ // A reserve should not reinforce and immediately abandon the same quiet
+ // border over and over. Re-evaluate genuine attacks and emergencies normally.
+ const aiOnly=!humanControlsNation(nation),day=Math.floor(game.elapsedDays);
+ const warKey=()=>game.wars.filter(w=>w.includes(nation)).map(w=>w.find(n=>n!==nation)).sort().join('|');
+ const dangerAt=id=>{const nearby=new Set([id,...landTravelNeighbors(id)]),power=new Map();for(const e of observation.hostiles){const pos=e.moving&&e.endpoint?e.endpoint:e.location;if(nearby.has(pos))power.set(pos,(power.get(pos)||0)+e.attack);}return Math.max(0,...power.values());};
+ const reverseBlocked=(a,to,route)=>{
+  if(!aiOnly||game.provinces[a.location]?.controller!==nation||game.provinces[to]?.controller!==nation)return false;
+  const prior=game.aiRedeployments?.[a.id];if(!prior||prior.from!==to||prior.to!==a.location||day-prior.day>3||day<prior.day||prior.wars!==warKey()||prior.mapRevision!==game.mapRevision)return false;
+  // Changed ownership or an actual battle/observed incoming attack supersedes
+  // the short dwell. Retreat from severe visible danger or low morale is
+  // also allowed; the next non-emergency reverse is what the guard catches.
+  if(route.some(id=>game.provinces[id]?.controller!==nation))return false;
+  if(byThreat.get(to)?.direct||byThreat.get(a.location)?.direct||game.battles?.[to]||game.battles?.[a.location]||experienceOf(a)>prior.experience||a.troops<prior.troops*.8||a.morale<45)return false;
+  const current=Object.values(game.armies).filter(u=>u.nation===nation&&u.location===a.location&&['stationed','engaged'].includes(u.status));
+  const defense=current.reduce((n,u)=>n+aiLandDefensePower(u),0),danger=dangerAt(a.location),destinationDanger=dangerAt(to);
+  if(danger>defense*2.2&&destinationDanger<danger*.8)return false;
+  return true;
+ };
+
  const idsFor=msg=>[...new Set([...(Array.isArray(msg.armies)?msg.armies:[]),...(msg.army?[msg.army]:[]),...(msg.action==='retreat_battle'?Object.values(game.armies).filter(a=>a.nation===nation&&a.status==='engaged'&&a.location===msg.province).map(a=>a.id):[])])];
  const isMarch=msg=>['march','march_group','march_sync'].includes(msg.action);
  const canDispatch=msg=>{
@@ -616,6 +636,7 @@ function aiLandCommandContext(nation,observation,visible){
   if(!isMarch(msg))return true;
   const units=ids.map(id=>game.armies[id]),attack=msg.action==='march_sync'||msg.attack===true,to=msg.destination;
   if(!units.length||units.some(a=>!a||a.nation!==nation||a.status!=='stationed'||!aiScopedLandRoute(nation,a.location,to,attack,msg.waypoints)))return false;
+  if(!attack&&units.some(a=>reverseBlocked(a,to,aiScopedLandRoute(nation,a.location,to,false,msg.waypoints))))return false;
   if(msg.action==='march_sync'&&units.some(a=>!landTravelEdge(a.location,to)))return false;
   for(const origin of new Set(units.map(a=>a.location))){
    const current=Object.values(game.armies).filter(a=>a.nation===nation&&a.status==='stationed'&&a.location===origin),leaving=units.filter(a=>a.location===origin);
@@ -624,7 +645,17 @@ function aiLandCommandContext(nation,observation,visible){
    if(!aiDonorAllowed({origin,destination:to,capital:CAPITALS[nation],controlled,departing:leaving.reduce((n,a)=>n+a.troops,0),stationed:current.reduce((n,a)=>n+a.troops,0),threat,attack,targetThreat,retreat}))return false;
   }return true;
  };
- const command=msg=>{const tracked=['march','march_group','march_sync','bombard','embark','engage_army','retreat_battle','join_allied_battle'].includes(msg.action),ids=idsFor(msg);if(tracked&&!canDispatch(msg))return false;try{order({nation,aiPlanner:true},msg);if(tracked)for(const id of ids)orderedArmies.add(id);if(isMarch(msg)||msg.action==='join_allied_battle')for(const id of ids){const dest=game.armies[id]?.route?.at(-1);if(dest)destinations.add(dest);}return true}catch(e){return false}};
+ const command=msg=>{const tracked=['march','march_group','march_sync','bombard','embark','engage_army','retreat_battle','join_allied_battle'].includes(msg.action),ids=idsFor(msg);if(tracked&&!canDispatch(msg))return false;try{
+  const origins=isMarch(msg)?new Map(ids.map(id=>[id,game.armies[id]?.location])):null;
+  order({nation,aiPlanner:true},msg);
+  if(tracked)for(const id of ids)orderedArmies.add(id);
+  if(isMarch(msg)||msg.action==='join_allied_battle')for(const id of ids){
+   const a=game.armies[id],from=origins?.get(id),dest=a?.route?.at(-1);if(dest)destinations.add(dest);
+   if(!aiOnly||!isMarch(msg))continue;
+   if(a&&dest&&msg.attack!==true&&msg.action!=='march_sync'&&game.provinces[from]?.controller===nation&&game.provinces[dest]?.controller===nation&&a.route.every(p=>game.provinces[p]?.controller===nation)){
+    game.aiRedeployments??={};game.aiRedeployments[id]={from,to:dest,day,wars:warKey(),mapRevision:game.mapRevision,troops:a.troops,experience:experienceOf(a)};dirty();
+   }else if(game.aiRedeployments?.[id]){delete game.aiRedeployments[id];dirty();}
+  }return true}catch(e){return false}};
  return {orderedArmies,destinations,canDispatch,command};
 }
 function aiCoordinateDefense(nation,observation,visible,land){
@@ -1099,6 +1130,8 @@ function aiPeaceCooling(a,b,day){return (game.aiPeaceCooldown?.[aiWarKey(a,b)]??
 function aiTurn(day){
  game.peaceOffers??=[];pruneCommercialParcels();
  if(process.env.AI_ENABLED==='0'||!Object.keys(game.players).length)return;
+ for(const [id,m] of Object.entries(game.aiRedeployments||{}))if(!game.armies[id]||day-m.day>3||humanControlsNation(game.armies[id].nation)){delete game.aiRedeployments[id];dirty();}
+
  reviewAiWarStalls(day);
  const human=new Set(Object.values(game.players).filter(p=>isPlayableNation(p.nation)).map(p=>p.nation));
  for(const nation of nations){if(human.has(nation))continue;

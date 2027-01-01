@@ -24,7 +24,7 @@ jobs:
       - name: Preserve qualified terrain and complete player interface
         run: |
           git diff --exit-code 32ea1330388626c120605b4df48d65871b96ed3c HEAD -- data public
-          node --test test/ai-land-strategy.test.js test/ai-campaign-objective.test.js test/ai-muster.test.js test/ai-capital-response.test.js test/ai-coastal-defense.test.js test/ai-offensive-initiative.test.js test/ai-allied-defense.test.js test/group-march-pace.test.js test/marker-stack-selection.test.js test/contextual-command-dock.test.js
+          node --test test/ai-land-strategy.test.js test/ai-campaign-objective.test.js test/ai-muster.test.js test/ai-capital-response.test.js test/ai-coastal-defense.test.js test/ai-offensive-initiative.test.js test/ai-allied-defense.test.js test/ai-redeploy-guard.test.js test/group-march-pace.test.js test/marker-stack-selection.test.js test/contextual-command-dock.test.js
       - name: Install actual mobile browser
         run: |
           npm install --no-save --package-lock=false playwright

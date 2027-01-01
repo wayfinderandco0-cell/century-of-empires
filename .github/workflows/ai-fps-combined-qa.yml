@@ -1,0 +1,62 @@
+name: Combined AI and mobile FPS audit
+on:
+  push:
+    branches: [dot/ai-fps-combined-jan1]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  mobile:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Protect engine, geography, routes and artwork
+        run: |
+          git diff --exit-code d20d8db00eb5c7317e9edb3cd6985d2ec02201fd HEAD -- data public/assets
+          git diff --exit-code 09a8f6f54b513bb8dbf73753299abdba8e06c3e2 HEAD -- server.js ai-land-strategy.cjs
+          git diff --exit-code 2f824d6dc4b831c3afb8e87dd054eb861b5a4e5e HEAD -- public/index.html
+          node --test test/ai-campaign-objective.test.js test/ai-land-strategy.test.js test/mobile-map-gesture.test.js
+          node scripts/combined-gameplay-http-qa.cjs
+          git show d20d8db00eb5c7317e9edb3cd6985d2ec02201fd:multiplayer-alpha/public/index.html > "$RUNNER_TEMP/gesture-baseline.html"
+      - name: Install actual mobile browser
+        run: |
+          npm install --no-save --package-lock=false playwright
+          timeout 720 npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Measure paired viewport gestures and restore map after release
+        env:
+          PERF_ENGINE: ${{ matrix.engine }}
+          BASELINE_HTML: ${{ runner.temp }}/gesture-baseline.html
+        run: |
+          set -o pipefail
+          node scripts/mobile-map-gesture-perf-qa.cjs | tee "$RUNNER_TEMP/gesture-metrics.jsonl"
+      - name: Existing real mobile map usability and command layouts
+        env:
+          MAP_ENGINE: ${{ matrix.engine }}
+          COMMAND_LAYOUT_ENGINE: ${{ matrix.engine }}
+          BANDWIDTH_ENGINE: ${{ matrix.engine }}
+        run: |
+          if [ "$MAP_ENGINE" = webkit ]; then export LOD_ORIENTATION=portrait; else export LOD_ORIENTATION=landscape; fi
+          export LOD_ENGINE="$MAP_ENGINE" VISUAL_QA_OUT="$RUNNER_TEMP/map" DOCK_QA_OUT="$RUNNER_TEMP/dock"
+          node scripts/map-visual-readability-browser-qa.cjs
+          node scripts/contextual-command-dock-browser-qa.cjs
+          BOOT_ENGINE="$MAP_ENGINE" BOOT_QA_OUT="$RUNNER_TEMP/boot" node scripts/campaign-boot-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gesture-${{ matrix.engine }}
+          path: |
+            ${{ runner.temp }}/gesture-metrics.jsonl
+            ${{ runner.temp }}/map
+            ${{ runner.temp }}/dock
+            ${{ runner.temp }}/boot

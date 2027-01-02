@@ -163,6 +163,31 @@
 #commandDeck[data-map-multi] #actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;order:1}
 #commandDeck[data-map-multi] #actions button{min-height:44px;min-width:0;white-space:normal;padding:6px;border:1px solid #8b7960;border-radius:6px;background:#284352;color:#f4ead6}
 #commandDeck[data-map-multi] #actions button:disabled{opacity:.55}
+/* Period command cabinet: scoped presentation only; existing command handlers, eligibility and targets are unchanged. */
+#commandDeck[data-unit-dock]:not(.deckClosed){background:#122a33;border-color:#b29661;box-shadow:inset 0 1px 0 #e7ca8c44;padding:5px 8px;gap:4px}
+#commandDeck[data-unit-dock]>.row:first-child{background:#10252e;border:1px solid #ad905a;border-radius:4px;padding:3px 5px;gap:2px 5px}
+#commandDeck[data-unit-dock] #selectionTitle{color:#f8e1ae;font-size:14px;line-height:1.15}
+#commandDeck[data-unit-dock] #selectionInfo{color:#e8d9ba;font-size:11px;line-height:1.2}
+#commandDeck[data-unit-dock] [data-unit-dock-close]{background:#382e2b;color:#f3ddba;border-color:#a18159;border-radius:4px}
+#commandDeck[data-unit-dock] [data-unit-dock-composition]{gap:3px;padding-top:2px}
+#commandDeck[data-unit-dock] [data-unit-dock-composition] span{background:#203942;color:#f3e6cf;border-color:#a383504d;padding:3px 4px;border-radius:3px}
+#actions[data-unit-dock-grid]{gap:4px}
+#actions[data-unit-dock-grid] [data-unit-quick],#actions[data-unit-dock-grid] > [data-basic-route]{background:#19343e;color:#f6e3bd;border-color:#a48b60;border-radius:4px;min-height:44px;gap:2px;box-shadow:inset 0 1px 0 #ead6a31a}
+#actions[data-unit-dock-grid] [data-unit-quick]::before{font-size:16px;color:#e5c78c}
+#actions[data-unit-dock-grid] [data-unit-quick=move]{background:#25493e;border-color:#92b09c}
+#actions[data-unit-dock-grid] [data-unit-quick=stop]{background:#593c35;border-color:#bd9177}
+#actions[data-unit-dock-grid] [data-unit-quick=more]{background:#1b303a}
+#actions[data-unit-dock-grid] .mapCommandHint{color:#e1cfad;font-size:11px;line-height:1.2}
+#actions[data-unit-dock-grid] [data-map-target-primary].primary,#actions[data-unit-dock-grid] [data-moving-course] > button.primary,#actions[data-unit-dock-grid] [data-docked-course] > button.primary{color:#291d0f;background:linear-gradient(180deg,#f1d48f,#b58a47);border:1px solid #e5c98e;border-radius:4px;font:700 15px/1.15 Georgia,serif;box-shadow:inset 0 0 0 1px #77582d66}
+#actions[data-unit-dock-grid][data-map-target] > [data-moving-course]{gap:3px!important;padding:0!important}
+#actions[data-unit-dock-grid][data-map-target] > [data-moving-course] > small{font-size:12px;line-height:1.25;color:#eadfc8;margin:1px 0!important}
+#actions[data-unit-dock-grid][data-map-target] > [data-moving-course] > button:first-of-type{margin:1px 0!important}
+#actions[data-unit-dock-grid][data-map-target] > [data-moving-course] > [data-map-group-option]{font-size:12px;line-height:1.2;min-height:44px;gap:6px}
+@media (orientation:portrait) and (min-width:361px) and (max-width:700px){
+ #actions[data-unit-dock-grid][data-map-target]{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #actions[data-unit-dock-grid][data-map-target] [data-unit-quick]{grid-column:span 1}
+ #actions[data-unit-dock-grid][data-map-target] [data-unit-quick]::before{display:inline}
+}
 </style></head><body>
 <header><div><h1>Century of Empires</h1><small>1780 · European shared-world alpha</small></div><div class="resources"><span id="hudNation">Spectator</span><span><strong id="hudMoney">—</strong> <span class="cut">treasury</span>◈</span><span id="hudDate">1780-01-01</span><span id="status">Connecting</span></div></header>
 <div id="resourceHud" aria-label="Resource balances"><span id="topFood">🌾 —</span><span id="topIron">⛓ —</span><span id="topTimber">🪵 —</span><span id="topMoney">💰 —</span><button id="notificationBell" type="button" aria-label="Military notifications" style="position:relative;flex:0 0 32px;min-width:32px;height:25px;padding:0;border:0;background:transparent;color:#ef655d;line-height:1"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a2 2 0 0 0-2 2v.3C6 5 5 8 5 12v3l-2 3v1h18v-1l-2-3v-3c0-4-1-7-5-7.7V4a2 2 0 0 0-2-2zm-3 19h6a3 3 0 0 1-6 0z"/></svg><span id="notificationCount" style="position:absolute;top:-3px;right:-2px;background:#b72c32;color:white;font:bold 9px system-ui;border-radius:9px;padding:1px 3px;display:none"></span></button></div><div class="shell"><div class="mapframe" id="frame"><svg id="atlas" viewBox="0 -90 1500 1015" aria-label="European grand-strategy campaign map" role="application"><defs>

@@ -1,0 +1,41 @@
+name: Woodland zoom continuity actual mobile
+on:
+  push:
+    branches: [dot/woodland-composed-jan2]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  mobile:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Install actual browser
+        run: |
+          npm install --no-save --package-lock=false playwright
+          timeout 600 npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Actual #290 versus continuous woodland
+        env:
+          WOODLAND_QA_ENGINE: ${{ matrix.engine }}
+          WOODLAND_QA_OUT: ${{ runner.temp }}/woodland
+        run: node scripts/woodland-zoom-browser-qa.cjs
+      - name: Historical Brandenburg exact art and continuity
+        env:
+          ENGINE: ${{ matrix.engine }}
+          OUT: ${{ runner.temp }}/woodland/brandenburg
+        run: node scripts/brandenburg-woodland-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() }}
+        with:
+          name: woodland-zoom-${{ matrix.engine }}
+          path: ${{ runner.temp }}/woodland

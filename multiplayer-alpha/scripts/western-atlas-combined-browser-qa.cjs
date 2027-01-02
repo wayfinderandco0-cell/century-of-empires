@@ -24,6 +24,8 @@ for(let y=545;y<590;y+=.5)for(let x=310;x<422;x+=.5){
  if(rad>0&&(!cut||rad>cut.rad))cut={x,y,province:o[0],rad};
 }
 assert.ok(edge&&cut&&cut.rad>=3,'stable removed-sea interior and edge click samples');
+const common={x:373,y:571,province:'rouen'};
+assert.ok(!oldWet(common.x,common.y)&&!newWet(common.x,common.y)&&!oldRegions.find(([id])=>id===common.province)[1](common.x,common.y)&&!makeWaterMask(world.regions.find(r=>r.id===common.province).path)(common.x,common.y),'retained land probe belongs to same province');
 const servers=[];let browser;
 async function start(dir,port,label){
  const c=spawn(process.execPath,['server.js'],{cwd:dir,env:{...process.env,PORT:String(port),DAY_SEC:'86400',AI_ENABLED:'0',SAVE_FILE:path.join(out,label+'-campaign.json'),UPSTASH_REDIS_REST_URL:'',UPSTASH_REDIS_REST_TOKEN:''},stdio:'inherit'});servers.push(c);
@@ -47,14 +49,21 @@ async function start(dir,port,label){
   await p.waitForFunction(()=>{const v=document.querySelector('#atlas').viewBox.baseVal;return [...document.querySelectorAll('[data-regional-relief]')].filter(n=>{const x=+n.getAttribute('x'),y=+n.getAttribute('y'),w=+n.getAttribute('width'),h=+n.getAttribute('height');return x<v.x+v.width&&x+w>v.x&&y<v.y+v.height&&y+h>v.y;}).every(n=>!!n.getAttribute('href')&&(!n.hasAttribute('data-optional-relief')||n.hasAttribute('data-relief-loaded')));},null,{timeout:30000});
   if(label==='candidate'){await p.waitForFunction(()=>document.querySelector('[data-western-landscape]')?.hasAttribute('data-relief-loaded'),null,{timeout:30000});assert.equal(requests.length,1);assert.deepEqual(await p.evaluate(()=>window.__landscapeTrace.map(t=>t.gesture)),[false])}else assert.equal(requests.length,0);
   await sleep(650);
-  const info=await p.evaluate(({cut,edge})=>{const a=document.querySelector('#atlas'),box=a.getBoundingClientRect();function probe(q){const pt=new DOMPoint(q.x,q.y).matrixTransform(a.getScreenCTM()),region=document.querySelector('#territories [data-province="'+q.province+'"]'),local=pt.matrixTransform(region.getScreenCTM().inverse()),hit=document.elementFromPoint(pt.x,pt.y);return {hit:hit?.closest('[data-province]')?.dataset.province||null,hitTag:hit?.tagName||null,hitClass:hit?.getAttribute('class')||null,fill:region.isPointInFill(local),stroke:region.isPointInStroke(local),visible:pt.x>box.left&&pt.x<box.right&&pt.y>box.top&&pt.y<box.bottom};}return {view:a.getAttribute('viewBox'),labels:[...document.querySelectorAll('.provinceLabel')].filter(n=>getComputedStyle(n).display!=='none').map(n=>n.dataset.cityId).sort(),territories:[...document.querySelectorAll('#territories [data-province]')].map(n=>[n.dataset.province,n.getAttribute('d'),n.style.fill]),roads:[...document.querySelectorAll('#staticLandRoads [data-atlas-land-key]')].map(n=>[n.dataset.atlasLandKey,n.getAttribute('points')]),ground:document.querySelector('#ground').getAttribute('d'),army:[...document.querySelectorAll('#units [data-army]')].map(n=>n.dataset.army),deep:probe(cut),edge:probe(edge)}},{cut,edge});
+  const info=await p.evaluate(({cut,edge,common})=>{const a=document.querySelector('#atlas'),box=a.getBoundingClientRect();function probe(q){const pt=new DOMPoint(q.x,q.y).matrixTransform(a.getScreenCTM()),region=document.querySelector('#territories [data-province="'+q.province+'"]'),local=pt.matrixTransform(region.getScreenCTM().inverse()),hit=document.elementFromPoint(pt.x,pt.y);return {hit:hit?.closest('[data-province]')?.dataset.province||null,hitTag:hit?.tagName||null,hitClass:hit?.getAttribute('class')||null,fill:region.isPointInFill(local),stroke:region.isPointInStroke(local),visible:pt.x>box.left&&pt.x<box.right&&pt.y>box.top&&pt.y<box.bottom};}return {view:a.getAttribute('viewBox'),labels:[...document.querySelectorAll('.provinceLabel')].filter(n=>getComputedStyle(n).display!=='none').map(n=>n.dataset.cityId).sort(),territories:[...document.querySelectorAll('#territories [data-province]')].map(n=>[n.dataset.province,n.getAttribute('d'),n.style.fill]),roads:[...document.querySelectorAll('#staticLandRoads [data-atlas-land-key]')].map(n=>[n.dataset.atlasLandKey,n.getAttribute('points')]),ground:document.querySelector('#ground').getAttribute('d'),army:[...document.querySelectorAll('#units [data-army]')].map(n=>n.dataset.army),deep:probe(cut),edge:probe(edge),land:probe(common)}},{cut,edge,common});
   await p.screenshot({path:path.join(out,engine+'-'+label+'.png')});
-  console.log(JSON.stringify({label,cut,edge,deep:info.deep,near:info.edge,view:info.view}));
+  console.log(JSON.stringify({label,cut,edge,deep:info.deep,near:info.edge,land:info.land,view:info.view}));
   assert.ok(info.labels.includes('amsterdam'));assert.ok(info.deep.visible&&info.edge.visible);assert.equal(info.deep.fill,label==='baseline');assert.equal(info.edge.fill,label==='baseline');assert.equal(info.deep.hit,label==='baseline'?cut.province:null);
-  if(label==='candidate'&&info.edge.hit===edge.province)assert.ok(info.edge.stroke||info.edge.hitTag!=='path','coast edge hit must be inherited outline or another non-fill label');
+  assert.equal(info.edge.hit,label==='baseline'?edge.province:null,'new sea beside selected coastline must not be a clickable outline');
+  assert.ok(info.land.visible&&info.land.fill);assert.equal(info.land.hit,common.province,'retained inland fill remains clickable');
+  // Actual clickable army marker remains distinct from territory paths.
+  const marker=p.locator('#units [data-army="NL_1"]').first();await marker.waitFor({state:'attached'});
+  const touch=await marker.evaluate(g=>{const r=g.getBoundingClientRect();for(const [fx,fy] of [[.5,.5],[.3,.45],[.7,.45],[.4,.55],[.6,.55],[.2,.65],[.8,.65]]){const x=r.left+r.width*fx,y=r.top+r.height*fy,e=document.elementFromPoint(x,y);if(e?.closest('[data-army]')===g&&!e.closest('[data-commander-hit]'))return {x,y,id:g.dataset.army};}return null;});
+  assert.ok(touch,'actual formation touch point remains selectable');
+  await p.touchscreen.tap(touch.x,touch.y);assert.ok(await p.locator('#commandDeck').isVisible());
+  info.armyTouch=touch.id;
   assert.deepEqual(errs,[]);await ctx.close();return info;
  }
- const a=await run('baseline',oldBase),b=await run('candidate',newBase);assert.equal(a.view,b.view);assert.deepEqual(a.labels,b.labels);assert.deepEqual(a.roads,b.roads);assert.deepEqual(a.army,b.army);
+ const a=await run('baseline',oldBase),b=await run('candidate',newBase);assert.equal(a.view,b.view);assert.deepEqual(a.labels,b.labels);assert.deepEqual(a.roads,b.roads);assert.deepEqual(a.army,b.army);assert.equal(a.armyTouch,b.armyTouch);
  assert.notEqual(a.ground,b.ground);
  assert.deepEqual(a.territories.map(t=>t[0]),b.territories.map(t=>t[0]));
  const changed=a.territories.filter((t,i)=>t[1]!==b.territories[i][1]).map(t=>t[0]).sort();assert.deepEqual(changed,['lille','nantes','rouen']);

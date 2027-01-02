@@ -58,6 +58,9 @@
 #atlas .provinceLabel{fill:#382b1e;stroke:#f0dfb7}
 #atlas #ground{stroke:#435c55;stroke-width:.95}
 #atlas [data-northern-context-land]{stroke:#435c55;stroke-width:.95}
+/* Channel cut-only pilot: retain drawn outlines but hit only actual dry province fill.
+   Limit the change to the three edited coast provinces; markers and command handlers are untouched. */
+#atlas #territories path[data-province="lille"],#atlas #territories path[data-province="rouen"],#atlas #territories path[data-province="nantes"]{pointer-events:visibleFill}
 /* Western atlas material: warm paths and quieter blue-green water without changing any geography. */
 #atlas [data-western-landscape][data-relief-loaded]{opacity:.94}
 #atlas #staticLandRoads [data-atlas-corridor="historical-approximation"]{stroke:#9c7244;stroke-width:1.02;opacity:.86}

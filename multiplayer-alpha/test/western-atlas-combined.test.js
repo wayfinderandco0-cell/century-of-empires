@@ -8,5 +8,5 @@ test('combined historical illustration exactly reverses independently of coast s
  assert.equal(proof.newAssetSha256,m.sha256);assert.equal(proof.oldAssetSha256,prior.sha256);assert.ok(proof.cutPixels>3500);assert.ok(proof.oldArtPixelsOnCut>500);assert.equal(proof.newArtPixelsOnCut,0);assert.equal(proof.preservedBaked,59);
  for(const a of require('../docs/atlas-period-baked.json').assets){assert.equal(sha(read('public'+a.path)),a.sha256);assert.equal(sha(read('public'+a.sourcePath)),a.sourceSha256)}
  assert.equal(sha(read('public'+require('../docs/atlas-brandenburg-woodland.json').path)),proof.preservedBrandenburg);
- const html=read('public/index.html').toString();assert.ok(html.includes(m.path+'?v='+m.sha256.slice(0,16)));assert.ok(!html.includes(prior.path+'?v='+prior.sha256.slice(0,16)));
+ const html=read('public/index.html').toString();assert.ok(html.includes(m.path+'?v='+m.sha256.slice(0,16)));assert.ok(!html.includes(prior.path+'?v='+prior.sha256.slice(0,16)));assert.match(html,/#atlas #territories path\[data-province="lille"\],#atlas #territories path\[data-province="rouen"\],#atlas #territories path\[data-province="nantes"\]\{pointer-events:visibleFill\}/);
 });

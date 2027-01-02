@@ -1,0 +1,43 @@
+name: Merged army actual mobile cohesion
+on:
+  push:
+    branches: [dot/merged-cohesion-jan2]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  mobile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - engine: webkit
+            orientation: portrait
+          - engine: chromium
+            orientation: landscape
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    env:
+      GROUP_ENGINE: ${{ matrix.engine }}
+      LOD_ENGINE: ${{ matrix.engine }}
+      LOD_ORIENTATION: ${{ matrix.orientation }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - run: npm install --no-save --package-lock=false playwright
+      - run: npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Merged and temporary group actual map commands
+        run: |
+          MERGED_COHESION_QA_OUT="$RUNNER_TEMP/proof/merged" node scripts/merged-cohesion-browser-qa.cjs
+          MARCH_REDIRECT_QA_OUT="$RUNNER_TEMP/proof/temporary" node scripts/march-redirect-map-browser-qa.cjs
+          GROUP_QA_OUT="$RUNNER_TEMP/proof/map-group" node scripts/map-command-group-browser-qa.cjs
+          DOCK_QA_OUT="$RUNNER_TEMP/proof/dock" node scripts/contextual-command-dock-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: merged-cohesion-${{ matrix.engine }}
+          path: ${{ runner.temp }}/proof

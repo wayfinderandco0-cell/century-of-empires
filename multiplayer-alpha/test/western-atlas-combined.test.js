@@ -1,6 +1,6 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),{preWesternAtlasCombined,records}=require('./western-atlas-combined-compat.cjs');
-const root=path.join(__dirname,'..'),read=p=>fs.readFileSync(path.join(root,p)),sha=b=>crypto.createHash('sha256').update(b).digest('hex'),m=require('../docs/atlas-western-atlas-combined.json'),prior=require('../docs/atlas-western-cassini-landscape.json'),proof=require('../docs/atlas-western-atlas-combined-mask-proof.json');
+const root=path.join(__dirname,'..'),read=p=>require('./atlas-march-cumulative-compat.cjs').preMarchForAtlas(fs.readFileSync(path.join(root,p)),p),sha=b=>crypto.createHash('sha256').update(b).digest('hex'),m=require('../docs/atlas-western-atlas-combined.json'),prior=require('../docs/atlas-western-cassini-landscape.json'),proof=require('../docs/atlas-western-atlas-combined-mask-proof.json');
 test('combined historical illustration exactly reverses independently of coast source and preserves immutable prior artwork',()=>{
  for(const [name,r] of Object.entries(records)){assert.equal(sha(read(name)),r.after);assert.equal(sha(preWesternAtlasCombined(read(name),name)),r.before);}
  const b=read('public'+m.path),old=read('public'+prior.path);assert.equal(sha(b),m.sha256);assert.equal(sha(old),prior.sha256);assert.equal(b.length,m.bytes);assert.ok(b.length<=200000&&b.length-prior.bytes<1000);

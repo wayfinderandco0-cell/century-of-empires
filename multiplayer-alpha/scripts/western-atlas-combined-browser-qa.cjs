@@ -1,15 +1,15 @@
 'use strict';
-// Two actual isolated game servers. Baseline is exact live #291 runtime/world
+// Two actual isolated game servers. Baseline is exact #292 runtime with prior world
 // restored via byte-checked compatibility inverses, not a mocked DOM.
 const {chromium,webkit}=require('playwright'),{spawn}=require('node:child_process'),fs=require('node:fs'),path=require('node:path'),os=require('node:os'),assert=require('node:assert/strict'),crypto=require('node:crypto');
-const {preWesternLandscape}=require('../test/western-landscape-compat.cjs'),{preChannelWorld}=require('../test/channel-coast-cutonly-compat.cjs'),{makeWaterMask}=require('./generate-atlantic-access-1780.cjs'),m=require('../docs/atlas-western-atlas-combined.json');
+const {preAtlasForMarch}=require('../test/atlas-march-cumulative-compat.cjs'),{preWesternLandscape}=require('../test/western-landscape-compat.cjs'),{preChannelWorld}=require('../test/channel-coast-cutonly-compat.cjs'),{makeWaterMask}=require('./generate-atlantic-access-1780.cjs'),m=require('../docs/atlas-western-atlas-combined.json');
 const root=path.resolve(__dirname,'..'),out=process.env.OUT||fs.mkdtempSync(path.join(os.tmpdir(),'coe-western-combined-')),engine=process.env.ENGINE||'chromium',sleep=ms=>new Promise(r=>setTimeout(r,ms));
 fs.mkdirSync(out,{recursive:true});const baselineRoot=path.join(out,'baseline-runtime');
 fs.mkdirSync(baselineRoot,{recursive:true});for(const name of fs.readdirSync(root)){if(/\.(?:js|cjs)$/.test(name)&&!name.includes('.test.'))fs.copyFileSync(path.join(root,name),path.join(baselineRoot,name));}
 fs.cpSync(path.join(root,'data'),path.join(baselineRoot,'data'),{recursive:true});
 fs.mkdirSync(path.join(baselineRoot,'public'),{recursive:true});fs.symlinkSync(path.join(root,'public/assets'),path.join(baselineRoot,'public/assets'),'dir');
 fs.symlinkSync(path.join(root,'portrait-transfer'),path.join(baselineRoot,'portrait-transfer'),'dir');
-for(const name of ['server.js','public/index.html'])fs.writeFileSync(path.join(baselineRoot,name),preWesternLandscape(fs.readFileSync(path.join(root,name)),name));
+for(const name of ['server.js','public/index.html'])fs.writeFileSync(path.join(baselineRoot,name),preAtlasForMarch(fs.readFileSync(path.join(root,name)),name));
 const world=require('../data/world.json'),priorWorld=preChannelWorld(world);
 fs.writeFileSync(path.join(baselineRoot,'data/world.json'),JSON.stringify(priorWorld,null,2)+'\n');
 const oldWet=makeWaterMask(priorWorld.landPath),newWet=makeWaterMask(world.landPath),oldRegions=priorWorld.regions.filter(q=>['rouen','lille','nantes'].includes(q.id)).map(q=>[q.id,makeWaterMask(q.path)]);

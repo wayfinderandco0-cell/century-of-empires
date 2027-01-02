@@ -1,10 +1,10 @@
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),os=require('node:os'),{spawn}=require('node:child_process'),{once}=require('node:events'),vm=require('node:vm'),{createRequire}=require('node:module');
 const candidate=path.resolve(__dirname,'..'),dir=fs.mkdtempSync(path.join(os.tmpdir(),'coe-combined-transition-')),old=path.join(dir,'baseline-runtime'),save=path.join(dir,'campaign.json'),port=19273,base='http://127.0.0.1:'+port;
-const {preWesternLandscape}=require('../test/western-landscape-compat.cjs'),{preChannelWorld}=require('../test/channel-coast-cutonly-compat.cjs');
+const {preAtlasForMarch}=require('../test/atlas-march-cumulative-compat.cjs'),{preWesternLandscape}=require('../test/western-landscape-compat.cjs'),{preChannelWorld}=require('../test/channel-coast-cutonly-compat.cjs');
 fs.mkdirSync(old,{recursive:true});for(const n of fs.readdirSync(candidate)){if(/\.(?:js|cjs)$/.test(n)&&!n.includes('.test.'))fs.copyFileSync(path.join(candidate,n),path.join(old,n));}
 fs.cpSync(path.join(candidate,'data'),path.join(old,'data'),{recursive:true});fs.mkdirSync(path.join(old,'public'),{recursive:true});fs.symlinkSync(path.join(candidate,'public/assets'),path.join(old,'public/assets'),'dir');fs.symlinkSync(path.join(candidate,'portrait-transfer'),path.join(old,'portrait-transfer'),'dir');
-for(const n of ['server.js','public/index.html'])fs.writeFileSync(path.join(old,n),preWesternLandscape(fs.readFileSync(path.join(candidate,n)),n));
+for(const n of ['server.js','public/index.html'])fs.writeFileSync(path.join(old,n),preAtlasForMarch(fs.readFileSync(path.join(candidate,n)),n));
 fs.writeFileSync(path.join(old,'data/world.json'),JSON.stringify(preChannelWorld(require('../data/world.json')),null,2)+'\n');
 const out=process.env.OUT||path.join(candidate,'proof');fs.mkdirSync(out,{recursive:true});
 

@@ -24,16 +24,26 @@ jobs:
         run: |
           npm install --no-save --package-lock=false playwright
           timeout 600 npx playwright install --with-deps ${{ matrix.engine }}
-      - name: Actual #291 versus combined Channel atlas
+      - name: Actual #292 versus combined Channel atlas
         env:
           ENGINE: ${{ matrix.engine }}
           OUT: ${{ runner.temp }}/western
         run: node scripts/western-atlas-combined-browser-qa.cjs
+      - name: Existing verified march redirect touch scenarios on cumulative atlas
+        env:
+          GROUP_ENGINE: ${{ matrix.engine }}
+          MARCH_REDIRECT_QA_OUT: ${{ runner.temp }}/march-redirect
+        run: node scripts/march-redirect-map-browser-qa.cjs
       - uses: actions/upload-artifact@v4
         if: ${{ always() }}
         with:
           name: western-atlas-combined-${{ matrix.engine }}
           path: ${{ runner.temp }}/western/*.png
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() }}
+        with:
+          name: western-atlas-march-redirect-${{ matrix.engine }}
+          path: ${{ runner.temp }}/march-redirect
   continuity:
     runs-on: ubuntu-24.04
     timeout-minutes: 10

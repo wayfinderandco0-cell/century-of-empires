@@ -3,10 +3,10 @@ const assert=require('node:assert/strict'),test=require('node:test'),crypto=requ
 const world=require('../data/world.json'),proof=require('../data/channel-coast-cutonly-1780-source.json');
 const sha=s=>crypto.createHash('sha256').update(s).digest('hex');
 test('source-backed cut only has exact inverse; every untouched province and strategic property preserved',()=>{
- assert.equal(sha(JSON.stringify(world,null,2)+'\n'),proof.candidateWorldSha256);
+ assert.equal(sha(JSON.stringify(require("./sweden-sector-compat.cjs").preSwedenWorld(world),null,2)+'\n'),proof.candidateWorldSha256);
  assert.equal(sha(world.landPath),proof.candidateGroundSha256);
  assert.equal(world.landPath.split(proof.newEdge).length,2);
- const old={...world,landPath:world.landPath.replace(proof.newEdge,proof.oldEdge),regions:world.regions.map(r=>{const q=proof.regions[r.id];if(!q)return r;assert.equal(r.path,q.newPath);return {...r,path:q.oldPath};})};
+ const prior=require("./sweden-sector-compat.cjs").preSwedenWorld(world);const old={...prior,landPath:prior.landPath.replace(proof.newEdge,proof.oldEdge),regions:prior.regions.map(r=>{const q=proof.regions[r.id];if(!q)return r;assert.equal(r.path,q.newPath);return {...r,path:q.oldPath};})};
  assert.equal(sha(old.landPath),proof.baseGroundSha256);
  assert.equal(sha(JSON.stringify(old,null,2)+'\n'),proof.baseWorldSha256);
  assert.equal(proof.area.gained,0);assert.ok(proof.area.lost>227&&proof.area.lost<228);

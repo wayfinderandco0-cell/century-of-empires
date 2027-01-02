@@ -18,7 +18,7 @@ async function run(){
  await start();const owner=(await req('/api/join',{nation:'AT',name:'Austria direct redirect QA'})).token;await stop();
  const g=JSON.parse(fs.readFileSync(save,'utf8'));g.wars=[['AT','PR']];g.alliances=[];g.treaties=[];for(const [id,a] of Object.entries(g.armies))if(['AT','PR'].includes(a.nation))delete g.armies[id];g.provinces.pilsen.controller='PR';
  const unit=(id,location,troops,nation='AT')=>({id,nation,location,unitType:'infantry',unitLevel:1,troops,morale:100,status:'stationed',route:[],arriveAt:0,departAt:0,origin:null});
- const now=Date.now(),moving=(a,groupId)=>({...a,status:'marching',route:['innsbruck'],origin:'salzburg',departAt:now-150000,arriveAt:now+150000,pausedAt:now,...(groupId?{groupId,combinedArmy:true}:{})});
+ const now=Date.now(),moving=(a,groupId)=>({...a,status:'marching',route:['innsbruck'],origin:'salzburg',departAt:now-150000,arriveAt:now+150000,pausedAt:now,...(groupId?{groupId}:{})});
  for(const a of [moving(unit('AT_QA_32','salzburg',32),'fixture_pair'),moving(unit('AT_QA_12','salzburg',12),'fixture_pair'),unit('AT_QA_VIENNA','vienna',8),{...unit('AT_QA_VIENNA_TWO','vienna',6),detached:true},unit('PR_QA_PILSEN','pilsen',8,'PR')])g.armies[a.id]=a;
  fs.writeFileSync(save,JSON.stringify(g));await start();const engineName=process.env.GROUP_ENGINE||'webkit',engine=engineName==='chromium'?chromium:webkit,viewport=engineName==='chromium'?{width:844,height:390}:{width:390,height:844};browser=await engine.launch({headless:true});
  const ctx=await browser.newContext({viewport,isMobile:true,hasTouch:true,deviceScaleFactor:2});await ctx.addInitScript(t=>localStorage.setItem('coe_alpha_token',t),owner);

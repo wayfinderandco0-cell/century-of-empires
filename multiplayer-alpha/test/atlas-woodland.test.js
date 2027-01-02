@@ -2,7 +2,7 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),zlib=require('node:zlib'),vm=require('node:vm');
 const {preWoodlandArt,before,after}=require('./atlas-woodland-compat.cjs'),{makeWaterMask}=require('../scripts/generate-atlantic-access-1780.cjs'),{applyLandTravelGeography,landAccessPoint}=require('../land-travel-geography.cjs');
 const root=path.join(__dirname,'..'),read=f=>fs.readFileSync(path.join(root,f)),sha=b=>crypto.createHash('sha256').update(b).digest('hex'),html=require('./domestic-fastest-compat.cjs').preDomesticFastest(read('public/index.html'),'public/index.html'),proof=require('../docs/atlas-woodland-engraving.json');
-const world=require('../data/world.json'),atlas=require('../data/route-atlas-1780.json'),terrain=require('../data/terrain-land-routes-1780.json');
+const world=require("./sweden-sector-compat.cjs").preSwedenWorld(require("../data/world.json")),atlas=require("./sweden-sector-compat.cjs").preSwedenAtlas(require("../data/route-atlas-1780.json")),terrain=require('../data/terrain-land-routes-1780.json');
 const seeds=JSON.parse(html.toString().match(/const atlasWoodlandSeeds=(\[\[.*?\]\]);/)[1]);
 test('woodland illustration changes only renderer, preserves exact #283 map, engine, Gazette, route and relief sources',()=>{
  const base=preWoodlandArt(html);assert.equal(sha(base),before);assert.equal(sha(html),after);

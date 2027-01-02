@@ -1,0 +1,78 @@
+name: Rebased Swedish natural atlas actual mobile
+on:
+  push:
+    branches: [dot/sweden-sector-rebase-jan2]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  mobile:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - engine: chromium
+            orientation: landscape
+          - engine: webkit
+            orientation: portrait
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Install actual browser
+        run: |
+          npm install --no-save --package-lock=false playwright
+          timeout 600 npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Actual #293 before and rebased Sweden after with saved march
+        env:
+          DON_ENGINE: ${{ matrix.engine }}
+          DON_ORIENTATION: ${{ matrix.orientation }}
+          DON_SECTOR_QA_OUT: ${{ runner.temp }}/sweden
+        run: |
+          node scripts/sweden-river-sector-preview.cjs
+          git diff --exit-code -- data/world.json data/route-atlas-1780.json
+      - name: Existing actual march redirect remains usable
+        env:
+          GROUP_ENGINE: ${{ matrix.engine }}
+          MARCH_REDIRECT_QA_OUT: ${{ runner.temp }}/march
+        run: node scripts/march-redirect-map-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() }}
+        with:
+          name: sweden-${{ matrix.engine }}
+          path: ${{ runner.temp }}/sweden
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() }}
+        with:
+          name: sweden-march-${{ matrix.engine }}
+          path: ${{ runner.temp }}/march
+  continuity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: Verify all geometry and route paths
+        run: |
+          python -m pip install shapely
+          python scripts/sweden-sector-geometry.py
+      - name: Actual route and fleet restart continuity
+        env:
+          OUT: ${{ runner.temp }}/sweden-continuity
+        run: node scripts/sweden-sector-restart-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() }}
+        with:
+          name: sweden-continuity
+          path: ${{ runner.temp }}/sweden-continuity

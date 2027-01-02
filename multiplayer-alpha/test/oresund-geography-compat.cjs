@@ -4,6 +4,7 @@
 const assert=require('node:assert/strict'),crypto=require('node:crypto'),proof=require('../data/oresund-geography-1780-source.json');
 const blob=b=>crypto.createHash('sha1').update(Buffer.concat([Buffer.from('blob '+b.length+'\0'),b])).digest('hex'),bytes=o=>Buffer.from(JSON.stringify(o,null,2)+'\n');
 function priorData(name,o){if(name==="terrain-land-routes-1780")o=require("./prussian-baltic-coast-compat.cjs").prePrussianTerrain(o);
+ if(name==="route-atlas-1780")o=require("./sweden-sector-compat.cjs").preSwedenAtlas(o);
  o=require('./norway-geography-compat.cjs').preNorway(name,o);
  const h=proof.blob[name];if(!h)return o;
  const actual=blob(bytes(o));if(actual===h.old)return o;

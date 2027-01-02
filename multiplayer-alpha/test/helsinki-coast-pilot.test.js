@@ -15,7 +15,7 @@ const bbox=bounds(newDelta.flat());
 function intersects(a,b,c,d){if(!overlap(bounds([a,b]),bounds([c,d])))return false;return cross(a,b,c)*cross(a,b,d)<=0&&cross(c,d,a)*cross(c,d,b)<=0;}
 function clear(pts,key){for(const p of pts)assert.ok(!newDelta.some(r=>winding(r,p)),key+' within new land');for(let i=1;i<pts.length;i++){const x=pts[i-1],y=pts[i];if(!overlap(bbox,bounds([x,y])))continue;for(const r of newDelta)for(let j=0,k=r.length-1;j<r.length;k=j++)assert.ok(!intersects(x,y,r[k],r[j]),key+' crosses new shoreline');}}
 test('Helsinki narrow shared island and coast patch reverses to the exact qualified world and atlas',()=>{
- const historical=require('./channel-coast-cutonly-compat.cjs').preChannelWorld(w);assert.equal(blob(historical),proof.candidateWorldBlob);assert.equal(blob(a),proof.candidateAtlasBlob);
+ const historical=require('./channel-coast-cutonly-compat.cjs').preChannelWorld(w);assert.equal(blob(historical),proof.candidateWorldBlob);assert.equal(blob(require("./sweden-sector-compat.cjs").preSwedenAtlas(a)),proof.candidateAtlasBlob);
  const old=preHelsinkiWorld(w),oldA=preHelsinkiAtlas(a);assert.equal(blob(old),proof.baseWorldBlob);assert.equal(blob(oldA),proof.baseAtlasBlob);
  assert.equal(w.regions.length,122);assert.deepEqual(w.regions.map(({path,...r})=>r),old.regions.map(({path,...r})=>r));
  assert.equal(w.regions.find(r=>r.id==='helsinki').owner,'SW');assert.equal(hash(historical.landPath),proof.ground.afterSha256);assert.equal(proof.region.newEdge,proof.ground.newEdge);assert.equal(proof.region.islandRings,proof.ground.islandRings);

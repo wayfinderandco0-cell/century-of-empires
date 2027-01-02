@@ -1,0 +1,18 @@
+{
+  "x": 238,
+  "y": 462,
+  "width": 350,
+  "height": 204,
+  "scale": 4,
+  "source": "naturalEarth2",
+  "sourceSha256": "7ff6fd2311a0d0eab847dbae20aa0fab5523fbe14acb0695d828d7117dca34d2",
+  "groveSourceSha256": "0a94d9e27dfac524b20460fc752ab1a39639c9a95140d5c2bde35ea05d16664d",
+  "nature": "Schematic interpretation of pinned generalized relief; not surveyed 1780 forest or property extent",
+  "path": "/assets/map/period-baked-western-landscape-1780.webp",
+  "sha256": "defdd06255db272b74410dfac9bd4d90474f96818c16ba1a938d07abff8d2cbf",
+  "bytes": 175698,
+  "centers": 518,
+  "alphaPixels": 668299,
+  "dryPixels": 828546,
+  "maxOpacity": 255
+}

@@ -1,0 +1,62 @@
+name: Western atlas combined actual mobile
+on:
+  push:
+    branches: [dot/western-atlas-combined-jan2]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  mobile:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Install actual browser
+        run: |
+          npm install --no-save --package-lock=false playwright
+          timeout 600 npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Actual #291 versus combined Channel atlas
+        env:
+          ENGINE: ${{ matrix.engine }}
+          OUT: ${{ runner.temp }}/western
+        run: node scripts/western-atlas-combined-browser-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() }}
+        with:
+          name: western-atlas-combined-${{ matrix.engine }}
+          path: ${{ runner.temp }}/western/*.png
+  continuity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: multiplayer-alpha
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: Verify decoded current dry-land art
+        run: |
+          python -m pip install Pillow numpy
+          python scripts/verify-western-atlas-combined.py
+          git diff --exit-code -- docs/atlas-western-atlas-combined-mask-proof.json
+      - name: Actual campaign continuity across coast version
+        env:
+          OUT: ${{ runner.temp }}/western-continuity
+        run: node scripts/western-atlas-combined-restart-qa.cjs
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() }}
+        with:
+          name: western-atlas-combined-continuity
+          path: ${{ runner.temp }}/western-continuity/combined-save-http-proof.json

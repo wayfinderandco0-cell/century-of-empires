@@ -2740,6 +2740,27 @@ const server=http.createServer(async(req,res)=>{
    res.writeHead(200,{'content-type':'image/webp','content-length':data.length,'cache-control':cache,etag,'x-content-type-options':'nosniff'});res.end(req.method==='HEAD'?undefined:data);
   }catch(e){respond(res,404,{error:'Map grove unavailable'})}return;
  }
+ // Combined Channel-coast dry-mask Cassini illustration, separately versioned.
+ if(['GET','HEAD'].includes(req.method)&&p==='/assets/map/period-baked-western-cassini-channel-landscape-1780.webp'){
+  const digest='6fc5150be8094c276ee9a68ad88349b5a113df907fbbbcc038f79f90032820e4';
+  try{const data=fs.readFileSync(path.join(__dirname,'public',p.slice(1))),etag='"'+digest+'"',cache=url.searchParams.get('v')===digest.slice(0,16)?'public,max-age=31536000,immutable':'no-cache';if(req.headers['if-none-match']===etag){res.writeHead(304,{'etag':etag,'cache-control':cache});res.end();return;}
+   res.writeHead(200,{'content-type':'image/webp','content-length':data.length,'cache-control':cache,etag,'x-content-type-options':'nosniff'});res.end(req.method==='HEAD'?undefined:data);
+  }catch(e){respond(res,404,{error:'Combined landscape unavailable'})}return;
+ }
+ // Cassini-survey-informed alternative western landscape ornament.
+ if(['GET','HEAD'].includes(req.method)&&p==='/assets/map/period-baked-western-cassini-landscape-1780.webp'){
+  const digest='ec9c54ee7ffe4c89bf06cfc5023c31a0f4f1518d3862a1598268c66f4b3043a0';
+  try{const data=fs.readFileSync(path.join(__dirname,'public',p.slice(1))),etag='"'+digest+'"',cache=url.searchParams.get('v')===digest.slice(0,16)?'public,max-age=31536000,immutable':'no-cache';if(req.headers['if-none-match']===etag){res.writeHead(304,{'etag':etag,'cache-control':cache});res.end();return;}
+   res.writeHead(200,{'content-type':'image/webp','content-length':data.length,'cache-control':cache,etag,'x-content-type-options':'nosniff'});res.end(req.method==='HEAD'?undefined:data);
+  }catch(e){respond(res,404,{error:'Cassini landscape unavailable'})}return;
+ }
+ // Additional western landscape ornament. Content-versioned and locally served.
+ if(['GET','HEAD'].includes(req.method)&&p==='/assets/map/period-baked-western-landscape-1780.webp'){
+  const digest='defdd06255db272b74410dfac9bd4d90474f96818c16ba1a938d07abff8d2cbf';
+  try{const data=fs.readFileSync(path.join(__dirname,'public',p.slice(1))),etag='"'+digest+'"',cache=url.searchParams.get('v')===digest.slice(0,16)?'public,max-age=31536000,immutable':'no-cache';if(req.headers['if-none-match']===etag){res.writeHead(304,{'etag':etag,'cache-control':cache});res.end();return;}
+   res.writeHead(200,{'content-type':'image/webp','content-length':data.length,'cache-control':cache,etag,'x-content-type-options':'nosniff'});res.end(req.method==='HEAD'?undefined:data);
+  }catch(e){respond(res,404,{error:'Western landscape unavailable'})}return;
+ }
  // Historical Brandenburg woodland: independent source-derived, content-versioned graphic.
  if(['GET','HEAD'].includes(req.method)&&p==='/assets/map/period-baked-brandenburg-woodland-1780.webp'){
   const digest='616087dd8c1372adb48a4a5068b292d3f88402a2949d1078a51768340792c257';

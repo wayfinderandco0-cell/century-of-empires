@@ -28,3 +28,14 @@ test('grouped ships change course atomically and retain transport cargo, convoy 
 
 test('explicit naval recall from a stopped ship returns immediately along the same sea leg without teleport',()=>{const f=fixture(),{ship,from,to,user}=naval(f,.37),q=f.q;q.order(user,{action:'pause_movement',fleet:ship.id});const p=q.fleetPosition(ship,f.now());f.setClock(f.now()+1300);q.order(user,{action:'naval_recall',fleet:ship.id});same(p,q.fleetPosition(ship,f.now()));assert.equal(ship.location,to);assert.equal(ship.route[0],from);assert.equal(ship.pausedAt,undefined);assert.ok(ship.arriveAt>f.now());f.setClock(ship.arriveAt+1);q.step(f.now());assert.equal(q.game.fleets.ship.location,from);assert.equal(q.game.fleets.ship.route.length,0);});
 test('explicit army recall from a stopped march returns along the current road and starts immediately',()=>{const f=fixture(),{a,from,to,user}=land(f,.42),q=f.q;q.order(user,{action:'pause_movement',army:a.id});const p=q.armyPosition(a,f.now());f.setClock(f.now()+1600);q.order(user,{action:'recall',army:a.id});same(p,q.armyPosition(a,f.now()));assert.equal(a.route[0],from);assert.equal(a.location,to);assert.equal(a.pausedAt,undefined);f.setClock(a.arriveAt+1);q.step(f.now());assert.equal(a.location,from);assert.equal(a.status,'stationed');});
+
+test('Austrian moving and paused independent units can redirect to existing-war province, never neutral by implicit consent',()=>{
+ for(const paused of [false,true]){
+ const f=fixture(),q=f.q,g=q.game,from='salzburg',next='innsbruck',dest='pilsen',user={nation:'AT'};
+ assert.ok(q.landTravelNeighbors(from).includes(next));g.provinces[dest].controller='PR';g.wars=[['AT','PR']];const a={id:'a',nation:'AT',location:from,status:'stationed',troops:32,morale:80,unitType:'infantry',unitLevel:1,route:[next]},b={...a,id:'b',troops:12};g.armies={a,b};q.startLeg(a,f.now());q.startLeg(b,f.now());f.setClock(a.departAt+(a.arriveAt-a.departAt)*.35);if(paused){q.order(user,{action:'pause_movement',army:'a'});q.order(user,{action:'pause_movement',army:'b'});}
+ const position=q.armyPosition(a,f.now()),other=JSON.stringify(b),old=JSON.stringify(a);
+ assert.throws(()=>q.order(user,{action:'redirect',army:'a',destination:dest,direction:'reverse'}),/permitted territory/);assert.equal(JSON.stringify(a),old);
+ q.order(user,{action:'redirect',army:'a',destination:dest,direction:'reverse',attack:true,startMovement:true});
+ same(position,q.armyPosition(a,f.now()));assert.equal(a.route.at(-1),dest);assert.equal(a.attackAuthorized,true);assert.equal(a.pausedAt,undefined);assert.equal(JSON.stringify(b),other);assert.deepEqual(JSON.parse(JSON.stringify(g.wars)),[['AT','PR']]);const snap=JSON.stringify(a);g.wars=[];assert.throws(()=>q.order(user,{action:'redirect',army:'a',destination:dest,direction:'forward',attack:true}),/permitted territory/);assert.equal(JSON.stringify(a),snap);
+ }
+});

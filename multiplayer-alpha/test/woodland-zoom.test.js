@@ -7,11 +7,13 @@ test('woodland overview source is one bounded baked asset; exact inverse to #290
  assert.ok(data.length<50000);assert.equal(data.toString('ascii',0,4),'RIFF');assert.equal(data.toString('ascii',8,12),'WEBP');
  assert.match(html.toString(),/if\(!visible\|\|mapGestureActive\|\|!state\?\.player\)return/);
  assert.match(html.toString(),/function syncWoodlandContinuity\(\)/);
- assert.match(html.toString(),/const ready=!mapGestureActive&&atlasWoodlandVisible\(\)/);
+ assert.match(html.toString(),/if\(!mapGestureActive&&atlasWoodlandVisible\(\)\)/);
+ assert.match(html.toString(),/if\(scale!==null&&woodlandGestureScale===scale\)return;/);
+ assert.equal(crypto.createHash('sha256').update(require('./woodland-zoom-v2-compat.cjs').preWoodlandV2(html)).digest('hex'),require('./woodland-zoom-v2-compat.cjs').record.before);
  assert.match(html.toString(),/Brandenburg woods: Landesbetrieb Forst Brandenburg,.*DL-DE BY 2\.0.*data modified/);
 });
 test('continuity camera state matrix: no blank in the covered closer views, no request initiation',()=>{
- const vm=require('node:vm'),s=html.toString(),code=s.slice(s.indexOf('function syncWoodlandContinuity(){'),s.indexOf('function syncAtlasWoodland(){'));
+ const vm=require('node:vm'),s=html.toString(),code=s.slice(s.indexOf('let woodlandGestureScale=null;'),s.indexOf('function syncAtlasWoodland(){'));
  const low={style:{opacity:'0'}},detail={style:{opacity:'1'},children:[{getAttribute:k=>({x:500,y:185,width:250,height:185})[k],hasAttribute:()=>true}]};
  const historic={style:{opacity:'1'},children:[{getAttribute:k=>({x:610,y:487,width:96,height:69})[k],hasAttribute:()=>true}]};
  const ctx={cam:{x:550,y:250,w:160,h:350},mapGestureActive:false,atlasWoodlandVisible(){return ctx.cam.w<=250&&ctx.cam.h<=440;},$:id=>id==='atlasWoodlandOverview'?low:id==='atlasHistoricalWoodland'?historic:detail};

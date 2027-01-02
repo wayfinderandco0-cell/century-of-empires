@@ -18,6 +18,9 @@ assert hashlib.sha256(p.read_bytes()).hexdigest()==historic['sha256']
 tile=Image.open(p).convert('RGBA').resize((historic['width']*4,historic['height']*4),Image.Resampling.LANCZOS)
 a.alpha_composite(tile,(historic['x']*4,historic['y']*4))
 b=a.resize((750,462),Image.Resampling.LANCZOS)
+# Crop only fully transparent exterior; retain exact effective samples per map unit.
+assert b.getchannel('A').getbbox()[0]>=250 and b.getchannel('A').getbbox()[3]<=400
+b=b.crop((250,0,750,400))
 out=io.BytesIO()
 b.save(out,format='WEBP',quality=60,alpha_quality=65,method=6)
 data=out.getvalue()

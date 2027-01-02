@@ -1,6 +1,6 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),{preBakedPigments,before,after,server:serverProof}=require('./atlas-period-baked-compat.cjs');
-const root=path.join(__dirname,'..'),read=f=>fs.readFileSync(path.join(root,f)),sha=b=>crypto.createHash('sha256').update(b).digest('hex'),m=require('../docs/atlas-period-baked.json'),html=read('public/index.html'),server=require('./ai-home-foothold-compat.cjs').preHomeFoothold(read('server.js'),'server.js');
+const root=path.join(__dirname,'..'),read=f=>fs.readFileSync(path.join(root,f)),sha=b=>crypto.createHash('sha256').update(b).digest('hex'),m=require('../docs/atlas-period-baked.json'),html=require('./brandenburg-woodland-compat.cjs').preBrandenburg(read('public/index.html')),server=require('./ai-home-foothold-compat.cjs').preHomeFoothold(read('server.js'),'server.js');
 test('exact baked source reverses to V6 visual renderer and V4 asset-only server; no runtime pigment filters',()=>{
  assert.equal(sha(html),after);assert.equal(sha(preBakedPigments(html)),before);
  assert.equal(sha(server),serverProof.after);assert.equal(sha(preBakedPigments(server,'server.js')),serverProof.before);

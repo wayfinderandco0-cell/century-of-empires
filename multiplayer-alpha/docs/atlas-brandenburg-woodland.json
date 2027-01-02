@@ -1,0 +1,22 @@
+{
+  "source": "Landesbetrieb Forst Brandenburg, Schmettausche Karte (1767\u20131787)",
+  "license": "DL-DE BY 2.0",
+  "sourceSha256": "a5783caa0cb052c995a39e4f78ba897719fe8552f7839681c157833e271f87bb",
+  "legendSha256": "204762e5853e1c85ddf6744cbf6a575b000e2d62c29855cb247ae3fb7c0ce4f9",
+  "bbox": [
+    11.227334,
+    51.310826,
+    14.753283,
+    53.566658
+  ],
+  "x": 610,
+  "y": 487,
+  "width": 96,
+  "height": 69,
+  "samples": 6,
+  "centers": 216,
+  "alphaPixels": 21122,
+  "path": "/assets/map/period-baked-brandenburg-woodland-1780.webp",
+  "sha256": "616087dd8c1372adb48a4a5068b292d3f88402a2949d1078a51768340792c257",
+  "bytes": 25490
+}

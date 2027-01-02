@@ -5,6 +5,7 @@ const server={before:"9a1ca5bd72d4ecbf2fca423073e3fffaf4e29f31fa8eadc842ff928bd4
 const hash=s=>crypto.createHash('sha256').update(s).digest('hex');
 const composed={before:"83058aeb6c1f97d841977465b6bb7cb72fdfc95c43821e9b259debbbf09ad89f",after:"630395ed613fef4c533433a0d7a4b5d8d0f35ea9a7b20af047483c879ef8e75d",patches:server.patches};
 function preBakedPigments(input,name='public/index.html'){
+ input=require('./brandenburg-woodland-compat.cjs').preBrandenburg(input,name);
  const raw=input.toString(),rec=name==='public/index.html'&&raw.includes('const periodBakedDigests=')?{before,after,patches}:name==='server.js'&&raw.includes('// Content-versioned baked period atlas pigments')?(hash(raw)===composed.after?composed:server):null;if(!rec)return input;
  assert.equal(hash(raw),rec.after,'exact baked period pigment trial');let s=raw;
  for(const [next,old] of rec.patches){assert.equal(s.split(next).length,2);s=s.replace(next,old);}

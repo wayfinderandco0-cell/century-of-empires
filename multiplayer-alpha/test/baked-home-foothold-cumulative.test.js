@@ -3,7 +3,7 @@ const test=require('node:test'),assert=require('node:assert/strict'),fs=require(
 const {preCanopy}=require('./atlas-canopy-compat.cjs'),{preBakedPigments,after:visualHtml,server:visualServer}=require('./atlas-period-baked-compat.cjs'),{preHomeFoothold,record:ai}=require('./ai-home-foothold-compat.cjs');
 const root=path.resolve(__dirname,'..'),sha=buf=>crypto.createHash('sha256').update(buf).digest('hex');
 test('combined exact V7 and #288 independently project to both qualified standalones and common #286 in either order',()=>{
- const server=fs.readFileSync(path.join(root,'server.js')),html=fs.readFileSync(path.join(root,'public/index.html'));
+ const {preBrandenburg}=require('./brandenburg-woodland-compat.cjs');const server=preBrandenburg(fs.readFileSync(path.join(root,'server.js')),'server.js'),html=preBrandenburg(fs.readFileSync(path.join(root,'public/index.html')));
  assert.equal(sha(server),'630395ed613fef4c533433a0d7a4b5d8d0f35ea9a7b20af047483c879ef8e75d');
  assert.equal(sha(html),visualHtml,'exact qualified V7 baked atlas client');
  const visual=preHomeFoothold(server,'server.js'),military=preCanopy(server,'server.js');

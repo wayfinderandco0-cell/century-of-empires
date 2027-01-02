@@ -13,11 +13,17 @@ for(const name of ['server.js','public/index.html'])fs.writeFileSync(path.join(b
 const world=require('../data/world.json'),priorWorld=preChannelWorld(world);
 fs.writeFileSync(path.join(baselineRoot,'data/world.json'),JSON.stringify(priorWorld,null,2)+'\n');
 const oldWet=makeWaterMask(priorWorld.landPath),newWet=makeWaterMask(world.landPath),oldRegions=priorWorld.regions.filter(q=>['rouen','lille','nantes'].includes(q.id)).map(q=>[q.id,makeWaterMask(q.path)]);
-let cut=null;for(let y=545;y<590&&!cut;y+=.5)for(let x=310;x<422&&!cut;x+=.5){
+// Test both an edge-adjacent sample and the largest stable removed-water interior.
+// The inherited SVG stroke remains a touch affordance; check actual fill shape at
+// the edge, but require real pointer hit transparency across the deep water sample.
+let edge=null,cut=null;
+for(let y=545;y<590;y+=.5)for(let x=310;x<422;x+=.5){
  const o=oldRegions.find(([id,fn])=>!fn(x,y));if(!o||oldWet(x,y)||!newWet(x,y))continue;
- if([[.5,0],[-.5,0],[0,.5],[0,-.5]].every(([dx,dy])=>!oldWet(x+dx,y+dy)&&newWet(x+dx,y+dy)&&!o[1](x+dx,y+dy)))cut={x,y,province:o[0]};
+ let rad=0;for(let d=.5;d<=4;d+=.5){if(!Array.from({length:16},(_,i)=>[Math.cos(i*Math.PI/8)*d,Math.sin(i*Math.PI/8)*d]).every(([dx,dy])=>!oldWet(x+dx,y+dy)&&newWet(x+dx,y+dy)&&!o[1](x+dx,y+dy)))break;rad=d;}
+ if(rad>0&&!edge)edge={x,y,province:o[0],rad};
+ if(rad>0&&(!cut||rad>cut.rad))cut={x,y,province:o[0],rad};
 }
-assert.ok(cut,'stable interior removed-sea click sample');
+assert.ok(edge&&cut&&cut.rad>=3,'stable removed-sea interior and edge click samples');
 const servers=[];let browser;
 async function start(dir,port,label){
  const c=spawn(process.execPath,['server.js'],{cwd:dir,env:{...process.env,PORT:String(port),DAY_SEC:'86400',AI_ENABLED:'0',SAVE_FILE:path.join(out,label+'-campaign.json'),UPSTASH_REDIS_REST_URL:'',UPSTASH_REDIS_REST_TOKEN:''},stdio:'inherit'});servers.push(c);
@@ -41,13 +47,17 @@ async function start(dir,port,label){
   await p.waitForFunction(()=>{const v=document.querySelector('#atlas').viewBox.baseVal;return [...document.querySelectorAll('[data-regional-relief]')].filter(n=>{const x=+n.getAttribute('x'),y=+n.getAttribute('y'),w=+n.getAttribute('width'),h=+n.getAttribute('height');return x<v.x+v.width&&x+w>v.x&&y<v.y+v.height&&y+h>v.y;}).every(n=>!!n.getAttribute('href')&&(!n.hasAttribute('data-optional-relief')||n.hasAttribute('data-relief-loaded')));},null,{timeout:30000});
   if(label==='candidate'){await p.waitForFunction(()=>document.querySelector('[data-western-landscape]')?.hasAttribute('data-relief-loaded'),null,{timeout:30000});assert.equal(requests.length,1);assert.deepEqual(await p.evaluate(()=>window.__landscapeTrace.map(t=>t.gesture)),[false])}else assert.equal(requests.length,0);
   await sleep(650);
-  const info=await p.evaluate(cut=>{const a=document.querySelector('#atlas'),pt=new DOMPoint(cut.x,cut.y).matrixTransform(a.getScreenCTM()),box=a.getBoundingClientRect();return {view:a.getAttribute('viewBox'),labels:[...document.querySelectorAll('.provinceLabel')].filter(n=>getComputedStyle(n).display!=='none').map(n=>n.dataset.cityId).sort(),territories:[...document.querySelectorAll('#territories [data-province]')].map(n=>[n.dataset.province,n.getAttribute('d'),n.style.fill]),roads:[...document.querySelectorAll('#staticLandRoads [data-atlas-land-key]')].map(n=>[n.dataset.atlasLandKey,n.getAttribute('points')]),ground:document.querySelector('#ground').getAttribute('d'),army:[...document.querySelectorAll('#units [data-army]')].map(n=>n.dataset.army),hit:document.elementFromPoint(pt.x,pt.y)?.closest('[data-province]')?.dataset.province||null,visible:pt.x>box.left&&pt.x<box.right&&pt.y>box.top&&pt.y<box.bottom}},cut);
-  assert.ok(info.labels.includes('amsterdam'));assert.ok(info.visible);assert.equal(info.hit,label==='baseline'?cut.province:null);await p.screenshot({path:path.join(out,engine+'-'+label+'.png')});assert.deepEqual(errs,[]);await ctx.close();return info;
+  const info=await p.evaluate(({cut,edge})=>{const a=document.querySelector('#atlas'),box=a.getBoundingClientRect();function probe(q){const pt=new DOMPoint(q.x,q.y).matrixTransform(a.getScreenCTM()),region=document.querySelector('#territories [data-province="'+q.province+'"]'),local=pt.matrixTransform(region.getScreenCTM().inverse()),hit=document.elementFromPoint(pt.x,pt.y);return {hit:hit?.closest('[data-province]')?.dataset.province||null,hitTag:hit?.tagName||null,hitClass:hit?.getAttribute('class')||null,fill:region.isPointInFill(local),stroke:region.isPointInStroke(local),visible:pt.x>box.left&&pt.x<box.right&&pt.y>box.top&&pt.y<box.bottom};}return {view:a.getAttribute('viewBox'),labels:[...document.querySelectorAll('.provinceLabel')].filter(n=>getComputedStyle(n).display!=='none').map(n=>n.dataset.cityId).sort(),territories:[...document.querySelectorAll('#territories [data-province]')].map(n=>[n.dataset.province,n.getAttribute('d'),n.style.fill]),roads:[...document.querySelectorAll('#staticLandRoads [data-atlas-land-key]')].map(n=>[n.dataset.atlasLandKey,n.getAttribute('points')]),ground:document.querySelector('#ground').getAttribute('d'),army:[...document.querySelectorAll('#units [data-army]')].map(n=>n.dataset.army),deep:probe(cut),edge:probe(edge)}},{cut,edge});
+  await p.screenshot({path:path.join(out,engine+'-'+label+'.png')});
+  console.log(JSON.stringify({label,cut,edge,deep:info.deep,near:info.edge,view:info.view}));
+  assert.ok(info.labels.includes('amsterdam'));assert.ok(info.deep.visible&&info.edge.visible);assert.equal(info.deep.fill,label==='baseline');assert.equal(info.edge.fill,label==='baseline');assert.equal(info.deep.hit,label==='baseline'?cut.province:null);
+  if(label==='candidate'&&info.edge.hit===edge.province)assert.ok(info.edge.stroke||info.edge.hitTag!=='path','coast edge hit must be inherited outline or another non-fill label');
+  assert.deepEqual(errs,[]);await ctx.close();return info;
  }
  const a=await run('baseline',oldBase),b=await run('candidate',newBase);assert.equal(a.view,b.view);assert.deepEqual(a.labels,b.labels);assert.deepEqual(a.roads,b.roads);assert.deepEqual(a.army,b.army);
  assert.notEqual(a.ground,b.ground);
  assert.deepEqual(a.territories.map(t=>t[0]),b.territories.map(t=>t[0]));
  const changed=a.territories.filter((t,i)=>t[1]!==b.territories[i][1]).map(t=>t[0]).sort();assert.deepEqual(changed,['lille','nantes','rouen']);
- console.log(JSON.stringify({engine,out,view:b.view,regions:b.territories.length,roads:b.roads.length,cut,oldHit:a.hit,newHit:b.hit,worldVersions:[w0.worldVersion,w1.worldVersion],changed}));
+ console.log(JSON.stringify({engine,out,view:b.view,regions:b.territories.length,roads:b.roads.length,cut,oldHit:a.deep,newHit:b.deep,edgeOld:a.edge,edgeNew:b.edge,worldVersions:[w0.worldVersion,w1.worldVersion],changed}));
  await browser.close();
 })().catch(e=>{console.error(e);process.exitCode=1}).finally(()=>{browser?.close();for(const c of servers)c.kill();})
